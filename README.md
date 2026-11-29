@@ -33,7 +33,7 @@
   issue in between when a High or Critical advisory is not covered. A merge to `main` deploys the site.
 - **An agent with a human in the loop:** the watch issues and the reported errors are processed by
   [vault-watch-agent](https://github.com/DamienBecherini/vault-watch-agent), which proposes sourced corrections and
-  opens a pull request only after the author has reviewed them. Twelve of its pull requests have been merged since
+  opens a pull request only after the author has reviewed them. More than twenty of its pull requests have been merged since
   November 2026, for example [#78](https://github.com/DamienBecherini/ia-on-prem-vault/pull/78) (a watch) and
   [#79](https://github.com/DamienBecherini/ia-on-prem-vault/pull/79) (30 corrections from a verification of the whole
   guide).
