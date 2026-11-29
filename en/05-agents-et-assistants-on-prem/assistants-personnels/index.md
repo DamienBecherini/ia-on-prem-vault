@@ -5,7 +5,7 @@ description: >
   model control, and memory persistence.
 sidebar:
   order: 1
-last_modified: "2026-11-20"
+last_modified: "2026-11-29"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -29,6 +29,7 @@ The challenge: many tools present a local interface while silently routing reque
 | Multi-model web interface | Multiple users, multiple engines | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui\|Open WebUI]] | ⚠️ configurable |
 | Enterprise knowledge + agents | Structured RAG + workflows | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/anythingllm\|AnythingLLM]] | ⚠️ configurable |
 | Multi-channel agent with hosted memory and a local-only mode | Accept memory living off-machine, or operate your own CortexDB | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman\|OpenHuman]] | ⚠️ configurable |
+| Personal agent reachable from Telegram/WhatsApp, local models possible | Turn telemetry off, stick to your own MCP servers (research preview) | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/nod\|Nod]] | ⚠️ configurable |
 
 > [!tip] Quick read
 > If you want to start without accidental cloud use, begin with Jan.ai (Apple Silicon, Windows, or Linux; Intel Macs no longer load local models since v0.8.5)[^4]. For a team interface, look at Open WebUI — accepting its license with a branding clause beyond 50 users and a stream of security fixes to follow closely[^5]. For RAG + workflows, compare AnythingLLM and Khoj. [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman|OpenHuman]] remains interesting for its local-only Privacy mode enforced in code, but its memory stays on-site only if you operate your own CortexDB.
@@ -57,6 +58,7 @@ The full grid and audit protocol are detailed in [[05-agents-et-assistants-on-pr
 - [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/anythingllm|AnythingLLM]] — RAG, workspaces, and agents in one all-in-one app
 - [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan.ai]] — local/offline desktop, local API server
 - [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj|Khoj]] — self-hostable second brain, documents, web, and agents
+- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/nod|Nod]] — n8n Labs personal agent (research preview), local data, apps through a hosted service, telemetry on by default
 
 Two tools that appeared in 2026 do not (yet) have a solution sheet: **LM Studio Bionic** (July 2026), an agent application "for open models" from the same publisher as LM Studio — proprietary software, local models via the LM Studio runtime, with an optional cloud path (account and billing required, zero data retention announced): to be treated as a freemium product with a cloud path[^2]; and **Pipali** (Khoj team, Apache-2.0, 0.10.0 in September 2026), an action-oriented desktop "co-worker" (files, web, Jira/Linear/Slack via MCP) whose project page highlights cloud models served through its platform; local model support has not been verified[^3].
 
