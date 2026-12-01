@@ -154,13 +154,9 @@ Pagefind binary is allowed to run (Windows Smart App Control blocks it).
 The FTPS certificate is verified; if your FTP host name is not on the server certificate, add the repository **variable**
 `DEPLOY_FTPS_INSECURE=true` (Settings → Secrets and variables → Actions → *Variables*) to skip the check, at the cost of
 not authenticating the server.
-The FTP service of the host sends only its leaf certificate, without the Let's Encrypt intermediate; FileZilla fills
-the gap, Node does not. [`scripts/ca/lets-encrypt-yr-chain.pem`](scripts/ca/lets-encrypt-yr-chain.pem) (YR1 and
-YR2, the two intermediates Let's Encrypt signs with, and Root YR, all signed up to ISRG Root X1, valid until 2028)
-completes the chain through `NODE_EXTRA_CA_CERTS`, set by `scripts/delegate.mjs` and by the deploy workflow; the
-certificate check stays on. Refresh the file if Let's Encrypt switches to an intermediate it lacks (symptom:
-`unable to verify the first certificate`, which the engine reports as « TLS certificate does not match the FTP
-hostname »).
+The FTP service of the host sends only its leaf certificate, without the Let's Encrypt intermediate; like FileZilla,
+the engine fetches the missing certificates from the address the certificate names (AIA) and checks each signature,
+so the certificate check stays on with no chain file to keep up to date.
 
 Deploy credentials (FTPS or SFTP) belong in **this vault's `.env`** (see [`.env.example`](.env.example)).
 Use the `DEPLOY_*` variables; pick the protocol with `DEPLOY_PROTOCOL`.
