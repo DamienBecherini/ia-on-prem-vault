@@ -39,6 +39,9 @@ Elle répond à la question préalable à tout choix d'outil :
 - **[[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]]**
   Ce que les assistants grand public gardent, déduisent et monétisent ; ce que la recherche a mesuré sur le profilage et l'influence à l'achat ; ce qu'un modèle local change.
 
+- **[[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 Offres d'IA à confidentialité renforcée]]**
+  Liste datée : IA sur une infrastructure qualifiée SecNumCloud, API de modèles dans une enclave vérifiée par le client, briques à assembler, assistants prêts à l'emploi.
+
 ---
 
 ## 🔗 Voir aussi

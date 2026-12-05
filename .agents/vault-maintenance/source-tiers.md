@@ -34,8 +34,11 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - cisa.gov
 - claude.com
 - cloud-temple.com
+- cloud.google.com
 - cloudflare.com
+- cnb.avocat.fr
 - cnil.fr
+- cohere.com
 - congress.gov
 - courtlistener.com
 - crfm.stanford.edu
@@ -55,9 +58,11 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - docs.vllm.ai
 - docs.docker.com
 - ec.europa.eu
+- enclaive.io
 - eur-lex.europa.eu
 - europa.eu
 - esante.gouv.fr
+- eviden.com
 - exolabs.net
 - firecracker-microvm.github.io
 - frame.work
@@ -75,6 +80,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - infomaniak.com
 - intel.com
 - ionos.com
+- ionos.de
 - jan.ai
 - jedec.org
 - justice.gov
@@ -88,6 +94,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - llama.com
 - lmstudio.ai
 - lmsys.org
+- maple.ai
 - microsoft.com
 - milvus.io
 - mistral.ai
@@ -98,11 +105,15 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - near.ai
 - neo4j.com
 - nist.gov
+- numerique.gouv.fr
 - nvidia.com
 - nvidia.github.io
 - ollama.com
 - openai.com
 - openhands.dev
+- orange-business.com
+- orange.com
+- outscale.com
 - ovhcloud.com
 - owasp.org
 - pcisig.com
@@ -116,22 +127,28 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - qwen.ai
 - qwenlm.github.io
 - research.meta.ai
+- s3ns.io
 - senat.fr
+- stackit.com
 - support.google.com
 - swebench.com
+- t-cloud-public.com
 - tailscale.com
 - tenstorrent.com
 - thunderbolttechnology.net
 - tinfoil.sh
 - tinyhumans.ai
 - twingate.com
+- venice.ai
 - vllm.ai
 - xca-attacks.github.io
 - z.ai
 
 ## Tier B
 
+- actuia.com
 - akingump.com
+- amiller.github.io
 - anandtech.com
 - anyscale.com
 - arena.ai
@@ -140,6 +157,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - bleepingcomputer.com
 - blog.vllm.ai
 - blogs.vmware.com
+- channelinsider.com
 - chipsandcheese.com
 - crunchydata.com
 - damien.becherini.fr
@@ -148,6 +166,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - fireworks.ai
 - hardwareluxx.de
 - latent.space
+- lemondeinformatique.fr
 - lmarena.ai
 - martinfowler.com
 - modal.com

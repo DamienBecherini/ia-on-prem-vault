@@ -3,7 +3,7 @@ title: "⚖️ Contract, Qualification, Technical Safeguards: What a Guarantee I
 description: "What a contract, a SecNumCloud qualification, a hardware enclave and a machine of your own really prevent, threat by threat, when a company entrusts sensitive data to a host and an AI."
 sidebar:
   order: 4
-last_modified: "2026-12-04"
+last_modified: "2026-12-05"
 prices_valid_as_of: "2026-12"
 prerequisites:
   - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
@@ -84,7 +84,7 @@ No line of the catalog names a graphics card or a language model: ask the host f
 > Rates captured in **2026-12**. Cloud offer prices change frequently.
 > Check the official pricing pages before building a business case.
 
-Only Cloud Temple publishes a full price list, which gives an order of magnitude, excluding tax[^4]:
+Cloud Temple publishes a full price list, which gives an order of magnitude, excluding tax[^4]:
 
 | Cloud Temple offer | Public price | Commitment |
 | :-- | :-- | :-- |
@@ -93,6 +93,8 @@ Only Cloud Temple publishes a full price list, which gives an order of magnitude
 | Dedicated server, 2 × NVIDIA H100 80 GB | €6,141.60 per month | 24 months |
 
 Cloud Temple presents its model service as hosted on its qualified infrastructure; the service itself does not appear by name in the ANSSI catalog[^2][^4].
+
+The detailed list, offer by offer, is in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|AI offers with enhanced confidentiality]].
 
 ---
 
@@ -140,10 +142,10 @@ In other words, faced with deliberate exploitation by the host or one of its adm
 | Order from a non-European state | No effect | **Strongly reduces** | Reduces: the host can only hand over what it can read | **Reduces**: the request would be addressed to you |
 | French or European requisition | No effect | No effect | Limits what the host can hand over | You are served directly |
 | Hacking of the host | Repairs after the fact | **Reduces** (hardening, audits) | Reduces for data being processed | All the defense rests on you |
-| Deliberate exploitation by the host | Deters | Deters | **Prevents** by software; not against physical access to the server | **Prevents**: there is no host |
+| Deliberate exploitation by the host | Deters | Deters | **Strongly reduces**: blocks reading by software; not enough against targeted attacks (physical access, firmware) | **Prevents**: there is no host |
 | Retention or reuse by the AI service | To be written into the contract | Not covered outside the perimeter | Reduces during processing | **Controlled**: local model and logs |
 
-The limits of the hardware enclave are detailed in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]].
+ANSSI published its position on confidential computing on 17 October 2025: it is not secure enough against a hostile administrator carrying out targeted, active attacks, and on its own it does not satisfy the requirements of chapter 19.6[^14]. The enclave and the qualification therefore complement each other; neither replaces the other. The limits of the hardware enclave are detailed in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]].
 
 ---
 
@@ -169,6 +171,7 @@ The limits of the hardware enclave are detailed in [[05-agents-et-assistants-on-
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the three deployment tiers and the audit grid
 - [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Confidential inference]] — the model in an enclave, European and other providers
 - [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Local agent, remote model]] — the intermediate solutions
+- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 AI offers with enhanced confidentiality]] — who sells what, with the date of verification
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 
 [^1]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud) — référentiel d'exigences* (cloud computing service providers, requirements standard), version 3.2 of 8 March 2022 (chapters 3.2, 3.3.2, 7.1, 9.7, 10.1, 12.6, 18.2, 19.1, 19.2 and 19.6), read on 2026-12-04. <https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf>
@@ -184,3 +187,4 @@ The limits of the hardware enclave are detailed in [[05-agents-et-assistants-on-
 [^11]: Ordre des avocats du Barreau de Paris, *Stratégie numérique de l'Ordre des avocats du Barreau de Paris — « Vers un barreau souverain »* (digital strategy of the Paris Bar), report of 7 May 2026 presented to the Conseil de l'Ordre on 19 May 2026 (pages 6 and 8), read on 2026-12-04. <https://www.avocatparis.org/sites/bdp/files/2026-05/Rapport%20Vers%20un%20barreau%20souverain_Strat%C3%A9gie%20num%C3%A9rique%20du%20Barreau%20de%20Paris_2026.pdf>
 [^12]: Draft order approving the certification standard for health data hosts (version 2), notification 2023/0682/FR to the European Commission: storage in the European Economic Area, informing the customer of « une éventuelle sujétion à une réglementation extra-communautaire » (our translation: "a possible subjection to non-EU regulation"), and the choice « de ne pas s'aligner, à date, sur les exigences en termes d'immunité extra-territoriale » (our translation: "not to align, to date, with the requirements in terms of extra-territorial immunity") of SecNumCloud 3.2; read on 2026-12-04. <https://technical-regulation-information-system.ec.europa.eu/it/notification/25159/text/D/FR>
 [^13]: Agence du numérique en santé, *Référentiel de certification Hébergeur de données de santé (HDS) — Exigences* (health data host certification standard — requirements), working document of version 2.1 ("post concertation"), which shows the differences from version 2.0 approved by the order of 26 April 2024: requirements 28 (storage in the European Economic Area), 23-2 (which takes over requirement 30 of version 2.0: list of non-European regulations, measures taken, residual risks) and 31 (public information); read on 2026-12-04. <https://esante.gouv.fr/produits-services/cybersecurite/hds>
+[^14]: ANSSI, *Technical Position Paper on Confidential Computing*, version 1.0, published on 17 October 2025, read on 2026-12-05. <https://messervices.cyber.gouv.fr/guides/en-technical-position-paper-confidential-computing>

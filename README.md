@@ -22,12 +22,13 @@
 
 ## What this repository shows
 
-- **Content:** 129 French notes, each with its English mirror under `en/`, and 26 Mermaid diagrams per language,
-  published as a static site by [`starlight-obsidian-engine`](https://github.com/DamienBecherini/starlight-obsidian-engine).
-- **Checks on every pull request**, both required on a protected `main`: `npm test` runs six audits (front matter,
-  Mermaid syntax, agent-only notes left in public pages, wiki links in tables, security version floors, French and
-  English kept in step), and a build with the engine checks every internal link and that the generated lexicon
-  indexes are up to date.
+- **Content:** more than 120 French notes, each with its English mirror under `en/`, and more than 20 Mermaid
+  diagrams per language, published as a static site by
+  [`starlight-obsidian-engine`](https://github.com/DamienBecherini/starlight-obsidian-engine).
+- **Checks on every pull request**, both required on a protected `main`: `npm test` runs a set of audits (front
+  matter, Mermaid syntax, agent-only notes left in public pages, wiki links in tables, footnotes, security version
+  floors, French and English kept in step, quotes of the freshness watchlist), and a build with the engine checks
+  every internal link and that the generated lexicon indexes are up to date.
 - **Scheduled upkeep:** every Monday, the pages due for review and the dated claims past their recheck date; every
   other Monday, the releases, advisories and models of the ecosystem collected into a watch issue, with an urgent
   issue in between when a High or Critical advisory is not covered. A merge to `main` deploys the site.
@@ -186,7 +187,7 @@ Run `npm run audit:links` in the engine to list unresolved wiki/MD links (lexico
 Automated, deterministic checks run on every PR (no LLM agent required). Full reference: [`docs/quality-checks.md`](docs/quality-checks.md).
 
 ```bash
-npm test                  # CI gate: frontmatter + Mermaid + agent-leaks + i18n strict
+npm test                  # CI gate: every audit listed in scripts/run-audits.mjs
 npm run audit:frontmatter
 npm run audit:mermaid
 npm run audit:agent-leaks
