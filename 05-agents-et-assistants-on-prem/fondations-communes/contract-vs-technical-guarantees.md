@@ -3,7 +3,7 @@ title: "⚖️ Contrat, qualification, technique : ce que vaut une garantie"
 description: "Ce qu'un contrat, une qualification SecNumCloud, une enclave matérielle et une machine à soi empêchent vraiment, menace par menace, quand une entreprise confie des données sensibles à un hébergeur et à une IA."
 sidebar:
   order: 4
-last_modified: "2026-12-04"
+last_modified: "2026-12-05"
 prices_valid_as_of: "2026-12"
 prerequisites:
   - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
@@ -82,7 +82,7 @@ Aucune ligne du catalogue ne nomme une carte graphique ou un modèle de langage 
 > Tarifs capturés en **2026-12**. Les prix des offres cloud varient fréquemment.
 > Vérifiez les pages tarifaires officielles avant de construire un business case.
 
-Seul Cloud Temple publie une grille complète, ce qui donne un ordre de grandeur, hors taxes[^4] :
+Cloud Temple publie une grille complète, ce qui donne un ordre de grandeur, hors taxes[^4] :
 
 | Offre Cloud Temple | Prix public | Engagement |
 | :-- | :-- | :-- |
@@ -91,6 +91,8 @@ Seul Cloud Temple publie une grille complète, ce qui donne un ordre de grandeur
 | Serveur dédié, 2 × NVIDIA H100 80 Go | 6 141,60 € par mois | 24 mois |
 
 Cloud Temple présente son service de modèles comme hébergé sur son infrastructure qualifiée ; le service lui-même n'apparaît pas par son nom au catalogue de l'ANSSI[^2][^4].
+
+La liste détaillée, offre par offre, est dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|Offres d'IA à confidentialité renforcée]].
 
 ---
 
@@ -138,10 +140,10 @@ Autrement dit, face à une exploitation délibérée par l'hébergeur ou par l'u
 | Ordre d'un État non européen | Aucun effet | **Réduit fortement** | Réduit : l'hébergeur ne peut remettre que ce qu'il peut lire | **Réduit** : c'est à vous que la demande serait adressée |
 | Réquisition française ou européenne | Aucun effet | Aucun effet | Limite ce que l'hébergeur peut remettre | Vous êtes saisi directement |
 | Piratage de l'hébergeur | Répare après coup | **Réduit** (durcissement, audits) | Réduit pour les données en cours de traitement | Toute la défense repose sur vous |
-| Exploitation délibérée par l'hébergeur | Dissuade | Dissuade | **Empêche** par logiciel ; pas contre un accès physique au serveur | **Empêche** : il n'y a pas d'hébergeur |
+| Exploitation délibérée par l'hébergeur | Dissuade | Dissuade | **Réduit fortement** : bloque la lecture par logiciel ; ne suffit pas face à des attaques ciblées (accès physique, micrologiciel) | **Empêche** : il n'y a pas d'hébergeur |
 | Conservation ou réutilisation par le service d'IA | À écrire dans le contrat | Non couvert hors périmètre | Réduit pendant le traitement | **Maîtrisé** : modèle et journaux locaux |
 
-Les limites de l'enclave matérielle sont détaillées dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]].
+L'ANSSI a publié sa position sur le calcul confidentiel le 17 octobre 2025 : il n'est pas assez sûr face à un administrateur hostile qui mènerait des attaques ciblées et actives, et il ne suffit pas, à lui seul, à satisfaire les exigences du chapitre 19.6[^14]. L'enclave et la qualification se complètent donc ; aucune ne remplace l'autre. Les limites de l'enclave matérielle sont détaillées dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]].
 
 ---
 
@@ -167,6 +169,7 @@ Les limites de l'enclave matérielle sont détaillées dans [[05-agents-et-assis
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — les trois niveaux de déploiement et la grille d'audit
 - [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Inférence confidentielle]] — le modèle dans une enclave, fournisseurs européens et autres
 - [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Agent chez soi, modèle par API]] — les solutions intermédiaires
+- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 Offres d'IA à confidentialité renforcée]] — qui vend quoi, avec la date de vérification
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 
 [^1]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud) — référentiel d'exigences*, version 3.2 du 8 mars 2022 (chapitres 3.2, 3.3.2, 7.1, 9.7, 10.1, 12.6, 18.2, 19.1, 19.2 et 19.6), lu le 2026-12-04. <https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf>
@@ -182,3 +185,4 @@ Les limites de l'enclave matérielle sont détaillées dans [[05-agents-et-assis
 [^11]: Ordre des avocats du Barreau de Paris, *Stratégie numérique de l'Ordre des avocats du Barreau de Paris — « Vers un barreau souverain »*, rapport du 7 mai 2026 présenté au Conseil de l'Ordre le 19 mai 2026 (pages 6 et 8), lu le 2026-12-04. <https://www.avocatparis.org/sites/bdp/files/2026-05/Rapport%20Vers%20un%20barreau%20souverain_Strat%C3%A9gie%20num%C3%A9rique%20du%20Barreau%20de%20Paris_2026.pdf>
 [^12]: Projet d'arrêté approuvant le référentiel de certification des hébergeurs de données de santé (version 2), notification 2023/0682/FR à la Commission européenne : stockage dans l'Espace économique européen, information du client sur « une éventuelle sujétion à une réglementation extra-communautaire », et choix « de ne pas s'aligner, à date, sur les exigences en termes d'immunité extra-territoriale » de SecNumCloud 3.2 ; lu le 2026-12-04. <https://technical-regulation-information-system.ec.europa.eu/it/notification/25159/text/D/FR>
 [^13]: Agence du numérique en santé, *Référentiel de certification Hébergeur de données de santé (HDS) — Exigences*, document de travail de la version 2.1 (« post concertation »), qui montre les écarts avec la version 2.0 approuvée par l'arrêté du 26 avril 2024 : exigences 28 (stockage dans l'Espace économique européen), 23-2 (qui reprend l'exigence 30 de la version 2.0 : liste des réglementations extra-européennes, mesures prises, risques résiduels) et 31 (information du public) ; lu le 2026-12-04. <https://esante.gouv.fr/produits-services/cybersecurite/hds>
+[^14]: ANSSI, *Technical Position Paper on Confidential Computing*, version 1.0, publié le 17 octobre 2025, lu le 2026-12-05. <https://messervices.cyber.gouv.fr/guides/en-technical-position-paper-confidential-computing>

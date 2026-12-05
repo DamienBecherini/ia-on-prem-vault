@@ -75,6 +75,7 @@ On-premises, you choose the model, customize it, run without an Internet connect
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — 6-criteria audit grid, GDPR/AI Act
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Possible architectures]] — assistant, custodian, hybrid
 - [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]] — retention, profiling, advertising, court rulings
+- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 AI offers with enhanced confidentiality]] — who sells what: SecNumCloud-qualified infrastructure, enclave verified by the customer
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Personal assistants (AI that learns from your data)]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 Custodian agents (AI that maintains your vault)]]
 - [[00-lexique/agent-custodian|Custodian agent]] · [[00-lexique/human-in-the-loop|Human-in-the-loop]] · [[00-lexique/memory-tree|Memory Tree]]

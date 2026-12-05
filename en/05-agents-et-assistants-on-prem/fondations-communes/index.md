@@ -39,6 +39,9 @@ It answers the question that precedes any tool choice:
 - **[[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]]**
   What consumer assistants keep, infer and monetize; what research has measured on profiling and influence on purchases; what a local model changes.
 
+- **[[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 AI offers with enhanced confidentiality]]**
+  Dated list: AI on SecNumCloud-qualified infrastructure, model APIs in an enclave the customer verifies, building blocks to assemble, ready-to-use assistants.
+
 ---
 
 ## 🔗 See also

@@ -3,7 +3,7 @@ title: "🛡️ Inférence confidentielle : le modèle dans une enclave"
 description: "Des services font tourner le modèle dans une enclave matérielle que le client vérifie avant d'envoyer ses données : principe, fournisseurs européens et non européens, faux amis et limites connues."
 sidebar:
   order: 5
-last_modified: "2026-12-04"
+last_modified: "2026-12-05"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -55,7 +55,7 @@ Vous faites donc toujours confiance à quelqu'un : aux fabricants de processeurs
 
 ## 🇪🇺 Fournisseurs européens
 
-Au 4 décembre 2026, un seul service européen réunit une enclave pour le processeur et pour la carte graphique, une vérification côté client, un code ouvert, des prix publics et une inscription sans passer par un commercial.
+Au 4 décembre 2026, un seul service européen réunit une enclave pour le processeur et pour la carte graphique, une vérification côté client, un code ouvert, des prix publics, une inscription sans passer par un commercial et un traitement exclusivement en Europe.
 
 > [!warning] Prix et tarifs — validité
 > Tarifs capturés en **2026-12**. Les prix des API varient fréquemment.
@@ -79,7 +79,7 @@ Deux réserves. L'attestation est vérifiée au démarrage du proxy et des serve
 
 ### Les autres acteurs européens
 
-- **Prem AI (Suisse)** propose une API en enclave avec vérification côté client. Sa documentation mentionne du matériel en Suisse, mais aussi du matériel loué en Europe et aux États-Unis ; ni les prix ni la liste des modèles ne sont publics[^5]. À étudier sur devis.
+- **Prem AI (Suisse)** propose une API en enclave avec vérification côté client. Sa documentation mentionne du matériel en Suisse, mais aussi du matériel loué en Europe et aux États-Unis. Elle publie ses modèles et ses prix : au 5 décembre 2026, Qwen 3.8 27B à 0,30 $ par million de tokens en entrée et 2,40 $ en sortie[^5]. La même plateforme vend aussi un mode « Zero Data Retention » sans enclave : choisissez le mode confidentiel explicitement.
 - **Les hébergeurs européens** (OVHcloud, Scaleway, IONOS, Infomaniak, STACKIT) vendent des API de modèles avec un engagement de non-conservation, et pour certains des machines virtuelles confidentielles à assembler soi-même. Aucun ne vend, à cette date, une API de modèles attestée côté client. Leurs engagements restent contractuels : voir [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]].
 
 ---
@@ -89,12 +89,14 @@ Deux réserves. L'attestation est vérifiée au démarrage du proxy et des serve
 | Service | Pays | Particularités |
 | :-- | :-- | :-- |
 | **Tinfoil** | États-Unis | Vérification de l'attestation à chaque connexion par ses bibliothèques ; API au format d'OpenAI ; appel d'outils ; GLM-5.3 à 1,80 $ par million de tokens en entrée et 5,75 $ en sortie, GPT-OSS à 0,15 $ et 0,60 $[^6] |
-| **NEAR AI Cloud** | Non précisé | Modèles ouverts en enclave ; attention au niveau où des modèles propriétaires sont appelés à travers une passerelle : le modèle, lui, n'est pas en enclave[^7] |
+| **NEAR AI Cloud** | Non précisé | Modèles ouverts en enclave ; les accès directs s'arrêtent le 18 décembre 2026, tout passe ensuite par la passerelle du service ; attention au niveau où des modèles propriétaires sont appelés à travers cette passerelle : le modèle, lui, n'est pas en enclave[^7] |
 | **Phala Cloud** | Non précisé | Large catalogue de modèles ouverts ; les bibliothèques standard ne vérifient rien d'elles-mêmes, il faut utiliser le vérificateur ou le proxy fournis[^8] |
 
 Une enclave limite ce que le fournisseur peut lire, pas le droit qui s'applique à lui. Un fournisseur américain reste soumis au Cloud Act : il ne peut pas livrer le contenu de vos requêtes s'il ne peut pas le lire, mais il peut livrer les métadonnées et les données de facturation.
 
-Les grands services d'IA n'offrent pas cette garantie à ce jour : ni Claude, ni les modèles d'OpenAI, ni ceux de Mistral ne sont proposés dans une enclave que le client peut vérifier. Choisir le meilleur modèle du marché, c'est donc accepter une garantie contractuelle.
+Les grands services d'IA n'offrent pas cette garantie à ce jour : ni Claude, ni les modèles d'OpenAI, ni ceux de Mistral ne sont proposés à tous dans une enclave que le client peut vérifier. Deux mouvements sont à suivre. Le dirigeant d'OpenAI a annoncé le 25 novembre 2026 le test d'une « Private Inference » avec un petit groupe de clients, sans modèles, prix ni date publiés[^12]. Cohere documente un mode chiffré de son service Model Vault, vérifié par un proxy installé chez le client, disponible aux États-Unis seulement à cette date[^13]. Choisir le meilleur modèle du marché, c'est donc encore accepter une garantie contractuelle.
+
+La liste datée des offres, famille par famille, est dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|Offres d'IA à confidentialité renforcée]].
 
 ---
 
@@ -141,6 +143,7 @@ Pour l'assemblage complet, avec l'agent sur votre machine ou sur un serveur lou�
 ## 🔗 Voir aussi
 
 - [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie
+- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 Offres d'IA à confidentialité renforcée]] — qui vend quoi, avec la date de vérification
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — les trois niveaux de déploiement
 - [[00-lexique/confidential-computing|Calcul confidentiel]]
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
@@ -149,10 +152,12 @@ Pour l'assemblage complet, avec l'agent sur votre machine ou sur un serveur lou�
 [^2]: Edgeless Systems, *Privatemode documentation — Attestation overview* et dépôt du code publié, lus le 2026-12-04. <https://docs.privatemode.ai/security/attestation/overview/> · <https://github.com/edgelesssys/privatemode-public>
 [^3]: Edgeless Systems, *Privatemode documentation — Models overview* (« All chat models support streaming, tool calling, and structured outputs »), lu le 2026-12-04. <https://docs.privatemode.ai/models/overview>
 [^4]: Edgeless Systems, *Privatemode — Pricing* (prix hors TVA), relevé le 2026-12-04. <https://www.privatemode.ai/pricing>
-[^5]: Prem AI, *Trust and compliance* et *Security model*, lus le 2026-12-04. <https://docs.prem.io/trust-and-compliance> · <https://docs.prem.io/basics/learn-more/security-model>
+[^5]: Prem AI, *Trust and compliance* et *Security model*, lus le 2026-12-04 ; *Models and pricing*, relevé le 2026-12-05. <https://docs.prem.io/trust-and-compliance> · <https://docs.prem.io/basics/learn-more/security-model> · <https://docs.prem.io/models-and-pricing>
 [^6]: Tinfoil, *Pricing* et *Attestation architecture*, relevés le 2026-12-04. <https://tinfoil.sh/pricing> · <https://docs.tinfoil.sh/verification/attestation-architecture>
-[^7]: NEAR AI, *Private inference*, lu le 2026-12-04. <https://docs.near.ai/cloud/private-inference/>
+[^7]: NEAR AI, *Private inference*, lu le 2026-12-05. <https://docs.near.ai/cloud/private-inference/>
 [^8]: Phala, *Confidential AI API*, lu le 2026-12-04. <https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api>
 [^9]: BleepingComputer, *TEE.Fail attack breaks confidential computing on Intel, AMD, NVIDIA CPUs*, octobre 2025. <https://www.bleepingcomputer.com/news/security/teefail-attack-breaks-confidential-computing-on-intel-amd-nvidia-cpus/>
 [^10]: Intel, *Security announcement 2025-10-28-001* (attaques physiques par interposition sur la mémoire). <https://intel.com/content/www/us/en/security-center/announcement/intel-security-announcement-2025-10-28-001.html>
 [^11]: Équipe de recherche de l'ETH Zurich, *XCA attacks — overview* (Fabricked, USENIX Security 2026). <https://xca-attacks.github.io/overview/>
+[^12]: Channel Insider, *OpenAI Begins Alpha Testing Private Inference to Protect Data During AI Processing*, 26 novembre 2026. <https://www.channelinsider.com/enterprise/news-openai-private-inference-alpha-msp/>
+[^13]: Cohere, documentation *Model Vault Encrypted* (présentation et questions fréquentes), lue le 2026-12-05. <https://docs.cohere.com/docs/model-vault/encrypted> · <https://docs.cohere.com/docs/model-vault/encrypted/faq>
