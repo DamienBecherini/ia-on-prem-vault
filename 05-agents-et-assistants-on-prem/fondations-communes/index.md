@@ -5,7 +5,7 @@ description: >
   Assistants Personnels et Agents Custodiens.
 sidebar:
   order: 1
-last_modified: "2026-06-04"
+last_modified: "2026-12-04"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -26,6 +26,15 @@ Elle répond à la question préalable à tout choix d'outil :
 
 - **[[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Architectures Possibles]]**
   Taxonomie assistant / custodien / hybride, tableau comparatif, relation entre les deux pistes, dimensionnement matériel, liens blueprints A–D.
+
+- **[[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique : ce que vaut une garantie]]**
+  Ce qu'un contrat, une qualification SecNumCloud, une enclave matérielle et une machine à soi empêchent vraiment, menace par menace.
+
+- **[[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Inférence confidentielle]]**
+  Le modèle dans une enclave que le client vérifie : principe, fournisseurs européens et non européens, faux amis, limites connues.
+
+- **[[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Agent chez soi, modèle par API]]**
+  Les solutions intermédiaires quand le budget ne permet pas une machine de calcul : API sans conservation, API en enclave, serveur loué.
 
 ---
 

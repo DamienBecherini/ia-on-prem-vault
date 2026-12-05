@@ -5,7 +5,7 @@ description: >
   Personal Assistants and Custodian Agents tracks.
 sidebar:
   order: 1
-last_modified: "2026-06-04"
+last_modified: "2026-12-04"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -26,6 +26,15 @@ It answers the question that precedes any tool choice:
 
 - **[[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Possible Architectures]]**
   Assistant / custodian / hybrid taxonomy, comparison table, relationship between the two tracks, hardware sizing, links to blueprints A–D.
+
+- **[[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards: what a guarantee is worth]]**
+  What a contract, a SecNumCloud qualification, a hardware enclave and a machine of your own really prevent, threat by threat.
+
+- **[[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Confidential inference]]**
+  The model in an enclave the customer verifies: principle, European and non-European providers, look-alikes, known limits.
+
+- **[[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Local agent, remote model]]**
+  Intermediate solutions when the budget does not allow a compute machine: API with no retention, API in an enclave, rented server.
 
 ---
 

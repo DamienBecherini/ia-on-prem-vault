@@ -5,7 +5,7 @@ description: >
   concrète, contexte réglementaire RGPD/AI Act et checklist pratique.
 sidebar:
   order: 2
-last_modified: "2026-11-25"
+last_modified: "2026-12-04"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -232,11 +232,20 @@ Le modèle et toute la stack d'inférence tournent **chez le client final**, sur
 > [!tip] Quel tier choisir ?
 > Commencez par identifier votre contrainte la plus forte : légale (HDS, IGI 1300), commerciale (appels d'offres publics), ou technique (réseau isolé). Cette contrainte dicte le tier minimum. Le coût et la complexité opérationnelle font le reste.
 
+Entre ces trois niveaux, il existe des montages intermédiaires, et les garanties de chaque niveau ne sont pas de même nature :
+
+- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]] détaille ce qu'un contrat ZDR ou une qualification SecNumCloud empêchent vraiment, et ce qu'ils ne font que dissuader ;
+- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]] présente les API qui font tourner le modèle dans une enclave matérielle vérifiable par le client ;
+- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]] décrit le montage où l'agent et les données restent chez vous quand le budget ne permet pas une machine de calcul.
+
 ---
 
 ## 🔗 Voir aussi
 
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Architectures Possibles]] — taxonomie et comparatif des patterns
+- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie, menace par menace
+- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Inférence confidentielle]] — le modèle dans une enclave vérifiable
+- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Agent chez soi, modèle par API]] — les solutions intermédiaires
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Assistants Personnels]] — fiches solution avec verdict souveraineté
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 Agents Custodiens]] — fiches solution avec verdict souveraineté
 - [[00-lexique/on-premise|On-Premise (IA)]] — définition et motivations
