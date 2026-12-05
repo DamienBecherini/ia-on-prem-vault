@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-12-05"
+last_modified: "2026-12-06"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -25,7 +25,7 @@ Un modèle LLM stocke ses paramètres en virgule flottante. La précision native
 | :-- | :-- | :-- | :-- |
 | BF16 / FP16 | 2,0 | ~140 Go | Référence |
 | INT8 / Q8 | 1,0 | ~70 Go | Très faible |
-| Q4_K_M | ~0,5 | ~40 Go | Faible à modérée |
+| Q4_K_M | ~0,6 (4,9 bits) | ~40–43 Go | Faible à modérée |
 | Q2_K | ~0,3–0,4 | ~25 Go | Significative[^4] |
 
 Trois grandes familles de méthodes :
