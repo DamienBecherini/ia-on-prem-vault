@@ -3,7 +3,7 @@ title: "🧪 Évaluer un modèle local"
 description: Protocole pratique pour comparer des LLM locaux sur la qualité, la factualité, les hallucinations, le RAG, le code-editing et les performances.
 sidebar:
   order: 2
-last_modified: "2026-10-10"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -131,6 +131,7 @@ Même si ce chapitre parle surtout de qualité, il faut toujours mesurer :
 - [[00-lexique/tokens-per-second|tokens/s]] ;
 - VRAM utilisée au repos et sous charge ;
 - consommation du [[00-lexique/kv-cache|KV Cache]] ;
+- débit à la profondeur de contexte réelle de l'usage, pas seulement à contexte vide (voir [[01-fondations/kv-cache-and-context|💾 KV Cache & Contexte]]) ;
 - débit avec 1, 5, 20 utilisateurs simultanés ;
 - stabilité après 1 heure de charge.
 
@@ -194,7 +195,7 @@ Pour comparer correctement :
 
 - même prompt système ;
 - même température ;
-- même taille de contexte ;
+- même taille de contexte, fixée explicitement et vérifiée : sinon le moteur choisit une valeur par défaut, souvent trop petite pour un agent ;
 - même quantification ;
 - même moteur d'inférence ;
 - même matériel ;

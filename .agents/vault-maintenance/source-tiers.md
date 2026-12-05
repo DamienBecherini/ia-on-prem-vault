@@ -138,6 +138,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - hardwareluxx.de
 - latent.space
 - lmarena.ai
+- martinfowler.com
 - modal.com
 - notebookcheck.net
 - phoronix.com
@@ -152,6 +153,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - trendforce.com
 - tweaktown.com
 - vals.ai
+- xda-developers.com
 - zed.dev
 
 ## Tier C

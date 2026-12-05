@@ -3,7 +3,7 @@ title: "🗺️ Choosing your local model"
 description: Practical guide to navigating the open-weights LLM landscape — families, sizes, specializations, and on-premise scenario mapping.
 sidebar:
   order: 4
-last_modified: "2026-11-25"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -83,7 +83,7 @@ The most versatile family in the open-weights landscape, with excellent multilin
 - **DeepSeek-R1 / V3 (2025)**: still available and well supported, but outclassed at equal cost.
 
 > [!warning] MoE: do not confuse total and active
-> A 671B MoE model requires **loading all experts in VRAM** even if only 8 experts out of 256 are active per token. DeepSeek V3 in Q4_K_M weighs ~404 GB of weights[^3]. See [[00-lexique/moe|MoE]] for details.
+> A 671B MoE model requires **keeping all experts in memory** (in VRAM for serving; on a single workstation, a small MoE can leave its experts in RAM, see [[00-lexique/offloading|Offloading]]) even if only 8 experts out of 256 are active per token. DeepSeek V3 in Q4_K_M weighs ~404 GB of weights[^3]. See [[00-lexique/moe|MoE]] for details.
 
 ### Mistral / Mixtral (Mistral AI)
 
