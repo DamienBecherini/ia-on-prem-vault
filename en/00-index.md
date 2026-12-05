@@ -1,7 +1,7 @@
 ---
 title: 🚀 Zero to Hero Index
 description: "Entry point of the Zero to Hero on-premise AI course: why run AI locally, and a table of contents of the vault by chapter, from foundations to implementation."
-last_modified: "2026-11-17"
+last_modified: "2026-12-05"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -22,10 +22,13 @@ You may already use ChatGPT or Claude daily. Why bother hosting a model yourself
 **1. Data sovereignty**
 Every prompt sent to a cloud service is processed on third-party servers, often outside the European Union. In medical practices, legal departments, public administration, or industrial companies, some data cannot legally leave your premises — GDPR, professional secrecy, classification. [[00-lexique/on-premise|On-premise AI]] is the only technical answer to that constraint. For a 6-criteria audit grid and the GDPR/AI Act framework, see [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]].
 
-**2. Predictable cost at scale**
+**2. Your conversations are yours alone**
+An online assistant keeps what you write to it, sometimes for years, and may use it to train its models. Some services also use it to choose the ads you see, and research shows that an assistant told to sell can steer a purchase without the user noticing. A model that runs at your place has no advertiser, no profile to fill in and no log outside your disk. The details, with sources: [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]].
+
+**3. Predictable cost at scale**
 Cloud APIs bill per request. At low volume, that's negligible. With 50 employees querying an assistant all day, the monthly bill can exceed the amortized cost of a dedicated machine within a few months.
 
-**3. Full control: model, behavior, availability**
+**4. Full control: model, behavior, availability**
 On-premises, you choose the model, customize it, run without an Internet connection, and availability does not depend on a third party's pricing or terms of service.
 
 > [!tip] Reading
@@ -71,6 +74,7 @@ On-premises, you choose the model, customize it, run without an Internet connect
 - [[05-agents-et-assistants-on-prem/index|🤖 Overview: two tracks, one sovereignty question]]
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — 6-criteria audit grid, GDPR/AI Act
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Possible architectures]] — assistant, custodian, hybrid
+- [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]] — retention, profiling, advertising, court rulings
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Personal assistants (AI that learns from your data)]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 Custodian agents (AI that maintains your vault)]]
 - [[00-lexique/agent-custodian|Custodian agent]] · [[00-lexique/human-in-the-loop|Human-in-the-loop]] · [[00-lexique/memory-tree|Memory Tree]]
