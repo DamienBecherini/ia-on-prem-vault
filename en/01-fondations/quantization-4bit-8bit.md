@@ -3,7 +3,7 @@ title: 🗜️ Quantization (4-bit & 8-bit)
 description: Understand the mathematical physics of model compression (GGUF, AWQ, MXFP4) and the Perplexity vs VRAM trade-off.
 sidebar:
   order: 4
-last_modified: "2026-11-25"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -89,21 +89,21 @@ Standardized by the **OCP** (Open Compute Project) and hardware-accelerated on r
 
 *Source: llama.cpp study on a single checkpoint, 13 GGUF formats + F16 baseline [^4]. PPL = WikiText-2; Avg = unweighted mean of GSM8K, HellaSwag, IFEval, MMLU, TruthfulQA.*
 
-| Format | Effective bpw (≈) | Size reduction (%) [^4] | PPL WikiText-2 | Avg downstream | Comment |
+| Format | File bpw (≈ 16 × (1 − reduction)) | Size reduction (%) [^4] | PPL WikiText-2 | Avg downstream | Comment |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **F16 (reference)** | 16.0 | — | **7.32** | **69.47** | Baseline |
-| **Q8_0** | 8.0 | 46.9 | 7.33 | 69.41 | Nearly identical to F16 |
-| **Q6_K** | ~6.1 | 59.0 | 7.35 | 69.23 | Conservative |
-| **Q5_0** | ~5.2 | 65.2 | 7.43 | **69.92** | Best Pareto size/quality compromise [^4] |
-| **Q5_K_M** | ~5.5 | 64.4 | 7.40 | 69.36 | Robust 5-bit K-quant |
-| **Q4_K_S** | ~4.2 | 70.8 | 7.62 | 69.17 | **Balanced 4-bit default** [^4] |
-| **Q4_K_M** | ~4.5 | 69.4 | 7.56 | 69.15 | Common community standard |
-| **Q3_K_M** | ~3.5 | 75.0 | 7.96 | 68.07 | Usable 3-bit if constrained |
-| **Q3_K_S** | ~3.4 | 77.2 | 8.96 | 65.49 | Maximum compression, visible loss |
-| **Q2_K** | ~2.5 | — | — | — | See llama.cpp scoreboard: PPL ~9.75 on Llama 3 **8B base** [^10] |
+| **Q8_0** | 8.5 | 46.9 | 7.33 | 69.41 | Nearly identical to F16 |
+| **Q6_K** | ~6.6 | 59.0 | 7.35 | 69.23 | Conservative |
+| **Q5_0** | ~5.6 | 65.2 | 7.43 | **69.92** | Best Pareto size/quality compromise [^4] |
+| **Q5_K_M** | ~5.7 | 64.4 | 7.40 | 69.36 | Robust 5-bit K-quant |
+| **Q4_K_S** | ~4.7 | 70.8 | 7.62 | 69.17 | **Balanced 4-bit default** [^4] |
+| **Q4_K_M** | ~4.9 | 69.4 | 7.56 | 69.15 | Common community standard |
+| **Q3_K_M** | ~4.0 | 75.0 | 7.96 | 68.07 | Usable 3-bit if constrained |
+| **Q3_K_S** | ~3.6 | 77.2 | 8.96 | 65.49 | Maximum compression, visible loss |
+| **Q2_K** | — | — | — | — | See llama.cpp scoreboard: PPL ~9.75 on Llama 3 **8B base** [^10] |
 
 > [!note] VRAM ballpark figures
-> BF16 ~140 GB; FP8 ~70 GB; Q4 ~40 GB (calculation: $70 \times 10^9 \times bpw / 8$). These figures exclude KV cache — see [[01-fondations/kv-cache-and-context|KV Cache chapter]].
+> BF16 ~140 GB; FP8 ~70 GB; Q4 ~40 to 43 GB (calculation: $70 \times 10^9 \times bpw / 8$; ~4.5 bpw gives ~40 GB, the ~4.9 bpw of the Q4_K_M file gives ~43 GB). These figures exclude KV cache — see [[01-fondations/kv-cache-and-context|KV Cache chapter]].
 
 ### 💡 The quantization paradox (golden rule)
 A classic mistake: preferring a **small unquantized model** over a **large quantized model**. Under fixed memory constraints, **parameter count often dominates bit width** [^10][^11].

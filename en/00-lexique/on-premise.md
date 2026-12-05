@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-06-04"
+last_modified: "2026-12-05"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -31,7 +31,7 @@ Three main motivations drive this choice:
 
 **Regulatory compliance** — GDPR (personal data of EU residents), medical privilege, professional secrecy, and sector standards (HDS, ISO 27001, ANSSI) may prohibit sending certain data to third-party servers. On-prem AI is the only technical answer to those constraints.
 
-**Economics at scale** — Cloud APIs bill per token. Beyond a threshold of intensive use (typically a team of 20–50 people using it daily), amortizing a dedicated machine costs less than the monthly cloud bill.
+**Economics at scale** — Cloud APIs bill per token. Beyond a threshold of intensive use, amortizing a dedicated machine can cost less than the monthly cloud bill, but it all depends on the API being compared: at November 2026 prices, an SME appliance pays for itself in 9 to 19 months against high-end and frontier models, and never against APIs billed under $1 per million tokens (see [[04-blueprints/tco-comparison|💰 TCO Comparison]]).
 
 **Autonomy and customization** — Free choice of model, offline operation, no dependency on a vendor's terms of use or price increases.
 
