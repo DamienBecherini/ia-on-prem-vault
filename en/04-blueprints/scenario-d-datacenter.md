@@ -3,7 +3,7 @@ title: "🏭 Scenario D: Datacenter (RoCE & Multi-GPU)"
 description: The Enterprise AI blueprint. HGX 8-GPU nodes, RoCE/InfiniBand network, and Tensor Parallelism for very high-concurrency production.
 sidebar:
   order: 4
-last_modified: "2026-12-05"
+last_modified: "2026-12-06"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -20,7 +20,7 @@ Your client is a large enterprise, a sovereign cloud host, or a public instituti
 
 Here, the basic unit is no longer the graphics card, but the **Server Node** and the **Fabric Network**.
 
-*   **The Node (Scale-Up):** A rack-format server (e.g. NVIDIA HGX architecture) containing **8 datacenter-class GPUs** (NVIDIA H200, B200, or B300; AMD Instinct MI350X/MI455X)[^5]. Unlike a classic PC, these 8 chips do not communicate over PCIe, but via **[[00-lexique/nvlink|NVLink]]** and **[[00-lexique/nvswitch|NVSwitch]]**. This bus lets chips exchange data at **1,800 GB/s** (on Blackwell)[^1].
+*   **The Node (Scale-Up):** A rack-format server (e.g. NVIDIA HGX architecture) containing **8 datacenter-class GPUs** (NVIDIA H200, B200, or B300; AMD Instinct MI350X)[^5]. Unlike a classic PC, these 8 chips do not communicate over PCIe, but via **[[00-lexique/nvlink|NVLink]]** and **[[00-lexique/nvswitch|NVSwitch]]**. This bus lets chips exchange data at **1,800 GB/s** (on Blackwell)[^1].
 *   **The Network (Scale-Out):** To connect several nodes together, very high-throughput network cards (400 Gbps or 800 Gbps) compatible with **[[00-lexique/rdma|RDMA]]** are used. The standard is **InfiniBand** or **[[00-lexique/roce|RoCEv2]]** (RDMA over Converged Ethernet)[^2].
 *   **Storage:** Distributed NVMe flash storage accessible via *GPUDirect Storage*, to load terabytes of model weights in seconds at startup.
 

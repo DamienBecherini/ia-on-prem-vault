@@ -5,7 +5,7 @@ description: >
   GDPR/AI Act regulatory context, and practical checklist.
 sidebar:
   order: 2
-last_modified: "2026-12-05"
+last_modified: "2026-12-06"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -135,7 +135,7 @@ The AI Act distinguishes limited-risk systems (general assistants) from high-ris
 
 ### EU AI Act — Transparency obligations (Article 50)
 
-Since 2 August 2026, Article 50 of Regulation (EU) 2024/1689 (EU AI Act) has imposed transparency obligations on providers and deployers of AI systems that interact with humans[^3][^4]; generative AI systems already on the market at that date have until 2 December 2026 for the machine-readable marking of Art. 50(2)[^6]:
+Since 2 August 2026, Article 50 of Regulation (EU) 2024/1689 (EU AI Act) has imposed transparency obligations on providers and deployers of AI systems that interact with humans[^3][^4]; generative AI systems already on the market at that date had until 2 December 2026 for the machine-readable marking of Art. 50(2); since then, this marking applies to all of them[^6]:
 
 1. **Marking and labeling of generated content:** the *provider* of a system generating text, image, audio, or video must mark its outputs in a machine-readable way (Art. 50(2)); the *deployer* must label deepfakes and generated texts published to inform the public on matters of public interest without human review (Art. 50(4)). The Commission's guidelines of 20 July 2026 exclude source code and short strings from marking, and refer to the code of practice of 10 June 2026 as a recognized means of compliance[^4][^7].
 

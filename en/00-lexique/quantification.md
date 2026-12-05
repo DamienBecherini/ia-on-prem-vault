@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-12-05"
+last_modified: "2026-12-06"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -25,7 +25,7 @@ An LLM stores its parameters as floating-point values. Native training precision
 | :-- | :-- | :-- | :-- |
 | BF16 / FP16 | 2.0 | ~140 GB | Reference |
 | INT8 / Q8 | 1.0 | ~70 GB | Very low |
-| Q4_K_M | ~0.5 | ~40 GB | Low to moderate |
+| Q4_K_M | ~0.6 (4.9 bits) | ~40–43 GB | Low to moderate |
 | Q2_K | ~0.3–0.4 | ~25 GB | Significant[^4] |
 
 Three main families of methods:
