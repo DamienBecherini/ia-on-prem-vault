@@ -163,7 +163,7 @@ print(response.choices[0].message.content)
 
 ### Contexte plus long
 
-Par défaut, Ollama (serveur compris) choisit la fenêtre selon la VRAM : 4 096 tokens sous 24 Gio, 32k entre 24 et 48 Gio, 256k à partir de 48 Gio ; OLLAMA_CONTEXT_LENGTH fixe une autre valeur pour tout le serveur, et Ollama conseille au moins 64 000 tokens pour les agents et les outils de code[^6]. Pour étendre sur une carte de moins de 24 Gio, par exemple à 8 192 tokens :
+Par défaut, Ollama (serveur compris) choisit la fenêtre selon la VRAM : 4 096 tokens sous 24 Gio, 32k entre 24 et 48 Gio, 256k à partir de 48 Gio ; `OLLAMA_CONTEXT_LENGTH` fixe une autre valeur pour tout le serveur, et Ollama conseille au moins 64 000 tokens pour les agents et les outils de code[^6]. Pour étendre sur une carte de moins de 24 Gio, par exemple à 8 192 tokens :
 
 ```bash
 # Pour tout le serveur (variable d'environnement)
