@@ -5,7 +5,7 @@ description: >
   concrète, contexte réglementaire RGPD/AI Act et checklist pratique.
 sidebar:
   order: 2
-last_modified: "2026-12-04"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -246,6 +246,7 @@ Entre ces trois niveaux, il existe des montages intermédiaires, et les garantie
 - [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie, menace par menace
 - [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Inférence confidentielle]] — le modèle dans une enclave vérifiable
 - [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Agent chez soi, modèle par API]] — les solutions intermédiaires
+- [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]] — conservation, profilage, publicité : le cas des assistants grand public
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Assistants Personnels]] — fiches solution avec verdict souveraineté
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 Agents Custodiens]] — fiches solution avec verdict souveraineté
 - [[00-lexique/on-premise|On-Premise (IA)]] — définition et motivations

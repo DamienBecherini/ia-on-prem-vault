@@ -1,7 +1,7 @@
 ---
 title: 🚀 Index Zero to Hero
 description: "Point d'entrée de la formation Zero to Hero sur l'IA on-premise : pourquoi l'héberger en local et sommaire du vault, des fondations à la mise en œuvre."
-last_modified: "2026-11-17"
+last_modified: "2026-12-05"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -22,10 +22,13 @@ Vous utilisez peut-être déjà ChatGPT ou Claude au quotidien. Pourquoi alors s
 **1. Souveraineté des données**
 Chaque prompt envoyé à un service cloud est traité sur des serveurs tiers, souvent hors de l'Union Européenne. Dans un cabinet médical, un service juridique, une administration ou une entreprise industrielle, certaines données ne peuvent légalement pas sortir de vos locaux — RGPD, secret professionnel, classification. L'[[00-lexique/on-premise|IA on-premise]] est la seule réponse technique à cette contrainte. Pour une grille d'audit en 6 critères et le cadre RGPD/AI Act, voir [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]].
 
-**2. Coût prévisible à l'échelle**
+**2. Vos conversations ne servent qu'à vous**
+Un assistant en ligne garde ce que vous lui écrivez, parfois pendant des années, et peut s'en servir pour entraîner ses modèles. Certains services s'en servent aussi pour choisir les publicités que vous voyez, et la recherche montre qu'un assistant chargé de vendre peut orienter un achat sans que l'utilisateur le remarque. Un modèle qui tourne chez vous n'a ni annonceur, ni profil à compléter, ni journal hors de votre disque. Le détail, sources à l'appui : [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]].
+
+**3. Coût prévisible à l'échelle**
 Une API cloud facture à la requête. À faible volume, c'est négligeable. À 50 employés qui interrogent un assistant toute la journée, la facture mensuelle peut dépasser le coût d'amortissement d'une machine dédiée en quelques mois.
 
-**3. Contrôle total : modèle, comportement, disponibilité**
+**4. Contrôle total : modèle, comportement, disponibilité**
 En local, vous choisissez le modèle, vous le personnalisez, il fonctionne sans connexion Internet et sa disponibilité ne dépend pas des politiques tarifaires ou des conditions d'utilisation d'un tiers.
 
 > [!tip] Lecture
@@ -71,6 +74,7 @@ En local, vous choisissez le modèle, vous le personnalisez, il fonctionne sans 
 - [[05-agents-et-assistants-on-prem/index|🤖 Vue d'ensemble : deux pistes, une question de souveraineté]]
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — grille d'audit en 6 critères, RGPD/AI Act
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Architectures Possibles]] — assistant, custodien, hybride
+- [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]] — conservation, profilage, publicité, décisions de justice
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Assistants Personnels (l'IA qui apprend de vos données)]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 Agents Custodiens (l'IA qui maintient votre vault)]]
 - [[00-lexique/agent-custodian|Agent custodien]] · [[00-lexique/human-in-the-loop|Human-in-the-loop]] · [[00-lexique/memory-tree|Memory Tree]]

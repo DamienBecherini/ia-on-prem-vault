@@ -16,6 +16,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 
 ## Tier A
 
+- about.fb.com
 - aclanthology.org
 - acm.org
 - ai.meta.com
@@ -35,6 +36,8 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - cloud-temple.com
 - cloudflare.com
 - cnil.fr
+- congress.gov
+- courtlistener.com
 - crfm.stanford.edu
 - cursor.com
 - cveawg.mitre.org
@@ -64,7 +67,9 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - govinfo.gov
 - grafana.com
 - groq.com
+- hai.stanford.edu
 - huggingface.co
+- ico.org.uk
 - ieee.org
 - infinibandta.org
 - infomaniak.com
@@ -88,6 +93,8 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - mistral.ai
 - mlcommons.org
 - modelcontextprotocol.io
+- nature.com
+- nber.org
 - near.ai
 - neo4j.com
 - nist.gov
@@ -99,6 +106,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - ovhcloud.com
 - owasp.org
 - pcisig.com
+- pclob.gov
 - phala.com
 - prem.io
 - privatemode.ai
@@ -109,6 +117,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - qwenlm.github.io
 - research.meta.ai
 - senat.fr
+- support.google.com
 - swebench.com
 - tailscale.com
 - tenstorrent.com
@@ -122,6 +131,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 
 ## Tier B
 
+- akingump.com
 - anandtech.com
 - anyscale.com
 - arena.ai
@@ -134,26 +144,35 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - crunchydata.com
 - damien.becherini.fr
 - developer.apple.com
+- economist.co.kr
 - fireworks.ai
 - hardwareluxx.de
 - latent.space
 - lmarena.ai
 - martinfowler.com
 - modal.com
+- nesta.org.uk
 - notebookcheck.net
+- opb.org
 - phoronix.com
 - semianalysis.com
 - servethehome.com
 - simonwillison.net
 - spheron.network
+- techcrunch.com
 - techpowerup.com
+- theregister.com
 - tinyhumans.gitbook.io
 - together.ai
 - tomshardware.com
 - trendforce.com
 - tweaktown.com
 - vals.ai
+- vitallaw.com
+- web.archive.org
+- wiz.io
 - xda-developers.com
+- yahoo.com
 - zed.dev
 
 ## Tier C

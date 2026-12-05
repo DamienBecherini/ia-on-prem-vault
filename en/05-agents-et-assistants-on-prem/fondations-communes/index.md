@@ -5,7 +5,7 @@ description: >
   Personal Assistants and Custodian Agents tracks.
 sidebar:
   order: 1
-last_modified: "2026-12-04"
+last_modified: "2026-12-05"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -35,6 +35,9 @@ It answers the question that precedes any tool choice:
 
 - **[[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Local agent, remote model]]**
   Intermediate solutions when the budget does not allow a compute machine: API with no retention, API in an enclave, rented server.
+
+- **[[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]]**
+  What consumer assistants keep, infer and monetize; what research has measured on profiling and influence on purchases; what a local model changes.
 
 ---
 

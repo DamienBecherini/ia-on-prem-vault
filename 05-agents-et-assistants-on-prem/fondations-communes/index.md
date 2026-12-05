@@ -5,7 +5,7 @@ description: >
   Assistants Personnels et Agents Custodiens.
 sidebar:
   order: 1
-last_modified: "2026-12-04"
+last_modified: "2026-12-05"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -35,6 +35,9 @@ Elle répond à la question préalable à tout choix d'outil :
 
 - **[[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Agent chez soi, modèle par API]]**
   Les solutions intermédiaires quand le budget ne permet pas une machine de calcul : API sans conservation, API en enclave, serveur loué.
+
+- **[[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]]**
+  Ce que les assistants grand public gardent, déduisent et monétisent ; ce que la recherche a mesuré sur le profilage et l'influence à l'achat ; ce qu'un modèle local change.
 
 ---
 
