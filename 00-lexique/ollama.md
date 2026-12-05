@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 64
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 ---
@@ -31,7 +31,7 @@ Sous le capot, Ollama s'appuie sur **llama.cpp** (C/C++) — [[00-lexique/quanti
 
 ## ⚠️ Pièges fréquents
 
-- Servir **plusieurs utilisateurs simultanés** en production : par défaut Ollama ne traite qu'une requête à la fois par modèle (`OLLAMA_NUM_PARALLEL=1`) et met les autres en file ; relever ce parallélisme coûte de la mémoire (∝ parallélisme × contexte) et ne remplace pas le batching continu d'un moteur de production[^2].
+- Servir **plusieurs utilisateurs simultanés** en production : par défaut Ollama ne traite qu'une requête à la fois par modèle (`OLLAMA_NUM_PARALLEL=1`) et met les autres en file, sauf pour les modèles servis par MLX sur Mac, où Ollama choisit une valeur prudente selon la mémoire disponible ; relever ce parallélisme coûte de la mémoire (∝ parallélisme × contexte) et ne remplace pas le batching continu d'un moteur de production[^2].
 - Tirer un modèle `:cloud` en croyant rester on-prem : certains modèles de la bibliothèque n'existent qu'en version hébergée (`kimi-k3:cloud`, `glm-5.2:cloud`) et envoient les requêtes hors du poste ; le compte proposé au premier lancement ne sert qu'à ces modèles cloud et aux dépôts privés, l'inférence locale n'en a pas besoin (détail par version dans [[06-mise-en-oeuvre/getting-started-with-ollama|Démarrer avec Ollama]])[^4].
 - Confondre « modèle téléchargé » et « modèle adapté au métier » : toujours valider avec un golden dataset.
 - Exposer l'API 11434 sans authentification sur le réseau interne : voir [[06-mise-en-oeuvre/local-inference-security|sécurité inférence]].
@@ -50,6 +50,6 @@ Sous le capot, Ollama s'appuie sur **llama.cpp** (C/C++) — [[00-lexique/quanti
 - [[00-lexique/ai-glossary|📖 Glossaire IA]]
 
 [^1]: Ollama — site et documentation. <https://ollama.com/>
-[^2]: Ollama, *FAQ — How does Ollama handle concurrent requests?* (`OLLAMA_NUM_PARALLEL` par défaut à 1, `OLLAMA_MAX_LOADED_MODELS`, file d'attente), consultée le 2026-10-10. <https://docs.ollama.com/faq> — voir aussi [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Moteurs d'inférence]].
+[^2]: Ollama, *FAQ — How does Ollama handle concurrent requests?* (`OLLAMA_NUM_PARALLEL` non réglé : valeur choisie selon la mémoire par MLX sur Metal, 1 pour les autres moteurs ; `OLLAMA_MAX_LOADED_MODELS`, file d'attente), consultée le 2026-12-05. <https://docs.ollama.com/faq> — voir aussi [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Moteurs d'inférence]].
 [^3]: Ollama, *Release v0.40.0* (« Models run on MLX on Apple Silicon by default »), octobre 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.0>
 [^4]: Ollama, *Release v0.32.0* (`ollama` sans argument lance un agent, entrée par défaut `glm-5.2:cloud`), 11 juillet 2026 · *Release v0.32.6* (`ollama run kimi-k3` propose `kimi-k3:cloud` « for cloud-only models that publish no default tag »), 4 août 2026 · *Release v0.34.2* (écran de première exécution « sign in or continue locally »), 15 septembre 2026. <https://github.com/ollama/ollama/releases/tag/v0.32.0> · <https://github.com/ollama/ollama/releases/tag/v0.32.6> · <https://github.com/ollama/ollama/releases/tag/v0.34.2>

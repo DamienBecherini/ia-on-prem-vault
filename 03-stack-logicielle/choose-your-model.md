@@ -198,7 +198,7 @@ Avant de télécharger un modèle :
 
 ## 📚 Sources et Références
 
-[^1]: J. Wang et al., *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct* (réduction de taille Q4_K_M ≈ 69 %, soit ≈ 0,6 octet/paramètre + marge KV Cache), arXiv:2601.14277, janvier 2026. <https://arxiv.org/abs/2601.14277>
+[^1]: U. Kurt, *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct* (réduction de taille Q4_K_M ≈ 69 %, soit ≈ 0,6 octet/paramètre + marge KV Cache), arXiv:2601.14277, janvier 2026. <https://arxiv.org/abs/2601.14277>
 [^2]: Meta AI, *The Llama 4 herd: natively multimodal AI innovation* (Scout 109B/17B actifs, Maverick 400B/17B actifs, architecture MoE), Avril 2025. <https://ai.meta.com/blog/llama-4-multimodal-intelligence/>
 [^3]: DeepSeek AI, *DeepSeek-V3* (671B, 37B actifs, poids FP8 natifs). <https://huggingface.co/deepseek-ai/DeepSeek-V3> ; unsloth, *DeepSeek-V3-GGUF* (Q4_K_M : 9 fichiers, ≈ 404 Go — tous les experts résidents en VRAM), janvier 2025. <https://huggingface.co/unsloth/DeepSeek-V3-GGUF>
 [^4]: Arena, *Text Leaderboard* (classement par préférence humaine multi-tour ; snapshot du 2026-10-08 : aucun modèle open weights dans le top 15, kimi-k3-max au rang 16). <https://arena.ai/leaderboard/text>
