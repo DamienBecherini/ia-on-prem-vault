@@ -1,9 +1,9 @@
 ---
 title: "🖥️ Scénario C : Le Cluster Bureau (Exo & Thunderbolt)"
-description: Le blueprint de l'évolutivité. Relier plusieurs Mac Mini ou PC compacts via Thunderbolt pour exécuter des modèles massifs inaccessibles sur une seule machine.
+description: Le blueprint de l'évolutivité. Relier plusieurs Mac mini ou Mac Studio via Thunderbolt pour exécuter des modèles massifs inaccessibles sur une seule machine.
 sidebar:
   order: 3
-last_modified: "2026-11-22"
+last_modified: "2026-12-06"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -19,7 +19,7 @@ Avant 2025, la seule solution était de louer un serveur cloud ou d'acheter une 
 ## 🏗️ L'Architecture Matérielle
 
 L'idée est de créer une "ferme" de calcul posée sur une étagère.
-*   **Les Nœuds :** 4 à 8 machines compactes. Le standard en 2026 pour ce scénario est le **Mac mini M5 Pro** (64 Go de mémoire unifiée, 307 Go/s, Thunderbolt 5, à partir de 1 999 € TTC en 24 Go) — ou, plus cher mais plus rapide, le Mac Studio M5 Max 64 Go (3 659 € TTC) — et des mini-PC AMD Ryzen AI Max récents[^3].
+*   **Les Nœuds :** 4 à 8 machines compactes. Le standard en 2026 pour ce scénario est le **Mac mini M5 Pro** (64 Go de mémoire unifiée, 307 Go/s, Thunderbolt 5, à partir de 1 999 € TTC en 24 Go) — ou, plus cher mais plus rapide, le Mac Studio M5 Max 64 Go (3 659 € TTC)[^3]. Exo n'exploite le GPU que sur Mac (sous Linux, il tourne sur le processeur seulement) et le RDMA sur Thunderbolt demande macOS 26.2 : un mini-PC AMD Ryzen AI Max n'a pas sa place dans ce scénario[^4].
 *   **Le Réseau :** C'est le cœur du système. Pour éviter que le transfert de données ne tue les performances, les machines sont reliées par des câbles **[[00-lexique/thunderbolt|Thunderbolt 5]]** (80 Gb/s symétrique, jusqu'à 120 Gb/s en mode asymétrique), seuls à permettre le RDMA sur Thunderbolt introduit par macOS 26.2. Ce RDMA (backend JACCL de MLX) exige un maillage complet, avec un câble entre chaque paire de machines, soit en pratique 2 à 4 Mac (configuration documentée par Apple et MLX). Au-delà, ou en guirlande via un hub, les nœuds échangent en TCP sur Thunderbolt (backend ring, pipeline parallelism), sans RDMA — Thunderbolt 4 reste limité à de l'IP classique à 40 Gb/s[^2][^4][^5].
 *   **Capacité Totale :** Avec 4 Mac Mini de 64 Go reliés en maillage RDMA, vous obtenez un cluster silencieux avec **256 Go de mémoire unifiée agrégée** ; avec 6 Mac Mini (384 Go), il faut passer au backend ring en TCP sur Thunderbolt, sans RDMA.
 

@@ -5,7 +5,7 @@ description: >
   concrète, contexte réglementaire RGPD/AI Act et checklist pratique.
 sidebar:
   order: 2
-last_modified: "2026-12-05"
+last_modified: "2026-12-06"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -135,7 +135,7 @@ L'AI Act distingue les systèmes à risque limité (assistants généraux) des s
 
 ### EU AI Act — Obligations de transparence (Article 50)
 
-Depuis le 2 août 2026, l'article 50 du Règlement (UE) 2024/1689 (EU AI Act) impose des obligations de transparence aux fournisseurs et déployeurs de systèmes d'IA qui interagissent avec des humains[^3][^4] ; les systèmes d'IA générative déjà sur le marché à cette date disposent jusqu'au 2 décembre 2026 pour le marquage lisible par machine de l'art. 50(2)[^6] :
+Depuis le 2 août 2026, l'article 50 du Règlement (UE) 2024/1689 (EU AI Act) impose des obligations de transparence aux fournisseurs et déployeurs de systèmes d'IA qui interagissent avec des humains[^3][^4] ; les systèmes d'IA générative déjà sur le marché à cette date ont disposé jusqu'au 2 décembre 2026 pour le marquage lisible par machine de l'art. 50(2) ; depuis, ce marquage s'applique à tous[^6] :
 
 1. **Marquage et étiquetage du contenu généré** : le *fournisseur* d'un système générateur de texte, image, audio ou vidéo doit marquer ses sorties de façon lisible par machine (art. 50(2)) ; le *déployeur* doit étiqueter les deepfakes et les textes générés publiés pour informer le public sur des sujets d'intérêt général sans revue humaine (art. 50(4)). Les lignes directrices de la Commission du 20 juillet 2026 excluent du marquage le code source et les chaînes courtes, et renvoient au code de bonne pratique du 10 juin 2026 comme moyen reconnu de conformité[^4][^7].
 

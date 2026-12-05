@@ -7,7 +7,7 @@ prices_valid_as_of: "2026-10"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
-last_modified: "2026-12-05"
+last_modified: "2026-12-06"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
 
@@ -23,14 +23,14 @@ Before comparing, align the units. LLM usage is measured in **millions of tokens
 **Cloud side:** providers bill per token (input + output separately). Reference rates captured in October 2026, from budget model to frontier model:
 
 > [!warning] Prices — validity
-> Prices captured in **October 2026** (snapshot of 2026-10-09; Claude Fable 5.2, Mistral Large 4 and end of the GPT-5.6 Sol promotion re-checked on 2026-11-20; USD excluding tax; indicative conversion $1 ≈ €0.92). Cloud API prices change frequently: OpenAI doubled GPT-5.5 in April 2026, Google has scheduled a doubling of Gemini Flash prices on 1 January 2027, Groq withdrew the public price of Llama 3.3 70B.
+> Prices captured in **October 2026** (snapshot of 2026-10-09; Claude Fable 5.2 and Mistral Large 4 re-checked on 2026-11-20, GPT-5.6 Sol on 2026-12-05; USD excluding tax; indicative conversion $1 ≈ €0.92). Cloud API prices change frequently: OpenAI doubled GPT-5.5 in April 2026, Google has scheduled a doubling of Gemini Flash prices on 1 January 2027, Groq withdrew the public price of Llama 3.3 70B.
 > Verify official pricing pages before building a business case:
 > [OpenAI](https://developers.openai.com/api/docs/pricing) · [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) · [Mistral](https://mistral.ai/pricing) · [Google Gemini](https://ai.google.dev/gemini-api/docs/pricing) · [Groq](https://console.groq.com/docs/models) · [Together AI](https://www.together.ai/pricing)
 
 | API (prices captured 2026-10-09, USD excluding tax) | Input rate | Output rate | Model |
 | :-- | :-- | :-- | :-- |
 | OpenAI GPT-5.5[^1] | $5.00/M tok | $30.00/M tok | Proprietary, frontier |
-| OpenAI GPT-5.6 Sol (promo until 2026-11-30)[^1] | $4.00/M tok | $20.00/M tok | Proprietary, high-end |
+| OpenAI GPT-5.6 Sol[^1] | $5.00/M tok | $30.00/M tok | Proprietary, frontier |
 | OpenAI GPT-6 Sol[^1] | $2.00/M tok | $10.00/M tok | Proprietary, mid-range |
 | OpenAI GPT-6 Luna[^1] | $0.10/M tok | $0.50/M tok | Proprietary, budget |
 | OpenAI GPT-4o (legacy)[^1] | $2.50/M tok | $10.00/M tok | Proprietary, previous generation |
@@ -103,8 +103,8 @@ To make the comparison concrete, use a typical SME case:
 | Chinese budget: DeepSeek V4.1 Flash, DeepSeek API ($0.30 / $1.20 at peak hours, half off-peak)[^11] | ~€9 – 19/month (peak hours: 6.75 + 13.5 = ~$20) | ❌ Never amortized on cost alone |
 | Open-weights cloud (Together AI Llama 3.3 70B, $1.04/M)[^5] | ~€32/month | ❌ Never amortized on cost alone |
 | Mid-range: Sonnet 5.5, GPT-6 Sol ($2 / $10)[^1][^2] | ~€145/month (45 + 112.5 = ~$158) | ~51 months (beyond the amortization period) |
-| High-end: Opus 5.5, GPT-5.6 Sol ($4 / $20)[^1][^2] | ~€290/month | ~19 months |
-| Frontier: GPT-5.5 ($5 / $30)[^1] | ~€414/month (112.5 + 337.5 = ~$450) | **~13 months** |
+| High-end: Opus 5.5 ($4 / $20)[^2] | ~€290/month | ~19 months |
+| Frontier: GPT-5.5, GPT-5.6 Sol ($5 / $30)[^1] | ~€414/month (112.5 + 337.5 = ~$450) | **~13 months** |
 | Frontier +: Claude Fable 5.2 ($8 / $40)[^2] | ~€580/month (180 + 450 = ~$630) | **~9 months** |
 
 *Break-even = €4,500 of capital / (monthly cloud cost − €57/month of on-premise running cost excluding amortization), formula from the "Calculate your own TCO" section: 4,500 / (580 − 57) ≈ 8.6 months against Fable 5.2; 4,500 / (414 − 57) ≈ 12.6 months against GPT-5.5.*
@@ -259,7 +259,7 @@ These two figures are consistent: the Mac Studio serves much larger models than 
 > This ratio depends strongly on **model**, **quantization**, and **batch size**:
 > - **Batch size = 1 (single user):** favors GPUs with high GDDR bandwidth (RTX 5090, L40S) — autoregressive decoding is memory-bound, and GDDR is faster than LPDDR5x.
 > - **High batch size (10–50 simultaneous requests):** favors high-memory-capacity systems and engines optimizing batching (vLLM with PagedAttention) — bandwidth is less limiting, capacity takes priority.
-> - **Models > 70B:** only systems with 128 GB+ memory can compete — RTX 5090 vs DGX Spark comparison on a 70B is not possible on the RTX 5090 (32 GB); the DGX Spark 64 GB announced at $4,999 for 23 October 2026 does not change this rule: 64 GB remains tight for a 70B Q4 with context[^9].
+> - **Models > 70B:** only systems with 128 GB+ memory can compete — RTX 5090 vs DGX Spark comparison on a 70B is not possible on the RTX 5090 (32 GB); the DGX Spark 64 GB, available from OEMs since 23 October 2026 starting at $4,999, does not change this rule: 64 GB remains tight for a 70B Q4 with context[^9].
 
 ---
 
@@ -276,7 +276,7 @@ These two figures are consistent: the Mac Studio serves much larger models than 
 
 ## 📚 Sources and References
 
-[^1]: OpenAI, *API pricing* (GPT-5.5 $5 / $30, GPT-5.6 Sol $4 / $20 on promotion until 2026-11-30, GPT-6 Sol $2 / $10, GPT-6 Luna $0.10 / $0.50, GPT-4o legacy $2.50 / $10 per million tokens), captured 2026-10-09; end date of the GPT-5.6 Sol promotion re-checked on 2026-11-20. <https://developers.openai.com/api/docs/pricing>
+[^1]: OpenAI, *API pricing* (GPT-5.5 $5 / $30, GPT-5.6 Sol $5 / $30, GPT-6 Sol $2 / $10, GPT-6 Luna $0.10 / $0.50, GPT-4o legacy $2.50 / $10 per million tokens), captured 2026-10-09; GPT-5.6 Sol re-checked on 2026-12-05. <https://developers.openai.com/api/docs/pricing>
 [^2]: Anthropic, *Pricing* (Claude Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10, Haiku 5.5 $0.10 / $0.50 per million tokens, captured 2026-10-09; Claude Fable 5.2 $8 / $40, captured 2026-11-20; Claude 3.5 Sonnet removed from the page); Anthropic, *Claude Fable 5.2 and Mythos 5.2* ($8 / $40 per million tokens, versus $10 / $50 for Fable 5.1 and Mythos 5.1; Mythos 5.2 available via the cyber and life-sciences verification programs), 2026-11-09. <https://platform.claude.com/docs/en/about-claude/pricing> · <https://www.anthropic.com/claude-fable-and-mythos-5-2>
 [^3]: Mistral AI, *Pricing* (Mistral Large 3: $0.50 / $1.50 per million tokens), captured 2026-10-09; Mistral AI, *Mistral Large 3* (model deprecated on 2026-10-31, replaced by Mistral Large 4), accessed 2026-11-20. <https://mistral.ai/pricing> · <https://docs.mistral.ai/models/mistral-large-3-25-12> · Mistral AI, announcement of the Mistral Large 4 weights release ($0.70 input, $0.07 cached input, $2.10 output per million tokens, versus $1.36 / $4.18 during the 2026-10-06 preview), 2026-10-29. <https://mistral.ai/news/mistral-large-4-oss/> · <https://docs.mistral.ai/models/mistral-large-4-0>
 [^4]: Groq, *GroqCloud — Models* (openai/gpt-oss-120b $0.15 / $0.60 per million tokens; Llama 3.3 70B and Llama 3.1 8B moved to "Enterprise / Contact sales", no public price), captured 2026-10-09. <https://console.groq.com/docs/models>

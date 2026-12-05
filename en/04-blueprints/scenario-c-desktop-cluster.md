@@ -1,9 +1,9 @@
 ---
 title: "🖥️ Scenario C: Desktop Cluster (Exo & Thunderbolt)"
-description: The scalability blueprint. Connect several Mac Minis or compact PCs via Thunderbolt to run massive models inaccessible on a single machine.
+description: The scalability blueprint. Connect several Mac minis or Mac Studios via Thunderbolt to run massive models inaccessible on a single machine.
 sidebar:
   order: 3
-last_modified: "2026-11-22"
+last_modified: "2026-12-06"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -19,7 +19,7 @@ Before 2025, the only solution was to rent a cloud server or buy a prohibitively
 ## 🏗️ Hardware architecture
 
 The idea is to create a compute "farm" sitting on a shelf.
-*   **Nodes:** 4 to 8 compact machines. The standard in 2026 for this scenario is the **Mac mini M5 Pro** (64 GB unified memory, 307 GB/s, Thunderbolt 5, from €1,999 incl. VAT at 24 GB) — or, pricier but faster, the Mac Studio M5 Max 64 GB (€3,659 incl. VAT) — and recent AMD Ryzen AI Max mini-PCs[^3].
+*   **Nodes:** 4 to 8 compact machines. The standard in 2026 for this scenario is the **Mac mini M5 Pro** (64 GB unified memory, 307 GB/s, Thunderbolt 5, from €1,999 incl. VAT at 24 GB) — or, pricier but faster, the Mac Studio M5 Max 64 GB (€3,659 incl. VAT)[^3]. Exo only uses the GPU on Mac (on Linux, it runs on the CPU only) and RDMA over Thunderbolt requires macOS 26.2: an AMD Ryzen AI Max mini-PC has no place in this scenario[^4].
 *   **Network:** This is the heart of the system. To prevent data transfer from killing performance, machines are connected with **[[00-lexique/thunderbolt|Thunderbolt 5]]** cables (80 Gb/s symmetric, up to 120 Gb/s in asymmetric mode), the only ones that allow the RDMA over Thunderbolt introduced by macOS 26.2. This RDMA (MLX's JACCL backend) requires a full mesh, with a cable between every pair of machines, which in practice means 2 to 4 Macs (configuration documented by Apple and MLX). Beyond that, or in a daisy chain via a hub, nodes exchange over TCP on Thunderbolt (ring backend, pipeline parallelism), without RDMA — Thunderbolt 4 remains limited to classic IP at 40 Gb/s[^2][^4][^5].
 *   **Total capacity:** With 4 Mac Minis at 64 GB linked in an RDMA mesh, you get a silent cluster with **256 GB aggregated unified memory**; with 6 Mac Minis (384 GB), you must switch to the ring backend over TCP on Thunderbolt, without RDMA.
 

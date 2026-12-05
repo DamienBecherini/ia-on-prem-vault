@@ -8,7 +8,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-11-08"
+last_modified: "2026-12-06"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -17,7 +17,7 @@ verified_hitl_url: "https://damien.becherini.fr"
 
 ## 📝 Définition courte
 
-Quantification où les poids sont compressés sur environ 4 bits par paramètre, divisant l'empreinte mémoire par ~4 par rapport au BF16 natif. Le format `Q4_K_M` est la variante la plus utilisée dans l'écosystème Ollama / llama.cpp.
+Quantification où les poids sont compressés sur environ 4 bits par paramètre (~4,9 bits en moyenne pour `Q4_K_M`, échelles de blocs et tenseurs en Q6_K compris), divisant l'empreinte mémoire par ~3 (×2,8 à ×3,5 selon la taille) par rapport au BF16 natif. Le format `Q4_K_M` est la variante la plus utilisée dans l'écosystème Ollama / llama.cpp.
 
 > [!note] Contexte général
 > Cette fiche couvre le format Q4 pratique. Pour les fondements mathématiques et les autres formats (Q8, AWQ, FP8), voir [[00-lexique/quantification|Quantification]].
@@ -25,7 +25,7 @@ Quantification où les poids sont compressés sur environ 4 bits par paramètre,
 ## 📖 Définition détaillée
 
 `Q4_K_M` signifie :
-- **Q4** : 4 bits par paramètre (~0,5 octet effectif avec les métadonnées de blocs)
+- **Q4** : 4 bits pour l'essentiel des poids ; avec les échelles de blocs et les tenseurs gardés en Q6_K, `Q4_K_M` pèse ~4,9 bits par poids, soit ~0,6 octet effectif
 - **K** : famille des « K-quants » de llama.cpp. Les poids sont quantifiés par blocs de 32 valeurs, regroupés en super-blocs de 256, avec des échelles elles-mêmes quantifiées. Il ne s'agit pas d'un clustering K-means.
 - **M** : variante « medium » du mélange de tenseurs. Q4_K_M garde en Q6_K une partie des tenseurs les plus sensibles (la moitié des `attention.wv` et `feed_forward.w2`) et met le reste en Q4_K. Les suffixes S, M et L désignent ce dosage, pas une taille de bloc. C'est le compromis qualité/vitesse recommandé pour la plupart des usages.
 
@@ -36,7 +36,7 @@ Empreintes VRAM typiques en Q4_K_M :
 | 7B / 8B | ~5 Go | ~14 Go | ×2,8 |
 | 14B | ~9 Go | ~28 Go | ×3,1 |
 | 32B | ~20 Go | ~64 Go | ×3,2 |
-| 70B | ~40 Go | ~140 Go | ×3,5 |
+| 70B | ~40–43 Go | ~140 Go | ×3,3–3,5 |
 
 ## 💡 Pourquoi c'est important en IA on-premise
 
