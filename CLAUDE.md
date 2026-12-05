@@ -53,6 +53,14 @@ Run Node one-liners from a `.js` file when they contain regex backslashes; shell
 
 Pick the model per task: cheap models for mechanical work (translation of hunks, watchlist updates, URL swaps), a strong model for applying audit findings and verifying sources, the strongest only for hard judgement calls. At most three agents in parallel, and agents must not spawn their own sub-agents. Give each agent disjoint files.
 
+Cost rules for a content pass run from an expensive main model (the obvious savings, no micro-optimisation):
+
+- The main session decides what to write, writes the French pages, judges the sources and reports. It does not translate: EN mirrors go to one cheap agent with `vault-translate-content`, once the human has validated the French.
+- Web reading goes to cheap agents that write a report under `.agents/plans/<topic>/`. The main session then re-reads at the origin only the facts it will cite (raw files, `grep` on the lines), not whole pages.
+- Do not load a whole page to change three sentences: `grep` the headings and the lines, then edit by exact replacement.
+- Watchlist rows, source tiers, the lexicon index and `last_modified` are set by a script, not written row by row by the model.
+- One pass per session: write the state to `.agents/plans/<topic>/`, then start the next pass from a short context (`/compact` or a new session). A long context is paid again at every turn.
+
 ## Layout
 
 ```

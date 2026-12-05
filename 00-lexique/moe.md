@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-11-25"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -33,11 +33,13 @@ Exemples concrets (état au T4 2026) :
 | GLM-5.3-Flash (MoE, MIT) | 320 B | 18 B actifs | ~320 Go en FP8 (nœud 8 GPU)[^5] |
 | Mistral Large 4 (MoE, MIT modifiée) | ~1 000 B | 52 B (4 experts routés sur 128 + 1 partagé) | ~610 Go en NVFP4 officiel, ~1,06 To en FP8 (nœud 8 GPU Blackwell)[^10] |
 
-Le MoE offre donc la **qualité d'un grand modèle** avec le **coût de calcul d'un modèle plus petit** — mais exige de charger **tous les experts en VRAM** même si la plupart sont inactifs.
+Le MoE offre donc la **qualité d'un grand modèle** avec le **coût de calcul d'un modèle plus petit** — mais **tous les experts doivent rester en mémoire**, même si la plupart sont inactifs : en VRAM pour le débit maximal, ou en RAM avec un moteur qui sait les y garder (voir les pièges ci-dessous).
 
 ## 💡 Pourquoi c'est important en IA on-premise
 
 Les MoE de petite taille active (Qwen3-30B-A3B, Nemotron 3.5 Lightning, gpt-oss-20b[^3][^4][^6]) sont particulièrement intéressants sur les APU : ils offrent une bonne qualité de réponse avec des besoins VRAM acceptables et un bon débit de génération.
+
+Ces mêmes MoE n'ont pas besoin de tenir en entier dans la VRAM d'un PC. llama.cpp (options `--cpu-moe` et `--n-cpu-moe`, depuis août 2025) et des moteurs spécialisés comme NInfer-all ou Basalt gardent les experts en RAM et le reste du modèle sur la carte[^11][^12]. Dans un essai publié par XDA en octobre 2026, Qwen3.6-35B-A3B (fichier de 16,5 Gio en IQ4_XS) génère ainsi environ 33 tokens/s sur un portable à RTX 3070 de 8 Go, contre 4 sans ce réglage. C'est un essai sur un seul poste, avec un prompt de 512 tokens[^13]. La carte doit alors loger les poids hors experts et le cache du contexte visé : la règle de dimensionnement est dans [[00-lexique/offloading|Offloading]].
 
 Pour les MoE géants (DeepSeek V4.1-Flash : ~510 Go en checkpoint natif FP4/FP8, ≈ 614 Go avec la marge recommandée par vLLM ; Kimi K3 : > 1,4 To même en 4-bit natif ; le DeepSeek V3 de 2024 pesait déjà 404 Go en Q4_K_M), il faut, pour les servir, un nœud GPU datacenter (4 à 8 GPU) ou un cluster multi-nœuds — les scénarios C ou D ; un poste unique peut tout au plus les essayer en lisant les experts sur SSD (voir les pièges ci-dessous)[^1][^2].
 
@@ -46,8 +48,8 @@ Attention aux licences : plusieurs MoE frontière ouverts de 2026 (Kimi K3, GLM-
 ## ⚠️ Pièges fréquents
 
 - Comparer un MoE "671B" à un dense "70B" en croyant que le dense est forcément plus rapide : le débit dépend des paramètres **actifs**, pas totaux.
-- Charger partiellement un MoE avec un moteur généraliste : si tous les experts ne tiennent pas en mémoire rapide, le swap (mmap, pagination de l'OS) est catastrophique car les experts absents sont convoqués de façon non-prévisible. Exception notable : les embeddings n-gram de Qwen3.8-Flash-Next (51 B) sont conçus pour être déchargés en RAM sans ce coût, contrairement aux experts[^7]. Depuis octobre 2026, des moteurs dédiés comme InferSSD (Apache-2.0) gardent un cache d'experts en VRAM et en RAM et lisent les autres sur le SSD NVMe : selon son dépôt, DeepSeek-V4.1-Flash en Q8_0 génère 7,3 tokens/s sur une RTX 5090 avec 32 Go de RAM, contre 0,87 pour llama.cpp (mesures de l'éditeur). C'est un banc d'essai pour un poste unique, pas un serveur d'équipe (limites dans [[00-lexique/offloading|Offloading]])[^9].
-- Sous-estimer la VRAM requise : tous les poids doivent être chargés même si seuls 2/64 experts sont activés par token.
+- Charger partiellement un MoE sans dire au moteur quoi garder sur la carte : si les poids qui ne tiennent pas en mémoire rapide sont laissés au swap (mmap, pagination de l'OS) ou débordent de la VRAM, le débit s'effondre, car les experts absents sont convoqués de façon non-prévisible[^13]. Le bon réglage déporte les experts en RAM, pas des couches entières : `--n-cpu-moe` dans llama.cpp, `--expert-residency host` dans NInfer-all[^11][^12]. Autre cas : les embeddings n-gram de Qwen3.8-Flash-Next (51 B) sont conçus pour être déchargés en RAM sans ce coût, contrairement aux experts[^7]. Depuis octobre 2026, des moteurs dédiés comme InferSSD (Apache-2.0) gardent un cache d'experts en VRAM et en RAM et lisent les autres sur le SSD NVMe : selon son dépôt, DeepSeek-V4.1-Flash en Q8_0 génère 7,3 tokens/s sur une RTX 5090 avec 32 Go de RAM, contre 0,87 pour llama.cpp (mesures de l'éditeur). C'est un banc d'essai pour un poste unique, pas un serveur d'équipe (limites dans [[00-lexique/offloading|Offloading]])[^9].
+- Sous-estimer la mémoire requise : tous les poids doivent être chargés, en VRAM ou en RAM, même si seuls 2/64 experts sont activés par token. Et la VRAM doit loger, en plus des poids qui y restent, le cache du contexte visé (voir [[01-fondations/kv-cache-and-context|💾 KV Cache & Contexte]]).
 
 ## 📚 Pour comprendre en profondeur
 
@@ -71,3 +73,6 @@ Attention aux licences : plusieurs MoE frontière ouverts de 2026 (Kimi K3, GLM-
 [^8]: Xiaomi, *MiMo-V2.6-Pro-MOPD* (MoE 1,02T / 42B actifs, contexte 1M, texte + image + vidéo + audio, licence MIT ; checkpoint RL du 2026-09-21, mise à jour MOPD du 2026-09-27), Hugging Face. <https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD>
 [^9]: WiCi, *InferSSD* (Apache-2.0 ; GGUF servis depuis le SSD, tranches d'experts alignées sur 4 Kio, cache d'experts RAM et VRAM ; DeepSeek-V4.1-Flash-1017 Q8_0 sur RTX 5090 + 32 Go de RAM : 164,5 tokens/s en lecture du prompt et 7,27 en génération, contre 8,06 et 0,87 pour llama.cpp ; mesures de l'éditeur, nombre d'exécutions non publié ; première version v0.1.0 du 2026-10-30), consulté le 2026-11-22. <https://github.com/wici-ai/inferssd> · <https://github.com/wici-ai/inferssd/blob/main/docs/benchmark.md>
 [^10]: Mistral AI, *Mistral-Large-4-1T-A52B* (~1T au total, 49 B actifs, 52 B avec embeddings et couche de sortie ; 128 experts routés dont 4 actifs + 1 partagé ; Mistral Ecosystem Open-Weight License), octobre 2026. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B* (NVFP4 ≈ 610 Go, FP8 ≈ 1,06 To), consulté le 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B>
+[^11]: ggml-org, *llama.cpp — llama-server README* (`--cpu-moe` : garde tous les poids des experts côté CPU ; `--n-cpu-moe N` : ceux des N premières couches ; `--fit` : ajuste les réglages non fixés pour tenir dans la mémoire de la carte, actif par défaut ; `--fit-ctx` : contexte minimal que `--fit` peut choisir, 4096 par défaut ; `--kv-offload` : cache KV placé sur la carte, actif par défaut), relu le 2026-12-05. <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md> ; ggml-org, *llama : add --n-cpu-moe option* (PR #15077, fusionnée le 2025-08-04). <https://github.com/ggml-org/llama.cpp/pull/15077> ; ggml-org, PR #16653 (ajustement automatique des réglages non fixés, fusionnée le 2025-12-15). <https://github.com/ggml-org/llama.cpp/pull/16653>
+[^12]: iamwavecut, *NInfer-all — Command-line options* (Apache-2.0 ; cartes NVIDIA de Volta à Blackwell ; `--expert-residency device|host|disk` : experts sur la carte, en mémoire hôte épinglée ou lus dans le fichier), consulté le 2026-12-05. <https://github.com/iamwavecut/ninfer-all/blob/HEAD/docs/cli.md> ; jesdga95, *Basalt* (MIT ; cartes NVIDIA Blackwell, Linux et Windows ; ce qui ne tient pas en VRAM, les experts d'un MoE, va en RAM), consulté le 2026-12-05. <https://github.com/jesdga95/basalt>
+[^13]: A. Raj, *I changed one llama.cpp flag, and my 8GB laptop GPU now runs a 35B model faster than I can read*, XDA, 2026-10-22 (Lenovo Legion 5, RTX 3070 Mobile 8 Go, RAM non indiquée ; Qwen3.6-35B-A3B UD-IQ4_XS, 16,50 Gio ; `llama-bench -ngl 99 -ncmoe 0,28 -p 512 -n 128 -r 3`, cache KV en q8_0 ; avec `-ncmoe 28` : 341,4 tokens/s en lecture du prompt et 32,8 en génération ; sans : 109,7 et 4,0 ; Qwen3.6-27B dense IQ4_XS : 38,8 et 0,75). <https://www.xda-developers.com/i-stopped-thinking-my-8gb-gpu-was-too-small-after-learning-to-offload-moe-llm-layers-to-ram/>

@@ -3,7 +3,7 @@ title: "🛠️ Scénario A : Le Labo Dev (PC GPU ou mémoire unifiée)"
 description: Le blueprint pour s'initier à l'IA locale à moindre coût. PC RTX avec CPU offloading, ou laptop/station à mémoire unifiée pour un meilleur confort solo.
 sidebar:
   order: 1
-last_modified: "2026-11-25"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -72,6 +72,10 @@ Sur une machine à [[00-lexique/unified-memory|mémoire unifiée]], les poids du
 
 Pour un développeur seul, cela fait souvent la différence entre *"je peux tester un 70B quantifié pour raisonner tranquillement"* et *"je regarde les tokens arriver un par un"*.
 
+### Et un MoE qui dépasse la VRAM mais tient en RAM ?
+
+C'est le cas le plus favorable de l'offloading. Un [[00-lexique/moe|MoE]] à petite taille active, comme Qwen3.6-35B-A3B (16,5 Gio en IQ4_XS), n'utilise que quelques experts par token : llama.cpp peut garder ses experts en RAM (`--n-cpu-moe`) et le reste sur la carte. Dans un essai publié par XDA en octobre 2026, ce modèle génère environ 33 tokens/s sur un portable à RTX 3070 de 8 Go, contre 4 sans ce réglage et 0,75 pour le modèle dense Qwen3.6-27B sur la même machine (un seul poste, prompt de 512 tokens)[^16]. On est loin des 4 à 5 tokens/s d'un 70B dense. Une carte de 8 à 16 Go suffit donc pour un MoE de cette classe, à condition de réserver d'abord la place du contexte : la règle est dans [[00-lexique/offloading|Offloading]], et le calcul du cache dans [[01-fondations/kv-cache-and-context|💾 KV Cache & Contexte]].
+
 ### Et un MoE plus gros que RAM + VRAM ?
 
 Depuis octobre 2026, une machine de cette classe peut aussi charger un MoE géant en lisant ses experts sur le SSD NVMe. InferSSD (Apache-2.0 ; Windows et Linux en CUDA, macOS en Metal) garde un cache d'experts en VRAM et en RAM et lit les autres sur le disque. Son dépôt annonce DeepSeek-V4.1-Flash en Q8_0 à 7,3 tokens/s en génération sur RTX 5090 + 32 Go de RAM, et 2,6 sur RTX 5060 Ti 16 Go + 8 Go de RAM. Sur MacBook Pro M5 Max 48 Go, il annonce 2,9 tokens/s : sous Metal, sans cache VRAM, les experts routés y sont calculés par le CPU pendant la génération. Ce sont des mesures de l'éditeur[^15]. C'est un moyen d'évaluer un modèle des scénarios C ou D avant d'acheter, pas de servir une équipe : la génération reste à un chiffre, le contexte est limité par la mémoire rapide, et il faut un SSD NVMe rapide avec la place du modèle (~508 Go pour ce Q8_0 ; bancs de l'éditeur sur des SSD de 2 To). Son API n'a pas d'authentification : ne la lancez jamais avec `--host 0.0.0.0` hors d'un réseau isolé (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]]). Si le modèle tient en RAM, restez sur llama.cpp ou Ollama.
@@ -108,3 +112,4 @@ Pour un usage PME quotidien avec des modèles 70B sans subir cette lourde pénal
 [^13]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra* (M5 Max 614 Go/s, M5 Ultra 1,2 To/s), 25 août 2026. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/> · NVIDIA, *GeForce RTX 5090* (32 Go GDDR7, bus 512-bit). <https://www.nvidia.com/fr-fr/geforce/graphics-cards/50-series/rtx-5090/>
 [^14]: NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF* (GGUF 22 Go + mmproj 1,73 Go ; recette llama.cpp « 28GB » pour RTX/DGX Spark 64 Go ou GPU 32 Go+, contexte 65 536 tokens, cache KV q8_0 ; recette « 32GB » pour Spark 128 Go ou GPU 48 Go+ ; systèmes pris en charge : Windows, Linux), publié le 2026-10-15, consulté le 2026-11-20 ; Ollama, *nemotron-3.5-bolt* (« Apple Silicon / Metal is not currently supported » pour 74B-A9B), consulté le 2026-11-20. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF> · <https://ollama.com/library/nemotron-3.5-bolt>
 [^15]: WiCi, *InferSSD* (Apache-2.0 ; DeepSeek-V4.1-Flash-1017 Q8_0, fichier ≈ 508 Go, génération : 7,27 tokens/s sur RTX 5090 + 32 Go de RAM, 2,55 sur RTX 5060 Ti 16 Go + 8 Go de RAM, 2,87 sur MacBook Pro M5 Max 48 Go, contre 0,87 / 0,24 / 0,87 pour llama.cpp ; machines de test à SSD de 2 To ; mesures de l'éditeur ; « the API has no authentication » ; sous Metal, experts routés calculés sur CPU en génération ; première version v0.1.0 du 2026-10-30), consulté le 2026-11-22. <https://github.com/wici-ai/inferssd> · <https://github.com/wici-ai/inferssd/blob/main/docs/architecture.md>
+[^16]: A. Raj, *I changed one llama.cpp flag, and my 8GB laptop GPU now runs a 35B model faster than I can read*, XDA, 2026-10-22 (Lenovo Legion 5, RTX 3070 Mobile 8 Go, RAM non indiquée ; Qwen3.6-35B-A3B UD-IQ4_XS, 16,50 Gio ; `llama-bench -ngl 99 -ncmoe 0,28 -p 512 -n 128 -r 3`, cache KV en q8_0 ; avec `-ncmoe 28` : 341,4 tokens/s en lecture du prompt et 32,8 en génération ; sans : 109,7 et 4,0 ; Qwen3.6-27B dense IQ4_XS : 38,8 et 0,75). <https://www.xda-developers.com/i-stopped-thinking-my-8gb-gpu-was-too-small-after-learning-to-offload-moe-llm-layers-to-ram/>

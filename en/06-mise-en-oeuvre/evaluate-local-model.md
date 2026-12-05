@@ -3,7 +3,7 @@ title: "🧪 Evaluate a local model"
 description: Practical protocol to compare local LLMs on quality, factuality, hallucinations, RAG, code editing, and performance.
 sidebar:
   order: 2
-last_modified: "2026-10-10"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -131,6 +131,7 @@ Even if this chapter focuses mainly on quality, always measure:
 - [[00-lexique/tokens-per-second|tokens/s]];
 - VRAM used at idle and under load;
 - [[00-lexique/kv-cache|KV Cache]] consumption;
+- throughput at the actual context depth of the use case, not only at empty context (see [[01-fondations/kv-cache-and-context|💾 KV Cache & context]]);
 - throughput with 1, 5, 20 simultaneous users;
 - stability after 1 hour of load.
 
@@ -194,7 +195,7 @@ To compare fairly:
 
 - same system prompt;
 - same temperature;
-- same context size;
+- same context size, set explicitly and verified: otherwise the engine picks a default value, often too small for an agent;
 - same quantization;
 - same inference engine;
 - same hardware;

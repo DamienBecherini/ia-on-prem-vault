@@ -3,7 +3,7 @@ title: 💾 KV Cache & Context Management
 description: "Computing KV cache memory and the ways to reduce it: GQA, quantization, PagedAttention, then MLA, sparse attention and linear attention."
 sidebar:
   order: 3
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -207,6 +207,53 @@ As of 11 October 2026, vLLM's official model list includes the DeepSeek-V2, Deep
 
 ---
 
+## 🤖 Context, the first sizing input for an agent
+
+An agent (a coding assistant, an agent that reads files and calls tools) fills its context far faster than a conversation: its instructions, its tool descriptions, the files it reads and the result of every call pile up in it. Context is therefore not a setting to adjust after the purchase. It is an input to sizing, on the same footing as the model size.
+
+### How much context to plan for?
+
+- For code in agent mode, Birgitta Böckeler finds engines' default size far too small: she needed at least 32K tokens, and often 64K [^27].
+- Ollama recommends at least 64,000 tokens for agents, coding tools and web search. Yet its default context depends on VRAM: 4k below 24 GiB, 32k from 24 to 48 GiB, 256k from 48 GiB up [^28]. On an 8 to 16 GB card, the default setting is therefore sixteen times below the recommendation.
+- llama.cpp also chooses the context when you do not fix it: its automatic adjustment (`--fit`, on by default) can reduce it down to 4,096 tokens to make the model fit [^29].
+
+So fix the context yourself (`-c` in llama.cpp, `OLLAMA_CONTEXT_LENGTH` in Ollama) and check the one actually allocated (the `CONTEXT` column of `ollama ps`) [^28][^29].
+
+### What a context token costs
+
+The cost depends on the architecture, not on the model size. Here are two models of the same family and similar size, calculated with this chapter's formula from their `config.json` [^30]:
+
+| Model | Classic-attention layers | KV heads × dimension | Bytes per token (16-bit) | At 32,000 tokens | At 64,000 tokens | At 128,000 tokens |
+| :-- | :-- | :-- | --: | --: | --: | --: |
+| Qwen3.6-35B-A3B (MoE) | 10 of 40 | 2 × 256 | 20,480 | 0.7 GB | 1.3 GB | 2.6 GB |
+| Qwen3.6-27B (dense) | 16 of 64 | 4 × 256 | 65,536 | 2.1 GB | 4.2 GB | 8.4 GB |
+
+Only the classic-attention layers count: the others are linear layers with a fixed-size state (see hybrid linear attention above). An 8-bit cache (`q8_0` in llama.cpp) halves these figures [^9]. This is a calculation, not a measurement: the engine adds its compute buffers on top.
+
+### Where the cache lives when the model exceeds the card
+
+When the experts of an [[00-lexique/moe|MoE]] are offloaded to RAM (see [[00-lexique/offloading|Offloading]]), the context cache stays on the card: this is the default setting in both llama.cpp and NInfer-all [^29][^31]. Two consequences:
+
+1.  **Context takes the place of experts.** Each GB of cache is one GB of experts sent back to RAM, hence lower throughput.
+2.  **The maximum context is bounded by VRAM, not by RAM.** Adding RAM lets you load a bigger model, not lengthen the context.
+
+### Throughput drops as the context fills
+
+A throughput measured with a 512-token prompt does not tell you what an agent will get at 30,000 or 60,000 tokens. The NInfer-all repository publishes both: on an 8 GB RTX 5060 with the experts in RAM, Inkling 2 Mini goes from 33.1 to 28.8 tokens/s after a 10,000-token prompt (vendor measurements) [^31].
+
+**Measurement by the guide's author** (29 November 2026, a single machine, not reproduced by a third party): laptop with an 8 GB RTX 5070 and 32 GB of RAM, on Windows, experts in RAM, one request at a time, 400 tokens generated per point; llama.cpp b12167 and NInfer-all 2026-11-27.4, without speculative decoding. Generation throughput in tokens/s:
+
+| Context already filled | Qwen3.6-35B-A3B Q4, llama.cpp | Qwen3.6-35B-A3B, NInfer-all | Inkling 2 Mini IQ4_XS, NInfer-all |
+| :-- | --: | --: | --: |
+| 2,000 tokens | 32 | 46 | 28 |
+| 15,000 tokens | 36 | 41 | 28 |
+| 30,000 tokens | 35 | 37 | 19 |
+| 57,000 to 60,000 tokens | 32 | 33 | 21 |
+
+With a 57,000-token prompt, the first word of Qwen3.6-35B-A3B arrives after 37 s with NInfer-all and 63 s with llama.cpp: at this depth, prompt reading is what causes the wait. NInfer-all refused a 131,072-token context, for lack of VRAM.
+
+---
+
 ## 📋 The architect's advice
 
 For any on-premise assistant deployment, KV cache management dictates your hardware strategy:
@@ -245,3 +292,8 @@ For any on-premise assistant deployment, KV cache management dictates your hardw
 [^24]: Kimi Team, *Kimi Linear: An Expressive, Efficient Attention Architecture* (arXiv:2510.26692; fixed-size KDA state, KDA / MLA hybrid at a 3:1 ratio, 48B / 3B activated, up to −75% KV cache and 6× decoding throughput at 1M context vs full MLA), October 2025. <https://arxiv.org/abs/2510.26692>; Moonshot AI, *Kimi K3* ("KDA & Gated MLA", 69 KDA + 24 Gated MLA), July 2026. <https://huggingface.co/moonshotai/Kimi-K3>
 [^25]: MiniMax, *MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention* (arXiv:2506.13585; Lightning Attention = "I/O-aware implementation of a linear attention variant", one softmax block after every seven linear blocks, 456B / 45.9B activated, 1M native context, ~25% of DeepSeek R1's FLOPs at 100K generated tokens), June 2025. <https://arxiv.org/abs/2506.13585>
 [^26]: vLLM Documentation, *Supported Models* (`DeepseekV2ForCausalLM`, `DeepseekV3ForCausalLM`, `DeepseekV32ForCausalLM`, `Qwen3NextForCausalLM`, `KimiLinearForCausalLM`), consulted 2026-10-11. <https://docs.vllm.ai/en/latest/models/supported_models.html> · llama.cpp, *Kimi-Linear support* (PR #18755, merged 2026-02-06). <https://github.com/ggml-org/llama.cpp/pull/18755> · llama.cpp, *models : optimizing qwen3next graph* (PR #19375, merged 2026-02-14, Qwen3-Next 80B-A3B Q4_0 benchmark). <https://github.com/ggml-org/llama.cpp/pull/19375> · llama.cpp, *New GGML_OP_LIGHTNING_INDEXER that implements DeepSeek V3.2/V4 lightning indexer* (PR #24231, merged 2026-07-11). <https://github.com/ggml-org/llama.cpp/pull/24231>
+[^27]: Birgitta Böckeler, *Viability of local models for coding* (engines' default size too small for code in agent mode; at least 32K, often 64K), martinfowler.com, undated page, accessed 2026-12-05. <https://martinfowler.com/articles/exploring-gen-ai/local-models-for-coding-factors.html>
+[^28]: Ollama, *Context length* (defaults: 4k below 24 GiB of VRAM, 32k from 24 to 48 GiB, 256k from 48 GiB up; at least 64,000 tokens for web search, agents and coding tools; `OLLAMA_CONTEXT_LENGTH`; `ollama ps`), accessed 2026-12-05. <https://docs.ollama.com/context-length>
+[^29]: ggml-org, *llama.cpp — llama-server README* (`--cpu-moe`: keeps all expert weights on the CPU side; `--n-cpu-moe N`: those of the first N layers; `--fit`: adjusts unset settings to fit in the card's memory, on by default; `--fit-ctx`: minimum context that `--fit` may choose, 4096 by default; `--kv-offload`: KV cache placed on the card, on by default), re-read on 2026-12-05. <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md> ; ggml-org, *llama : add --n-cpu-moe option* (PR #15077, merged on 2025-08-04). <https://github.com/ggml-org/llama.cpp/pull/15077> ; ggml-org, PR #16653 (automatic adjustment of unset settings, merged on 2025-12-15). <https://github.com/ggml-org/llama.cpp/pull/16653>
+[^30]: Qwen, *Qwen3.6-35B-A3B*, `config.json` (40 layers of which 10 with classic attention, 2 KV heads, head dimension 256, context 262,144). <https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json> ; Qwen, *Qwen3.6-27B*, `config.json` (64 layers of which 16 with classic attention, 4 KV heads, head dimension 256). <https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/config.json> ; accessed 2026-12-05. Calculation: 2 × classic-attention layers × KV heads × head dimension × 2 bytes.
+[^31]: iamwavecut, *NInfer-all — Inkling 2 Mini*, section "Experts in host memory" (15.1 GiB of weights; vendor measurements on rented machines, PCIe 4.0; NInfer-all / llama.cpp in tokens/s: RTX 5060 8 GB, generation 33.1 / 14.7, then 28.8 / 14.4 after a 10,000-token prompt; RTX 5060 Ti 16 GB, 72.1 / 45.6 then 64.4 / 43.8), accessed 2026-12-05. <https://github.com/iamwavecut/ninfer-all/blob/HEAD/docs/inkling2.md> ; Thinking Machines, *Inkling 2 Mini* (Apache 2.0; 26.4 B parameters of which 3.4 B active per token, 8 experts of 128 per layer), November 2026. <https://huggingface.co/thinkingmachines/Inkling-2-Mini> ; iamwavecut, *NInfer-all — Command-line options* (`--kv-host-mib`: optional extension of the KV cache into host memory, off by default), accessed 2026-12-05. <https://github.com/iamwavecut/ninfer-all/blob/HEAD/docs/cli.md>
