@@ -8,7 +8,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-06-04"
+last_modified: "2026-12-05"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -32,7 +32,7 @@ Trois motivations principales orientent ce choix :
 
 **Conformité réglementaire** — RGPD (données personnelles de résidents UE), secret médical, secret professionnel, normes sectorielles (HDS, ISO 27001, ANSSI) peuvent interdire l'envoi de certaines données vers des serveurs tiers. L'IA on-premise est la seule réponse technique à ces contraintes.
 
-**Économie à l'échelle** — Les API cloud facturent au token. Au-delà d'un seuil d'utilisation intensive (typiquement une équipe de 20–50 personnes en usage quotidien), le coût d'amortissement d'une machine dédiée devient inférieur à la facture mensuelle cloud.
+**Économie à l'échelle** — Les API cloud facturent au token. Au-delà d'un seuil d'utilisation intensive, le coût d'amortissement d'une machine dédiée peut devenir inférieur à la facture mensuelle cloud, mais tout dépend de l'API comparée : aux prix de novembre 2026, une appliance PME est amortie en 9 à 19 mois face aux modèles haut de gamme et frontière, et jamais face aux API facturées sous 1 $ le million de tokens (voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]).
 
 **Autonomie et personnalisation** — Choix libre du modèle, fonctionnement hors ligne, pas de dépendance aux conditions d'utilisation ou aux hausses tarifaires d'un fournisseur.
 

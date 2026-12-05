@@ -104,7 +104,7 @@ The most versatile family in the open-weights landscape, with excellent multilin
 
 Compact models (3.8B–14B) with high reasoning quality for their size. Interesting for desktop use with little VRAM.
 
-- **Phi-4 14B**: performance close to some 70B models on reasoning and code tasks, for 8 GB VRAM in Q4.
+- **Phi-4 14B**: performance close to some 70B models on reasoning and code tasks, for ~9 GB of weights in Q4_K_M (9.1 GB on Ollama), plus the context cache[^23].
 
 ---
 
@@ -198,7 +198,7 @@ Before downloading a model:
 
 ## 📚 Sources and references
 
-[^1]: J. Wang et al., *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct* (Q4_K_M size reduction ≈ 69%, i.e. ≈ 0.5 byte/parameter + KV Cache headroom), arXiv:2601.14277, January 2026. <https://arxiv.org/abs/2601.14277>
+[^1]: J. Wang et al., *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct* (Q4_K_M size reduction ≈ 69%, i.e. ≈ 0.6 byte/parameter + KV Cache headroom), arXiv:2601.14277, January 2026. <https://arxiv.org/abs/2601.14277>
 [^2]: Meta AI, *The Llama 4 herd: natively multimodal AI innovation* (Scout 109B/17B active, Maverick 400B/17B active, MoE architecture), April 2025. <https://ai.meta.com/blog/llama-4-multimodal-intelligence/>
 [^3]: DeepSeek AI, *DeepSeek-V3* (671B, 37B active, native FP8 weights). <https://huggingface.co/deepseek-ai/DeepSeek-V3>; unsloth, *DeepSeek-V3-GGUF* (Q4_K_M: 9 files, ≈ 404 GB — all experts resident in VRAM), January 2025. <https://huggingface.co/unsloth/DeepSeek-V3-GGUF>
 [^4]: Arena, *Text Leaderboard* (multi-turn human preference ranking; snapshot of 2026-10-08: no open-weights model in the top 15, kimi-k3-max at rank 16). <https://arena.ai/leaderboard/text>
@@ -220,3 +220,4 @@ Before downloading a model:
 [^20]: Xiaomi, *MiMo-V2.6-Pro-MOPD* and *MiMo-V2.6-Flash-MOPD* (1.02T / 42B-active and 309B / 15B-active MoEs, 1M context, omni, MIT license; the publisher's vLLM recipes at TP 8 for Pro and TP 4 for Flash, SGLang recipe for Pro on two nodes; MOPD update of 2026-09-27 against repeated tool calls), Hugging Face. <https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD> · <https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD>
 [^21]: NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF* (74B / 9B active, IQ2_XXS experts via QAD, 256K context, OpenMDW 1.1; GGUF 22 GB + mmproj 1.73 GB; llama.cpp recipes at 28 GB for a 64 GB RTX/DGX Spark or a 32 GB+ GPU and at 32 GB for a 128 GB Spark or a 48 GB+ GPU), published 2026-10-15, accessed 2026-11-20; NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB* (safetensors checkpoint, vLLM via a `vllm/vllm-openai:nightly` image); NVIDIA Research, *NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB* (AIPerf SPEED-Bench-Coding on a 128 GB RTX Spark: 83.99 tok/s versus 96.63 for Qwen3.6 35B-A3B, 100.56 for Gemma 4 26B-A4B and 28.26 for Qwen3.8 27B, all in UD-Q4_K_M), 2026-10-15; Ollama, *nemotron-3.5-bolt* (25 GB, Apple Silicon / Metal not supported for 74B-A9B), accessed 2026-11-20. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF> · <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB> · <https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/> · <https://ollama.com/library/nemotron-3.5-bolt>
 [^22]: vLLM Project, *Release v0.34.0* (Mistral Large 4: 1T / 52B active, FP8 and NVFP4, NVIDIA Blackwell/Hopper and AMD MI350, #64534), 2026-11-16. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B* (NVFP4 ≈ 610 GB validated on GB300 and 8× B200; FP8 ≈ 1.06 TB validated on GB300, 8× B300 and 2 × 8 H200 in TP16 or PP2 × TP8; MI350X: MXFP4 experts at load time, two TP4 replicas per 8-GPU node, NVFP4 not supported on ROCm; context validated up to 256k), accessed 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B> · Mistral AI, *Mistral-Large-4-1T-A52B-NVFP4* (“No accuracy regressions” versus FP8, targets B200 / B300 / GB200 / GB300). <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4>
+[^23]: Ollama, *phi4* (default tag `phi4:14b`, quantized in Q4_K_M: 9.1 GB, 16K-token context), accessed 2026-12-05. <https://ollama.com/library/phi4>

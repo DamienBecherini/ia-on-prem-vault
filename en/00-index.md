@@ -26,7 +26,7 @@ Every prompt sent to a cloud service is processed on third-party servers, often 
 An online assistant keeps what you write to it, sometimes for years, and may use it to train its models. Some services also use it to choose the ads you see, and research shows that an assistant told to sell can steer a purchase without the user noticing. A model that runs at your place has no advertiser, no profile to fill in and no log outside your disk. The details, with sources: [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]].
 
 **3. Predictable cost at scale**
-Cloud APIs bill per request. At low volume, that's negligible. With 50 employees querying an assistant all day, the monthly bill can exceed the amortized cost of a dedicated machine within a few months.
+Cloud APIs bill per request. At low volume, that's negligible. At high volume, it all depends on the API you compare against: at November 2026 prices, an SME appliance pays for itself in 9 to 19 months against high-end and frontier models, but never against APIs billed at under $1 per million tokens (see [[04-blueprints/tco-comparison|💰 TCO comparison]]).
 
 **4. Full control: model, behavior, availability**
 On-premises, you choose the model, customize it, run without an Internet connection, and availability does not depend on a third party's pricing or terms of service.

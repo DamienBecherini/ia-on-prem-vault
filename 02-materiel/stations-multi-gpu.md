@@ -3,7 +3,7 @@ title: "🧩 Stations Multi-GPU : NVIDIA, PCIe et VRAM"
 description: "Comprendre quand plusieurs GPU discrets aident vraiment l'inférence IA on-premise, et pourquoi l'interconnexion décide souvent plus que le nombre de cartes."
 sidebar:
   order: 2
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -137,13 +137,13 @@ flowchart LR
 **Avantages concrets :**
 - La latence de transfert inter-GPU chute significativement
 - Le CPU est libéré pour d'autres tâches pendant la synchronisation
-- Le débit reste plafonné à ~64 Go/s (PCIe 5.0 x16) — mais avec une latence bien inférieure au trajet CPU
+- Le débit reste plafonné à ~64 Go/s par direction (PCIe 5.0 x16) — mais avec une latence bien inférieure au trajet CPU
 
 **Identifier une carte mère avec switch PLX :**
 Cherchez dans les specs carte mère les mentions "PCIe switch", "PLX", "PEX switch", ou "NVMe bifurcation with PLX". Les cartes mères HEDT (High-End Desktop) et les plateformes serveur entry-level (AMD EPYC, Intel Xeon) incluent souvent ces puces nativement.
 
 > [!note] Limite du P2P PCIe
-> Même avec un switch PLX, la bande passante reste ~64 Go/s — soit 15 à 25 fois moins qu'un fabric NVLink/NVSwitch. Le P2P PCIe est suffisant pour du *pipeline parallelism* à faible fréquence d'échanges, pas pour du *tensor parallelism* intensif qui requiert des échanges à chaque couche.
+> Même avec un switch PLX, la bande passante reste ~64 Go/s par direction — soit 7 à 14 fois moins qu'un fabric NVLink/NVSwitch (450 Go/s par direction en Hopper, 900 Go/s en Blackwell). Le P2P PCIe est suffisant pour du *pipeline parallelism* à faible fréquence d'échanges, pas pour du *tensor parallelism* intensif qui requiert des échanges à chaque couche.
 
 ---
 
@@ -222,7 +222,7 @@ Tenstorrent (fondé par Jim Keller) commercialise les accélérateurs **Wormhole
 - **Compatibilité modèles partielle** : le compilateur TT-Forge ne supporte pas encore tous les opérateurs des architectures récentes — une compatibilité « 90 % des modèles » est insuffisante pour des déploiements B2B qui doivent garantir le comportement de chaque modèle.
 - **Écosystème logiciel jeune** : pas encore de support officiel HuggingFace, LangChain, ni des outils de monitoring courants (Prometheus metrics, OpenTelemetry).
 
-### Intel Crescent Island (annoncé, attendu en 2027)
+### Intel Crescent Island (annoncé, sans date de disponibilité)
 
 Intel a détaillé à Hot Chips (2026-08-24) **Crescent Island**, un GPU d'inférence PCIe de 350 W refroidi par air avec **160 Go de LPDDR5X** (jusqu'à 480 Go sur des cartes partenaires), conçu pour les tokens par watt et annoncé compatible avec vLLM et SGLang ; bande passante, prix et date de disponibilité ne sont pas publiés [^13]. C'est le premier GPU « capacité d'abord » à surveiller pour les gros modèles MoE servis à faible débit — rien à acheter au T4 2026.
 

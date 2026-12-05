@@ -3,7 +3,7 @@ title: "🌐 AI Clustering: Connecting GPUs with Exo and Ray"
 description: How to merge memory across multiple machines for local AI. Comparison between Exo (Apple Silicon / homelab) and Ray Serve (datacenter).
 sidebar:
   order: 2
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -42,7 +42,7 @@ If the network connection is slow (Wi-Fi or plain 1 Gigabit Ethernet cable), tra
 
 ## 2. Ray & vLLM: The datacenter standard
 
-For enterprise production (like Apple's or OpenAI's infrastructure), consumer networking has no place. The industry standard relies on the distributed orchestrator **Ray** (often coupled with the **vLLM** engine covered earlier). Ray Serve LLM reached general availability with Ray 2.59.0 (October 2, 2026): vLLM and SGLang backends, prefill/decode disaggregation, prefix-aware and KV-cache-occupancy routing, multi-LoRA; the vLLM version pinned by Ray (0.27.0) lags a few releases behind upstream vLLM (0.31.0), to be checked before aligning CUDA 13 / PyTorch[^3][^7].
+For enterprise production (like Apple's or OpenAI's infrastructure), consumer networking has no place. The industry standard relies on the distributed orchestrator **Ray** (often coupled with the **vLLM** engine covered earlier). Ray Serve LLM reached general availability with Ray 2.59.0 (October 2, 2026): vLLM and SGLang backends, prefill/decode disaggregation, prefix-aware and KV-cache-occupancy routing, multi-LoRA; Ray 2.61.0 (December 5, 2026) aligns Ray Serve LLM with vLLM 0.34.0, this guide's security floor; 2.59 pinned vLLM 0.27.0, below that floor: use Ray ≥ 2.61.0, and prepare the authentication token it now requires on all clusters[^3][^7].
 
 ### 🌟 How it works
 Ray manages entire server farms. Instead of P2P, it relies on a Master/Worker architecture. The `ray symmetric-run` command, for example, lets you launch and synchronize the vLLM engine across multiple physical servers in a unified way[^3].
@@ -119,6 +119,6 @@ To deploy on-premise autonomous agents for clients:
 [^4]: Anyscale, *Ray Serve LLM — Wide-EP disaggregated serving with vLLM* (Prefill/Decode disaggregation, MoE), 2025. <https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm>
 [^5]: Exo Labs, *exo — Releases* (latest version v1.0.71, 2026-04-23), accessed 2026-10-09. <https://github.com/exo-explore/exo/releases>
 [^6]: Apple MLX, *Distributed Communication* (`mlx.launch`, JACCL / ring backends, Thunderbolt 5 RDMA), accessed 2026-10-09. <https://ml-explore.github.io/mlx/build/html/usage/distributed.html>
-[^7]: Ray Project, *Release ray-2.59.0* ("LLM APIs graduate to general availability": vLLM 0.27.0 and SGLang, prefill/decode disaggregation, KV-aware routing, multi-LoRA), 2026-10-02 · Ray Docs, *Serving LLMs*. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://docs.ray.io/en/latest/serve/llm/index.html>
+[^7]: Ray Project, *Release ray-2.59.0* ("LLM APIs graduate to general availability": vLLM 0.27.0 and SGLang, prefill/decode disaggregation, KV-aware routing, multi-LoRA), 2026-10-02 · *Release ray-2.61.0* ("Upgrade vLLM to 0.34.0"; token authentication enabled on all clusters), 2026-12-05 · Ray Docs, *Serving LLMs*. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0> · <https://docs.ray.io/en/latest/serve/llm/index.html>
 [^8]: Apple Newsroom, *Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro* (Mac mini M5 Pro: up to 64 GB, 307 GB/s, Thunderbolt 5), August 2026 · Apple, *Mac mini — Technical Specifications*, accessed 2026-10-09. <https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/> · <https://www.apple.com/mac-mini/specs/>
 [^9]: Exo Labs, `exo-explore/exo` repository, PR #2132 "libp2p -> zenoh" (replacement of the discovery layer), merged 2026-06-03. <https://github.com/exo-explore/exo/pull/2132>

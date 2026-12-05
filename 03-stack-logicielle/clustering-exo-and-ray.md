@@ -3,7 +3,7 @@ title: "🌐 Clustering IA : Relier les GPU avec Exo et Ray"
 description: Comment fusionner la mémoire de plusieurs machines pour l'IA locale. Comparatif entre Exo (Apple Silicon / Homelab) et Ray Serve (Datacenter).
 sidebar:
   order: 2
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -42,7 +42,7 @@ Si la connexion réseau est lente (Wi-Fi ou simple câble Ethernet 1 Gigabit), l
 
 ## 2. Ray & vLLM : Le standard Datacenter
 
-Pour la production d'entreprise (comme l'infrastructure d'Apple ou d'OpenAI), le réseau grand public n'a pas sa place. Le standard de l'industrie repose sur l'orchestrateur distribué **Ray** (souvent couplé au moteur **vLLM** étudié précédemment). Ray Serve LLM est passé en disponibilité générale avec Ray 2.59.0 (2 octobre 2026) : backends vLLM et SGLang, désagrégation prefill/decode, routage par préfixe et par occupation du KV cache, multi-LoRA ; la version de vLLM épinglée par Ray (0.27.0) retarde de quelques versions sur vLLM amont (0.31.0), à vérifier avant d'aligner CUDA 13 / PyTorch[^3][^7].
+Pour la production d'entreprise (comme l'infrastructure d'Apple ou d'OpenAI), le réseau grand public n'a pas sa place. Le standard de l'industrie repose sur l'orchestrateur distribué **Ray** (souvent couplé au moteur **vLLM** étudié précédemment). Ray Serve LLM est passé en disponibilité générale avec Ray 2.59.0 (2 octobre 2026) : backends vLLM et SGLang, désagrégation prefill/decode, routage par préfixe et par occupation du KV cache, multi-LoRA ; Ray 2.61.0 (5 décembre 2026) aligne Ray Serve LLM sur vLLM 0.34.0, le plancher de sécurité de ce guide ; la 2.59 épinglait vLLM 0.27.0, sous ce plancher : utilisez Ray ≥ 2.61.0, en préparant le jeton d'authentification qu'elle exige désormais sur tous les clusters[^3][^7].
 
 ### 🌟 Comment ça marche ?
 Ray gère des fermes de serveurs entières. Au lieu du P2P, il repose sur une architecture Maître/Travailleur. La commande `ray symmetric-run` permet par exemple de lancer et synchroniser le moteur vLLM à travers plusieurs serveurs physiques de manière unifiée[^3]. 
@@ -119,6 +119,6 @@ Pour déployer des agents autonomes on-premise chez des clients :
 [^4]: Anyscale, *Ray Serve LLM — Wide-EP disaggregated serving with vLLM* (Désagrégation Prefill/Decode, MoE), 2025. <https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm>
 [^5]: Exo Labs, *exo — Releases* (dernière version v1.0.71 du 2026-04-23), consulté le 2026-10-09. <https://github.com/exo-explore/exo/releases>
 [^6]: Apple MLX, *Distributed Communication* (`mlx.launch`, backends JACCL / ring, Thunderbolt 5 RDMA), consulté le 2026-10-09. <https://ml-explore.github.io/mlx/build/html/usage/distributed.html>
-[^7]: Ray Project, *Release ray-2.59.0* (« LLM APIs graduate to general availability » : vLLM 0.27.0 et SGLang, désagrégation prefill/decode, routage KV-aware, multi-LoRA), 2026-10-02 · Ray Docs, *Serving LLMs*. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://docs.ray.io/en/latest/serve/llm/index.html>
+[^7]: Ray Project, *Release ray-2.59.0* (« LLM APIs graduate to general availability » : vLLM 0.27.0 et SGLang, désagrégation prefill/decode, routage KV-aware, multi-LoRA), 2026-10-02 · *Release ray-2.61.0* (« Upgrade vLLM to 0.34.0 » ; authentification par jeton activée sur tous les clusters), 2026-12-05 · Ray Docs, *Serving LLMs*. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0> · <https://docs.ray.io/en/latest/serve/llm/index.html>
 [^8]: Apple Newsroom, *Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro* (Mac mini M5 Pro : jusqu'à 64 Go, 307 Go/s, Thunderbolt 5), août 2026 · Apple, *Mac mini — Technical Specifications*, consultée le 2026-10-09. <https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/> · <https://www.apple.com/mac-mini/specs/>
 [^9]: Exo Labs, dépôt `exo-explore/exo`, PR #2132 « libp2p -> zenoh » (remplacement de la couche de découverte), fusionnée le 2026-06-03. <https://github.com/exo-explore/exo/pull/2132>

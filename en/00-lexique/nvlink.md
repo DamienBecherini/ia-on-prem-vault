@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-06-04"
+last_modified: "2026-12-05"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -31,7 +31,7 @@ NVLink is the protocol and cabling technology connecting NVIDIA GPUs at very hig
 
 ## 💡 Why it matters for on-prem AI
 
-NVLink throughput is a prerequisite for efficient [[00-lexique/tensor-parallelism|Tensor Parallelism]]. Without NVLink, inter-GPU traffic over PCIe (~64 GB/s) becomes the bottleneck.
+NVLink throughput is a prerequisite for efficient [[00-lexique/tensor-parallelism|Tensor Parallelism]]. Without NVLink, inter-GPU traffic goes over PCIe (~128 GB/s bidirectional on PCIe 5.0 x16, versus 900 GB/s for NVLink 4) and becomes the bottleneck.
 
 ## ⚠️ Common pitfalls
 

@@ -7,7 +7,7 @@ prices_valid_as_of: "2026-10"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
 
@@ -150,7 +150,7 @@ Open-weights models in this class (DeepSeek V4, GLM-5.3, Kimi K3) are available 
 
 | Item | Amount |
 | :-- | :-- |
-| 8-GPU NVLink node (HGX H200 or B300 node: on quote, ≈ $300–420k; an 8× RTX PRO 6000 server, $266k OEM list price, costs less but links its GPUs over PCIe, without NVLink)[^13] | ~€300,000 – €450,000, €400,000 used (5-year amortization) |
+| 8-GPU NVLink node (HGX H200 or B300 node: on quote, ≈ $300–420k; an 8× RTX PRO 6000 server, $266k OEM list price, costs less but links its GPUs over PCIe, without NVLink)[^13] | ~€280,000 – €390,000 ($1 ≈ €0.92); €400,000 used out of caution, above the range (5-year amortization) |
 | Infrastructure (network, cooling) + electricity (~10 kW × 8,760 h × €0.15–0.20/kWh ≈ €13,000 – €17,500/year)[^12] | ~€30,000 – €40,000/year, €35,000 used |
 | Monthly hardware amortization | ~€6,700/month |
 | Infrastructure + ops | ~€2,900/month |

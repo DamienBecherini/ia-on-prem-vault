@@ -3,7 +3,7 @@ title: "⚙️ Configure vLLM for multi-GPU production"
 description: Installation, tensor parallel configuration, multi-node deployment with Ray, and production best practices for vLLM on NVIDIA GPUs.
 sidebar:
   order: 5
-last_modified: "2026-11-25"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -164,6 +164,8 @@ Nodes must see each other on a low-latency network. Ideally RoCE/InfiniBand: the
 pip install ray vllm
 
 # Start Ray head process
+# Ray ≥ 2.61: create the token first, then copy ~/.ray/auth_token to each worker and each client
+ray get-auth-token --generate
 ray start --head --port=6379
 
 # === On each WORKER node (nodes 1, 2, ...) ===

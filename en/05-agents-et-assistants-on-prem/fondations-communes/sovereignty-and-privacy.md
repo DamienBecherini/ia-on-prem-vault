@@ -203,7 +203,7 @@ A cloud provider API (Mistral, OpenAI, Anthropic) is used under a **[[00-lexique
 
 **For whom:** B2B players serving the public sector, healthcare, local authorities, and large French enterprises.
 
-The AI vendor is no longer an American cloud but the **vendor itself**, hosting GPUs on **SecNumCloud**-qualified and/or **HDS**-certified infrastructure in France — as of Q4 2026, OVHcloud and Outscale for SecNumCloud (check the exact offer in the ANSSI catalog: the qualification covers a service, not a provider); Scaleway is HDS-certified and undergoing SecNumCloud qualification[^9].
+The AI vendor is no longer an American cloud but the **vendor itself**, hosting GPUs on **SecNumCloud**-qualified and/or **HDS**-certified infrastructure in France — as of Q4 2026, for example OVHcloud, Outscale, or Cloud Temple for SecNumCloud: fifteen providers have at least one qualified service in the ANSSI catalog of 3 December 2026, see [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]] (check the exact offer in the ANSSI catalog: the qualification covers a service, not a provider); Scaleway is HDS-certified and undergoing SecNumCloud qualification[^9].
 
 | Aspect | Tier 1 | Tier 2 |
 | :-- | :-- | :-- |

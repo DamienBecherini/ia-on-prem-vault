@@ -3,7 +3,7 @@ title: "🧩 Multi-GPU Workstations: NVIDIA, PCIe, and VRAM"
 description: "Understand when multiple discrete GPUs truly help on-premise AI inference, and why interconnect often matters more than card count."
 sidebar:
   order: 2
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -137,13 +137,13 @@ flowchart LR
 **Concrete benefits:**
 - Inter-GPU transfer latency drops significantly
 - The CPU is free for other work during synchronization
-- Throughput remains capped at ~64 GB/s (PCIe 5.0 x16) — but with much lower latency than the CPU path
+- Throughput remains capped at ~64 GB/s per direction (PCIe 5.0 x16) — but with much lower latency than the CPU path
 
 **Identifying a motherboard with PLX switch:**
 Look in motherboard specs for “PCIe switch”, “PLX”, “PEX switch”, or “NVMe bifurcation with PLX”. HEDT (High-End Desktop) boards and entry-level server platforms (AMD EPYC, Intel Xeon) often include these natively.
 
 > [!note] P2P PCIe limits
-> Even with a PLX switch, bandwidth stays ~64 GB/s — 15 to 25 times less than an NVLink/NVSwitch fabric. P2P PCIe is enough for *pipeline parallelism* with low exchange frequency, not for intensive *tensor parallelism* that requires per-layer traffic.
+> Even with a PLX switch, bandwidth stays ~64 GB/s per direction — 7 to 14 times less than an NVLink/NVSwitch fabric (450 GB/s per direction on Hopper, 900 GB/s on Blackwell). P2P PCIe is enough for *pipeline parallelism* with low exchange frequency, not for intensive *tensor parallelism* that requires per-layer traffic.
 
 ---
 
@@ -222,7 +222,7 @@ Tenstorrent (founded by Jim Keller) sells **Wormhole** accelerators (N150, N300)
 - **Partial model compatibility:** the TT-Forge compiler does not yet support all operators in recent architectures — "90% model compatibility" is insufficient for B2B deployments that must guarantee every model's behavior.
 - **Young software ecosystem:** no official HuggingFace, LangChain, or common monitoring tool support yet (Prometheus metrics, OpenTelemetry).
 
-### Intel Crescent Island (announced, expected in 2027)
+### Intel Crescent Island (announced, no availability date)
 
 At Hot Chips (2026-08-24), Intel detailed **Crescent Island**, a 350 W air-cooled PCIe inference GPU with **160 GB of LPDDR5X** (up to 480 GB on partner cards), designed for tokens per watt and announced as compatible with vLLM and SGLang; bandwidth, price, and availability date are not published [^13]. It is the first "capacity-first" GPU to watch for large MoE models served at low throughput — nothing to buy in Q4 2026.
 

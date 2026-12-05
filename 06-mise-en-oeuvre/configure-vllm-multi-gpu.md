@@ -3,7 +3,7 @@ title: "⚙️ Configurer vLLM en production multi-GPU"
 description: Installation, configuration tensor parallel, déploiement multi-nœuds avec Ray, et bonnes pratiques de production pour vLLM sur GPU NVIDIA.
 sidebar:
   order: 5
-last_modified: "2026-11-25"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -164,6 +164,8 @@ Les nœuds doivent se voir sur un réseau à faible latence. Idéalement RoCE/In
 pip install ray vllm
 
 # Démarrer le processus Ray head
+# Ray ≥ 2.61 : créer le jeton d'abord, puis copier ~/.ray/auth_token sur chaque worker et chaque client
+ray get-auth-token --generate
 ray start --head --port=6379
 
 # === Sur chaque nœud WORKER (nœuds 1, 2, ...) ===

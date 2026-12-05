@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -28,7 +28,7 @@ Standard de facto pour les datacenters souverains. La seule architecture qui gar
 
 ## ⚠️ Pièges fréquents
 - Complexe à administrer : nécessite réseau IA configuré (RoCE/InfiniBand), stockage partagé, compétences HPC.
-- Laisser un cluster multi-nœuds sans authentification : depuis Ray 2.59 (2 octobre 2026), l'authentification par jeton n'est active par défaut que sur les clusters locaux ; au T4 2026 (Ray 2.60 incluse), un cluster distant ou multi-nœuds reste ouvert tant que Ray 2.61 n'est pas sortie, sauf si `RAY_AUTH_MODE=token` est posé sur chaque nœud[^1]. Ray 2.61 exigera le même jeton sur chaque nœud et chaque client : générez-le (`ray get-auth-token --generate`) et distribuez-le avant la mise à jour, sinon les nœuds et les clients ne pourront plus se connecter au cluster[^1].
+- Laisser un cluster multi-nœuds sans authentification : depuis Ray 2.59 (2 octobre 2026), l'authentification par jeton n'est active par défaut que sur les clusters locaux ; jusqu'à Ray 2.60 incluse, un cluster distant ou multi-nœuds reste ouvert sauf si `RAY_AUTH_MODE=token` est posé sur chaque nœud[^1]. Depuis Ray 2.61.0 (5 décembre 2026), le même jeton est exigé sur chaque nœud et chaque client de tout cluster (`RAY_AUTH_MODE=disabled` le coupe, à éviter) : générez-le (`ray get-auth-token --generate`) et distribuez-le avant la mise à jour, sinon les nœuds et les clients ne pourront plus se connecter au cluster[^1].
 - Inutile et surdimensionné pour les scénarios bureau ou PME.
 
 ## 📚 Pour comprendre en profondeur
@@ -43,4 +43,4 @@ Standard de facto pour les datacenters souverains. La seule architecture qui gar
 - [[00-lexique/roce|RoCE]]
 - [[00-lexique/ai-glossary|📖 Glossaire IA]]
 
-[^1]: Ray Project, *Release ray-2.59.0* (« token authentication by default for local clusters … Remote and multi-node clusters are unchanged »), 2026-10-02 · Ray Docs, *Token authentication* (« Ray 2.61 extends the default to all clusters »), consulté le 2026-10-10. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://docs.ray.io/en/latest/ray-security/token-auth.html>
+[^1]: Ray Project, *Release ray-2.59.0* (« token authentication by default for local clusters … Remote and multi-node clusters are unchanged »), 2026-10-02 · Ray Docs, *Token authentication* (« Ray 2.61 extends the default to all clusters »), consulté le 2026-10-10 · *Release ray-2.61.0* (authentification par jeton active par défaut sur tous les clusters, `RAY_AUTH_MODE=disabled` pour la couper), 2026-12-05. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://docs.ray.io/en/latest/ray-security/token-auth.html> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0>

@@ -7,7 +7,7 @@ prices_valid_as_of: "2026-10"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
 
@@ -151,7 +151,7 @@ Les modèles open-weights de cette classe (DeepSeek V4, GLM-5.3, Kimi K3) sont d
 
 | Poste | Montant |
 | :-- | :-- |
-| Nœud 8 GPU NVLink (HGX H200 ou nœud B300 : sur devis, ≈ 300–420 k$ ; un serveur 8× RTX PRO 6000, 266 k$ prix public OEM, coûte moins cher mais relie ses GPU en PCIe, sans NVLink)[^13] | ~300 000 – 450 000 €, 400 000 € retenu (amorti 5 ans) |
+| Nœud 8 GPU NVLink (HGX H200 ou nœud B300 : sur devis, ≈ 300–420 k$ ; un serveur 8× RTX PRO 6000, 266 k$ prix public OEM, coûte moins cher mais relie ses GPU en PCIe, sans NVLink)[^13] | ~280 000 – 390 000 € (1 $ ≈ 0,92 €) ; 400 000 € retenu par prudence, au-dessus de la fourchette (amorti 5 ans) |
 | Infrastructure (réseau, refroidissement) + électricité (~10 kW × 8 760 h × 0,15–0,20 €/kWh ≈ 13 000 – 17 500 €/an)[^12] | ~30 000 – 40 000 €/an, 35 000 € retenu |
 | Amortissement mensuel matériel | ~6 700 €/mois |
 | Infrastructure + ops | ~2 900 €/mois |

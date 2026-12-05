@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-11-08"
+last_modified: "2026-12-05"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -29,7 +29,7 @@ Débits maximaux selon la génération :
 | PCIe 5.0 | ~64 Go/s | ~128 Go/s |
 | PCIe 6.0 | ~128 Go/s | ~256 Go/s |
 
-À titre de comparaison, NVLink 4 (H100) offre 900 Go/s — soit ~14× plus qu'un lien PCIe 5.0 x16.
+À titre de comparaison, NVLink 4 (H100) offre 900 Go/s bidirectionnels (450 Go/s par direction) — soit ~7× un lien PCIe 5.0 x16 (~128 Go/s bidirectionnels).
 
 ## 💡 Pourquoi c'est important en IA on-premise
 Le PCIe pèse sur l'offloading quand des poids sont recopiés vers le GPU (le calcul des couches restées en RAM est, lui, borné par la DDR5) et c'est le facteur limitant du Tensor Parallelism sur des setups bureau sans NVLink.

@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-11-08"
+last_modified: "2026-12-05"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -29,7 +29,7 @@ Maximum throughput by generation:
 | PCIe 5.0 | ~64 GB/s | ~128 GB/s |
 | PCIe 6.0 | ~128 GB/s | ~256 GB/s |
 
-For comparison, NVLink 4 (H100) offers 900 GB/s — about **14×** more than a PCIe 5.0 x16 link.
+For comparison, NVLink 4 (H100) offers 900 GB/s bidirectional (450 GB/s per direction) — about **7×** a PCIe 5.0 x16 link (~128 GB/s bidirectional).
 
 ## 💡 Why it matters for on-prem AI
 PCIe weighs on offloading when weights are copied to the GPU (the computation of layers left in RAM is itself bounded by DDR5), and it is the limiting factor for Tensor Parallelism on desktop setups without NVLink.
