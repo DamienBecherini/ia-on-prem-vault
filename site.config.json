@@ -55,7 +55,8 @@
   },
   "feedback": {
     "email": "ia-on-prem@damien.becherini.fr",
-    "repository": "DamienBecherini/ia-on-prem-vault"
+    "repository": "DamienBecherini/ia-on-prem-vault",
+    "githubStar": true
   },
   "publish": {
     "exclude": [
