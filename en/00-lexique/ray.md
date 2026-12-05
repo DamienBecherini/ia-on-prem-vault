@@ -28,7 +28,7 @@ De facto standard for sovereign datacenters. The only architecture that guarante
 
 ## ⚠️ Common pitfalls
 - Complex to operate: requires configured AI networking (RoCE/InfiniBand), shared storage, HPC skills.
-- Leaving a multi-node cluster without authentication: since Ray 2.59 (2 October 2026), token authentication is on by default only for local clusters; up to and including Ray 2.60, a remote or multi-node cluster stays open unless `RAY_AUTH_MODE=token` is set on every node[^1]. Since Ray 2.61.0 (5 December 2026), the same token is required on every node and every client of any cluster (`RAY_AUTH_MODE=disabled` turns it off, to be avoided): generate it (`ray get-auth-token --generate`) and distribute it before the update, otherwise nodes and clients will no longer be able to connect to the cluster[^1].
+- Leaving a multi-node cluster without authentication: in Ray 2.59 (2 October 2026) and 2.60, token authentication was on by default only for local clusters, and a remote or multi-node cluster stayed open unless `RAY_AUTH_MODE=token` was set on every node[^1]. Since Ray 2.61.0 (5 December 2026), the same token is required on every node and every client of any cluster (`RAY_AUTH_MODE=disabled` turns it off, to be avoided): generate it (`ray get-auth-token --generate`) and distribute it before the update, otherwise nodes and clients will no longer be able to connect to the cluster[^1].
 - Unnecessary and oversized for office or SMB scenarios.
 
 ## 📚 Go deeper

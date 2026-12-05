@@ -129,7 +129,7 @@ For sovereign on-premise local agent deployments:
 [^1]: NVIDIA Technical Blog, *Mastering LLM Techniques: Inference Optimization* (quantization, precision/memory trade-off), November 2023. <https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/>
 [^2]: NVIDIA Technical Blog, *Mastering LLM Techniques: Inference Optimization* (outliers, activation quantization), November 2023. <https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/>
 [^3]: ggml-org, *llama.cpp* (GGUF engine, K-quant formats), 2026. <https://github.com/ggml-org/llama.cpp>
-[^4]: J. Wang et al., *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct* (arXiv:2601.14277), January 2026. <https://arxiv.org/abs/2601.14277>
+[^4]: U. Kurt, *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct* (arXiv:2601.14277), January 2026. <https://arxiv.org/abs/2601.14277>
 [^5]: E. Frantar et al., *GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers* (arXiv:2210.17323), 2022. <https://arxiv.org/abs/2210.17323>
 [^6]: J. Lin et al., *AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration* (arXiv:2306.00978), 2023. <https://arxiv.org/abs/2306.00978>
 [^7]: J. Chhugani et al., *Unveiling the Potential of Quantization with MXFP4: Strategies for Quantization Error Reduction* (arXiv:2603.08713), 2026. <https://arxiv.org/abs/2603.08713>

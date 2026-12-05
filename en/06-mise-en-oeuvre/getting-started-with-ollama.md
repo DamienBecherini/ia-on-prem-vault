@@ -3,7 +3,7 @@ title: "🚀 Getting started with Ollama"
 description: Installation, first model, API testing, and initial best practices for local inference in under 15 minutes.
 sidebar:
   order: 3
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -163,11 +163,11 @@ print(response.choices[0].message.content)
 
 ### Longer context
 
-By default, the Ollama server uses a 4,096-token window (`OLLAMA_CONTEXT_LENGTH`); the desktop app picks a value based on VRAM (4k under 24 GiB, 32k between 24 and 48 GiB, 256k above)[^6]. To extend:
+By default, Ollama (server included) picks the window based on VRAM: 4,096 tokens under 24 GiB, 32k between 24 and 48 GiB, 256k from 48 GiB upwards; `OLLAMA_CONTEXT_LENGTH` sets a different value for the whole server, and Ollama recommends at least 64,000 tokens for agents and coding tools[^6]. To extend on a card with less than 24 GiB, for example to 8,192 tokens:
 
 ```bash
 # For the whole server (environment variable)
-OLLAMA_CONTEXT_LENGTH=8192 ollama serve
+OLLAMA_CONTEXT_LENGTH=8192 ollama serve   # 64000 or more for an agent, if memory allows
 
 # Via API (per request)
 curl http://localhost:11434/api/generate \
@@ -185,7 +185,7 @@ ollama create llama3.2-8k -f Modelfile
 
 ### Concurrent requests
 
-By default, each model handles only one request at a time (`OLLAMA_NUM_PARALLEL=1`): the second one waits in the queue. Raising this value multiplies the memory reserved for context (parallelism × `OLLAMA_CONTEXT_LENGTH`); `OLLAMA_MAX_LOADED_MODELS` (3 × number of GPUs by default) caps the number of models loaded simultaneously[^6]. For several regular users, see [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Inference engines]].
+By default, each model handles only one request at a time (`OLLAMA_NUM_PARALLEL=1`): the second one waits in the queue. On Mac, for models served by MLX, Ollama itself picks a conservative value based on available memory. Raising this value multiplies the memory reserved for context (parallelism × `OLLAMA_CONTEXT_LENGTH`); `OLLAMA_MAX_LOADED_MODELS` (3 × number of GPUs by default) caps the number of models loaded simultaneously[^6]. For several regular users, see [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Inference engines]].
 
 ### Temperature and generation parameters
 
@@ -264,6 +264,6 @@ Indicative orders of magnitude (community measurements on llama.cpp, mid-2026, n
 [^3]: Ollama, *Release v0.40.0* ("Models run on MLX on Apple Silicon by default"), October 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.0>
 [^4]: Ollama, *Release v0.32.0* (`ollama` with no argument launches an agent, default entry `glm-5.2:cloud`; deprecation warning for legacy agent models), 11 July 2026 · Ollama, *Release v0.34.2* ("first-run setup … with options to sign in or continue locally"), 15 September 2026. <https://github.com/ollama/ollama/releases/tag/v0.32.0> · <https://github.com/ollama/ollama/releases/tag/v0.34.2>
 [^5]: Ollama, *Release v0.40.2* (models "upgraded in the background the first time you run them", backups kept, re-pull required when rolling back to < 0.40), 8 October 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.2>
-[^6]: Ollama, *FAQ* ("By default, Ollama uses a context window size of 4096 tokens", `OLLAMA_CONTEXT_LENGTH`, `OLLAMA_NUM_PARALLEL` = 1, `OLLAMA_MAX_LOADED_MODELS` = 3 × GPU) and *Context length* (app defaults: 4k / 32k / 256k depending on VRAM), accessed 2026-10-10. <https://docs.ollama.com/faq> · <https://docs.ollama.com/context-length>
+[^6]: Ollama, *Context length* ("Ollama defaults to the following context lengths based on VRAM": 4k under 24 GiB, 32k from 24 to 48 GiB, 256k from 48 GiB upwards) and source code `envconfig/config.go` (`OLLAMA_CONTEXT_LENGTH`: "default: 4k/32k/256k based on VRAM"); *FAQ* (`OLLAMA_NUM_PARALLEL` unset: MLX on Metal picks a value based on available memory, other engines use 1; `OLLAMA_MAX_LOADED_MODELS` = 3 × GPU), accessed 2026-12-05. <https://docs.ollama.com/context-length> · <https://github.com/ollama/ollama/blob/main/envconfig/config.go> · <https://docs.ollama.com/faq>
 [^7]: MITRE, *CVE-2026-102697* (Ollama 0.14.0 → < 0.31.2, bypass of agent-mode Bash command approval, CVSS v3.1 7.8), published 2026-09-29 · Ollama, *Release v0.31.2* ("Hardened GGUF model creation"), 6 July 2026. <https://cveawg.mitre.org/api/cve/CVE-2026-102697> · <https://github.com/ollama/ollama/releases/tag/v0.31.2>
 [^8]: VulnCheck, *Ollama 0.30.0 through 0.33.2 SSRF via Cross-Host Tensor Blob Redirect* (CVE-2026-85180, CVSS 4.0 8.7, unauthenticated, no fixed version named), 2026-09-03 · Ollama, *PR #18512 "x/transfer, server: tighten redirect handling for registry requests"* (validation of the redirect target for registry and blob downloads; commit of 2026-09-17, shipped in 0.34.2). <https://www.vulncheck.com/advisories/ollama-0.30.0-through-0.33.2-ssrf-via-cross-host-tensor-blob-redirect> · <https://github.com/ollama/ollama/pull/18512>

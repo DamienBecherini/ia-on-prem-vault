@@ -3,7 +3,7 @@ title: "⚙️ Inference Engines: vLLM, Ollama, and TensorRT-LLM"
 description: Comparison of local deployment engines. When to use GGUF and llama.cpp on Mac, and when to switch to vLLM or TensorRT-LLM in production.
 sidebar:
   order: 1
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -29,7 +29,7 @@ In 2026, the ecosystem has become highly specialized. Engine choice dictates [[0
 *   **Simplicity:** A single executable, one `ollama run` command, and an OpenAI-compatible API ready to use.
 
 ### ⚠️ Limits (The production wall)
-The classic mistake is deploying Ollama to serve an SMB application with several simultaneous users. By default, Ollama processes only one request at a time per model (`OLLAMA_NUM_PARALLEL=1`) and queues the others; this parallelism can be raised, but the memory required grows with `OLLAMA_NUM_PARALLEL × OLLAMA_CONTEXT_LENGTH`, and the server has neither continuous batching nor a production scheduler[^12]. As soon as a handful of users query the same model at the same time, latency visibly degrades — that is the signal to move to vLLM.
+The classic mistake is deploying Ollama to serve an SMB application with several simultaneous users. By default, Ollama processes only one request at a time per model (`OLLAMA_NUM_PARALLEL=1`) and queues the others (models served by MLX on Mac are an exception: there, Ollama picks a conservative value based on available memory); this parallelism can be raised, but the memory required grows with `OLLAMA_NUM_PARALLEL × OLLAMA_CONTEXT_LENGTH`, and the server has neither continuous batching nor a production scheduler[^12]. As soon as a handful of users query the same model at the same time, latency visibly degrades — that is the signal to move to vLLM.
 
 ---
 
@@ -138,7 +138,7 @@ For an on-premise agent project deployed at customer sites, engine choice depend
 ## 📚 Sources and References
 
 [^1]: Ollama, GitHub repository `ollama/ollama` (star count) and Docker Hub image `ollama/ollama` (pull count), accessed 2026-10-09. <https://github.com/ollama/ollama> · <https://hub.docker.com/r/ollama/ollama>
-[^2]: J. Wang et al., *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization* (arXiv:2601.14277, GGUF formats), January 2026. <https://arxiv.org/abs/2601.14277>
+[^2]: U. Kurt, *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization* (arXiv:2601.14277, GGUF formats), January 2026. <https://arxiv.org/abs/2601.14277>
 [^3]: Woosuk Kwon et al., *Efficient Memory Management for Large Language Model Serving with PagedAttention* (SOSP 2023). <https://arxiv.org/abs/2309.06180>
 [^4]: vLLM Project, *Benchmarking* (`vllm bench serve` / `latency` / `throughput`), stable documentation accessed 2026-10-09. <https://docs.vllm.ai/en/stable/benchmarking/>
 [^5]: vLLM Project Documentation & Spheron Blog, *vLLM Production Deployment 2026: Multi-GPU Tensor Parallel + FP8* (Model Runner V2, Hopper/Blackwell support), May 2026. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/> · <https://www.spheron.network/blog/vllm-production-deployment-2026/>
