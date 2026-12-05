@@ -3,7 +3,7 @@ title: "Aider"
 description: Terminal-first, open-source, model-agnostic code agent capable of working directly with Ollama.
 sidebar:
   order: 2
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -36,7 +36,7 @@ For a Markdown vault, it can reread pages, apply fixes, create commits on a bran
 - Quality depends heavily on the local model: sovereign does not mean competent.
 - Weak local models can break edit format, miss precise replacements, or loop on a fix.
 - A 7B/8B generalist is too fragile to modify files: aim at least at a **coder** 14B class model, preferably 24–32B or more (sizing table in the [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|target architecture]]).
-- Ollama silently truncates beyond its window (4,096 tokens by default on the server side as of Q4 2026); Aider sets `num_ctx` itself, but the docs recommend running `OLLAMA_CONTEXT_LENGTH=8192 ollama serve` or setting `num_ctx` in `.aider.model.settings.yml`[^2].
+- Ollama silently truncates beyond its window (as of Q4 2026, 4,096 tokens by default below 24 GiB of VRAM, 32k or 256k above); Aider sets `num_ctx` itself, but the docs recommend running `OLLAMA_CONTEXT_LENGTH=8192 ollama serve` or setting `num_ctx` in `.aider.model.settings.yml`[^2].
 - If a cloud provider is used, code goes to that provider.
 - Commands and allowed files must be controlled carefully.
 

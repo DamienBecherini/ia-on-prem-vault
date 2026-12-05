@@ -3,7 +3,7 @@ title: "🔄 Migrate from Ollama to vLLM"
 description: When and how to move from Ollama to vLLM without breaking existing clients — API compatibility, model conversion, cutover strategy, and rollback plan.
 sidebar:
   order: 7
-last_modified: "2026-11-20"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -21,7 +21,7 @@ Ollama remains the best choice for solo development and small teams. Migration t
 
 | Signal | Indicative threshold |
 | :-- | :-- |
-| Simultaneous users | several concurrent requests on the same model (Ollama handles only one at a time by default, `OLLAMA_NUM_PARALLEL=1`)[^7] |
+| Simultaneous users | several concurrent requests on the same model (Ollama handles only one at a time by default, `OLLAMA_NUM_PARALLEL=1`, except for models served by MLX on Mac)[^7] |
 | p95 latency | > 10 s for an 8B model |
 | Target throughput | > 50 tok/s aggregate |
 | Concurrent requests | > 20/min at peak |
@@ -281,7 +281,7 @@ The minimum version is not a detail: vLLM fixed several remote code executions a
 [^4]: vLLM Project, *Benchmarking* (`vllm bench serve`, `latency`, `throughput`), accessed 2026-10-10. <https://docs.vllm.ai/en/stable/benchmarking/>
 [^5]: vLLM Project, *Quantization — GGUF* (`vllm-gguf-plugin` plugin, "highly experimental and under-optimized" support, base model tokenizer recommended), accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/quantization/gguf/>
 [^6]: Hugging Face, *Transformers — GGUF* (`from_pretrained(gguf_file=…)`, `GgufConfig(dequantize=True)`, supported architectures, export via `save_pretrained`), accessed 2026-10-09. <https://huggingface.co/docs/transformers/gguf>
-[^7]: Ollama, *FAQ — How does Ollama handle concurrent requests?* (`OLLAMA_NUM_PARALLEL` defaults to 1, queueing), accessed 2026-10-10. <https://docs.ollama.com/faq>
+[^7]: Ollama, *FAQ — How does Ollama handle concurrent requests?* (`OLLAMA_NUM_PARALLEL` unset: 1, except MLX on Metal, which chooses based on available memory; queueing), accessed 2026-12-05. <https://docs.ollama.com/faq>
 [^9]: Ollama, *Release v0.32.0* (deprecation warning for CodeLlama, Qwen2.5(-coder), Llama 3.x, Mistral, StarCoder and base DeepSeek-R1), 11 July 2026 · Ollama, *Library* (`qwen3.5`, `qwen3.6`, `gemma4`, `qwen3-coder`), accessed 2026-10-10. <https://github.com/ollama/ollama/releases/tag/v0.32.0> · <https://ollama.com/library>
 [^10]: Hugging Face, *Command Line Interface (CLI)* (`hf auth login`, `hf download … --local-dir`), accessed 2026-10-10. <https://huggingface.co/docs/huggingface_hub/guides/cli>
 [^11]: *ShadowPickle: Evading Machine Learning Model Scanners via Stealthy Pickle Deserialization Attacks* (arXiv:2607.17503; ten model scanners bypassed), July 2026. <https://arxiv.org/abs/2607.17503>
