@@ -1,0 +1,184 @@
+---
+title: "⚖️ Contrat, qualification, technique : ce que vaut une garantie"
+description: "Ce qu'un contrat, une qualification SecNumCloud, une enclave matérielle et une machine à soi empêchent vraiment, menace par menace, quand une entreprise confie des données sensibles à un hébergeur et à une IA."
+sidebar:
+  order: 4
+last_modified: "2026-12-04"
+prices_valid_as_of: "2026-12"
+prerequisites:
+  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
+  - "00-lexique/zero-data-retention"
+---
+
+> [!tip] En bref
+> Quand un hébergeur dit que vos données sont protégées, il peut vouloir dire quatre choses très différentes : il promet de ne pas les lire, aucun État étranger ne peut le forcer à les donner, un organisme vérifie sa façon de travailler, ou il lui est matériellement impossible de les lire. Seule la dernière empêche vraiment. Les trois autres rendent l'abus plus rare, plus risqué et plus coûteux pour lui, sans le rendre impossible. Cette page aide à choisir le niveau qui correspond à ce que vous avez à perdre.
+
+La page [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]] range les déploiements en trois niveaux. Celle-ci répond à la question qui vient juste après : que vaut la garantie de chaque niveau, et contre qui ?
+
+---
+
+## 🧱 Quatre garanties qui ne se valent pas
+
+| Garantie | Ce que dit l'hébergeur | Ce qui la fait tenir | Exemples |
+| :-- | :-- | :-- | :-- |
+| **Contractuelle** | « Nous ne lirons pas vos données, nous ne les garderons pas. » | Sa responsabilité, si l'abus est découvert | Clause [[00-lexique/zero-data-retention\|ZDR]], accord de sous-traitance RGPD |
+| **Juridique** | « Aucun État étranger ne peut nous obliger à les livrer. » | Le droit qui s'applique à la société et à ses actionnaires | Société européenne sans contrôle hors Union européenne |
+| **Organisationnelle contrôlée** | « Un tiers vérifie nos procédures. » | Des audits, et la perte du label en cas de manquement | SecNumCloud, HDS (hébergement de données de santé), ISO 27001 |
+| **Technique** | « Nous ne pouvons pas les lire. » | Le matériel et le chiffrement | [[00-lexique/confidential-computing\|Calcul confidentiel]], machine à soi |
+
+Les trois premières se cumulent : une qualification SecNumCloud réunit un contrat encadré, une protection juridique et un contrôle par audit. Aucune des trois ne retire à l'hébergeur la possibilité matérielle de lire ce qui tourne sur ses machines.
+
+---
+
+## 🏛️ SecNumCloud : ce que la qualification contient
+
+SecNumCloud est un référentiel de l'ANSSI, l'agence française de cybersécurité. La version en vigueur est la 3.2, du 8 mars 2022[^1]. Quatre points fixent sa portée :
+
+- **Elle porte sur un service, pas sur une entreprise.** Un hébergeur qualifié pour une offre ne peut pas s'en prévaloir pour ses autres offres[^1]. Un serveur à carte graphique ou un modèle de langage vendu « en service » n'est couvert que s'il figure dans le périmètre de la décision.
+- **Elle dure trois ans**, sous réserve du respect des engagements pris[^3].
+- **Elle est contrôlée chaque année** par un auditeur qualifié, sur un échantillon de l'infrastructure. C'est l'hébergeur qui inscrit cet audit à son propre programme d'audit (exigence 18.2.1)[^1].
+- **Le client peut résilier sans pénalité** si la qualification est perdue (exigence 19.1.g)[^1].
+
+### Ce que le référentiel exige
+
+| Sujet | Exigence | Réf. |
+| :-- | :-- | :-- |
+| Accès de l'hébergeur aux données pour le support | Seulement après consentement explicite du client ; actions journalisées comme des actions d'administration ; accès retiré à la fin de l'intervention. Si le technicien est hors de l'Union, il passe par une passerelle sécurisée et il est supervisé en temps réel | 9.7.d |
+| Personnel | Vérification des antécédents, renforcée pour les administrateurs capables d'agir sans laisser de traces techniques | 7.1 |
+| Journaux | Conservés six mois au minimum ; fournis au client sur demande pour ce qui le concerne | 12.6 |
+| Localisation | Données stockées et traitées dans l'Union européenne ; administration et supervision depuis l'Union. Le support aux clients peut en revanche être assuré depuis un pays hors de l'Union, pour une liste d'opérations documentée et contrôlée depuis l'Union | 19.2 |
+| Usage des données | Le contrat interdit à l'hébergeur de disposer des données du client | 19.1.k |
+| Chiffrement au repos | Empêche de récupérer les données sur un disque retiré ou une ressource réattribuée | 10.1 |
+
+### La protection contre les lois non européennes
+
+C'est l'apport propre de la version 3.2 (chapitre 19.6)[^1] :
+
+- le siège, l'administration centrale et le principal établissement de l'hébergeur sont dans un État membre de l'Union européenne ;
+- des entités dont le siège est hors de l'Union ne détiennent pas plus de **24 % du capital et des droits de vote chacune, ni plus de 39 % ensemble**, et ne peuvent ni disposer d'un droit de veto ni désigner la majorité des dirigeants ;
+- un fournisseur ou sous-traitant non européen, ou contrôlé par une société non européenne, ne doit pas avoir la **possibilité technique** d'obtenir les données, journaux et identités d'administrateurs compris.
+
+C'est ce qui permet à une offre bâtie sur une technologie américaine exploitée par une société française d'être qualifiée : la décision de l'ANSSI pour le « Cloud de confiance S3NS » (technologie Google, exploitée par une filiale de Thales) atteste « une protection vis-à-vis du droit extra-européen »[^3]. Cette protection repose sur une organisation vérifiée par audit, pas sur une preuve technique.
+
+### Ce que le référentiel dit lui-même ne pas garantir
+
+Le chapitre 3.3.2 du référentiel l'écrit sans détour[^1] :
+
+> « […] ce référentiel repose sur un objectif de protection des données du commanditaire, mais n'apporte pas de garanties techniques fortes contre un accès du prestataire aux données traitées sur le système d'information du service, uniquement des engagements contractuels. Les commanditaires souhaitant assurer la protection, sur le plan technique, de leurs données contre un accès par le prestataire, devront par conséquent mettre en œuvre des moyens complémentaires de chiffrement, sous leur maîtrise, de leurs données. »
+
+Trois conséquences pratiques :
+
+- le chiffrement exigé protège d'un disque volé, pas de l'hébergeur, qui gère la clé ;
+- le référentiel n'impose aucun [[00-lexique/confidential-computing|calcul confidentiel]] ;
+- il encadre l'infrastructure, pas ce qu'un service d'IA fait des requêtes (conservation, réutilisation) si ce service n'est pas dans le périmètre qualifié.
+
+### Les offres qualifiées utiles à l'IA
+
+Au catalogue de l'ANSSI mis à jour le 3 décembre 2026, quinze prestataires ont au moins un service qualifié[^2]. Pour louer de l'infrastructure : OVHcloud (Bare Metal Pod, SNC Cloud Platform), Outscale, Cloud Temple, NumSpot, S3NS, Orange Business, Worldline, Free Pro, Cegedim, Ecritel et Magellan. Scaleway et Bleu n'y figurent pas à cette date.
+
+Aucune ligne du catalogue ne nomme une carte graphique ou un modèle de langage : demandez à l'hébergeur le texte de sa décision de qualification et vérifiez que le service qui vous intéresse y est.
+
+> [!warning] Prix et tarifs — validité
+> Tarifs capturés en **2026-12**. Les prix des offres cloud varient fréquemment.
+> Vérifiez les pages tarifaires officielles avant de construire un business case.
+
+Seul Cloud Temple publie une grille complète, ce qui donne un ordre de grandeur, hors taxes[^4] :
+
+| Offre Cloud Temple | Prix public | Engagement |
+| :-- | :-- | :-- |
+| Modèle de langage en service | 1,80 € par million de tokens en entrée, 8,00 € en sortie | Aucun |
+| Serveur dédié, 2 × NVIDIA L40S 48 Go | 3 147,60 € par mois | 12 mois |
+| Serveur dédié, 2 × NVIDIA H100 80 Go | 6 141,60 € par mois | 24 mois |
+
+Cloud Temple présente son service de modèles comme hébergé sur son infrastructure qualifiée ; le service lui-même n'apparaît pas par son nom au catalogue de l'ANSSI[^2][^4].
+
+---
+
+## 🌍 Les lois qui obligent un hébergeur à livrer des données
+
+Le Cloud Act américain de 2018 oblige tout fournisseur soumis au droit des États-Unis à remettre les données qu'il a « en sa possession, sous sa garde ou sous son contrôle », qu'elles soient situées aux États-Unis ou ailleurs[^5]. Louer un serveur à Paris auprès d'une société américaine ne change donc pas le droit qui s'applique.
+
+Le 10 juin 2025, devant une commission d'enquête du Sénat, le directeur des affaires publiques et juridiques de Microsoft France s'est vu demander s'il pouvait garantir, sous serment, que les données confiées à Microsoft par l'achat public ne seraient jamais transmises sur injonction du gouvernement américain sans l'accord des autorités françaises. Sa réponse : « Non, je ne peux pas le garantir, mais, encore une fois, cela ne s'est encore jamais produit. »[^6]
+
+Les chiffres publiés par Microsoft donnent la mesure du risque, dans les deux sens. Au second semestre 2025, 190 demandes d'autorités judiciaires dans le monde ont visé des comptes d'entreprise ; 45 ont conduit à remettre du contenu. Trois de ces clients n'étaient pas américains et leurs données étaient stockées hors des États-Unis, dont un client situé dans l'Union européenne ou dans l'Association européenne de libre-échange[^7]. C'est rare, et ce n'est pas nul. Ces chiffres ne comptent pas les demandes faites au titre de la sécurité nationale.
+
+Deux limites à garder en tête :
+
+- **Un contrat ne lie pas un État.** Aucune clause ne dispense un hébergeur d'obéir à la loi dont il relève.
+- **SecNumCloud ne vise que le droit non européen.** Une réquisition régulière d'un juge français s'impose à un hébergeur qualifié comme à vous.
+
+---
+
+## 🕵️ « Et s'il lit sans que je le sache ? »
+
+L'objection revient souvent : si le vol d'une information ne peut pas être prouvé, rien ne dit qu'elle n'a pas servi, au moment qui compte, à un concurrent ou à une opération de bourse. Elle est fondée, et le référentiel la confirme : contre un accès de l'hébergeur, il n'offre que des engagements.
+
+Ce que ces engagements changent réellement :
+
+1. **Qui peut exiger vos données en silence.** Un hébergeur européen non contrôlé hors de l'Union ne peut pas recevoir l'ordre étranger que le représentant de Microsoft ne pouvait pas exclure.
+2. **Le nombre de personnes qui peuvent y accéder, et la trace qu'elles laissent.** Consentement préalable, administrateurs vérifiés, actions journalisées : la curiosité et la négligence, qui sont les cas courants, deviennent rares et visibles.
+3. **Le prix de l'abus pour l'hébergeur.** Perte de la qualification, résiliation sans pénalité, responsabilité civile, poursuites pénales contre les personnes. Le risque existe : un ancien employé de Twitter a été condamné en décembre 2022 à 42 mois de prison pour avoir transmis des informations de comptes à un État étranger contre rémunération[^8].
+4. **La preuve que vous pouvez montrer** à un client, à un acheteur public ou à un régulateur.
+
+Ce qu'ils ne changent pas :
+
+- **Les journaux sont produits par celui que vous voulez contrôler.** Le référentiel définit lui-même les administrateurs à privilèges élevés comme ceux qui peuvent agir sans traces techniques, ou les altérer (exigence 7.1.b)[^1]. Il y répond par des vérifications et des engagements : une réponse humaine à un angle mort technique.
+- **Un hébergeur peut être piraté sans le savoir.** L'enquête officielle américaine sur l'intrusion de 2023 dans la messagerie en ligne de Microsoft conclut qu'elle était évitable, et que Microsoft ignorait encore comment la clé de signature avait été volée[^9].
+- **La loi ne vous préviendra pas toujours.** L'obligation de notifier une fuite sous 72 heures ne vaut que pour les données personnelles (RGPD, article 33)[^10]. Pour un secret d'affaires, un dossier d'acquisition ou une stratégie de prix, seule une clause de votre contrat peut imposer à l'hébergeur de vous avertir.
+
+Autrement dit, face à une exploitation délibérée par l'hébergeur ou par l'un de ses administrateurs, le contrat et la qualification **dissuadent, sans empêcher ni prouver**. Pour les données dont l'exploitation serait grave, la seule réponse solide est de ne pas les confier en clair à un tiers.
+
+---
+
+## 🎯 Menace par menace
+
+| Menace | Contrat seul | SecNumCloud | Enclave matérielle | Machine à soi |
+| :-- | :-- | :-- | :-- | :-- |
+| Administrateur curieux ou négligent | Dissuade | **Réduit** (accès encadré et journalisé) | **Empêche** l'accès par logiciel | Sans objet : le risque devient interne |
+| Ordre d'un État non européen | Aucun effet | **Réduit fortement** | Réduit : l'hébergeur ne peut remettre que ce qu'il peut lire | **Réduit** : c'est à vous que la demande serait adressée |
+| Réquisition française ou européenne | Aucun effet | Aucun effet | Limite ce que l'hébergeur peut remettre | Vous êtes saisi directement |
+| Piratage de l'hébergeur | Répare après coup | **Réduit** (durcissement, audits) | Réduit pour les données en cours de traitement | Toute la défense repose sur vous |
+| Exploitation délibérée par l'hébergeur | Dissuade | Dissuade | **Empêche** par logiciel ; pas contre un accès physique au serveur | **Empêche** : il n'y a pas d'hébergeur |
+| Conservation ou réutilisation par le service d'IA | À écrire dans le contrat | Non couvert hors périmètre | Réduit pendant le traitement | **Maîtrisé** : modèle et journaux locaux |
+
+Les limites de l'enclave matérielle sont détaillées dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]].
+
+---
+
+## 🏢 À quoi sert une qualification pour une société privée
+
+- **Accéder à certains marchés.** L'obligation légale vise l'État, ses opérateurs et certains groupements d'intérêt public (voir [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]). Une entreprise privée y vient par ses clients : acheteur public, donneur d'ordre, secteur de la santé.
+- **Écarter le risque d'un ordre étranger.** C'est le seul des quatre apports qu'un contrat ordinaire ne peut pas donner.
+- **Démontrer sa diligence.** En cas d'incident, avoir choisi un hébergeur audité pèse face à un client ou à la CNIL. Cela ne transfère pas la responsabilité : le Barreau de Paris rappelle que « l'avocat demeure responsable des données, y compris lorsqu'elles sont traitées par des prestataires tiers », et que le chiffrement ne fait pas obstacle aux obligations légales de communication qui pèsent sur un prestataire[^11].
+- **Ne pas confondre avec HDS.** La certification des hébergeurs de données de santé impose le stockage dans l'Espace économique européen et la transparence sur les lois non européennes auxquelles l'hébergeur est soumis. Elle n'impose pas d'y échapper : un hébergeur certifié HDS peut relever du Cloud Act, à condition de le déclarer[^12]. Cette déclaration est publique : l'hébergeur doit l'afficher sur une page de son site, et seule une activité qualifiée SecNumCloud 3.2 peut y écrire qu'il n'existe aucun risque d'accès imposé par la loi d'un pays tiers[^13].
+
+---
+
+## ✅ Que retenir
+
+- Une qualification est une bonne réponse à trois risques courants : l'ordre étranger, la négligence, la sous-traitance en cascade. Ce n'est pas une réponse à un hébergeur qui voudrait vous nuire.
+- Posez la question par donnée, pas par outil : qu'arrive-t-il si ce document est lu par un tiers sans que vous le sachiez ? Si la réponse est « rien de grave », un engagement contractuel suffit. Si elle est « nous perdons le marché », il faut une garantie technique.
+- Les garanties techniques existent sans acheter un serveur de calcul : voir [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]].
+
+---
+
+## 🔗 Voir aussi
+
+- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — les trois niveaux de déploiement et la grille d'audit
+- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Inférence confidentielle]] — le modèle dans une enclave, fournisseurs européens et autres
+- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Agent chez soi, modèle par API]] — les solutions intermédiaires
+- [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
+
+[^1]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud) — référentiel d'exigences*, version 3.2 du 8 mars 2022 (chapitres 3.2, 3.3.2, 7.1, 9.7, 10.1, 12.6, 18.2, 19.1, 19.2 et 19.6), lu le 2026-12-04. <https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf>
+[^2]: ANSSI, *Catalogue des produits et services certifiés, qualifiés et agréés*, édition de décembre 2026, mise à jour du 2026-12-03 (services d'informatique en nuage qualifiés). <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
+[^3]: ANSSI, décision de qualification n° 2057/ANSSI/SDE/NP du 17 décembre 2025, *Cloud de confiance S3NS* (validité de trois ans, « protection vis-à-vis du droit extra-européen »). <https://messervices.cyber.gouv.fr/visas/2025_2057_np.pdf>
+[^4]: Cloud Temple, *Our public rates* (prix hors taxes), relevé le 2026-12-04. <https://www.cloud-temple.com/en/our-public-rates/>
+[^5]: États-Unis, 18 U.S.C. § 2713, ajouté par le *CLOUD Act* (Pub. L. 115-141, 23 mars 2018). <https://www.govinfo.gov/link/uscode/18/2713>
+[^6]: Sénat, commission d'enquête sur les coûts et les modalités effectifs de la commande publique, audition de MM. Anton Carniaux et Pierre Lagarde (Microsoft France), compte rendu du 10 juin 2025. <https://senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html>
+[^7]: Microsoft, *Enterprise Disclosures to Law Enforcement*, juillet-décembre 2025. <https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Microsoft-Enterprise-Demands-H2-2025.pdf>
+[^8]: U.S. Department of Justice, *Former Twitter Employee Sentenced to 42 Months in Federal Prison for Acting as a Foreign Agent*, décembre 2022. <https://www.justice.gov/usao-ndca/pr/former-twitter-employee-sentenced-42-months-federal-prison-acting-foreign-agent>
+[^9]: Cyber Safety Review Board, *Review of the Summer 2023 Microsoft Exchange Online Intrusion*, 20 mars 2024. <https://www.cisa.gov/sites/default/files/2024-04/CSRB_Review_of_the_Summer_2023_MEO_Intrusion_Final_508c.pdf>
+[^10]: CNIL, *Règlement européen sur la protection des données*, chapitre IV (articles 28, 32, 33 et 34). <https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre4>
+[^11]: Ordre des avocats du Barreau de Paris, *Stratégie numérique de l'Ordre des avocats du Barreau de Paris — « Vers un barreau souverain »*, rapport du 7 mai 2026 présenté au Conseil de l'Ordre le 19 mai 2026 (pages 6 et 8), lu le 2026-12-04. <https://www.avocatparis.org/sites/bdp/files/2026-05/Rapport%20Vers%20un%20barreau%20souverain_Strat%C3%A9gie%20num%C3%A9rique%20du%20Barreau%20de%20Paris_2026.pdf>
+[^12]: Projet d'arrêté approuvant le référentiel de certification des hébergeurs de données de santé (version 2), notification 2023/0682/FR à la Commission européenne : stockage dans l'Espace économique européen, information du client sur « une éventuelle sujétion à une réglementation extra-communautaire », et choix « de ne pas s'aligner, à date, sur les exigences en termes d'immunité extra-territoriale » de SecNumCloud 3.2 ; lu le 2026-12-04. <https://technical-regulation-information-system.ec.europa.eu/it/notification/25159/text/D/FR>
+[^13]: Agence du numérique en santé, *Référentiel de certification Hébergeur de données de santé (HDS) — Exigences*, document de travail de la version 2.1 (« post concertation »), qui montre les écarts avec la version 2.0 approuvée par l'arrêté du 26 avril 2024 : exigences 28 (stockage dans l'Espace économique européen), 23-2 (qui reprend l'exigence 30 de la version 2.0 : liste des réglementations extra-européennes, mesures prises, risques résiduels) et 31 (information du public) ; lu le 2026-12-04. <https://esante.gouv.fr/produits-services/cybersecurite/hds>

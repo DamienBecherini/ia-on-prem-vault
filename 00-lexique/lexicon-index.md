@@ -11,6 +11,7 @@ Liste générée automatiquement au build. Pour une lecture guidée, voir [[00-l
 | [🌳 RadixAttention](/00-lexique/radixattention/) | Technique de gestion du KV Cache par arbre de préfixes, introduite par SGLang pour réutiliser les contextes communs entre requêtes. |
 | [🏢 Multi-tenant](/00-lexique/multi-tenant/) | Architecture SaaS IA où une même infrastructure sert plusieurs organisations isolées, avec risque de fuite inter-tenant en RAG. |
 | [🔐 Zero Data Retention (ZDR)](/00-lexique/zero-data-retention/) | Clause contractuelle d'API cloud LLM : ni persistance, ni réutilisation, ni revue humaine des prompts et réponses pour les modèles et endpoints couverts. |
+| [🛡️ Calcul confidentiel](/00-lexique/confidential-computing/) | Technique matérielle qui garde les données chiffrées pendant leur traitement, dans une enclave que l'hébergeur de la machine ne peut pas ouvrir et que le client peut vérifier à distance. |
 | [Agent autonome (LLM)](/00-lexique/autonomous-agent/) | Système où un LLM pilote lui-même des outils et des décisions pour accomplir une tâche multi-étapes. |
 | [Agent custodien](/00-lexique/agent-custodian/) | Agent autonome chargé de maintenir un vault, dépôt ou corpus documentaire en proposant des corrections validées par l'humain. |
 | [Appel d'outils (Tool / Function Calling)](/00-lexique/appel-outils/) | Capacité d'un LLM à émettre des requêtes structurées vers des fonctions externes (API, SQL, code) plutôt que du texte libre. |

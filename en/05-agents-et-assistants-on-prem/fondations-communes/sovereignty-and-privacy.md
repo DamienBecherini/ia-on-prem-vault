@@ -5,7 +5,7 @@ description: >
   GDPR/AI Act regulatory context, and practical checklist.
 sidebar:
   order: 2
-last_modified: "2026-11-25"
+last_modified: "2026-12-04"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -232,11 +232,20 @@ The model and the entire inference stack run **at the end customer**, on their o
 > [!tip] Which tier to choose?
 > Start by identifying your strongest constraint: legal (HDS, IGI 1300), commercial (public tenders), or technical (isolated network). That constraint dictates the minimum tier. Cost and operational complexity do the rest.
 
+Between these three tiers there are intermediate setups, and the guarantees of each tier are not of the same nature:
+
+- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]] details what a ZDR contract or a SecNumCloud qualification really prevent, and what they only deter;
+- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]] presents the APIs that run the model in a hardware enclave the customer can verify;
+- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Local agent, remote model]] describes the setup where the agent and the data stay with you when the budget does not allow a compute machine.
+
 ---
 
 ## 🔗 See also
 
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Possible Architectures]] — taxonomy and pattern comparison
+- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth, threat by threat
+- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Confidential inference]] — the model in a verifiable enclave
+- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Local agent, remote model]] — the intermediate solutions
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Personal Assistants]] — solution sheets with sovereignty verdict
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 Custodian Agents]] — solution sheets with sovereignty verdict
 - [[00-lexique/on-premise|On-Premise (AI)]] — definition and motivations

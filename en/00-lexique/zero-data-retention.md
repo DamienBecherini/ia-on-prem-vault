@@ -10,7 +10,7 @@ tags:
   - compliance
 sidebar:
   order: 71
-last_modified: "2026-11-20"
+last_modified: "2026-12-04"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
@@ -50,13 +50,18 @@ ZDR addresses data **persistence** at the provider, not **transit**. Data still 
 
 For teams that cannot yet migrate to [[00-lexique/on-premise|on-premise]] but must process sensitive data via API, a ZDR clause is an audit prerequisite — not a guarantee of full sovereignty. See [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]] for the full evaluation grid.
 
+As of 4 December 2026, Anthropic's list of *Covered Models* also includes Claude Fable 5.2 and Mythos 5.2[^5]. How to obtain a ZDR clause, and the route through Amazon Bedrock, are described in [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Local agent, remote model]]. A ZDR clause remains a commitment the customer cannot verify: for a technical guarantee, see [[00-lexique/confidential-computing|Confidential computing]].
+
 ## 🔗 See also
 
 - [[00-lexique/on-premise|On-Premise (AI)]]
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]]
+- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]]
+- [[00-lexique/confidential-computing|Confidential computing]]
 - [[00-lexique/ai-glossary|📖 AI Glossary]]
 
 [^1]: OpenAI, *Your data — data controls in the OpenAI platform* (Zero Data Retention, Modified Abuse Monitoring, Private Safety Processing), read on 2026-10-09. <https://developers.openai.com/api/docs/guides/your-data>
 [^2]: Microsoft, *Data, privacy, and security for Foundry Models sold by Azure in Microsoft Foundry* (modified abuse monitoring, no training on prompts), updated 2026-06-05. <https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy>
 [^3]: Anthropic, *Covered Models* (Claude Fable 5 / 5.1 and Mythos 5 / 5.1: retention of at least 30 days on all platforms, ZDR unavailable; designations of 2026-06-09 and 2026-08-31), *API and data retention* and the *Enterprise Frontier Safeguards* announcement (2026-09-01), read on 2026-10-10. <https://support.claude.com/en/articles/15425695-covered-models> · <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention> · <https://www.anthropic.com/news/enterprise-frontier-safeguards>
 [^4]: Mistral AI, *Commercial Terms of Service* (effective 2026-09-25: Labs/Preview models excluded from ZDR and from the training opt-out) and *Can I activate Zero Data Retention (ZDR)?* (paid plans, on request, stateless calls only; agents, conversations, libraries, batch, and `/v1/files` excluded), read on 2026-10-09. <https://legal.mistral.ai/terms/commercial-terms-of-service> · <https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr>
+[^5]: Anthropic, *API and data retention* ("Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, and Claude Mythos 5 are designated Covered Models"), read on 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention>
