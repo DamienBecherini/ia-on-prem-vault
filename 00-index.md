@@ -26,7 +26,7 @@ Chaque prompt envoyé à un service cloud est traité sur des serveurs tiers, so
 Un assistant en ligne garde ce que vous lui écrivez, parfois pendant des années, et peut s'en servir pour entraîner ses modèles. Certains services s'en servent aussi pour choisir les publicités que vous voyez, et la recherche montre qu'un assistant chargé de vendre peut orienter un achat sans que l'utilisateur le remarque. Un modèle qui tourne chez vous n'a ni annonceur, ni profil à compléter, ni journal hors de votre disque. Le détail, sources à l'appui : [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]].
 
 **3. Coût prévisible à l'échelle**
-Une API cloud facture à la requête. À faible volume, c'est négligeable. À 50 employés qui interrogent un assistant toute la journée, la facture mensuelle peut dépasser le coût d'amortissement d'une machine dédiée en quelques mois.
+Une API cloud facture à la requête. À faible volume, c'est négligeable. À fort volume, tout dépend de l'API comparée : aux prix de novembre 2026, une appliance PME est amortie en 9 à 19 mois face aux modèles haut de gamme et frontière, mais jamais face aux API facturées sous 1 $ le million de tokens (voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]).
 
 **4. Contrôle total : modèle, comportement, disponibilité**
 En local, vous choisissez le modèle, vous le personnalisez, il fonctionne sans connexion Internet et sa disponibilité ne dépend pas des politiques tarifaires ou des conditions d'utilisation d'un tiers.

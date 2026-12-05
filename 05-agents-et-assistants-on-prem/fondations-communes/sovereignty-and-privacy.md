@@ -203,7 +203,7 @@ L'API d'un fournisseur cloud (Mistral, OpenAI, Anthropic) est utilisée sous cla
 
 **Pour qui :** acteurs B2B adressant le secteur public, la santé, les collectivités, les grands comptes français.
 
-Le prestataire IA n'est plus un cloud américain mais l'**éditeur lui-même**, hébergeant les GPU sur une infrastructure qualifiée **SecNumCloud** et/ou certifiée **HDS** en France — au T4 2026, OVHcloud et Outscale pour SecNumCloud (vérifiez l'offre exacte sur le catalogue ANSSI : la qualification porte sur un service, pas sur un fournisseur) ; Scaleway est certifié HDS et en cours de qualification SecNumCloud[^9].
+Le prestataire IA n'est plus un cloud américain mais l'**éditeur lui-même**, hébergeant les GPU sur une infrastructure qualifiée **SecNumCloud** et/ou certifiée **HDS** en France — au T4 2026, par exemple OVHcloud, Outscale ou Cloud Temple pour SecNumCloud : quinze prestataires ont au moins un service qualifié au catalogue ANSSI du 3 décembre 2026, voir [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]] (vérifiez l'offre exacte sur le catalogue ANSSI : la qualification porte sur un service, pas sur un fournisseur) ; Scaleway est certifié HDS et en cours de qualification SecNumCloud[^9].
 
 | Aspect | Tier 1 | Tier 2 |
 | :-- | :-- | :-- |

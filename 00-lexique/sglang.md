@@ -8,14 +8,14 @@ tags:
   - stack
 sidebar:
   order: 62
-last_modified: "2026-11-09"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
 
 ## 📝 Définition courte
 
-Framework open-source d'inférence et de serving LLM, issu de UC Berkeley et hébergé par LMSYS (organisation open-source à but non lucratif), publié en 2024[^1]. En 2026, il constitue une alternative crédible à vLLM pour les charges agentiques et les applications exigeant des sorties structurées fiables.
+Framework open-source d'inférence et de serving LLM, issu de UC Berkeley et hébergé par LMSYS (organisation open-source à but non lucratif), publié en décembre 2023[^1]. En 2026, il constitue une alternative crédible à vLLM pour les charges agentiques et les applications exigeant des sorties structurées fiables.
 
 ## 📖 Définition détaillée
 
@@ -60,7 +60,7 @@ vLLM reste la référence pour le débit maximal (CUDA 13 seul depuis la 0.33, c
 - [[00-lexique/ttft|TTFT]]
 - [[00-lexique/ai-glossary|📖 Glossaire IA]]
 
-[^1]: SGLang — dépôt officiel GitHub. <https://github.com/sgl-project/sglang>
+[^1]: SGLang — dépôt officiel GitHub. <https://github.com/sgl-project/sglang> ; L. Zheng et al., *SGLang: Efficient Execution of Structured Language Model Programs* (arXiv:2312.07104, première version du 12 décembre 2023). <https://arxiv.org/abs/2312.07104>
 [^2]: LMSys, *Fast and Expressive LLM Inference with RadixAttention*, janvier 2024. <https://lmsys.org/blog/2024-01-17-sglang/>
 [^3]: SGLang Project, README (« SGLang supports a wide range of GPUs, TPUs, NPUs, CPUs, and Apple Silicon platforms » : NVIDIA B200 → A100 et RTX 30/40/50, AMD Instinct MI300X → MI355X, TPU v6e/v7, Intel Arc et Xeon, Apple Silicon via Metal/MLX, Ascend, Moore Threads), consulté le 2026-10-10 · *Release v0.5.20* (« The CUDA 12 lane is retired »), 18 septembre 2026 · vLLM Project, *Release v0.33.0* (roues et images CUDA 13.0 uniquement), 2 novembre 2026. <https://github.com/sgl-project/sglang> · <https://github.com/sgl-project/sglang/releases/tag/v0.5.20> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
 [^4]: vLLM Project, *Structured Outputs* (backends `xgrammar` et `guidance`, schémas JSON, regex, grammaires), consulté le 2026-10-10. <https://docs.vllm.ai/en/stable/features/structured_outputs/>

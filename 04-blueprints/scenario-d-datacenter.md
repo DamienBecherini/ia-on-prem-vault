@@ -3,7 +3,7 @@ title: "🏭 Scénario D : Datacenter (RoCE & Multi-GPU)"
 description: Le blueprint de l'Enterprise IA. Nœuds HGX 8-GPU, réseau RoCE/InfiniBand et Tensor Parallelism pour une production à très haute concurrence.
 sidebar:
   order: 4
-last_modified: "2026-11-25"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -24,13 +24,13 @@ Ici, l'unité de base n'est plus la carte graphique, mais le **Nœud Serveur** (
 *   **Le Réseau (Scale-Out) :** Pour relier plusieurs nœuds entre eux, on utilise des cartes réseau à très haut débit (400 Gbps ou 800 Gbps) compatibles **[[00-lexique/rdma|RDMA]]**. Le standard est **InfiniBand** ou **[[00-lexique/roce|RoCEv2]]** (RDMA over Converged Ethernet)[^2].
 *   **Le Stockage :** Un stockage flash NVMe distribué accessible en *GPUDirect Storage*, pour charger les To de poids du modèle en quelques secondes au démarrage.
 
-**Budget estimé (T4 2026) :** d'environ 280 000 € (nœud HGX H200, 300–420 k$ selon des estimations tierces, sur devis) à plus d'1 million d'euros par nœud (GB300 sur devis)[^6], hors coûts d'infrastructure réseau, d'énergie et de refroidissement. Un serveur 8× RTX PRO 6000 (prix public OEM 266 k$, ~250 000 €) coûte moins cher, mais ses GPU communiquent en PCIe, sans NVLink ni NVSwitch : c'est une variante PCIe qui ne bénéficie pas du Tensor Parallelism NVLink décrit ci-dessous.
+**Budget estimé (T4 2026) :** d'environ 280 000 à 390 000 € par nœud 8 GPU (HGX H200 ou B300 : 300–420 k$ selon des estimations tierces, sur devis, à 1 $ ≈ 0,92 €)[^6] ; un rack GB300 NVL72 (72 GPU) sort de cette fourchette et se chiffre sur devis. Ces montants s'entendent hors coûts d'infrastructure réseau, d'énergie et de refroidissement. Un serveur 8× RTX PRO 6000 (prix public OEM 266 k$, ~250 000 €) coûte moins cher, mais ses GPU communiquent en PCIe, sans NVLink ni NVSwitch : c'est une variante PCIe qui ne bénéficie pas du Tensor Parallelism NVLink décrit ci-dessous.
 
 ---
 
 ## ⚙️ La Stack Logicielle et le Mécanisme
 
-Cette débauche de matériel exige des moteurs d'inférence capables de l'exploiter à la milliseconde près : **[[00-lexique/vllm|vLLM]]** (≥ 0.34.0 au T4 2026, plancher de sécurité, voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]] ; `vllm serve`) ou le SDK officiel **[[00-lexique/tensorrt-llm|TensorRT-LLM]]** (`trtllm-serve` ; au T4 2026, figer en production la 1.3.0, stable depuis le 20 novembre 2026, plutôt que les *release candidates* 1.4, et désactiver la télémétrie activée par défaut depuis la 1.3 avec `TRTLLM_NO_USAGE_STATS=1`)[^7]. L'orchestration multi-nœuds est gérée par **[[00-lexique/ray|Ray]]** (Ray Serve LLM, GA depuis la 2.59 avec routage sensible au KV cache)[^8].
+Cette débauche de matériel exige des moteurs d'inférence capables de l'exploiter à la milliseconde près : **[[00-lexique/vllm|vLLM]]** (≥ 0.34.0 au T4 2026, plancher de sécurité, voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]] ; `vllm serve`) ou le SDK officiel **[[00-lexique/tensorrt-llm|TensorRT-LLM]]** (`trtllm-serve` ; au T4 2026, figer en production la 1.3.0, stable depuis le 20 novembre 2026, plutôt que les *release candidates* 1.4, et désactiver la télémétrie activée par défaut depuis la 1.3 avec `TRTLLM_NO_USAGE_STATS=1`)[^7]. L'orchestration multi-nœuds est gérée par **[[00-lexique/ray|Ray]]** (Ray Serve LLM, GA depuis la 2.59 avec routage sensible au KV cache ; prenez Ray ≥ 2.61.0, qui embarque vLLM 0.34.0, et préparez le jeton d'authentification qu'elle exige sur tous les clusters)[^8].
 
 ### La Magie du Tensor Parallelism
 Sur le Cluster Mac (Scénario C), nous avions vu le *Pipeline Parallelism* (découpage couche par couche), qui augmente la latence. 
@@ -105,7 +105,7 @@ Pour un SLA datacenter avec objectif de MTTR (Mean Time To Recovery) sous 2 minu
 
 - **NVMe PCIe 5.0 en RAID 0** : doublement du débit séquentiel (~20 Go/s réels), MTTR < 45 secondes sur un 405B
 - **GPUDirect Storage** (NVIDIA Magnum IO) : transfert direct SSD→VRAM sans copie CPU, réduit la charge système et améliore le débit[^4]
-- **Modèle quantifié** : un 405B en Q4 (~230 Go) réduit le temps de chargement de ~65% vs BF16
+- **Modèle quantifié** : un 405B en Q4 (~230 Go) réduit le temps de chargement de ~72 % vs BF16
 - **Préchargement vLLM** : depuis vLLM 0.31 (octobre 2026), `vllm preload` lance un démon qui garde les poids déjà quantifiés en mémoire GPU d'un redémarrage du moteur à l'autre (avec un endpoint `/health`) ; cela raccourcit les redémarrages de service, pas un redémarrage de la machine ni une panne GPU[^11]
 
 > [!note] Lien avec les SLAs d'entreprise
@@ -164,7 +164,7 @@ rsync -az /backup/ nas-secondary:/ia-on-prem-backup/
 [^5]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027* (Blackwell Ultra B300 / GB300 expédiés ; Vera Rubin « en pleine production », alloué d'abord aux grands clouds), 26 août 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027> · AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era* (MI350X disponible, rack Helios / MI455X « en production », premiers racks 2H 2026), 23 juillet 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
 [^6]: AMD, *AAI 2026* — note 8 (serveur 8× RTX PRO 6000 au prix public OEM de 265 928 $ au 2026-07-16 ; serveur MI350P estimé 327 238 \$), 23 juillet 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era> · NVIDIA HGX H200 et DGX B300 : pas de prix catalogue public, estimations tierces 300–420 k\$ (H200) et ≈ 400 k\$ US (B300), sur devis.
 [^7]: NVIDIA, *TensorRT-LLM — Release v1.3.0* (première version stable de la ligne 1.3 après 30 RC ; télémétrie d'usage activée par défaut, désactivable par `TRTLLM_NO_USAGE_STATS=1`), 20 novembre 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, *tensorrt-llm* (1.4.0rc0 → 1.4.0rc4, octobre–novembre 2026), relevé le 2026-11-19. <https://pypi.org/project/tensorrt-llm/> · NVIDIA, *TensorRT-LLM Release Notes* (backend TensorRT retiré en 1.2, PyTorch par défaut, `trtllm-serve`). <https://nvidia.github.io/TensorRT-LLM/release-notes.html> · vLLM Project, *Release v0.34.0* (plancher de sécurité au T4 2026 : corrige l'avis GHSA-xgh8-qwjh-q853 et reprend les correctifs de la 0.33.0), 16 novembre 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0>
-[^8]: Ray Project, *Release ray-2.59.0* (Ray Serve LLM GA : routage KV-aware, désagrégation prefill/decode, vLLM figé en 0.27.0), 2 octobre 2026. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0>
+[^8]: Ray Project, *Release ray-2.59.0* (Ray Serve LLM GA : routage KV-aware, désagrégation prefill/decode, vLLM figé en 0.27.0), 2 octobre 2026 · *Release ray-2.61.0* (« Upgrade vLLM to 0.34.0 » ; authentification par jeton activée sur tous les clusters), 5 décembre 2026. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0>
 [^9]: DeepSeek AI, *DeepSeek-V4.1-Flash* (checkpoint de 510 286 023 000 octets : experts routés en FP4, reste en FP8 ; MIT), septembre 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash> · vLLM, *DeepSeek-V4.1-Flash — serving recipe* (≈ 511 Go sur disque, minimum 614 Go avec marge ; TP4 sur H200 avec tables Engram en RAM hôte), consulté le 2026-11-25. <https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash.md> · Moonshot AI, *Kimi K3* (poids MXFP4 natifs, ≈ 1,4–1,56 To), juillet 2026. <https://huggingface.co/moonshotai/Kimi-K3>
 [^11]: vLLM Project, *Release v0.31.0* (`vllm preload` : démon qui conserve les poids post-quantifiés en mémoire GPU entre redémarrages du moteur, #56680, #58552), 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
 [^12]: vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B* (vLLM ≥ 0.34.0 ; NVFP4 ≈ 610 Go validé sur GB300 et 8× B200 ; FP8 ≈ 1,06 To validé sur GB300, 8× B300 et 2 × 8 H200 en TP16 ou PP2 × TP8, « FP8 needs ~128 GiB of weights per GPU on 8 GPUs » ; MI350X : experts MXFP4 au chargement, deux répliques TP4 par nœud de 8 GPU, NVFP4, DCP / PCP et NIXL P/D non pris en charge sur ROCm), consulté le 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B> · vLLM Project, *Release v0.34.0* (#64534), 2026-11-16. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0>

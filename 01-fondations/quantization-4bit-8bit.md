@@ -3,7 +3,7 @@ title: 🗜️ La Quantification (4-bit & 8-bit)
 description: Comprendre la physique mathématique de la compression de modèles (GGUF, AWQ, MXFP4) et l'arbitrage Perplexité vs VRAM.
 sidebar:
   order: 4
-last_modified: "2026-11-25"
+last_modified: "2026-12-05"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -89,21 +89,21 @@ La **perplexité (PPL)** sur WikiText-2 mesure la capacité prédictive du modè
 
 *Source : étude llama.cpp sur un même checkpoint, 13 formats GGUF + baseline F16 [^4]. PPL = WikiText-2 ; Avg = moyenne non pondérée de GSM8K, HellaSwag, IFEval, MMLU, TruthfulQA.*
 
-| Format | bpw effectif (≈) | Réduction taille (%) [^4] | PPL WikiText-2 | Avg downstream | Commentaire |
+| Format | bpw du fichier (≈ 16 × (1 − réduction)) | Réduction taille (%) [^4] | PPL WikiText-2 | Avg downstream | Commentaire |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **F16 (référence)** | 16,0 | — | **7,32** | **69,47** | Baseline |
-| **Q8_0** | 8,0 | 46,9 | 7,33 | 69,41 | Quasi-identique à F16 |
-| **Q6_K** | ~6,1 | 59,0 | 7,35 | 69,23 | Conservateur |
-| **Q5_0** | ~5,2 | 65,2 | 7,43 | **69,92** | Meilleur compromis Pareto qualité/taille [^4] |
-| **Q5_K_M** | ~5,5 | 64,4 | 7,40 | 69,36 | 5-bit K-quant robuste |
-| **Q4_K_S** | ~4,2 | 70,8 | 7,62 | 69,17 | **Default équilibré 4-bit** [^4] |
-| **Q4_K_M** | ~4,5 | 69,4 | 7,56 | 69,15 | Standard communautaire |
-| **Q3_K_M** | ~3,5 | 75,0 | 7,96 | 68,07 | 3-bit utilisable si contraint |
-| **Q3_K_S** | ~3,4 | 77,2 | 8,96 | 65,49 | Compression max, perte visible |
-| **Q2_K** | ~2,5 | — | — | — | Voir scoreboard llama.cpp : PPL ~9,75 sur Llama 3 **8B base** [^10] |
+| **Q8_0** | 8,5 | 46,9 | 7,33 | 69,41 | Quasi-identique à F16 |
+| **Q6_K** | ~6,6 | 59,0 | 7,35 | 69,23 | Conservateur |
+| **Q5_0** | ~5,6 | 65,2 | 7,43 | **69,92** | Meilleur compromis Pareto qualité/taille [^4] |
+| **Q5_K_M** | ~5,7 | 64,4 | 7,40 | 69,36 | 5-bit K-quant robuste |
+| **Q4_K_S** | ~4,7 | 70,8 | 7,62 | 69,17 | **Default équilibré 4-bit** [^4] |
+| **Q4_K_M** | ~4,9 | 69,4 | 7,56 | 69,15 | Standard communautaire |
+| **Q3_K_M** | ~4,0 | 75,0 | 7,96 | 68,07 | 3-bit utilisable si contraint |
+| **Q3_K_S** | ~3,6 | 77,2 | 8,96 | 65,49 | Compression max, perte visible |
+| **Q2_K** | — | — | — | — | Voir scoreboard llama.cpp : PPL ~9,75 sur Llama 3 **8B base** [^10] |
 
 > [!note] Ordres de grandeur VRAM
-> BF16 ~140 Go ; FP8 ~70 Go ; Q4 ~40 Go (calcul : $70 \times 10^9 \times bpw / 8$). Ces chiffres n'incluent pas le KV cache — voir [[01-fondations/kv-cache-and-context|chapitre KV Cache]].
+> BF16 ~140 Go ; FP8 ~70 Go ; Q4 ~40 à 43 Go (calcul : $70 \times 10^9 \times bpw / 8$ ; ~4,5 bpw donne ~40 Go, les ~4,9 bpw du fichier Q4_K_M donnent ~43 Go). Ces chiffres n'incluent pas le KV cache — voir [[01-fondations/kv-cache-and-context|chapitre KV Cache]].
 
 ### 💡 Le paradoxe de la quantification (règle d'or)
 Une erreur classique : préférer un **petit modèle non quantifié** à un **grand modèle quantifié**. Sous contrainte mémoire fixe, **le nombre de paramètres domine souvent le niveau de bits** [^10][^11].
