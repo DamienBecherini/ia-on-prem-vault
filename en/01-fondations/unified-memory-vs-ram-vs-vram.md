@@ -3,7 +3,7 @@ title: ⚔️ Unified Memory vs RAM vs VRAM
 description: In-depth comparative analysis of the three physical memory architectures for LLM inference.
 sidebar:
   order: 2
-last_modified: "2026-11-20"
+last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -50,7 +50,7 @@ graph TD
 
 *   **Physical routing:** The GPU accesses VRAM over a very wide memory bus (up to 512-bit). The physical distance between the compute die and the memory die is measured in millimeters.
 *   **Why it is fast:** the RTX 5090 reaches ~**1.79 TB/s** (1,792 GB/s), which radically changes [[00-lexique/decoding|decoding]] throughput[^1][^2].
-*   **The physical limit (the cost of capacity):** VRAM chips are extremely expensive to manufacture. Consumer cards cap out at 24 GB or 32 GB. To get 128 GB of VRAM, you must buy four physical graphics cards, which creates massive thermal and electrical challenges.
+*   **The physical limit (the cost of capacity):** VRAM chips are extremely expensive to manufacture. Consumer cards cap out at 24 GB or 32 GB. Beyond that, you need a professional card (96 GB on an RTX PRO 6000 Blackwell, much more expensive) or several cards: 128 GB of VRAM takes four 32 GB cards or two professional cards, with the thermal and electrical constraints that come with them (see [[02-materiel/stations-multi-gpu|🧩 Multi-GPU Workstations]]).
 
 ---
 
@@ -72,7 +72,7 @@ Standard working memory on a conventional PC, installed in motherboard slots (DI
 
 *   **Physical routing:** Data must cross the motherboard to travel from RAM to the processor over a narrow memory bus (typically dual-channel on desktop PCs).
 *   **Why it is slower for LLM decoding:** bandwidth is often on the order of **80 to 100 GB/s** on dual-channel desktops; for large models, this caps token/s throughput.
-*   **The main advantage:** very low cost per GB and high hardware expandability.
+*   **The main advantage:** a lower cost per GB than VRAM and high hardware expandability. That cost is no longer "very low": DRAM prices are rising sharply in late 2026 (see [[04-blueprints/tco-comparison|💰 TCO comparison]]).
 
 ---
 

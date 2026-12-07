@@ -3,7 +3,7 @@ title: "📊 Monitoring the inference stack"
 description: Setting up Prometheus + Grafana monitoring for a vLLM or Ollama stack — GPU metrics, KV Cache, throughput, and operational alerts.
 sidebar:
   order: 6
-last_modified: "2026-11-20"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -37,7 +37,7 @@ flowchart TD
 services:
 
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.16.0
     container_name: prometheus
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
@@ -46,37 +46,37 @@ services:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.retention.time=30d'
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana-oss:latest
+    image: grafana/grafana:13.3.2
     container_name: grafana
     volumes:
       - grafana_data:/var/lib/grafana
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=changeme
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?variable missing from the .env file}
       - GF_USERS_ALLOW_SIGN_UP=false
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3001:3000"   # 3000 is often taken by Open WebUI
     restart: unless-stopped
     depends_on:
       - prometheus
 
   nvidia-dcgm-exporter:
-    image: nvcr.io/nvidia/k8s/dcgm-exporter:latest
+    image: nvcr.io/nvidia/k8s/dcgm-exporter:4.10.0
     container_name: dcgm-exporter
     runtime: nvidia
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
     ports:
-      - "9400:9400"
+      - "127.0.0.1:9400:9400"
     restart: unless-stopped
     cap_add:
       - SYS_ADMIN
 
   node-exporter:
-    image: prom/node-exporter:latest
+    image: prom/node-exporter:v1.13.1
     container_name: node-exporter
     volumes:
       - /proc:/host/proc:ro
@@ -86,7 +86,7 @@ services:
       - '--path.procfs=/host/proc'
       - '--path.sysfs=/host/sys'
     ports:
-      - "9100:9100"
+      - "127.0.0.1:9100:9100"
     restart: unless-stopped
 
 volumes:
@@ -97,6 +97,12 @@ volumes:
 ```bash
 docker compose -f docker-compose.monitoring.yml up -d
 ```
+
+> [!warning] What this file locks down
+> - **Ports bound to `127.0.0.1`**: Prometheus and the exporters answer without authentication. To open Grafana from another machine, go through an SSH tunnel or through the authenticated reverse proxy described on the [[06-mise-en-oeuvre/local-inference-security|🔐 Local inference security]] page.
+> - **Password kept out of the file**: next to the Compose file, create a `.env` file containing `GRAFANA_ADMIN_PASSWORD=<your password>`. Without this variable, Compose refuses to start.
+> - **Grafana on port 3001**: Open WebUI often takes 3000.
+> - **Pinned versions** (checked on 7 December 2026): a `:latest` image changes without notice, and the `grafana/grafana-oss` one has not moved since June 2026 (13.0.2). Check these numbers at each update[^15].
 
 ---
 
@@ -387,13 +393,13 @@ For a sovereign on-prem infrastructure, three options:
 #   git clone https://github.com/langfuse/langfuse && cd langfuse && docker compose up -d
 
 otel-collector:
-  image: otel/opentelemetry-collector-contrib:latest
+  image: otel/opentelemetry-collector-contrib:0.166.0
   volumes:
     - ./otel-config.yaml:/etc/otel-config.yaml
   command: ["--config=/etc/otel-config.yaml"]
   ports:
-    - "4317:4317"   # OTLP gRPC
-    - "4318:4318"   # OTLP HTTP
+    - "127.0.0.1:4317:4317"   # OTLP gRPC
+    - "127.0.0.1:4318:4318"   # OTLP HTTP
 ```
 
 > [!note] Metrics ≠ traces: both are complementary
@@ -480,3 +486,4 @@ cp /qdrant/snapshots/my_collection/*.snapshot /mnt/backup/qdrant/
 [^11]: LiteLLM, *OpenTelemetry Integration* (`litellm_settings.callbacks: ["otel"]`, `OTEL_EXPORTER` / `OTEL_ENDPOINT` variables), accessed 2026-10-09 · vLLM Project, *CLI Reference — `vllm serve`* (`--otlp-traces-endpoint`, `--collect-detailed-traces all|model|worker`), accessed 2026-10-09. <https://docs.litellm.ai/docs/observability/opentelemetry_integration> · <https://docs.vllm.ai/en/stable/cli/serve/>
 [^12]: Arize AI, `Arize-ai/phoenix` repository, `LICENSE` file (Elastic License 2.0) and *Release arize-phoenix-v20.0.0*, 2026-08-11. <https://github.com/Arize-ai/phoenix/blob/main/LICENSE> · <https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.0.0>
 [^14]: vLLM Project, `vllm-project/vllm` repository, `examples/observability/prometheus_grafana/` (README, `docker-compose.yaml`, `prometheus.yaml`, `grafana.json`) and `examples/observability/dashboards/grafana/` (`performance_statistics.json`, `query_statistics.json`), `main` tree accessed 2026-10-10. <https://github.com/vllm-project/vllm/tree/main/examples/observability/prometheus_grafana>
+[^15]: Versions checked on 2026-12-07 through the GitHub API: Prometheus v3.16.0 (2026-11-05), Grafana v13.3.2 (2026-11-24), DCGM Exporter 4.10.0 (2026-11-30), Node Exporter v1.13.1 (2026-11-19), OpenTelemetry Collector v0.166.0 (2026-11-24). On Docker Hub, the `grafana/grafana-oss` repository stops at 13.0.2 (2026-06-02); `grafana/grafana` carries 13.3.2. <https://github.com/prometheus/prometheus/releases> · <https://github.com/grafana/grafana/releases> · <https://github.com/NVIDIA/dcgm-exporter/releases> · <https://github.com/prometheus/node_exporter/releases> · <https://github.com/open-telemetry/opentelemetry-collector-releases/releases> · <https://hub.docker.com/r/grafana/grafana-oss/tags>
