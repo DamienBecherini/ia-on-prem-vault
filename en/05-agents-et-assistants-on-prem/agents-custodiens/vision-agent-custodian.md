@@ -70,20 +70,20 @@ The [[06-mise-en-oeuvre/local-inference-security|🔒 Local inference security]]
 
 The simple rule: **every irreversible change stays human-in-the-loop**.
 
-## Cursor CLI: excellent MVP, not a sovereign target
+## Online tool or open agent: where the code goes
 
-Cursor CLI is very useful for prototyping this workflow: it can read a repo, modify files, work headless, and produce JSON/text output. But it is not a strict on-premise target: Cursor docs indicate the CLI requires access to Cursor services — a company acquired by SpaceX in August 2026 — and that context/code is sent to LLMs according to the configured model[^6].
+An online coding agent (Cursor CLI, for example) is very useful for prototyping this workflow, but it is not an on-premise target: at Cursor, all requests go through its servers, even with your own API key — a company acquired by SpaceX in August 2026[^6]. Since 2026, several open coding agents work with a local model without an account with the vendor: the prototype can be built directly on the sovereign target (see the [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|coding agents comparison]]).
 
 Distinguish:
 
-- **Practical MVP:** Cursor CLI to validate the workflow.
-- **Sovereign target:** model-agnostic agent connected to Ollama/vLLM via a local proxy.
+- **Online tool:** practical, but code and instructions go to the vendor.
+- **Sovereign target:** open agent connected to Ollama/vLLM, directly or via a local proxy, with its permissions and default outbound traffic configured.
 
 ## Recommended trajectory
 
-1. **Simple MVP:** Cursor CLI, a vendor CLI, or Aider (frozen since May 2026), manual run, Markdown report[^4].
+1. **Simple MVP:** an open coding agent (OpenCode, Goose, Codex CLI) on a local model, manual run, Markdown report.
 2. **Controlled automation:** scheduled task, Git branch, diff, notification.
-3. **Model-agnostic runner:** OpenHands (Agent Canvas) or Aider behind an up-to-date [[00-lexique/litellm|LiteLLM]] (vulnerabilities exploited in 2026) + Ollama/vLLM, local SearXNG, structured logs[^4][^5].
+3. **Model-agnostic runner:** OpenHands (Agent Canvas), or the step 1 agent in a disposable container, behind an up-to-date [[00-lexique/litellm|LiteLLM]] (vulnerabilities exploited in 2026) + Ollama/vLLM, local SearXNG, structured logs[^4][^5].
 4. **In-house custodian:** vault business rules, autonomy levels, source policy.
 
 ## See also
@@ -97,7 +97,7 @@ Distinguish:
 [^1]: Choi, Kim, Kang, Jeong, Xing, Lee, *Agent Data Injection Attacks are Realistic Threats to AI Agents* (arXiv 2607.05120: malicious data disguised as trusted data; RCE and supply-chain attacks on Claude Code, Codex, and Gemini CLI), 2026-07-06. <https://arxiv.org/abs/2607.05120>
 [^2]: OWASP GenAI Security Project, *OWASP GenAI LLM Top 10 — 2026 Edition* (published 2026-08-03) and 2026-09-01 announcement ("Excessive Agency, now number three"). <https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/> · <https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/>
 [^3]: CNIL and Conseil de l'IA et du Numérique, *IA agentique et données personnelles : note exploratoire*, 2026-07-20. <https://www.cnil.fr/fr/ia-agentique-cnil-cianum-note>
-[^4]: Aider-AI, *aider* (GitHub repository: last commit on 2026-05-22, latest release v0.86.0 of 2025-08-09) and OpenHands, *Introducing Agent Canvas* (2026-06-16), accessed 2026-10-10. <https://github.com/Aider-AI/aider> · <https://www.openhands.dev/blog/introducing-agent-canvas>
+[^4]: OpenHands, *Introducing Agent Canvas* (2026-06-16), accessed 2026-10-10. <https://www.openhands.dev/blog/introducing-agent-canvas>
 [^5]: CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822 LiteLLM), catalog dated 2026-10-08; BerriAI, *GHSA-7hp6-4w63-5g45* (CVSS 9.9, fixed in 1.100.4), 2026-09-30. <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json> · <https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45>
 [^6]: Cursor Help, *API keys / BYOK* ("all requests are routed through Cursor's servers for final prompt building"), read on 2026-10-09; Cursor, *Cursor is now a part of SpaceX*, 2026-08-14. <https://cursor.com/help/models-and-usage/api-keys.md> · <https://cursor.com/blog/joining-spacex>
 [^7]: ANSSI, *Recommandations de sécurité pour un système d'IA générative* (ANSSI-PA-102, section 5.5: R30 "Contrôler systématiquement le code source généré par IA" — prohibit its automatic execution in the development environment and its automatic commit to repositories, regular human review; R31 "Limiter la génération de code source par IA pour des modules critiques d'applications" — cryptography, access rights, sensitive data), 2024-04-29. <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>

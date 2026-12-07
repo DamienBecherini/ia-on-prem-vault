@@ -71,6 +71,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - gesetze-im-internet.de
 - github.com
 - githubusercontent.com
+- goose-docs.ai
 - govinfo.gov
 - grafana.com
 - groq.com
@@ -87,10 +88,12 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - jedec.org
 - justice.gov
 - khoj.dev
+- kilo.ai
 - kubernetes.io
 - kb.cert.org
 - langchain-ai.github.io
 - langfuse.com
+- learn.chatgpt.com
 - learn.microsoft.com
 - legifrance.gouv.fr
 - llama.com
@@ -112,6 +115,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - nvidia.github.io
 - ollama.com
 - openai.com
+- opencode.ai
 - openhands.dev
 - orange-business.com
 - orange.com

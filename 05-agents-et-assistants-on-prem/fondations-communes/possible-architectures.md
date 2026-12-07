@@ -5,7 +5,7 @@ description: >
   Tableau comparatif, exigences matérielles et relation entre les deux pistes.
 sidebar:
   order: 3
-last_modified: "2026-12-01"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -44,7 +44,7 @@ Toutes les applications IA locales ne font pas la même chose. Avant de choisir 
 - Déclencheur : cron, webhook, événement Git, commande CLI
 - Autonomie : haute en lecture/analyse, **toujours human-in-the-loop pour les actions irréversibles**
 
-**Exemples :** OpenHands Agent Canvas (automatisations planifiées ou événementielles, self-hosted), un pipeline Cursor CLI + script systemd ; [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider|Aider]] reste utilisable mais gelé (voir sa fiche)[^1]
+**Exemples :** OpenHands Agent Canvas (automatisations planifiées ou événementielles, self-hosted), un agent de code ouvert (OpenCode, Goose, Codex CLI) lancé par un script systemd, voir le [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|comparatif des agents de code]][^1]
 
 **Analogie :** un assistant de recherche junior qui travaille pendant la nuit, dépose ses propositions sur votre bureau le matin, et ne signe rien sans votre accord.
 
@@ -147,7 +147,7 @@ Ce guide couvre la théorie des architectures. Pour passer à la pratique, voici
 
 | Outil | Point de départ |
 | :-- | :-- |
-| **Aider** | [Aider quickstart](https://aider.chat/docs/usage/tutorials.html) — agent de code local, compatible Ollama ; **projet gelé** (voir la [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider\|fiche Aider]]), à n'utiliser qu'en connaissance de cause |
+| **Agent de code ouvert** | [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code\|Comparatif des agents de code]] — OpenCode, Goose ou Codex CLI sur un modèle local, avec le réglage minimal de chaque fiche (permissions, envois par défaut) |
 | **OpenHands Agent Canvas** | [Agent Canvas (README, Docker)](https://github.com/OpenHands/OpenHands) — centre de contrôle self-hosted pour conversations et automatisations d'agents de code (OpenHands, ou Claude Code / Codex / Gemini CLI via ACP) ; le SDK et l'agent vivent dans `software-agent-sdk`[^1] |
 | **LiteLLM + Ollama** | [LiteLLM proxy quickstart](https://docs.litellm.ai/docs/proxy/quick_start) — routage unifié vers un modèle local ; **exigez une version ≥ 1.106.12 / 1.108.13 / 1.109.3 / 1.110.2 selon votre ligne, 1.111.0 si l'authentification passe par JWT ou SSO** (avis de sécurité : voir la [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|fiche LiteLLM]]) |
 | **SmolAgents** | [SmolAgents cookbook](https://huggingface.co/docs/smolagents/tutorials/building_good_agents) — framework agent minimaliste, HuggingFace (activité réduite depuis mai 2026)[^6] |
@@ -167,7 +167,7 @@ Ce guide couvre la théorie des architectures. Pour passer à la pratique, voici
 
 ## 📚 Sources
 
-[^1]: Aider-AI, *aider* (dépôt GitHub : dernier commit le 2026-05-22, dernière release v0.86.0 du 2025-08-09), consulté le 2026-10-10 ; OpenHands, *Introducing Agent Canvas* (2026-06-16) et *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://github.com/Aider-AI/aider> · <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
+[^1]: OpenHands, *Introducing Agent Canvas* (2026-06-16) et *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
 [^4]: Open WebUI, *Release v0.11.0* (sous-agents, synchronisation des groupes LDAP), 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
 [^5]: Khoj, *Self-Host* (installation Docker / pip), lu le 2026-10-10 ; khoj-ai, *khoj* — Releases (dernière version 2.0.0-beta.28 du 2026-03-26). <https://docs.khoj.dev/get-started/setup> · <https://github.com/khoj-ai/khoj/releases>
 [^6]: Hugging Face, *smolagents* — Releases (dernière version v1.26.0 du 2026-05-29, dépôt non archivé), consulté le 2026-10-10. <https://github.com/huggingface/smolagents/releases>

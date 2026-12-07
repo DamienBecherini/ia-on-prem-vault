@@ -47,7 +47,11 @@
       "/05-agents-et-assistants-on-prem/assistants-personnels/index/": "/05-agents-et-assistants-on-prem/assistants-personnels/",
       "/06-mise-en-oeuvre/index/": "/06-mise-en-oeuvre/",
       "/en/02-materiel/index/": "/en/02-materiel/",
-      "/en/06-mise-en-oeuvre/index/": "/en/06-mise-en-oeuvre/"
+      "/en/06-mise-en-oeuvre/index/": "/en/06-mise-en-oeuvre/",
+      "/05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider/": "/05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code/",
+      "/05-agents-et-assistants-on-prem/agents-custodiens/solutions/cursor-cli/": "/05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code/",
+      "/en/05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code/",
+      "/en/05-agents-et-assistants-on-prem/agents-custodiens/solutions/cursor-cli/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code/"
     }
   },
   "seo": {
