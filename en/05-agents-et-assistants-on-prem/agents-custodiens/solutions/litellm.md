@@ -62,6 +62,7 @@ Very widely used as a gateway (over 60,000 GitHub stars as of Q4 2026[^1]), Lite
 
 ## 🔗 See also
 
+- [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]]: when a gateway is unnecessary (Ollama alone), llama-swap, Bifrost
 - [[00-lexique/litellm|LiteLLM]] · [[00-lexique/vllm|vLLM]] · [[00-lexique/ollama|Ollama]]
 - [[06-mise-en-oeuvre/local-inference-security|🔐 Inference security]] · [[06-mise-en-oeuvre/monitoring-inference-stack|📊 Monitoring]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands|OpenHands]] — full agent orchestration

@@ -51,6 +51,7 @@ La validation humaine protège la sortie (merge, publication), pas l'entrée : c
 
 - [[05-agents-et-assistants-on-prem/agents-custodiens/github-branches-pr-notifications|🌿 Branches, PRs & Notifications]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recherche-web-et-sources|🔍 Recherche Web & Sources]]
+- [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]] (passerelle de modèles, bac à sable, lecture du web, garde-fous, télémétrie à couper)
 
 ---
 

@@ -382,6 +382,9 @@ For a sovereign on-prem infrastructure, three options:
 | **Jaeger** | Distributed traces | CNCF standard, lightweight, Kubernetes-ready | Docker `jaegertracing/all-in-one` |
 | **Arize Phoenix** | Traces + agent debug | Specialized for agents/RAG, free; Elastic License 2.0 (*source-available*, not OSI, forbids offering it as a managed service) | `pip install arize-phoenix`[^7][^12] |
 
+> [!warning] Telemetry enabled by default
+> Langfuse and Phoenix send usage statistics to their publisher even when self-hosted (no traces or prompts, according to their documentation). To switch off: `TELEMETRY_ENABLED=false` on all Langfuse containers, `PHOENIX_TELEMETRY_ENABLED=false` for Phoenix. Opik (Apache-2.0) does the same (`OPIK_USAGE_REPORT_ENABLED=false`). Details and sources: [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]].
+
 **Minimal recommended stack for a custodian agent:**
 
 ```yaml
@@ -468,6 +471,7 @@ cp /qdrant/snapshots/my_collection/*.snapshot /mnt/backup/qdrant/
 - [[06-mise-en-oeuvre/configure-vllm-multi-gpu|⚙️ Configure vLLM multi-GPU]] — `/metrics` endpoint and parameters
 - [[04-blueprints/scenario-c-desktop-cluster|🖥️ Scenario C]] — Exo/Thunderbolt monitoring
 - [[04-blueprints/scenario-d-datacenter|🏭 Scenario D]] — datacenter RoCE monitoring
+- [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]] — telemetry of the observability tools
 
 ---
 

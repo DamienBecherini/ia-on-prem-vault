@@ -51,6 +51,7 @@ Human validation protects the output (merge, publication), not the input: what t
 
 - [[05-agents-et-assistants-on-prem/agents-custodiens/github-branches-pr-notifications|🌿 Branches, PRs & Notifications]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recherche-web-et-sources|🔍 Web Search & Sources]]
+- [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]] (model gateway, sandbox, web reading, guardrails, telemetry to switch off)
 
 ---
 

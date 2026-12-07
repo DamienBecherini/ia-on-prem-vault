@@ -3,7 +3,7 @@ title: "SearXNG"
 description: Métamoteur de recherche auto-hébergé et privacy-first, utile pour donner un accès web contrôlé à un agent custodien.
 sidebar:
   order: 5
-last_modified: "2026-10-10"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -58,6 +58,7 @@ Projet mature, actif (AGPL-3.0, environ 38 000 étoiles GitHub au T4 2026) et tr
 
 ## 🔗 Voir aussi
 
+- [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]] : outils pour lire les pages trouvées
 - [[00-lexique/rag|RAG]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]] — recherche web pour agents
 - [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité inférence]] · [[00-lexique/prompt-injection|Prompt injection]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands|OpenHands]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm|LiteLLM]]

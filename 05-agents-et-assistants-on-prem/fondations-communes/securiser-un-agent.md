@@ -125,6 +125,8 @@ Source : OWASP, *Top 10 for Agentic Applications for 2026*[^10]. Le risque d'[[0
 
 Le réglage minimal de chaque agent est dans sa fiche : [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]], [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openclaw|OpenClaw]], [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent|Hermes Agent]].
 
+Le choix du bac à sable (conteneur, gVisor, microVM), d'un proxy de sortie et des garde-fous : [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]].
+
 ## 🔗 Voir aussi
 
 - [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité de l'inférence locale]] — exposition du serveur, conteneurs aux droits réduits, injection indirecte, MCP

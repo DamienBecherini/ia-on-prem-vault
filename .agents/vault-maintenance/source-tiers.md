@@ -43,6 +43,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - cnb.avocat.fr
 - cnil.fr
 - cohere.com
+- comet.com
 - congress.gov
 - courtlistener.com
 - crfm.stanford.edu
@@ -70,6 +71,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - eviden.com
 - exolabs.net
 - firecracker-microvm.github.io
+- firecrawl.dev
 - forgejo.org
 - frame.work
 - genai.owasp.org
@@ -82,6 +84,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - govinfo.gov
 - grafana.com
 - groq.com
+- gvisor.dev
 - hai.stanford.edu
 - hermesagent.com
 - home-assistant.io
@@ -112,6 +115,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - maple.ai
 - microsoft.com
 - milvus.io
+- mintlify.com
 - mistral.ai
 - mlcommons.org
 - modelcontextprotocol.io
@@ -135,6 +139,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - outscale.com
 - ovhcloud.com
 - owasp.org
+- paloaltonetworks.com
 - pcisig.com
 - pclob.gov
 - phala.com
