@@ -3,7 +3,7 @@ title: "⚙️ Configurer vLLM en production multi-GPU"
 description: Installation, configuration tensor parallel, déploiement multi-nœuds avec Ray, et bonnes pratiques de production pour vLLM sur GPU NVIDIA.
 sidebar:
   order: 5
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -226,7 +226,7 @@ export VLLM_API_KEY="VOTRE-TOKEN-A-REMPLACER"
 vllm serve ...
 ```
 
-Les clients doivent envoyer `Authorization: Bearer VOTRE-TOKEN-A-REMPLACER`. Attention : `--api-key` ne couvre pas toutes les routes : en production, placez un reverse proxy authentifiant devant *tous* les chemins (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]]). Depuis vLLM 0.32.0 (18 octobre 2026), `--allowed-origins` vaut `[]` par défaut au lieu de `["*"]` (CVE-2026-115917). Une interface web qui appelle vLLM directement depuis le navigateur doit déclarer son origine (`--allowed-origins '["https://chat.interne.example"]'`). Les clients côté serveur (SDK, curl, LiteLLM) ne sont pas concernés[^15].
+Préférez la variable à l'option : une option de commande est lisible par tous les utilisateurs de la machine (`ps`). Pour ne pas écrire le jeton dans l'unité systemd non plus, voir [[06-mise-en-oeuvre/local-inference-security#Où ranger les jetons|où ranger les jetons]]. Les clients doivent envoyer `Authorization: Bearer VOTRE-TOKEN-A-REMPLACER`. Attention : `--api-key` ne couvre pas toutes les routes : en production, placez un reverse proxy authentifiant devant *tous* les chemins (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]]). Depuis vLLM 0.32.0 (18 octobre 2026), `--allowed-origins` vaut `[]` par défaut au lieu de `["*"]` (CVE-2026-115917). Une interface web qui appelle vLLM directement depuis le navigateur doit déclarer son origine (`--allowed-origins '["https://chat.interne.example"]'`). Les clients côté serveur (SDK, curl, LiteLLM) ne sont pas concernés[^15].
 
 ### Limites et timeouts
 

@@ -23,6 +23,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - agentskills.io
 - ai.meta.com
 - aider.chat
+- aisi.org.uk
 - aleph-alpha.com
 - amd.com
 - anssi.gouv.fr
@@ -49,8 +50,11 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - crfm.stanford.edu
 - cursor.com
 - cveawg.mitre.org
+- cwe.mitre.org
 - cyber.gc.ca
 - cyber.gouv.fr
+- cyclonedx.org
+- deepeval.com
 - deepseek.com
 - developers.googleblog.com
 - docs.anythingllm.com
@@ -74,6 +78,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - firecrawl.dev
 - forgejo.org
 - frame.work
+- freedesktop.org
 - genai.owasp.org
 - gesetze-im-internet.de
 - gitea.com
@@ -113,6 +118,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - llama.com
 - lmstudio.ai
 - lmsys.org
+- man7.org
 - maple.ai
 - microsoft.com
 - milvus.io
@@ -123,6 +129,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - msty.ai
 - nature.com
 - nber.org
+- ncsc.gov.uk
 - near.ai
 - neo4j.com
 - nist.gov
@@ -145,9 +152,11 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - pcisig.com
 - pclob.gov
 - phala.com
+- podman.io
 - prem.io
 - privatemode.ai
 - prometheus.io
+- promptfoo.dev
 - pypi.org
 - qdrant.tech
 - qwen.ai
@@ -156,6 +165,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - s3ns.io
 - scaleway.com
 - senat.fr
+- spdx.github.io
 - stackit.com
 - support.google.com
 - swebench.com
