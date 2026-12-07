@@ -45,6 +45,7 @@ La validation humaine protège la sortie (merge, publication), pas l'entrée : c
 - [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|⚙️ Workflow : Human-in-the-loop de bout en bout]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|🏗️ Stack recommandée : MVP → cible souveraine]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|🧰 Agents de code : comparatif]] (lesquels fonctionnent avec un modèle local, ce qui sort de la machine, ce qu'ils font sans demander)
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Sécuriser un agent qui agit]] (isoler, couper le réseau, limiter les identifiants)
 
 ### Aller plus loin
 

@@ -81,6 +81,7 @@ Projet extrêmement actif (MIT, environ 396 000 étoiles), financé par des dona
 
 - [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent|Hermes Agent]] — même famille, approbation par défaut et moteur local intégré
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Assistants personnels : comparatif]]
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Sécuriser un agent qui agit]]
 - [[00-lexique/prompt-injection|Injection de prompt]] · [[00-lexique/excessive-agency|Excessive agency]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité de l'inférence locale]]
 
 ## 📚 Sources

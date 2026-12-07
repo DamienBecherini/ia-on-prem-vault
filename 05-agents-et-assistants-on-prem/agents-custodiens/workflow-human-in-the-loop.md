@@ -3,7 +3,7 @@ title: "⚙️ Workflow : Human-in-the-loop de bout en bout"
 description: "Cycle d'exécution recommandé pour un agent custodien : déclencheur, branche, diff, rapport, revue humaine, merge et publication."
 sidebar:
   order: 3
-last_modified: "2026-11-22"
+last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -69,3 +69,4 @@ Pour un run avec livraison git, la **PR** (description + diff) est la trace prin
 - [[05-agents-et-assistants-on-prem/agents-custodiens/github-branches-pr-notifications|Branches, PRs & Notifications]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recherche-web-et-sources|Recherche Web & Sources]]
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Sécuriser un agent qui agit]]

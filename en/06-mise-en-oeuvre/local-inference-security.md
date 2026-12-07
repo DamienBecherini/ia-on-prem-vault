@@ -3,7 +3,7 @@ title: "🔒 Local inference security"
 description: Local API authentication, network isolation, encryption, OWASP LLM Top 10, and prompt injection protection for an on-premise inference stack.
 sidebar:
   order: 4
-last_modified: "2026-12-01"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -340,6 +340,9 @@ router_settings:
 ---
 
 ## 6. Agent isolation
+
+> [!tip] The full framework
+> Why command approval is not enough, network cut by default, limited credentials, extensions (MCP, skills, `AGENTS.md`): [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]].
 
 [[05-agents-et-assistants-on-prem/agents-custodiens/vision-agent-custodian|Custodian agents]] and agents with tool access (code execution, web browsing, file system) represent an additional attack surface related to **LLM06:2025 (Excessive Agency)** — raised to third place in the 2026 edition (LLM03:2026), a sign that real-world incidents involving tool-equipped agents are multiplying[^12]. Two fundamental principles:
 

@@ -3,7 +3,7 @@ title: "⚙️ Workflow: End-to-end Human-in-the-loop"
 description: "Recommended execution cycle for a custodian agent: trigger, branch, diff, report, human review, merge, and publication."
 sidebar:
   order: 3
-last_modified: "2026-11-22"
+last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -69,3 +69,4 @@ For a run with Git delivery, the **PR** (description + diff) is the primary trac
 - [[05-agents-et-assistants-on-prem/agents-custodiens/github-branches-pr-notifications|Branches, PRs & Notifications]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recherche-web-et-sources|Web Search & Sources]]
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]]
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]]
