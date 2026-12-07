@@ -28,6 +28,8 @@ History sections archived to `archives/` when they exceed ~150 lines total.
 
 ## Done
 
+- 2026-12-07 — `00-lexique/lora.md` créée (avec QLoRA en alias), liée depuis `03-stack-logicielle/local-fine-tuning.md` et le glossaire.
+
 - `00-lexique/soc.md` — created 2026-10-11 (FR + EN). Source: `02-materiel/apu-and-unified-memory.md` (readability pilot)
 - `00-lexique/lpddr5x.md` — created 2026-10-11 (FR + EN). Source: idem
 - `00-lexique/cuda.md` — created 2026-10-11 (FR + EN). Source: idem

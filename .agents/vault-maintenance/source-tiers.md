@@ -21,6 +21,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - acm.org
 - agents.md
 - agentskills.io
+- ai.google.dev
 - ai.meta.com
 - aider.chat
 - aisi.org.uk
@@ -33,6 +34,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - arxiv.org
 - avocatparis.org
 - aws.amazon.com
+- axolotl.ai
 - blog.google
 - bsi.bund.de
 - canada.ca
@@ -176,6 +178,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - tinfoil.sh
 - tinyhumans.ai
 - twingate.com
+- unsloth.ai
 - venice.ai
 - vllm.ai
 - xca-attacks.github.io

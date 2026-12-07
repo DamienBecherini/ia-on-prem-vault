@@ -37,6 +37,7 @@ Auto-generated at build time. For a guided read, see [[00-lexique/ai-glossary|AI
 | [LLM benchmark](/en/00-lexique/benchmark-llm/) | Standardized test suite to compare capabilities, limits, and risks of language models. |
 | [LLM inference](/en/00-lexique/inference/) | Phase where an already trained LLM produces a response token by token, in two steps (prefill then decoding); it is what sizes on-premise hardware. |
 | [LLM-as-a-judge](/en/00-lexique/llm-as-a-judge/) | Evaluation technique where a language model judges or scores responses. |
+| [LoRA](/en/00-lexique/lora/) | Fine-tuning method that freezes a model's weights and trains only small added matrices: the resulting adapter weighs a few hundred MB and the tuning fits on a single graphics card. |
 | [LPDDR5X](/en/00-lexique/lpddr5x/) | Low-power RAM standardized by JEDEC and soldered next to the chip; it powers unified-memory machines such as Macs, AMD Ryzen AI Max and DGX Spark. |
 | [Memory bandwidth](/en/00-lexique/memory-bandwidth/) | Amount of data transferred per second between memory and the processor or GPU, in GB/s; the key indicator for estimating how smooth text generation will be. |
 | [Memory Tree](/en/00-lexique/memory-tree/) | Memory architecture organizing documents and summaries in a hierarchy to limit context injected into the LLM. |

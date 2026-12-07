@@ -41,6 +41,7 @@ Liste générée automatiquement au build. Pour une lecture guidée, voir [[00-l
 | [LiteLLM](/00-lexique/litellm/) | Gateway OpenAI-compatible qui route les appels LLM vers des modèles locaux ou cloud depuis une interface unique. |
 | [LLM](/00-lexique/llm/) | Modèle IA entraîné sur de très grands corpus de texte, souvent de type Transformer ; en local, ses performances dépendent autant de la mémoire que du modèle. |
 | [LLM-as-a-judge](/00-lexique/llm-as-a-judge/) | Technique d'évaluation où un modèle de langage sert de juge pour noter ou comparer des réponses. |
+| [LoRA](/00-lexique/lora/) | Méthode d'ajustement fin qui gèle les poids d'un modèle et n'entraîne que de petites matrices ajoutées : l'adaptateur obtenu pèse quelques centaines de Mo et l'ajustement tient sur une seule carte graphique. |
 | [LPDDR5X](/00-lexique/lpddr5x/) | Mémoire vive basse consommation, normalisée par le JEDEC, soudée près de la puce ; elle équipe les machines à mémoire unifiée (Mac, Ryzen AI Max, DGX Spark). |
 | [Mémoire unifiée](/00-lexique/unified-memory/) | Architecture où CPU, GPU et parfois NPU partagent un même pool mémoire, évitant certaines copies via PCIe ; présente sur Apple Silicon et des APU AMD récents. |
 | [Memory Tree](/00-lexique/memory-tree/) | Architecture mémoire qui organise documents et résumés en arbre hiérarchique pour limiter le contexte injecté au LLM. |
