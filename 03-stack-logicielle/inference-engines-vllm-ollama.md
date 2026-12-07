@@ -3,7 +3,7 @@ title: "⚙️ Moteurs d'Inférence : vLLM, Ollama et TensorRT-LLM"
 description: Comparatif des moteurs de déploiement locaux. Quand utiliser GGUF et llama.cpp sur Mac, et quand basculer sur vLLM ou TensorRT-LLM en production.
 sidebar:
   order: 1
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -73,6 +73,7 @@ La contrainte n'est plus la compilation mais le rythme de publication : au T4 20
 ### ⚠️ Les limites
 
 *   SGLang est d'abord optimisé pour Linux + GPU NVIDIA (CUDA 13 obligatoire depuis la 0.5.20, septembre 2026) ; AMD Instinct (MI300X → MI355X), Intel, TPU et Apple Silicon (Metal/MLX) sont pris en charge officiellement, avec une maturité variable selon la plateforme[^7][^14].
+*   **La 1.0 (4 décembre 2026) casse des commandes de la série 0.5.** Les options dépréciées sont supprimées : une commande de lancement ou un fichier `--config` qui en utilise encore une s'arrête au démarrage, en nommant l'option de remplacement. Un réglage que SGLang ne sait pas honorer est refusé au lieu d'être ignoré, les routes d'administration exigent `--admin-api-key` (`--api-key` ne suffit plus) et `sgl-model-gateway` laisse la place à `sgl-router`. Lisez la section « Breaking changes » des notes de version avant de mettre à jour[^20].
 *   Sur les benchmarks de **débit brut** (requêtes indépendantes sans préfixe partagé), vLLM reste la référence ou l'équivalent[^9].
 
 ### Quand choisir SGLang plutôt que vLLM ?
@@ -154,3 +155,4 @@ Pour un projet d'agent on-premise déployé chez des clients, le choix du moteur
 [^17]: NVIDIA, *TensorRT-LLM — Quick Start* (`trtllm-serve`, API compatible OpenAI), consulté le 2026-10-09 · Triton Inference Server, dépôt `tensorrtllm_backend` (backend Triton pour TensorRT-LLM, mode « PyTorch Backend (LLM API) »), consulté le 2026-10-09. <https://nvidia.github.io/TensorRT-LLM/> · <https://github.com/triton-inference-server/tensorrtllm_backend>
 [^18]: vLLM Project, *Structured Outputs* (backends `xgrammar` / `guidance`, sélection `auto` via `--structured-outputs-config`), consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/features/structured_outputs/>
 [^19]: NVIDIA, *TensorRT-LLM — Release v1.3.0* (première version stable de la ligne 1.3 après 30 RC ; télémétrie d'usage activée par défaut, `TRTLLM_NO_USAGE_STATS=1` / `DO_NOT_TRACK=1` / `--no-telemetry` pour la désactiver), 20 novembre 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, `tensorrt-llm` (1.4.0rc0 → 1.4.0rc4, octobre–novembre 2026), relevé le 2026-11-19. <https://pypi.org/project/tensorrt-llm/>
+[^20]: SGLang Project, *Release v1.0.0* (sections « What changes when you upgrade » et « Breaking changes » : options dépréciées en 0.5 supprimées, réglages non pris en charge refusés, `--admin-api-key` exigé pour les routes d'administration, `sgl-model-gateway` retiré au profit de `sgl-router` 0.1.0), 2026-12-04. <https://github.com/sgl-project/sglang/releases/tag/v1.0.0>

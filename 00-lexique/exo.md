@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-11-17"
+last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -30,7 +30,7 @@ Permet de dépasser la limite d'une seule machine sans investissement datacenter
 - Un réseau Wi-Fi ou Ethernet 1 Gbps détruit les performances : le réseau devient le goulot.
 - Le TTFT explose sur les prompts longs (le prefill fait transiter beaucoup de données entre nœuds).
 - Mauvais support de la concurrence élevée : pas adapté à 50 utilisateurs simultanés.
-- Projet au ralenti : aucune release depuis la v1.0.71 (avril 2026) ; pour un cluster Mac neuf, comparer avec MLX distribué (`mlx.launch`), maintenu par Apple.
+- Aucune release depuis la v1.0.71 (avril 2026), même si le dépôt a repris en octobre 2026 ; pour un cluster Mac neuf, comparer avec MLX distribué (`mlx.launch`), maintenu par Apple.
 
 ## 📚 Pour comprendre en profondeur
 1. [[03-stack-logicielle/clustering-exo-and-ray|🌐 Clustering IA : Exo et Ray]] *(le chapitre complet avec benchmarks et cas d'usage)*

@@ -3,7 +3,7 @@ title: ⚔️ Mémoire Unifiée vs RAM vs VRAM
 description: Analyse comparative approfondie des trois architectures physiques de mémoire pour l'inférence de LLM.
 sidebar:
   order: 2
-last_modified: "2026-11-20"
+last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -50,7 +50,7 @@ La **[[00-lexique/vram|VRAM]] (Video RAM)** est placée au plus près du GPU. En
 
 *   **Le routage physique :** Le GPU accède à la VRAM par un bus mémoire très large (jusqu'à 512-bit). La distance physique entre la puce de calcul et la puce mémoire se compte en millimètres.
 *   **Pourquoi c'est rapide :** la RTX 5090 atteint ~**1,79 To/s** (1 792 Go/s), ce qui change radicalement le débit en [[00-lexique/decoding|decoding]][^1][^2].
-*   **La limite physique (Le coût de la capacité) :** Les puces de VRAM coûtent extrêmement cher à produire. Les cartes grand public plafonnent à 24 Go ou 32 Go. Pour obtenir 128 Go de VRAM, vous devez acheter 4 cartes graphiques physiques, ce qui pose des problèmes thermiques et électriques massifs.
+*   **La limite physique (Le coût de la capacité) :** Les puces de VRAM coûtent extrêmement cher à produire. Les cartes grand public plafonnent à 24 Go ou 32 Go. Au-delà, il faut une carte professionnelle (96 Go sur une RTX PRO 6000 Blackwell, bien plus chère) ou plusieurs cartes : 128 Go de VRAM demandent quatre cartes de 32 Go ou deux cartes professionnelles, avec les contraintes thermiques et électriques qui vont avec (voir [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]).
 
 ---
 
@@ -72,7 +72,7 @@ La mémoire de travail standard d'un PC classique, branchée sur des slots de ca
 
 *   **Le routage physique :** Les données doivent traverser la carte mère pour aller de la RAM au processeur via un bus mémoire étroit (généralement Dual-Channel sur les PC de bureau).
 *   **Pourquoi c'est plus lent en decoding LLM :** la bande passante est souvent de l'ordre de **80 à 100 Go/s** sur des postes dual-channel ; pour de gros modèles, cela limite le débit token/s.
-*   **Le principal avantage :** coût/Go très bas et évolutivité matérielle élevée.
+*   **Le principal avantage :** un coût par Go inférieur à celui de la VRAM et une évolutivité matérielle élevée. Ce coût n'est plus « très bas » : les prix de la DRAM sont en forte hausse fin 2026 (voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]).
 
 ---
 
