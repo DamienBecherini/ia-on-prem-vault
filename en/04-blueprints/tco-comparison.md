@@ -7,7 +7,7 @@ prices_valid_as_of: "2026-10"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
-last_modified: "2026-12-07"
+last_modified: "2026-12-08"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
 
@@ -249,19 +249,20 @@ The TCO comparison above focuses mainly on **inference** (frozen model, text gen
 | Phase | Memory need | Suitable hardware profile | Example |
 | :-- | :-- | :-- | :-- |
 | **Inference** (frozen model, generation) | Weights + KV cache | Fast GPU with sufficient VRAM | RTX 5090 (32 GB), L40S (48 GB), APU 128 GB |
-| **LoRA fine-tuning** (adapters only) | Weights + gradients + optimizer states (~2–3× inference) | High-capacity unified memory or multi-GPU | Mac Studio M5 Ultra 256–512 GB, AMD Gorgon Halo 192 GB, DGX Spark 128 GB |
+| **QLoRA fine-tuning** (adapter, base model in 4-bit) | Close to Q4 inference, a bit more: about 22 GB for a 27B, 41 GB for a 70B | A single 24 to 48 GB card | RTX 3090/4090 (24 GB), RTX PRO 5000 (48 GB); see [[03-stack-logicielle/local-fine-tuning\|Local fine-tuning]] |
+| **16-bit LoRA fine-tuning** (adapter, unquantized base model) | Much more: about 64 GB for a 27B, 164 GB for a 70B | High-capacity unified memory or multi-GPU | Mac Studio M5 Ultra 256–512 GB, AMD Gorgon Halo 192 GB, DGX Spark 128 GB |
 | **Full fine-tuning (complete SFT)** | Very high — often 2–4× raw weights in FP16 | Multi-GPU server or datacenter | 2–4× A100 80 GB, or DGX Station |
 | **Full training (pre-training)** | Several hundred GB to several TB | Datacenter clusters — beyond SMB on-prem scope | H100, HGX/DGX systems |
 
 > [!warning] Do not confuse profiles
-> A GPU fast at inference (RTX 5090, 32 GB VRAM) can crash immediately on LoRA fine-tuning of a 70B model in FP16 — optimizer states inflate required memory to ~60–70 GB, well beyond available VRAM. Conversely, a high-capacity but slow-bandwidth system (e.g. AMD Gorgon Halo at ~273 GB/s) is suboptimal for serving 50 simultaneous users on a 7B model.
+> A GPU fast at inference (RTX 5090, 32 GB of VRAM) cannot fine-tune a 70B model: it takes about 41 GB with 4-bit QLoRA and 164 GB with 16-bit LoRA (minimums published by Unsloth, see [[03-stack-logicielle/local-fine-tuning|Local fine-tuning]]). Conversely, a high-capacity but slow-bandwidth system (e.g. AMD Gorgon Halo at ~273 GB/s) is suboptimal for serving 50 simultaneous users on a 7B model.
 
 ### The "tokens/s per k€" KPI for comparing inference options
 
 To arbitrate between two inference hardware options, the ratio **tokens per second per thousand euros invested** (tokens/s/k€) is more meaningful than raw speed alone.
 
 Example reading:
-- RTX 5090 (32 GB, MSRP $1,999, but ≥ $5,000 ≈ €4,600 in stores in September 2026)[^10]: at ~60 tok/s on an 8B model → **~13 tok/s/k€** at the observed price, ~30 at MSRP — the ratio now depends as much on the shortage as on the silicon
+- RTX 5090 (32 GB, MSRP $1,999, but ≥ $5,000 ≈ €4,600 in stores in September 2026)[^10]: at ~60 tok/s on an 8B model → **~13 tok/s/k€** at the observed price, ~30 at MSRP — the ratio now depends as much on the shortage as on the silicon. In France, the card is listed at €9,300 incl. VAT on 7 December 2026 (see [[02-materiel/stations-multi-gpu|Multi-GPU Workstations]]): the ratio falls to ~6.5 tok/s/k€
 - Mac Studio M5 Max 128 GB (~€5,000, 614 GB/s): if it delivers ~12–15 tok/s on a 70B Q4 → **~2.5–3 tok/s/k€**[^7]
 
 These two figures are consistent: the Mac Studio serves much larger models than the RTX 5090 (32 GB), so direct comparison only makes sense for the **same model and same quantization**.

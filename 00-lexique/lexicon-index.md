@@ -72,7 +72,7 @@ Liste générée automatiquement au build. Pour une lecture guidée, voir [[00-l
 | [RoCE](/00-lexique/roce/) | Protocole qui apporte les bénéfices du RDMA sur Ethernet standard, sans fabric InfiniBand dédié, au prix d'un réseau lossless à configurer (PFC, ECN). |
 | [SmolAgents](/00-lexique/smolagents/) | Framework léger de Hugging Face pour l'orchestration agentique locale, alternative souveraine à LangChain. |
 | [SoC](/00-lexique/soc/) | System on a Chip : une seule puce qui réunit processeur, puce graphique, accélérateur IA et contrôleur mémoire ; base des Mac Apple Silicon et du DGX Spark. |
-| [Speculative Decoding](/00-lexique/speculative-decoding/) | Technique d'accélération de l'inférence où un petit modèle rapide propose des tokens que le grand modèle vérifie en un passage ; deux modèles sont à charger. |
+| [Speculative Decoding](/00-lexique/speculative-decoding/) | Technique d'accélération de l'inférence où un petit modèle rapide, ou des têtes de prédiction intégrées au modèle, propose des tokens que le grand modèle vérifie en un passage. |
 | [Tensor Parallelism](/00-lexique/tensor-parallelism/) | Stratégie de distribution d'un LLM par découpage des matrices mathématiques entre plusieurs GPU d'un même nœud. |
 | [TensorRT-LLM](/00-lexique/tensorrt-llm/) | SDK NVIDIA d'inférence LLM optimisée (PyTorch natif, FP8/NVFP4) pour GPU datacenter. |
 | [TFLOPS](/00-lexique/tflops/) | Unité qui mesure la capacité de calcul flottant par seconde ; utile pour comparer le calcul brut, mais insuffisante pour prédire les performances d'un LLM. |

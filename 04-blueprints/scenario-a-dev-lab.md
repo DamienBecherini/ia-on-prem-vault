@@ -3,7 +3,7 @@ title: "🛠️ Scénario A : Le Labo Dev (PC GPU ou mémoire unifiée)"
 description: Le blueprint pour s'initier à l'IA locale à moindre coût. PC RTX avec CPU offloading, ou laptop/station à mémoire unifiée pour un meilleur confort solo.
 sidebar:
   order: 1
-last_modified: "2026-12-06"
+last_modified: "2026-12-08"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -26,9 +26,9 @@ Ce premier blueprint couvre deux réalités du labo IA solo :
 *   **Machine :** Une tour PC standard.
 *   **Processeur (CPU) :** Un processeur moderne (AMD Ryzen 9 ou Intel Core i9).
 *   **Mémoire Système ([[00-lexique/ram|RAM]]) :** 64 Go de RAM DDR5 (indispensable pour l'offloading, la DDR4 étoufferait totalement les performances ; à acheter tôt : les prix DRAM augmentent chaque trimestre depuis début 2026 et une pénurie est anticipée pour 2027)[^4].
-*   **Carte Graphique (GPU) :** Une seule carte NVIDIA grand public avec 24 Go de [[00-lexique/vram|VRAM]] ou plus (ex : une RTX 3090 ou 4090 d'occasion ; la RTX 5090 32 Go, vendue 5 000 $ et plus depuis septembre 2026 (voir [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]), sort de l'enveloppe d'un labo — l'offre GeForce 24 Go+ neuve est rare au T4 2026).
+*   **Carte Graphique (GPU) :** Une seule carte NVIDIA grand public avec 24 Go de [[00-lexique/vram|VRAM]] ou plus (ex : une RTX 3090 ou 4090 d'occasion ; la RTX 5090 32 Go, vendue 5 000 $ et plus depuis septembre 2026 et affichée 9 300 € TTC en France en décembre (voir [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]), sort de l'enveloppe d'un labo — l'offre GeForce 24 Go+ neuve est rare au T4 2026).
 
-**Budget estimé (T4 2026) :** entre 1 500 € et 2 500 € avec une RTX 3090/4090 d'occasion ; au-delà de 6 000 € avec une RTX 5090 neuve au prix constaté. Les 64 Go de DDR5 et le GPU 24 Go d'occasion sont les deux postes qui bougent : achetez-les tôt (prix datés, voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]).
+**Budget estimé (T4 2026) :** entre 1 500 € et 2 500 € avec une RTX 3090/4090 d'occasion ; au-delà de 10 000 € avec une RTX 5090 neuve au prix constaté en France en décembre 2026. Les 64 Go de DDR5 et le GPU 24 Go d'occasion sont les deux postes qui bougent : achetez-les tôt (prix datés, voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]).
 
 ### Option A2 — Laptop / station à mémoire unifiée 64-128 Go
 

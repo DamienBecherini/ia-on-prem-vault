@@ -3,7 +3,7 @@ title: "🗺️ Choosing your local model"
 description: Practical guide to navigating the open-weights LLM landscape — families, sizes, specializations, and on-premise scenario mapping.
 sidebar:
   order: 4
-last_modified: "2026-12-07"
+last_modified: "2026-12-08"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -196,6 +196,7 @@ Before downloading a model:
 ## See also
 
 - [[06-mise-en-oeuvre/evaluate-local-model|🧪 Evaluating a local model]] — test protocol, KPIs, golden dataset
+- [[03-stack-logicielle/local-fine-tuning|🎯 Local fine-tuning]] — adapt a model to a tone, a format or a task, and when RAG is enough
 - [[01-fondations/quantization-4bit-8bit|🗜️ Quantization]] — calculate VRAM footprint
 - [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Inference engines]] — choose the right engine by use case
 - [[00-lexique/moe|MoE]] — understand Mixture of Experts architectures

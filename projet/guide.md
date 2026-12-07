@@ -1,7 +1,7 @@
 ---
 title: "📚 Le guide"
 description: "Présentation du guide Zero to Hero sur l'IA auto-hébergée : à qui il s'adresse, ce qu'il couvre, comment ses informations sont sourcées et sous quelle licence il est publié."
-last_modified: "2026-11-09"
+last_modified: "2026-12-08"
 ---
 
 > [!tip] En bref
@@ -18,7 +18,7 @@ last_modified: "2026-11-09"
 | :-- | :-- | :-- |
 | Fondations | Pourquoi la mémoire décide de tout | [[01-fondations/journey-of-a-prompt\|Le voyage d'un prompt]] |
 | Matériel | PC, Mac, stations et serveurs GPU | [[02-materiel/index\|Index du matériel]] |
-| Stack logicielle | Moteurs, modèles, clusters, RAG | [[03-stack-logicielle/choose-your-model\|Choisir son modèle]] |
+| Stack logicielle | Moteurs, modèles, clusters, RAG, ajustement fin | [[03-stack-logicielle/choose-your-model\|Choisir son modèle]] |
 | Blueprints | Quatre scénarios, du poste de développeur au datacenter | [[04-blueprints/tco-comparison\|Comparaison des coûts]] |
 | Agents et assistants | Les IA qui exploitent vos données ou agissent pour vous | [[05-agents-et-assistants-on-prem/index\|Vue d'ensemble]] |
 | Mise en œuvre | Installer, tester, surveiller, sécuriser | [[06-mise-en-oeuvre/getting-started-with-ollama\|Démarrer avec Ollama]] |

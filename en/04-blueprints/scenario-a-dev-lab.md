@@ -3,7 +3,7 @@ title: "🛠️ Scenario A: Dev Lab (GPU PC or unified memory)"
 description: Blueprint to get started with local AI at low cost. RTX PC with CPU offloading, or laptop/station with unified memory for better solo comfort.
 sidebar:
   order: 1
-last_modified: "2026-12-06"
+last_modified: "2026-12-08"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -26,9 +26,9 @@ This first blueprint covers two solo AI lab realities:
 *   **Machine:** A standard tower PC.
 *   **Processor (CPU):** A modern processor (AMD Ryzen 9 or Intel Core i9).
 *   **System memory ([[00-lexique/ram|RAM]]):** 64 GB DDR5 RAM (essential for offloading — DDR4 would completely throttle performance; buy early: DRAM prices have risen every quarter since early 2026 and a shortage is expected for 2027)[^4].
-*   **Graphics card (GPU):** A single consumer NVIDIA card with 24 GB [[00-lexique/vram|VRAM]] or more (e.g. a used RTX 3090 or 4090; the 32 GB RTX 5090, selling for $5,000 and up since September 2026 (see [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]), falls outside a lab's budget — new 24 GB+ GeForce supply is scarce in Q4 2026).
+*   **Graphics card (GPU):** A single consumer NVIDIA card with 24 GB [[00-lexique/vram|VRAM]] or more (e.g. a used RTX 3090 or 4090; the 32 GB RTX 5090, selling for $5,000 and up since September 2026 and listed at €9,300 incl. VAT in France in December (see [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]), falls outside a lab's budget — new 24 GB+ GeForce supply is scarce in Q4 2026).
 
-**Estimated budget (Q4 2026):** between €1,500 and €2,500 with a used RTX 3090/4090; above €6,000 with a new RTX 5090 at observed prices. The 64 GB of DDR5 and the used 24 GB GPU are the two moving line items: buy them early (dated prices, see [[04-blueprints/tco-comparison|💰 Comparaison TCO]]).
+**Estimated budget (Q4 2026):** between €1,500 and €2,500 with a used RTX 3090/4090; over €10,000 with a new RTX 5090 at the price observed in France in December 2026. The 64 GB of DDR5 and the used 24 GB GPU are the two moving line items: buy them early (dated prices, see [[04-blueprints/tco-comparison|💰 Comparaison TCO]]).
 
 ### Option A2 — Laptop / station with 64–128 GB unified memory
 

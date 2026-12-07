@@ -3,7 +3,7 @@ title: "🔒 Local inference security"
 description: Local API authentication, network isolation, encryption, OWASP LLM Top 10, and prompt injection protection for an on-premise inference stack.
 sidebar:
   order: 4
-last_modified: "2026-12-07"
+last_modified: "2026-12-08"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -634,6 +634,7 @@ Interaction traceability is a security and accountability requirement (GDPR, Art
 □ Agents run as non-root with --cap-drop ALL
 □ External inputs (files, issues, web) are isolated in the agent prompt
 □ API key revocation procedure exists and has been tested
+□ No token in a command argument or in a versioned file (section 2, "Where to store tokens")
 □ OWASP LLM01–LLM10:2025 risks (and their 2026 equivalents) have been assessed for each stack component
 □ A security audit before production deployment is planned (ANSSI-PA-102, R23; qualified PASSI provider possible)
 □ Inference engine updates are planned (CVE tracking)
@@ -641,7 +642,7 @@ Interaction traceability is a security and accountability requirement (GDPR, Art
 □ vLLM: the reverse proxy exposes only the routes in use (allowlist); with --enable-sleep-mode, /checkpoint/* is reachable only by the orchestrator
 □ Open WebUI: community sharing (on by default) turned off if unused (ENABLE_COMMUNITY_SHARING=false)
 □ llama-server: no --sleep-idle-seconds on an exposed port
-□ Model weights are SHA-256 verified before production deployment
+□ Model weights are SHA-256 verified before production deployment, and by signature when the publisher issues one (section 8)
 □ Only models from official repos (meta-llama, Qwen, mistralai...) are allowed
 ```
 
