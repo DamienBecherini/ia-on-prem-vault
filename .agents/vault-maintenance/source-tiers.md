@@ -31,6 +31,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - avocatparis.org
 - aws.amazon.com
 - blog.google
+- bsi.bund.de
 - cisa.gov
 - claude.com
 - cloud-temple.com
@@ -67,6 +68,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - firecracker-microvm.github.io
 - frame.work
 - genai.owasp.org
+- gesetze-im-internet.de
 - github.com
 - githubusercontent.com
 - govinfo.gov

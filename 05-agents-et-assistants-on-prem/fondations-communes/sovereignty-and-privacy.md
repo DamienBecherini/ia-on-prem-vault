@@ -5,7 +5,7 @@ description: >
   concrète, contexte réglementaire RGPD/AI Act et checklist pratique.
 sidebar:
   order: 2
-last_modified: "2026-12-06"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -151,10 +151,19 @@ Depuis le 2 août 2026, l'article 50 du Règlement (UE) 2024/1689 (EU AI Act) im
 
 | Secteur | Contrainte | Implication |
 | :-- | :-- | :-- |
-| Santé | HDS (Hébergement Données de Santé) | L'hébergeur doit être certifié HDS. Les clouds non certifiés sont exclus. |
-| Juridique | Secret professionnel | Les échanges avocat-client ne peuvent transiter par des tiers. |
+| Santé | HDS (Hébergement Données de Santé), en France | L'hébergeur doit être certifié HDS, même si les données sont chiffrées. Les clouds non certifiés sont exclus. Détail sous ce tableau. |
+| Juridique | Secret professionnel | L'avocat reste responsable des données, même traitées par un prestataire[^28]. Faire transiter des échanges avocat-client chez un tiers demande des garanties à vérifier avec son ordre. |
 | Défense / Admin | Secret défense, IGI 1300 | Réseaux isolés obligatoires pour certains niveaux. |
 | Finance | DSP2 ; NIS2 (non transposée en France au T4 2026 — la Commission a saisi la CJUE le 8 juillet 2026[^8] ; le projet de loi « Résilience », adopté par le Sénat le 12 mars 2025 puis, modifié, par l'Assemblée nationale le 17 novembre 2026, attend la commission mixte paritaire avant promulgation[^19]) | Exigences de localisation et d'auditabilité des systèmes critiques ; anticiper NIS2 sans attendre la promulgation de la loi et ses décrets d'application, désormais proches. |
+
+#### Données de santé : HDS en France, d'autres règles ailleurs
+
+Quatre points reviennent dès qu'un outil d'IA touche à des données de patients.
+
+- **HDS est une obligation du droit français.** L'article L. 1111-8 du code de la santé publique impose un certificat à toute entité qui héberge des données de santé personnelles recueillies lors d'activités de prévention, de diagnostic, de soins ou de suivi social et médico-social, pour le compte du patient ou de ceux qui le prennent en charge[^22].
+- **Chiffrer ne dispense pas.** L'Agence du numérique en santé (ANS) répond que « le chiffrement n'a pas d'impact sur l'obligation de certification »[^23]. Un hébergeur qui ne reçoit que des données chiffrées doit quand même être certifié.
+- **« Traiter sans conserver » n'est pas une dispense écrite.** Le décret ne prévoit qu'une exclusion : se voir confier des données « pour une courte période » pour « un traitement de saisie, de mise en forme, de matérialisation ou de dématérialisation ». L'ANS précise qu'elle couvre uniquement ces activités[^24]. Ni le décret ni la FAQ de l'ANS ne disent si l'appel à un modèle d'IA qui ne garde rien (clause [[00-lexique/zero-data-retention|ZDR]], pour *Zero Data Retention*) entre dans cette exclusion. Tant qu'un juriste ou l'ANS n'a pas répondu pour votre cas, le choix prudent est un service certifié HDS ou une machine à vous.
+- **Les autres pays ont leurs propres règles.** En Allemagne, le § 393 du code social (SGB V) vise les prestataires de soins, les caisses d'assurance maladie et dépendance, et leurs sous-traitants. Ils ne peuvent traiter des données de santé dans le cloud qu'à trois conditions : le traitement a lieu en Allemagne, dans l'Union européenne ou dans un pays reconnu adéquat par la Commission européenne ; celui qui traite a un établissement en Allemagne ; il présente une attestation C5 à jour, de type 2 depuis le 1er juillet 2025, ou une attestation d'un niveau comparable[^25]. C5 est le catalogue de critères de sécurité du cloud publié par l'office fédéral allemand de la sécurité informatique (BSI)[^26]. S'y ajoute le secret professionnel : le § 203 du code pénal allemand permet à un médecin, un avocat ou un conseiller fiscal de confier un secret à un prestataire dans la mesure nécessaire, et lui impose de veiller à ce que ce prestataire soit tenu au secret[^27].
 
 ---
 
@@ -191,7 +200,7 @@ flowchart TD
 L'API d'un fournisseur cloud (Mistral, OpenAI, Anthropic) est utilisée sous clause **[[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]** : les requêtes et réponses ne sont ni conservées après la réponse ni utilisées pour l'entraînement. Au T4 2026, la clause se négocie modèle par modèle et endpoint par endpoint, et n'est plus acquise pour les modèles de frontière : détail par fournisseur dans la fiche [[00-lexique/zero-data-retention|ZDR]].
 
 **Ce que ZDR garantit :** pas de persistance de vos données chez le prestataire, pour les modèles et endpoints explicitement couverts par votre contrat — vérifiez la liste à chaque nouveau modèle.  
-**Ce que ZDR ne garantit pas :** vos données transitent quand même sur les serveurs du prestataire. Pour les organisations soumises à des contraintes strictes (HDS, secret professionnel, IGI 1300), ce transit suffit à exclure le Tier 1.
+**Ce que ZDR ne garantit pas :** vos données transitent quand même sur les serveurs du prestataire, qui les lit en clair le temps de répondre. Pour les organisations soumises à des contraintes strictes (secret professionnel, IGI 1300), ce transit peut suffire à exclure le Tier 1. Pour les données de santé, ni le décret ni l'ANS ne disent qu'un traitement sans conservation échappe à HDS : voir « Données de santé » plus haut.
 
 **Modèles recommandés :** Mistral Large, Llama 3 via API hébergée européenne — contrats Enterprise avec DPA RGPD explicite.
 
@@ -270,3 +279,10 @@ Entre ces trois niveaux, il existe des montages intermédiaires, et les garantie
 [^19]: Assemblée nationale, dossier législatif *Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité* (texte modifié par l'Assemblée nationale le 2026-11-17, T.A. n° 366) et *Analyse du scrutin n° 9916* (première lecture, 464 pour, 64 contre, 16 abstentions), lus le 2026-11-20. <https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N50731> · <https://www.assemblee-nationale.fr/dyn/17/scrutins/9916>
 [^20]: ANSSI, *Recommandations de sécurité pour un système d'IA générative* (ANSSI-PA-102 ; R14 « Privilégier un hébergement SecNumCloud dans le cas d'un déploiement d'un système d'IA dans un Cloud public »), 29 avril 2024 ; aucune nouvelle version sur la page du guide, relue le 2026-11-22. <https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative> · <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
 [^21]: Mistral AI, *Mistral Ecosystem Open-Weight License* (MIT modifiée ; § 2 : licence commerciale séparée pour une activité de « Model as a Service », définie comme l'accès d'un tiers au modèle pour l'inférence ou le post-entraînement « via API or hosted endpoints » avec une maîtrise réelle des entrées, paramètres ou données ; exclus : produits où le modèle est intégré à des fonctions précises ; § 3 : usage interne exempté), lue le 2026-11-25. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B* (vLLM ≥ 0.34.0, matériel validé), consulté le 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B>
+[^22]: Agence du numérique en santé, *Quel est le champ d'application de la législation relative à l'hébergement de données de santé à caractère personnel ?*, FAQ HDS mise à jour le 22 septembre 2026, lue le 2026-12-07. <https://esante.gouv.fr/faq/quel-est-le-champ-dapplication-de-la-legislation-relative-lhebergement-de-donnees-de-sante-caractere-personnel>
+[^23]: Agence du numérique en santé, *Si j'héberge des données de santé chiffrées, suis-je soumis à l'obligation de certification HDS ?*, FAQ HDS mise à jour le 25 novembre 2026, lue le 2026-12-07. <https://esante.gouv.fr/faq/si-jheberge-des-donnees-de-sante-chiffrees-suis-je-soumis-lobligation-de-certification-hds>
+[^24]: Code de la santé publique, article R. 1111-8-8, I, dernier alinéa (en vigueur depuis le 1er avril 2018), lu le 2026-12-07. <https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036656709> · Agence du numérique en santé, FAQ HDS, *Quelles activités entrent dans l'exclusion prévue à l'article R.1111-8-8-I alinéa 4 ?* (« Cette exclusion couvre uniquement les activités suivantes citées dans le décret »), mise à jour le 22 septembre 2026, lue le 2026-12-07. <https://esante.gouv.fr/faq/resultats?f%5B0%5D=filtrez_par_offre%3A4739>
+[^25]: Allemagne, *Sozialgesetzbuch, Fünftes Buch (SGB V)*, § 393 « Cloud-Einsatz im Gesundheitswesen » (alinéa 1 : personnes visées ; alinéa 2 : lieu du traitement et « Niederlassung im Inland » ; alinéas 3 et 4 : « C5-Typ2-Testat » depuis le 1er juillet 2025, ou standard d'un niveau comparable), lu le 2026-12-07. <https://www.gesetze-im-internet.de/sgb_5/__393.html>
+[^26]: Bundesamt für Sicherheit in der Informationstechnik (BSI), *Cloud Computing Compliance Criteria Catalogue (C5)*, lu le 2026-12-07. <https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/kriterienkatalog-c5_node.html>
+[^27]: Allemagne, *Strafgesetzbuch (StGB)*, § 203 « Verletzung von Privatgeheimnissen » (alinéas 3 et 4), lu le 2026-12-07. <https://www.gesetze-im-internet.de/stgb/__203.html>
+[^28]: Ordre des avocats du Barreau de Paris, *Stratégie numérique de l'Ordre des avocats du Barreau de Paris — « Vers un barreau souverain »*, rapport du 7 mai 2026 présenté au Conseil de l'Ordre le 19 mai 2026 (« l'avocat demeure responsable des données, y compris lorsqu'elles sont traitées par des prestataires tiers »), lu le 2026-12-04. <https://www.avocatparis.org/sites/bdp/files/2026-05/Rapport%20Vers%20un%20barreau%20souverain_Strat%C3%A9gie%20num%C3%A9rique%20du%20Barreau%20de%20Paris_2026.pdf>

@@ -3,7 +3,7 @@ title: "🧭 Local Agent, Remote Model: the Intermediate Solutions"
 description: "When the budget does not allow a compute machine, the agent and the data stay with you and only the model is rented: API with no retention, API in an enclave, then the case of the rented server."
 sidebar:
   order: 6
-last_modified: "2026-12-04"
+last_modified: "2026-12-07"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -115,6 +115,8 @@ Several European hosts serve open models and state that they keep nothing of the
 | **IONOS AI Model Hub** | Requests and responses never logged nor written to durable storage, never consulted by its staff; only call metadata is kept[^8] | Germany |
 | **Infomaniak AI Tools** | Requests neither recorded nor used for training[^9] | Switzerland |
 | **Mistral** | No retention on reasoned request, granted at its discretion, for stateless calls of paid accounts[^10] | France |
+
+"No retention" does not mean "no trace": the provider keeps billing data and call metadata[^7][^8], which in practice means who called, when and for what volume. The content of requests is not among it, but these traces exist.
 
 These are statements from public pages. Before signing, read the contractual terms and the data processing agreement, and check that the proposed model handles your task (see [[06-mise-en-oeuvre/evaluate-local-model|Evaluate a local model]]).
 
