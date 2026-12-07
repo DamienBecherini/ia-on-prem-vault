@@ -62,6 +62,7 @@ Très utilisé comme gateway (plus de 60 000 étoiles GitHub au T4 2026[^1]), Li
 
 ## 🔗 Voir aussi
 
+- [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]] : quand une passerelle est inutile (Ollama seul), llama-swap, Bifrost
 - [[00-lexique/litellm|LiteLLM]] · [[00-lexique/vllm|vLLM]] · [[00-lexique/ollama|Ollama]]
 - [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité inférence]] · [[06-mise-en-oeuvre/monitoring-inference-stack|📊 Monitoring]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands|OpenHands]] — orchestration agent complète

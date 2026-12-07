@@ -3,7 +3,7 @@ title: "🔍 Recherche Web & Sources"
 description: Comment donner un accès web contrôlé à un agent custodien sans dépendre d'un service de recherche cloud.
 sidebar:
   order: 5
-last_modified: "2026-10-10"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -19,7 +19,7 @@ L'agent ne doit pas "surfer librement". Il doit utiliser un outil de recherche e
 Pour une stack souveraine, le couple recommandé est :
 
 - **SearXNG** pour la recherche web métamoteur auto-hébergée ;
-- **fetch HTTP contrôlé** pour lire les pages retenues ;
+- **fetch HTTP contrôlé** pour lire les pages retenues (outils possibles : Crawl4AI, Jina Reader, Playwright MCP, comparés dans [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]]) ;
 - **rapport de sources** obligatoire dans chaque run.
 
 ## Ce qu'il faut journaliser
@@ -68,6 +68,7 @@ SearXNG est un métamoteur libre qui agrège les résultats de nombreux services
 ## Voir aussi
 
 - [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng|SearXNG]]
+- [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]]
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]
 
 ## 📚 Sources

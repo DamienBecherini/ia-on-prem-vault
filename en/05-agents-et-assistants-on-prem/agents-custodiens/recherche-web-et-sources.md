@@ -3,7 +3,7 @@ title: "🔍 Web Search & Sources"
 description: How to give a custodian agent controlled web access without depending on a cloud search service.
 sidebar:
   order: 5
-last_modified: "2026-10-10"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -19,7 +19,7 @@ The agent must not "browse freely." It must use an explicit, logged, controlled 
 For a sovereign stack, the recommended pair is:
 
 - **SearXNG** for self-hosted meta-search;
-- **controlled HTTP fetch** to read selected pages;
+- **controlled HTTP fetch** to read selected pages (possible tools: Crawl4AI, Jina Reader, Playwright MCP, compared in [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]]);
 - **mandatory source report** in every run.
 
 ## What to log
@@ -68,6 +68,7 @@ SearXNG is a free meta-search engine that aggregates results from many services 
 ## See also
 
 - [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng|SearXNG]]
+- [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]]
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]]
 
 ## 📚 Sources and References

@@ -125,6 +125,8 @@ Source: OWASP, *Top 10 for Agentic Applications for 2026*[^10]. The [[00-lexique
 
 The minimal setting for each agent is in its page: [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]], [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openclaw|OpenClaw]], [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent|Hermes Agent]].
 
+Choosing the sandbox (container, gVisor, microVM), an egress proxy and guardrails: [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]].
+
 ## 🔗 See also
 
 - [[06-mise-en-oeuvre/local-inference-security|🔐 Local inference security]] — server exposure, reduced-privilege containers, indirect injection, MCP

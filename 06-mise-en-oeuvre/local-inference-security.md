@@ -343,6 +343,7 @@ router_settings:
 
 > [!tip] Le cadre complet
 > Pourquoi l'approbation des commandes ne suffit pas, réseau coupé par défaut, identifiants limités, extensions (MCP, skills, `AGENTS.md`) : [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Sécuriser un agent qui agit]].
+> Quel outil d'isolation choisir (Podman, gVisor, microsandbox, E2B, Kata) : [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]].
 
 Les [[05-agents-et-assistants-on-prem/agents-custodiens/vision-agent-custodian|agents custodiens]] et les agents avec accès à des outils (code execution, web browsing, file system) représentent une surface d'attaque supplémentaire liée à **LLM06:2025 (Excessive Agency)** — remontée au 3e rang de l'édition 2026 (LLM03:2026), signe que les incidents réels liés aux agents outillés se multiplient[^12]. Deux principes fondamentaux :
 

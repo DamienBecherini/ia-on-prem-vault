@@ -3,7 +3,7 @@ title: "SearXNG"
 description: Self-hosted, privacy-first meta search engine, useful for giving a custodian agent controlled web access.
 sidebar:
   order: 5
-last_modified: "2026-10-10"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -58,6 +58,7 @@ Mature, active project (AGPL-3.0, about 38,000 GitHub stars in Q4 2026), widely 
 
 ## 🔗 See also
 
+- [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]]: tools to read the pages found
 - [[00-lexique/rag|RAG]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]] — web search for agents
 - [[06-mise-en-oeuvre/local-inference-security|🔐 Inference security]] · [[00-lexique/prompt-injection|Prompt injection]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands|OpenHands]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm|LiteLLM]]
