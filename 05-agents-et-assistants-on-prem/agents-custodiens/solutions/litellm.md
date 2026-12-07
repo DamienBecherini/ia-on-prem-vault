@@ -50,7 +50,7 @@ Cela évite de réécrire l'agent à chaque changement de modèle.
 
 LiteLLM est la couche cible entre :
 
-- OpenHands / Agent Canvas (ou Aider, dont le développement est gelé depuis mai 2026, voir sa fiche) ;
+- OpenHands / Agent Canvas, ou un agent de code ouvert (voir le [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|comparatif]]) ;
 - Ollama/vLLM ;
 - politiques de routage ;
 - logs locaux ;

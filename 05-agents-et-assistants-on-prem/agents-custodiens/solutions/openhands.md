@@ -31,7 +31,7 @@ Depuis juin 2026, c'est aussi une couche d'orchestration : via ACP, un même Age
 
 - Mise en place plus lourde : Docker, volumes, images, configuration LLM.
 - Les modèles locaux doivent être puissants pour les tâches agentiques[^4].
-- Surface d'attaque plus large qu'Aider : avant la v1.25.0 (6 octobre 2026), la pile locale écoutait sur toutes les interfaces et exposait sa clé de session dans la page d'accueil, lisible depuis le réseau local ; depuis, les lanceurs se lient à `127.0.0.1` par défaut et l'image Docker ne fournit plus de clé sans opt-in explicite. Exiger ≥ 1.25.0 (de préférence ≥ 1.26.0, voir la télémétrie) et ne publier l'interface que derrière un proxy authentifié[^10].
+- Surface d'attaque plus large qu'un agent en ligne de commande : avant la v1.25.0 (6 octobre 2026), la pile locale écoutait sur toutes les interfaces et exposait sa clé de session dans la page d'accueil, lisible depuis le réseau local ; depuis, les lanceurs se lient à `127.0.0.1` par défaut et l'image Docker ne fournit plus de clé sans opt-in explicite. Exiger ≥ 1.25.0 (de préférence ≥ 1.26.0, voir la télémétrie) et ne publier l'interface que derrière un proxy authentifié[^10].
 - Peut être surdimensionné pour de simples audits de vault.
 - L'agent exécute le code qu'il génère : l'ANSSI recommande de proscrire l'exécution automatique de code généré par IA dans l'environnement de développement et son commit automatique dans les dépôts (R30 du guide ANSSI-PA-102). Gardez la sandbox Docker séparée des postes de développement et des secrets, et ne laissez pas l'agent commiter sur un dépôt de code sans relecture humaine[^11].
 
@@ -55,7 +55,7 @@ OpenHands devient intéressant si l'agent doit :
 
 Depuis juin 2026, Agent Canvas permet de définir une automatisation (planifiée, ou déclenchée par GitHub/Slack/Linear) qui lance l'agent sur un backend Docker ou VM interne, avec un profil LLM dédié pointant vers Ollama ou vLLM : c'est le runner contrôlé de l'étape 2 de la [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|trajectoire]], sans script maison[^5].
 
-Pour la maintenance Markdown simple, Aider reste plus léger, mais son développement est gelé depuis mai 2026[^7]. La CLI OpenHands n'est pas une solution de repli : sa documentation indique qu'elle n'est plus maintenue activement et renvoie vers Agent Canvas, qui s'installe par npm, npx ou Docker[^12].
+Pour la maintenance Markdown simple, un agent en ligne de commande ([[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]]) est plus léger ; Aider, qui tenait ce rôle, n'a plus de commit depuis mai 2026[^7]. La CLI OpenHands n'est pas une solution de repli : sa documentation indique qu'elle n'est plus maintenue activement et renvoie vers Agent Canvas, qui s'installe par npm, npx ou Docker[^12].
 
 ## 📊 Maturité du projet
 
@@ -65,7 +65,7 @@ Projet très actif (MIT, environ 95 000 étoiles et plusieurs releases par semai
 
 - [[00-lexique/agent-custodian|Agent custodien]] · [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|Workflow HITL]]
 - [[00-lexique/appel-outils|Appel d'outils]] · [[00-lexique/vllm|vLLM]] · [[00-lexique/litellm|LiteLLM]]
-- [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider|Aider]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/cursor-cli|Cursor CLI]]
+- [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|🧰 Agents de code : comparatif]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]]
 - [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité inférence]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]]
 
 ## 📚 Sources

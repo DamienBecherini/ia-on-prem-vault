@@ -1,6 +1,6 @@
 ---
 title: "🏗️ Target architecture recommendation"
-description: Realistic path from a Cursor CLI MVP to a sovereign custodian stack based on OpenHands or Aider, Ollama/vLLM, LiteLLM, and SearXNG.
+description: Realistic path from a first trial to a sovereign custodian stack based on an open coding agent (OpenCode, Goose, Codex CLI) or OpenHands, Ollama/vLLM, LiteLLM, and SearXNG.
 sidebar:
   order: 6
 last_modified: "2026-12-07"
@@ -16,13 +16,13 @@ The right architecture is not the purest on day one. It is the one that lets you
 
 To learn fast:
 
-- Cursor CLI or Aider;
+- an open coding agent connected to a local model: [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]] or [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]], permissions configured;
 - manual run;
 - Markdown report;
 - dedicated Git branch;
 - human validation.
 
-Cursor CLI (owned by SpaceX since August 2026[^7]) is very productive for testing the idea. Aider is closer to the sovereign target because it can call Ollama directly, but its development is frozen (see its [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider|fiche]]).
+These three agents work with a local model without an account with the vendor: the trial is done directly on the sovereign target, without going through an online tool. The [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|comparison]] says what each one sends off the machine and does without asking; Aider and Cursor CLI, recommended here until December 2026, were dropped from it (development stopped for one, online service for the other).
 
 ## Step 2 — Controlled runner
 
@@ -40,17 +40,16 @@ Recommended stack:
 
 | Layer | Recommended choice | Role |
 | :-- | :-- | :-- |
-| Code agent | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] (CLI/SDK) — or [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider\|Aider]] (frozen, see fiche) for experiments | Modifies files and works with Git |
+| Code agent | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode\|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose\|Goose]] or [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli\|Codex CLI]] (see the [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code\|comparison]]) | Modifies files and works with Git |
 | Local model | Ollama or vLLM + 27–30B agentic model (Qwen3.8-27B, Muse Glimmer 30B) or specialized coder | On-prem inference with sufficient reasoning |
 | Gateway | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM]] ([[00-lexique/litellm\|lexicon]]) — **monthly update mandatory** (vulnerabilities exploited in 2026, one month of support per minor line)[^4][^5] | OpenAI-compatible API, routing, logs |
 | Search | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng\|SearXNG]] | Self-hosted web search |
 | Runner and sandbox | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] / Agent Canvas[^2][^3] | Docker agent, scheduled automations, orchestration of third-party agents via ACP |
-| Fast MVP | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/cursor-cli\|Cursor CLI]] | Initial productivity |
 
 > [!warning] Common trap
-> "Aider + Ollama" is not enough for a good sovereign custodian agent. Aider is demanding: it works better with strong code models, often much heavier than a conversational RAG model. A 7B/8B generalist can answer a question correctly but remain too weak to edit a repository without breaking Markdown, missing replacements, or proposing incoherent diffs.
+> "Coding agent + Ollama" is not enough for a good sovereign custodian agent. A coding agent is demanding: it works better with strong code models, often much heavier than a conversational RAG model. A 7B/8B generalist can answer a question correctly but remain too weak to edit a repository without breaking Markdown, missing replacements, or proposing incoherent diffs.
 
-## Minimum sizing for local Aider
+## Minimum sizing for a local coding agent
 
 For a realistic sovereign target:
 
@@ -66,8 +65,8 @@ Key point: the agent that **acts** on files needs more reasoning than the assist
 
 ## Concrete recommendation for this vault
 
-1. **Short term:** continue with Cursor/Aider under human validation.
-2. **Medium term:** OpenHands (Agent Canvas with scheduled automations and a local LLM profile) or Aider as long as it works, + Ollama + recent agentic model (in Q4 2026, a 27–30B generalist such as Qwen3.8-27B or Muse Glimmer 30B; or the Qwen3.6-35B-A3B MoE recommended by OpenHands in Q2 2026) + SearXNG + maintenance scripts[^2][^6].
+1. **Short term:** an open coding agent (OpenCode, Goose or Codex CLI) on a local model, permissions configured, under human validation.
+2. **Medium term:** the same agent launched by a scheduled task in a disposable container, or OpenHands (Agent Canvas with scheduled automations and a local LLM profile), + Ollama + recent agentic model (in Q4 2026, a 27–30B generalist such as Qwen3.8-27B or Muse Glimmer 30B; or the Qwen3.6-35B-A3B MoE recommended by OpenHands in Q2 2026) + SearXNG + maintenance scripts[^2][^6].
 3. **Long term:** [[00-lexique/litellm|LiteLLM]] as gateway (maintained minor line, patched within the month)[^5], vLLM if throughput is needed, OpenHands/Agent Canvas for automations and complex sandboxed tasks[^2][^3].
 
 > [!warning] Do not confuse
@@ -85,5 +84,4 @@ Key point: the agent that **acts** on files needs more reasoning than the assist
 [^4]: BerriAI, *GHSA-7hp6-4w63-5g45* (`internal_user` → `proxy_admin` → host execution escalation, CVSS 9.9, fixed in 1.100.4 / 1.101.3 / 1.102.2 / 1.103.1), 2026-09-30; CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822), catalog dated 2026-10-08. <https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45> · <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json>
 [^5]: LiteLLM, *Version Support Policy* (since 2026-06-29, only the four most recent stable minor lines receive fixes), 2026-06-20. <https://docs.litellm.ai/blog/version-support>
 [^6]: OpenHands Docs, *Local LLMs* (Ollama, vLLM, SGLang, LM Studio; Qwen3.6-35B-A3B recommended, ≥ 24 GB of VRAM when quantized, 32k context), updated 2026-05-21. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
-[^7]: Cursor, *Cursor is now a part of SpaceX*, 2026-08-14. <https://cursor.com/blog/joining-spacex>
 [^8]: Qwen, *Qwen2.5-Coder-32B-Instruct* (family from 0.5 to 32B, 14B and 32B under Apache 2.0, technical report arXiv:2409.12186 of September 2024); QwenLM, *Qwen3-Coder* (README: 30B-A3B, Next and 480B-A35B, no dense 14B or 32B variant), accessed 2026-11-19; Mistral AI, *Introducing Devstral 2 and Mistral Vibe CLI* (Devstral Small 2: 24B, Apache 2.0; Devstral 2: 123B, modified MIT), 2025-12-09. <https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct> · <https://github.com/QwenLM/Qwen3-Coder> · <https://mistral.ai/news/devstral-2-vibe-cli>

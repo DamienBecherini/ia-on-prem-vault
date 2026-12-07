@@ -50,7 +50,7 @@ This avoids rewriting the agent on every model change.
 
 LiteLLM is the target layer between:
 
-- OpenHands / Agent Canvas (or Aider, whose development has been frozen since May 2026, see its sheet);
+- OpenHands / Agent Canvas, or an open coding agent (see the [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|comparison]]);
 - Ollama/vLLM;
 - routing policies;
 - local logs;

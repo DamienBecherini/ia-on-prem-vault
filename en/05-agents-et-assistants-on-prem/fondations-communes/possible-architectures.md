@@ -5,7 +5,7 @@ description: >
   Comparison table, hardware requirements, and relationship between the two tracks.
 sidebar:
   order: 3
-last_modified: "2026-12-01"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -44,7 +44,7 @@ Not all local AI applications do the same thing. Before choosing a tool, it help
 - Trigger: cron, webhook, Git event, CLI command
 - Autonomy: high for read/analysis, **always human-in-the-loop for irreversible actions**
 
-**Examples:** OpenHands Agent Canvas (scheduled or event-driven automations, self-hosted), a Cursor CLI + systemd script pipeline; [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider|Aider]] remains usable but is frozen (see its page)[^1]
+**Examples:** OpenHands Agent Canvas (scheduled or event-driven automations, self-hosted), an open coding agent (OpenCode, Goose, Codex CLI) launched by a systemd script, see the [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|coding agents comparison]][^1]
 
 **Analogy:** a junior research assistant who works overnight, leaves proposals on your desk in the morning, and signs nothing without your approval.
 
@@ -147,7 +147,7 @@ This guide covers architecture theory. To move to practice, here are the recomme
 
 | Tool | Starting point |
 | :-- | :-- |
-| **Aider** | [Aider quickstart](https://aider.chat/docs/usage/tutorials.html) — local coding agent, Ollama-compatible; **frozen project** (see the [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider\|Aider page]]), to be used only with full awareness |
+| **Open coding agent** | [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code\|Coding agents comparison]] — OpenCode, Goose or Codex CLI on a local model, with the minimal setup from each page (permissions, default outbound traffic) |
 | **OpenHands Agent Canvas** | [Agent Canvas (README, Docker)](https://github.com/OpenHands/OpenHands) — self-hosted control center for conversations and automations of coding agents (OpenHands, or Claude Code / Codex / Gemini CLI via ACP); the SDK and the agent live in `software-agent-sdk`[^1] |
 | **LiteLLM + Ollama** | [LiteLLM proxy quickstart](https://docs.litellm.ai/docs/proxy/quick_start) — unified routing to a local model; **require version ≥ 1.106.12 / 1.108.13 / 1.109.3 / 1.110.2 depending on your line, 1.111.0 if authentication goes through JWT or SSO** (security advisory: see the [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM page]]) |
 | **SmolAgents** | [SmolAgents cookbook](https://huggingface.co/docs/smolagents/tutorials/building_good_agents) — minimal agent framework, HuggingFace (reduced activity since May 2026)[^6] |
@@ -167,7 +167,7 @@ This guide covers architecture theory. To move to practice, here are the recomme
 
 ## 📚 Sources and References
 
-[^1]: Aider-AI, *aider* (GitHub repository: last commit on 2026-05-22, latest release v0.86.0 of 2025-08-09), accessed 2026-10-10; OpenHands, *Introducing Agent Canvas* (2026-06-16) and *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://github.com/Aider-AI/aider> · <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
+[^1]: OpenHands, *Introducing Agent Canvas* (2026-06-16) and *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
 [^4]: Open WebUI, *Release v0.11.0* (sub-agents, LDAP group synchronization), 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
 [^5]: Khoj, *Self-Host* (Docker / pip installation), read on 2026-10-10; khoj-ai, *khoj* — Releases (latest version 2.0.0-beta.28 of 2026-03-26). <https://docs.khoj.dev/get-started/setup> · <https://github.com/khoj-ai/khoj/releases>
 [^6]: Hugging Face, *smolagents* — Releases (latest version v1.26.0 of 2026-05-29, repository not archived), accessed 2026-10-10. <https://github.com/huggingface/smolagents/releases>

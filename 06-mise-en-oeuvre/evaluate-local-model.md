@@ -3,7 +3,7 @@ title: "🧪 Évaluer un modèle local"
 description: Protocole pratique pour comparer des LLM locaux sur la qualité, la factualité, les hallucinations, le RAG, le code-editing et les performances.
 sidebar:
   order: 2
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -112,7 +112,7 @@ RAGAS propose justement d'évaluer la fidélité de la réponse au contexte, la 
 
 ### Code et agents
 
-Pour un agent custodien ou un outil de code en ligne de commande (Aider — sans commit depuis mai 2026 —, OpenHands ou un harnais ACP), les benchmarks de complétion ne suffisent pas. Il faut tester l'édition réelle :
+Pour un agent custodien ou un outil de code en ligne de commande (OpenCode, Goose, Codex CLI, OpenHands ou un harnais ACP), les benchmarks de complétion ne suffisent pas. Il faut tester l'édition réelle :
 
 - le patch compile-t-il ?
 - les tests passent-ils ?
@@ -250,7 +250,7 @@ Le meilleur modèle est rarement le plus gros. Le bon modèle est celui qui pass
 
 - [[01-fondations/quantization-4bit-8bit|Quantification 4-bit & 8-bit]]
 - [[03-stack-logicielle/rag-and-agents|RAG & Agents]]
-- [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider|Aider]]
+- [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|Agents de code : comparatif]]
 - [[00-lexique/benchmark-llm|Benchmark LLM]]
 - [[00-lexique/llm-as-a-judge|LLM-as-a-judge]]
 - [[00-lexique/ragas|RAGAS]]
@@ -296,5 +296,5 @@ flowchart LR
 [^4]: Es et al., *RAGAS: Automated Evaluation of Retrieval Augmented Generation*, EACL 2024. <https://aclanthology.org/2024.eacl-demo.16/>
 [^5]: Jimenez et al., *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?*, ICLR 2024. <https://www.swebench.com/original.html>
 [^6]: Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*, NeurIPS 2023. <https://arxiv.org/abs/2306.05685>
-[^7]: Vals AI, *SWE-bench Verified* (« performance on this benchmark has saturated, we no longer run this benchmark on new model releases », top 97,0 %), mis à jour le 2026-09-01. <https://www.vals.ai/benchmarks/swebench> ; Scale AI, *SWE-Bench Pro V2* (642 tâches, 11 dépôts), 2026-09-22. <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> ; Aider-AI, dépôt `aider` (dernier commit le 2026-05-22), consulté le 2026-10-10. <https://github.com/Aider-AI/aider>
+[^7]: Vals AI, *SWE-bench Verified* (« performance on this benchmark has saturated, we no longer run this benchmark on new model releases », top 97,0 %), mis à jour le 2026-09-01. <https://www.vals.ai/benchmarks/swebench> ; Scale AI, *SWE-Bench Pro V2* (642 tâches, 11 dépôts), 2026-09-22. <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2>
 [^8]: Artificial Analysis, *Intelligence Index v4.3* (Terminal-Bench 4.0, AutomationBench-AA, 45 % de tâches privées), 2026-09-07. <https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3>

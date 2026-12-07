@@ -31,7 +31,7 @@ Since June 2026, it is also an orchestration layer: via ACP, the same Agent Canv
 
 - Heavier setup: Docker, volumes, images, LLM configuration.
 - Local models must be powerful for agentic tasks[^4].
-- Larger attack surface than Aider: before v1.25.0 (6 October 2026), the local stack listened on all interfaces and exposed its session key in the home page, readable from the local network; since then, launchers bind to `127.0.0.1` by default and the Docker image no longer ships a key without explicit opt-in. Require ≥ 1.25.0 (preferably ≥ 1.26.0, see telemetry) and only publish the interface behind an authenticated proxy[^10].
+- Larger attack surface than a command-line agent: before v1.25.0 (6 October 2026), the local stack listened on all interfaces and exposed its session key in the home page, readable from the local network; since then, launchers bind to `127.0.0.1` by default and the Docker image no longer ships a key without explicit opt-in. Require ≥ 1.25.0 (preferably ≥ 1.26.0, see telemetry) and only publish the interface behind an authenticated proxy[^10].
 - Can be oversized for simple vault audits.
 - The agent executes the code it generates: ANSSI recommends prohibiting the automatic execution of AI-generated code in the development environment and its automatic commit to repositories (R30 of the ANSSI-PA-102 guide). Keep the Docker sandbox separate from developer workstations and secrets, and do not let the agent commit to a code repository without human review[^11].
 
@@ -55,7 +55,7 @@ OpenHands becomes interesting if the agent must:
 
 Since June 2026, Agent Canvas lets you define an automation (scheduled, or triggered by GitHub/Slack/Linear) that launches the agent on an internal Docker or VM backend, with a dedicated LLM profile pointing to Ollama or vLLM: this is the controlled runner of step 2 of the [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|trajectory]], with no home-made script[^5].
 
-For simple Markdown maintenance, Aider remains lighter, but its development has been frozen since May 2026[^7]. The OpenHands CLI is not a fallback: its documentation says it is no longer actively maintained and points to Agent Canvas, which installs via npm, npx, or Docker[^12].
+For simple Markdown maintenance, a command-line agent ([[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]]) is lighter; Aider, which filled that role, has had no commit since May 2026[^7]. The OpenHands CLI is not a fallback: its documentation says it is no longer actively maintained and points to Agent Canvas, which installs via npm, npx, or Docker[^12].
 
 ## 📊 Project maturity
 
@@ -65,7 +65,7 @@ Very active project (MIT, about 95,000 stars and several releases per week in Q4
 
 - [[00-lexique/agent-custodian|Custodian agent]] · [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|HITL Workflow]]
 - [[00-lexique/appel-outils|Tool calling]] · [[00-lexique/vllm|vLLM]] · [[00-lexique/litellm|LiteLLM]]
-- [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider|Aider]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/cursor-cli|Cursor CLI]]
+- [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|🧰 Coding agents: comparison]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]]
 - [[06-mise-en-oeuvre/local-inference-security|🔐 Inference security]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]]
 
 ## 📚 Sources

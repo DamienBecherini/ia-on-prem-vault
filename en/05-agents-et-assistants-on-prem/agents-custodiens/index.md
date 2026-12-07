@@ -5,7 +5,7 @@ description: >
   and wait for human validation before acting.
 sidebar:
   order: 1
-last_modified: "2026-11-22"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -15,7 +15,7 @@ verified_hitl_url: "https://damien.becherini.fr"
 A [[00-lexique/agent-custodian|custodian agent]] is not an assistant: you do not talk to it to ask questions. You assign it **recurring or event-driven tasks** — keeping a vault up to date, detecting obsolete code, proposing sourced fixes — and it works autonomously while leaving the final decision to a human.
 
 > [!tip] Live example (meta-pedagogical)
-> **In this demonstration vault**, part of maintenance is orchestrated by a custodian agent: the `.agents/` folder (not published on the site) contains skills, prompts, and execution logs. The pattern remains reproducible with OpenHands (including Agent Canvas), [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider|Aider]] (frozen, see its page) or any CI runner — see the [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands|solution pages]].
+> **In this demonstration vault**, part of maintenance is orchestrated by a custodian agent: the `.agents/` folder (not published on the site) contains skills, prompts, and execution logs. The pattern remains reproducible with an open coding agent connected to a local model (OpenCode, Goose, Codex CLI), with OpenHands (including Agent Canvas) or with any CI runner — see the [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|coding agents comparison]].
 
 ---
 
@@ -44,6 +44,7 @@ Human validation protects the output (merge, publication), not the input: what t
 - [[05-agents-et-assistants-on-prem/agents-custodiens/vision-agent-custodian|🔭 Vision: What is a custodian agent?]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|⚙️ Workflow: End-to-end Human-in-the-loop]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|🏗️ Recommended stack: MVP → sovereign target]]
+- [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|🧰 Coding agents: comparison]] (which ones work with a local model, what leaves the machine, what they do without asking)
 
 ### Go further
 
@@ -56,11 +57,14 @@ Human validation protects the output (merge, publication), not the input: what t
 
 | Tool | Role in the stack | Sovereignty |
 |------|-------------------|-------------|
-| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider\|Aider]] | Code agent, terminal-first, supports Ollama — development frozen (see its page) | ✅ if local, ⚠️ unmaintained |
+| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode\|OpenCode]] | Command-line coding agent (MIT), detects Ollama, LM Studio and vLLM on its own; everything allowed by default, to be configured[^8] | ✅ once configured |
+| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose\|Goose]] | Open agent (Apache-2.0) of the Agentic AI Foundation, command line and desktop; autonomous mode by default, to be configured[^8] | ✅ once configured |
+| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli\|Codex CLI]] | OpenAI coding agent (Apache-2.0), `--oss` for Ollama and LM Studio; sandbox without network by default, usage statistics to OpenAI to be turned off[^8] | ✅ once configured |
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] | Docker/sandbox agent, Agent Canvas (scheduled automations, third-party agents via ACP), local models supported[^6] | ⚠️ configurable |
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM]] / [[00-lexique/litellm\|lexicon]] | Unifying proxy (Ollama, vLLM, cloud); vulnerabilities exploited in 2026, patch every month[^5] | ✅ if local-only and up to date |
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng\|SearXNG]] | Self-hosted meta-search, no API key | ✅ web privacy |
-| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/cursor-cli\|Cursor CLI]] | Powerful MVP, but Cursor cloud routing (SpaceX since August 2026)[^7] | ❌ strict |
+
+The other coding agents (Cline, Pi, Qwen Code, Mistral Vibe, Kilo Code, mini-swe-agent, Gemini CLI, Crush) get a single line in the [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|comparison]], which also lists the tools dropped from the selection on 7 December 2026: Aider (development stopped) and Cursor CLI (online service, no local model).
 
 ---
 
@@ -77,4 +81,4 @@ Human validation protects the output (merge, publication), not the input: what t
 [^3]: MITRE, *CVE-2026-102697* (Ollama 0.14.0 → < 0.31.2: shell control operators appended to an approved command in agent mode, CVSS 3.1 7.8 / 4.0 8.5), published 2026-09-29. <https://cveawg.mitre.org/api/cve/CVE-2026-102697>
 [^5]: CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822 LiteLLM), catalog dated 2026-10-08; LiteLLM, *Version Support Policy* (four minor lines maintained since 2026-06-29), 2026-06-20. <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json> · <https://docs.litellm.ai/blog/version-support>
 [^6]: OpenHands GitHub README (repository presented as "Agent Canvas (beta)", MIT), accessed 2026-10-10; OpenHands, *Introducing Agent Canvas* (2026-06-16) and *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://github.com/OpenHands/OpenHands> · <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
-[^7]: Cursor, *Cursor is now a part of SpaceX*, 2026-08-14. <https://cursor.com/blog/joining-spacex>
+[^8]: GitHub repositories `anomalyco/opencode` (MIT), `aaif-goose/goose` (Apache-2.0) and `openai/codex` (Apache-2.0) and each project's documentation, retrieved on 2026-12-07; quotes in each page. <https://github.com/anomalyco/opencode> · <https://github.com/aaif-goose/goose> · <https://github.com/openai/codex>
