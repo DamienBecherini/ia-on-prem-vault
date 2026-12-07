@@ -63,7 +63,7 @@ Projet mature et très suivi côté GitHub (environ 69 000 étoiles, v1.20.0 au 
 
 - [[00-lexique/rag|RAG]] · [[00-lexique/vectordb|Base vectorielle]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]]
 - [[00-lexique/ollama|Ollama]] · [[06-mise-en-oeuvre/getting-started-with-ollama|🚀 Démarrer avec Ollama]]
-- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj|Khoj]]
+- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan.ai]]
 - [[04-blueprints/scenario-b-sme-appliance|Scénario B]] · [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté]]
 
 ## 📚 Sources

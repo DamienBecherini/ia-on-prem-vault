@@ -3,7 +3,7 @@ title: "🧩 RAG & Agents : L'architecture de la connaissance"
 description: "Comment donner une mémoire privée et de l'autonomie à un LLM local : du RAG standard aux workflows agentiques (SmolAgents, LangGraph) et au Memory Tree."
 sidebar:
   order: 3
-last_modified: "2026-12-01"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -55,7 +55,7 @@ Popularisé par les recherches de Microsoft, le **[[00-lexique/graphrag|GraphRAG
 
 ## 3. L'approche [[00-lexique/memory-tree|Memory Tree]]
 
-Plutôt que d'utiliser une lourde base vectorielle, une architecture alternative s'appuie sur des **dossiers Markdown hiérarchiques** et une base de métadonnées locale (SQLite). L'idée est de donner à l'agent une vue *résumée* de la connaissance disponible, et de ne charger le détail que si nécessaire. Ce pattern, que ce vault appelle [[00-lexique/memory-tree|Memory Tree]], a été popularisé par les premières versions d'[[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman|OpenHuman]], qui ne l'implémente plus[^6] : il faut donc l'implémenter soi-même ou avec un autre outil.
+Plutôt que d'utiliser une lourde base vectorielle, une architecture alternative s'appuie sur des **dossiers Markdown hiérarchiques** et une base de métadonnées locale (SQLite). L'idée est de donner à l'agent une vue *résumée* de la connaissance disponible, et de ne charger le détail que si nécessaire. Ce pattern, que ce vault appelle [[00-lexique/memory-tree|Memory Tree]], a été popularisé par les premières versions d'OpenHuman, qui ne l'implémente plus[^6] : il faut donc l'implémenter soi-même ou avec un autre outil.
 
 *   **Hiérarchie :** L'agent ne charge jamais un document entier en mémoire. Il utilise le LLM pour lire le "titre" et un "résumé d'une ligne" de l'arbre des fichiers.
 *   **Injection sélective :** S'il juge un fichier pertinent, l'agent appelle une fonction pour "déplier" ce nœud spécifique de l'arbre et lire son contenu exact.

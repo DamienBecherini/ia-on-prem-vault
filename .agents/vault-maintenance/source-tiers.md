@@ -76,6 +76,8 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - grafana.com
 - groq.com
 - hai.stanford.edu
+- hermesagent.com
+- home-assistant.io
 - huggingface.co
 - ico.org.uk
 - ieee.org
@@ -96,6 +98,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - learn.chatgpt.com
 - learn.microsoft.com
 - legifrance.gouv.fr
+- librechat.ai
 - llama.com
 - lmstudio.ai
 - lmsys.org
@@ -105,6 +108,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - mistral.ai
 - mlcommons.org
 - modelcontextprotocol.io
+- msty.ai
 - nature.com
 - nber.org
 - near.ai
@@ -114,7 +118,9 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - nvidia.com
 - nvidia.github.io
 - ollama.com
+- onyx.app
 - openai.com
+- openclaw.ai
 - opencode.ai
 - openhands.dev
 - orange-business.com

@@ -71,8 +71,8 @@ Dépôt public créé le 25 septembre 2026, environ 7 000 étoiles et une cinqua
 ## 🔗 Voir aussi
 
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté]] — piège « local-first ≠ souverain »
-- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman|OpenHuman]] — autre agent qui passe par Composio et un backend managé par défaut
-- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj|Khoj]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan.ai]]
+- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent|Hermes Agent]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openclaw|OpenClaw]] — autres assistants qui agissent, joignables par messagerie
+- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan.ai]]
 - [[00-lexique/autonomous-agent|Agent autonome]]
 
 ## 📚 Sources

@@ -3,7 +3,7 @@ title: 💾 KV Cache & Context Management
 description: "Computing KV cache memory and the ways to reduce it: GQA, quantization, PagedAttention, then MLA, sparse attention and linear attention."
 sidebar:
   order: 3
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -258,7 +258,7 @@ With a 57,000-token prompt, the first word of Qwen3.6-35B-A3B arrives after 37 s
 
 For any on-premise assistant deployment, KV cache management dictates your hardware strategy:
 
-1.  **Inject context, don't drown the model:** Rather than loading entire 150,000-word files into the LLM window (which would saturate dynamic VRAM), retrieve only relevant passages—via a hierarchical memory index (Markdown chunks + summaries, in the manner of the local [[00-lexique/memory-tree|Memory Tree]] that [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman|OpenHuman]] offered until Q2 2026)[^14], vector RAG, or both combined.
+1.  **Inject context, don't drown the model:** Rather than loading entire 150,000-word files into the LLM window (which would saturate dynamic VRAM), retrieve only relevant passages—via a hierarchical memory index (Markdown chunks + summaries, in the manner of the local [[00-lexique/memory-tree|Memory Tree]] that OpenHuman offered until Q2 2026)[^14], vector RAG, or both combined.
 2.  **Enable FP8 KV Cache, or NVFP4:** on vLLM (`--kv-cache-dtype fp8`, or `nvfp4` on Blackwell and, since vLLM 0.32 (October 2026), also on Ampere and Ada (SM8x) and on Hopper (SM90)) or LMDeploy, halve (FP8) or quarter (NVFP4) your dynamic VRAM consumption, calibrating scales when possible [^8][^12][^18].
 3.  **Watch the batch/context ratio:** On a server shared by several collaborators at once, the KV Cache multiplies by the number of active users ($B$)—size VRAM accordingly.
 

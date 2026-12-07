@@ -28,7 +28,7 @@ Not all local AI applications do the same thing. Before choosing a tool, it help
 - Trigger: a human asks a question
 - Autonomy: low — it responds, it does not *act*
 
-**Examples:** Open WebUI, Jan.ai, Khoj, AnythingLLM (OpenHuman, now an agent harness, belongs to the hybrid category)
+**Examples:** Open WebUI, Jan.ai, AnythingLLM
 
 **Analogy:** a colleague very well informed on your cases, available 24/7, but who waits for you to speak.
 
@@ -59,7 +59,7 @@ Not all local AI applications do the same thing. Before choosing a tool, it help
 - Requires fine-grained permission and autonomy level management
 - Higher complexity; risk of unwanted side effects if misconfigured
 
-**Examples:** Open WebUI with tools and sub-agents (v0.11, July 2026)[^4], OpenHuman, Khoj (agent mode enabled), interactive conversations in OpenHands Agent Canvas
+**Examples:** Open WebUI with tools and sub-agents (v0.11, July 2026)[^4], Hermes Agent and OpenClaw (assistants that act, reachable by messaging), interactive conversations in OpenHands Agent Canvas
 
 **Warning:** hybrid complexity is real. A poorly designed implementation can give the AI the ability to modify files, send email, or run commands without sufficient guardrails. Prefer an explicit architecture (assistant or custodian) to start.
 
@@ -141,7 +141,7 @@ This guide covers architecture theory. To move to practice, here are the recomme
 | :-- | :-- |
 | **Open WebUI** | [Official documentation](https://docs.openwebui.com/) — Docker install in 5 minutes, Ollama connection |
 | **AnythingLLM** | [AnythingLLM GitHub](https://github.com/Mintplex-Labs/anything-llm) — full local RAG, multi-model interface |
-| **Khoj** | [Khoj self-hosting setup](https://docs.khoj.dev/get-started/setup) — personal memory + local file access (maintenance slowed since March 2026)[^5] |
+| **Assistant that acts** | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent\|Hermes Agent]] — built-in local engine, to run in a container (see its minimal setup) |
 
 ### Track B — Custodian Agent
 
@@ -169,5 +169,4 @@ This guide covers architecture theory. To move to practice, here are the recomme
 
 [^1]: OpenHands, *Introducing Agent Canvas* (2026-06-16) and *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
 [^4]: Open WebUI, *Release v0.11.0* (sub-agents, LDAP group synchronization), 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
-[^5]: Khoj, *Self-Host* (Docker / pip installation), read on 2026-10-10; khoj-ai, *khoj* — Releases (latest version 2.0.0-beta.28 of 2026-03-26). <https://docs.khoj.dev/get-started/setup> · <https://github.com/khoj-ai/khoj/releases>
 [^6]: Hugging Face, *smolagents* — Releases (latest version v1.26.0 of 2026-05-29, repository not archived), accessed 2026-10-10. <https://github.com/huggingface/smolagents/releases>

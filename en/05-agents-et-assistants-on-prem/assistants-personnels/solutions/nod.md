@@ -71,8 +71,8 @@ Public repository created on September 25, 2026, about 7,000 stars and some fift
 ## 🔗 See also
 
 - [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty]] — the "local-first ≠ sovereign" trap
-- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman|OpenHuman]] — another agent that goes through Composio and a managed backend by default
-- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj|Khoj]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan.ai]]
+- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent|Hermes Agent]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openclaw|OpenClaw]] — other assistants that act, reachable by messaging
+- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan.ai]]
 - [[00-lexique/autonomous-agent|Autonomous agent]]
 
 ## 📚 Sources
