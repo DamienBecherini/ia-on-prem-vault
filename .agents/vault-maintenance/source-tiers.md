@@ -105,6 +105,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - kb.cert.org
 - langchain-ai.github.io
 - langfuse.com
+- ldlc.com
 - learn.chatgpt.com
 - learn.microsoft.com
 - legifrance.gouv.fr
@@ -137,6 +138,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - orange-business.com
 - orange.com
 - outscale.com
+- ovh.com
 - ovhcloud.com
 - owasp.org
 - paloaltonetworks.com
@@ -152,6 +154,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - qwenlm.github.io
 - research.meta.ai
 - s3ns.io
+- scaleway.com
 - senat.fr
 - stackit.com
 - support.google.com

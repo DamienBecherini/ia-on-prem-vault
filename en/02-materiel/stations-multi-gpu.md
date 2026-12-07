@@ -3,7 +3,7 @@ title: "🧩 Multi-GPU Workstations: NVIDIA, PCIe, and VRAM"
 description: "Understand when multiple discrete GPUs truly help on-premise AI inference, and why interconnect often matters more than card count."
 sidebar:
   order: 2
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -43,6 +43,8 @@ Professional workstation cards maximize flexibility: they fit standard x86 tower
 | Card | Memory | Memory Bandwidth | Interface | Power |
 | :--- | :--- | :--- | :--- | :--- |
 | NVIDIA RTX 6000 Ada | 48 GB GDDR6 ECC | 960 GB/s (datasheet) | PCIe 4.0 x16 | 300 W |
+| NVIDIA RTX PRO 5000 Blackwell | 48 or 72 GB GDDR7 ECC | 1,344 GB/s | PCIe 5.0 | 300 W |
+| NVIDIA RTX PRO 5500 Blackwell | 84 GB GDDR7 ECC | 1,398 GB/s | PCIe 5.0 | up to 600 W |
 | NVIDIA RTX PRO 6000 Blackwell Workstation | 96 GB GDDR7 ECC | 1,792 GB/s | PCIe 5.0 | 600 W |
 
 The RTX 6000 Ada remains a solid workstation base with 48 GB GDDR6 ECC and PCIe Gen 4 x16 [^1]. The RTX PRO 6000 Blackwell doubles capacity to 96 GB, moves to GDDR7 ECC, advertises 1,792 GB/s memory bandwidth, and PCIe Gen 5 support [^2].
@@ -57,6 +59,21 @@ These cards are very attractive for on-premise because they offer **fast local V
 > NVLink today is **exclusively for server GPUs** in SXM form factor (A100, H100, H200, B200, B300) and HGX/DGX/NVL72 systems — including the Vera Rubin generation, in full production since August 2026 for the large clouds [^12] — a different machine category starting above €100,000.
 
 vLLM 0.30 (September 2026) offers an optimized PCIe all-reduce (FlashInfer, opt-in) for multi-GPU workstations without NVLink; this reduces the TP penalty over PCIe without eliminating it [^17].
+
+#### A single 32 to 96 GB card: prices in France
+
+Between the 32 GB consumer card and the 96 GB RTX PRO 6000, intermediate cards now exist[^18][^19][^20]. Prices incl. VAT noted at LDLC on 7 December 2026: they are far above US list prices, and change from one week to the next[^22].
+
+| Card | Memory | Bandwidth | Power | LDLC price (incl. VAT) | Software side |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| Intel Arc Pro B70 | 32 GB GDDR6 | 608 GB/s | 230 W | €2,399.95 (ASRock); list price $949[^21] | vLLM: "basic" support for Intel Arc cards; llama.cpp via SYCL; Ollama via Vulkan only[^23] |
+| AMD Radeon AI PRO R9700 | 32 GB GDDR6 | 640 GB/s | 300 W | €2,799.95 (Gigabyte) | Ollama names it (ROCm 7 on Linux); vLLM covers the Radeon RX 9000, same chip[^23] |
+| NVIDIA RTX 5090 | 32 GB GDDR7 | 1,792 GB/s | 575 W | €9,299.95 (MSI); list price $1,999[^11] | CUDA |
+| NVIDIA RTX PRO 5000 Blackwell | 48 GB GDDR7 ECC | 1,344 GB/s | 300 W | €10,939.96 (PNY); 72 GB version with no price displayed | CUDA |
+| NVIDIA RTX PRO 5500 Blackwell | 84 GB GDDR7 ECC | 1,398 GB/s | up to 600 W | €16,469.95 (PNY) | CUDA; designed for rack workstations |
+| NVIDIA RTX PRO 6000 Blackwell | 96 GB GDDR7 ECC | 1,792 GB/s | 600 W | €19,369.94 (PNY, OEM version) | CUDA |
+
+At 32 GB, the Intel and AMD cards cost three to four times less than an RTX 5090 in France, for about a third of its bandwidth: on the same model, expect roughly three times fewer tokens per second (see [[01-fondations/memory-bandwidth|Memory Bandwidth]]). Their software stack is less mature than CUDA: check that your inference engine supports them before buying.
 
 ### 2. SaaS Inference Servers (L40S, A100)
 
@@ -249,3 +266,9 @@ At Hot Chips (2026-08-24), Intel detailed **Crescent Island**, a 350 W air-coole
 [^15]: Tenstorrent, *Blackhole* — product page (p100a $999, p150a / p150b $1,399, "In stock"), captured 2026-10-10. <https://tenstorrent.com/hardware/blackhole>
 [^16]: NVIDIA, *NVIDIA AI Enterprise — End-of-Life Notices* (GPUs retired from Infra 8.0 onward: Tesla V100, RTX 4000 SFF Ada, RTX A4000, Quadro RTX; A100, H100/H200, L40/L40S, and RTX 6000 Ada still supported), re-read on 2026-10-10. <https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html>
 [^17]: vLLM Project, *Release v0.30.0* (opt-in FlashInfer PCIe all-reduce for multi-GPU configurations without NVLink), 22 September 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.30.0>
+[^18]: NVIDIA, *RTX PRO 5000 Blackwell* ("48 GB GDDR7 with ECC / 72 GB GDDR7 with ECC", "1,344 GB/sec", 300 W), accessed 2026-12-07. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/>
+[^19]: NVIDIA, *RTX PRO 5500 Blackwell* ("84 GB GDDR7 with error-correcting code (ECC)", 1,398 GB/s, up to 600 W, rack workstation, pre-order), accessed 2026-12-07. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5500/>
+[^20]: AMD, *Radeon AI PRO R9700* (32 GB GDDR6, "Peak Memory Bandwidth 640 GB/s", "Total Board Power (TBP) 300W"), accessed 2026-12-07. <https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html>
+[^21]: ServeTheHome, *Intel Announces Arc Pro B70 and B65* (32 GB GDDR6 on 256 bits at 19 Gbit/s, i.e. 608 GB/s; 230 W reference card; $949), March 2026; Intel's page refuses automated reading. <https://www.servethehome.com/intel-announces-arc-pro-b70-and-b65-video-cards-big-battlemage-brings-big-memory-for-ai-workstations/>
+[^22]: LDLC, product pages (prices incl. VAT noted on 2026-12-07): ASRock Arc Pro B70 Creator <https://www.ldlc.com/fiche/PB00751010.html> · Gigabyte Radeon AI PRO R9700 AI TOP <https://www.ldlc.com/fiche/PB00711272.html> · MSI RTX 5090 Ventus 3X OC <https://www.ldlc.com/fiche/PB00661910.html> · PNY RTX PRO 5000 48 GB <https://www.ldlc.com/fiche/PB00734913.html> · PNY RTX PRO 5500 84 GB <https://www.ldlc.com/fiche/PB00754753.html> · PNY RTX PRO 6000 OEM <https://www.ldlc.com/fiche/PB00715553.html>
+[^23]: Ollama, *Hardware support* ("Ollama requires the AMD ROCm v7 driver on Linux"; R9700 listed; Intel cards via Vulkan); vLLM, *GPU installation* (ROCm: "Radeon RX 9000 series (gfx1200/1201)"; XPU: "Intel ARC GPU", "basic model inference and serving"); llama.cpp, *SYCL backend* ("primarily designed for Intel GPUs"), accessed 2026-12-07. <https://docs.ollama.com/gpu> · <https://docs.vllm.ai/en/latest/getting_started/installation/gpu/> · <https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/SYCL.md>

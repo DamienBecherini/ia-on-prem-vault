@@ -31,14 +31,16 @@ Avant de regarder un leaderboard, répondez à ces trois questions dans l'ordre 
 
 **2. Combien de VRAM avez-vous ?**
 
-Voir [[01-fondations/quantization-4bit-8bit|Quantification]] pour calculer l'empreinte exacte. En Q4_K_M, règle approximative[^1] :
+Voir [[01-fondations/quantization-4bit-8bit|Quantification]] pour calculer l'empreinte exacte. Repères relevés le 7 décembre 2026, en Q4 sauf mention : poids seuls, sans le [[00-lexique/kv-cache|cache KV]], qui grandit avec le contexte. Règle approximative et méthode[^1] :
 
-| VRAM disponible | Taille de modèle accessible |
+| Mémoire disponible | Candidats (taille des poids) |
 | :-- | :-- |
-| 8–12 Go | 7–8B |
-| 16–24 Go | 14B (16 Go) — jusqu'à ~30B en Q4 (24 Go, ex. Qwen3.8-27B ≈ 18 Go) ; malgré son nom, Nemotron 3.5 Bolt 74B-A9B « 24GB » n'a pas de recette NVIDIA pour une carte de 24 Go (la plus légère : 28 Go, pour un GPU de 32 Go ou plus)[^21] |
-| 48 Go | 32–34B confortablement |
+| 8–12 Go | Qwen3.5-9B (6,6 Go)[^24] ou Gemma 4 E4B (6,6 Go)[^30] ; Ternary-Bonsai-2.5-27B tient en 5,99 Go, mais seulement avec le llama.cpp modifié de Prism ML (sa version Q2_0, 7,67 Go, tourne sur llama.cpp b11556 ou plus récent, sans place pour le contexte sur 8 Go)[^25] |
+| 16 Go | MiniCPM5-15B-A2.5B (9,1 Go, llama.cpp b12847 ou plus récent ; pas encore dans la bibliothèque Ollama)[^26] ou Gemma 4 12B (8,0 Go)[^30] |
+| 24 Go | Qwen3.8-27B (18 Go)[^31], Inkling 2 Mini (19 Go ; l'éditeur recommande 32 Go)[^27] ou Gemma 4 31B (19 Go)[^30] ; malgré son nom, Nemotron 3.5 Bolt 74B-A9B « 24GB » n'a pas de recette NVIDIA pour une carte de 24 Go (la plus légère : 28 Go, pour un GPU de 32 Go ou plus)[^21] |
+| 48 Go | Qwen4-35B-A3B (33 à 37 Go)[^28] ; Qwen3.8-27B en Q8 (30 Go)[^31] ; Inkling 2 Mini en Q8 (27,8 Go)[^27] |
 | 80 Go (H100) | 70B en FP8/Q8 (~70 Go, contexte court) ou jusqu'à ~120B en Q4 (≈ 0,55–0,6 octet/paramètre, contexte court)[^7] |
+| 96 Go | Qwen4-35B-A3B en FP8 officiel (60 Go)[^28] ou gpt-oss-120b (65 Go)[^29] ; Qwen3.5-122B-A10B (81 Go) laisse peu de place au cache[^24] |
 | 128–160 Go (APU) | 70B Q8 ou ~150–230B en Q4 selon la mémoire allouable au GPU et la marge KV |
 
 **3. Combien d'utilisateurs simultanés ?**
@@ -74,6 +76,7 @@ Nativement multimodaux (texte + image), architecture MoE, sortis en avril 2025[^
 La famille la plus polyvalente du paysage open weights, avec une excellente couverture multilingue (dont le français). Au T4 2026 :
 
 - **Qwen3.8-27B** (dense, Apache 2.0, vision + vidéo, 262k tokens) : ~18 Go en Q4 via Ollama, le choix par défaut pour un GPU 24 Go et pour les agents de code (SWE-bench Pro 61,7)[^7].
+- **Qwen4-35B-A3B** (3 décembre 2026, Apache 2.0, texte + image + vidéo, contexte de 1 048 576 tokens) : 35B paramètres dont 3B actifs, **plus 20B d'« embeddings n-gram »**, d'où 33 à 37 Go en Q4 : un modèle pour 48 Go, pas pour 24. Ollama, llama.cpp, vLLM et SGLang le prennent en charge depuis sa sortie[^28]. **Candidat** à essayer, pas encore le choix par défaut : il a quatre jours et le guide ne l'a pas testé.
 - **Qwen3-30B-A3B** (MoE, Apache 2.0) : 3B actifs, ~18 Go en Q4, excellent débit sur APU ; même classe que **Nemotron 3.5 Lightning 30B-A3B** (NVIDIA, NVFP4 officiel ≈ 22 Go, licence OpenMDW 1.1 commerciale)[^13].
 - **Qwen3.8-Flash-Next** et **Qwen3.8-2.4T-A95B** (« Qwen3.8-Max ») : flagships sous licences **custom** (qwen-community-1.0, qwen3.8-max), à lire avant tout usage commercial ; taille datacenter.
 
@@ -94,6 +97,10 @@ La famille la plus polyvalente du paysage open weights, avec une excellente couv
 
 - **Bienenelfe 1.1** (Aleph Alpha, Allemagne, 23 novembre 2026) : MoE de raisonnement de 75B paramètres dont 3,44B actifs par token, sous Apache 2.0, avec appel d'outils et un contexte natif de 262k tokens (jusqu'à 1M, l'éditeur conseillant de rester sous 262k pour les tâches complexes). La première version, sortie le 3 octobre 2026 sous le nom Kolibri 1 (78B), a été renommée Bienenelfe ; la 1.1 ajoute une attention éparse qui allège les longs contextes. Le modèle occupe environ 77,6 Go en mémoire : l'éditeur indique au minimum deux H100, deux H200, un B200 ou un B300, donc un serveur de type [[04-blueprints/scenario-d-datacenter|scénario D]] ; avec si peu de paramètres actifs, le débit reste celui d'un petit modèle[^19].
 - Deux limites à peser avant de le retenir : il ne vise que **l'allemand et l'anglais** (le français n'est pas une langue cible), et il se sert via un plugin vLLM de l'éditeur (`aleph-alpha-inference`) ou, depuis la 1.1, par des fichiers GGUF officiels pour llama.cpp, les scores publiés ne valant que pour la version non quantifiée servie par vLLM. Son intérêt est surtout la provenance : éditeur européen, signataire du code de bonne pratique GPAI de l'UE ; les scores publiés sont ceux de l'éditeur, à confirmer sur votre corpus (voir [[06-mise-en-oeuvre/evaluate-local-model|Évaluer un modèle local]])[^19].
+
+### Inkling 2 Mini (Thinking Machines Lab)
+
+- **Inkling 2 Mini** (20 novembre 2026, Apache 2.0, texte + image, contexte d'un million de tokens) : MoE de 26,4B paramètres dont 3,4B actifs, dont les couches du milieu sont parcourues trois fois (5,4B actifs effectifs). Un seul point de contrôle d'environ 20 Go (NVFP4 et MXFP8) ; l'éditeur vise un DGX Spark, un Mac de 32 Go ou plus, ou une carte de 32 Go ou plus. Versions GGUF pour llama.cpp, et 19 Go sur Ollama[^27]. **Candidat**, non testé par le guide.
 
 ### Nemotron 3.5 (NVIDIA)
 
@@ -221,3 +228,12 @@ Avant de télécharger un modèle :
 [^21]: NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF* (74B / 9B actifs, experts IQ2_XXS par QAD, contexte 256K, OpenMDW 1.1 ; GGUF 22 Go + mmproj 1,73 Go ; recettes llama.cpp à 28 Go pour RTX/DGX Spark 64 Go ou GPU 32 Go+ et à 32 Go pour Spark 128 Go ou GPU 48 Go+), publié le 2026-10-15, consulté le 2026-11-20 ; NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB* (checkpoint safetensors, vLLM via une image `vllm/vllm-openai:nightly`) ; NVIDIA Research, *NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB* (AIPerf SPEED-Bench-Coding sur RTX Spark 128 Go : 83,99 tok/s contre 96,63 pour Qwen3.6 35B-A3B, 100,56 pour Gemma 4 26B-A4B et 28,26 pour Qwen3.8 27B, tous en UD-Q4_K_M), 2026-10-15 ; Ollama, *nemotron-3.5-bolt* (25 Go, Apple Silicon / Metal non pris en charge pour 74B-A9B), consulté le 2026-11-20. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF> · <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB> · <https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/> · <https://ollama.com/library/nemotron-3.5-bolt>
 [^22]: vLLM Project, *Release v0.34.0* (Mistral Large 4 : 1T / 52B actifs, FP8 et NVFP4, NVIDIA Blackwell/Hopper et AMD MI350, #64534), 2026-11-16. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B* (NVFP4 ≈ 610 Go validé sur GB300 et 8× B200 ; FP8 ≈ 1,06 To validé sur GB300, 8× B300 et 2 × 8 H200 en TP16 ou PP2 × TP8 ; MI350X : experts MXFP4 au chargement, deux répliques TP4 par nœud de 8 GPU, NVFP4 non pris en charge sur ROCm ; contexte validé jusqu'à 256k), consulté le 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B> · Mistral AI, *Mistral-Large-4-1T-A52B-NVFP4* (« No accuracy regressions » face au FP8, cible B200 / B300 / GB200 / GB300). <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4>
 [^23]: Ollama, *phi4* (tag par défaut `phi4:14b`, quantifié en Q4_K_M : 9,1 Go, contexte de 16K tokens), consulté le 2026-12-05. <https://ollama.com/library/phi4>
+[^24]: Ollama, *qwen3.5* (`9b-q4_K_M` 6,6 Go ; `122b` 81 Go), consulté le 2026-12-07. <https://ollama.com/library/qwen3.5/tags>
+[^25]: Prism ML, *Ternary-Bonsai-2.5-27B-GGUF* (Apache 2.0, 2026-11-24 ; « 1.76 bits per weight and 5.93 GB » ; PTQ1_0 5,99 Go réservé au llama.cpp de PrismML ; « Q2_0 runs on stock llama.cpp from release b11556 onward »), consulté le 2026-12-07. <https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF>
+[^26]: OpenBMB, *MiniCPM5-15B-A2.5B* (Apache 2.0, 2026-11-18, 15B dont 2,5B actifs, contexte 524 288 ; GGUF Q4_K_M 9,12 Go, llama.cpp b12847 ou plus récent), consulté le 2026-12-07. <https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B> · <https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF>
+[^27]: Thinking Machines Lab, *Inkling-2-Mini* (Apache 2.0 ; « 26.4B, 3.4B active » ; « single checkpoint of about 20GB, in mixed NVFP4 and MXFP8 precisions » ; « 32GB or more of VRAM recommended ») ; ggml-org, *Inkling-2-Mini-GGUF* (Q8_0 27,8 Go) ; Ollama, *inkling-2-mini* (19 Go), consulté le 2026-12-07. <https://huggingface.co/thinkingmachines/Inkling-2-Mini> · <https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF> · <https://ollama.com/library/inkling-2-mini/tags>
+[^28]: Qwen, *Qwen4-35B-A3B* (Apache 2.0, 2026-12-03 ; « 35B with 3B activated, plus 20B n-gram embedding and 2B MTP » ; contexte « 1,048,576 natively » ; FP8 officiel 60,2 Go) ; ggml-org, *Qwen4-35B-A3B-GGUF* (Q4_K_M 32,9 Go) ; Ollama, *qwen4* (37 Go), consulté le 2026-12-07. <https://huggingface.co/Qwen/Qwen4-35B-A3B> · <https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF> · <https://ollama.com/library/qwen4/tags>
+[^29]: Ollama, *gpt-oss* (`120b` 65 Go), consulté le 2026-12-07. <https://ollama.com/library/gpt-oss/tags>
+[^30]: Ollama, *gemma4* (`e4b-it-q4_K_M` 6,6 Go ; `12b-it-q4_K_M` 8,0 Go ; `31b-it-qat` 19 Go), consulté le 2026-12-07. <https://ollama.com/library/gemma4/tags>
+[^31]: Ollama, *qwen3.8* (`27b-q4_K_M` 18 Go ; `27b-q8_0` 30 Go ; `27b-mtp-q4_K_M` avec têtes MTP), consulté le 2026-12-07. <https://ollama.com/library/qwen3.8/tags>
+
