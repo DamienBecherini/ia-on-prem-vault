@@ -3,7 +3,7 @@ title: "🏗️ Target architecture recommendation"
 description: Realistic path from a Cursor CLI MVP to a sovereign custodian stack based on OpenHands or Aider, Ollama/vLLM, LiteLLM, and SearXNG.
 sidebar:
   order: 6
-last_modified: "2026-11-20"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -67,7 +67,7 @@ Key point: the agent that **acts** on files needs more reasoning than the assist
 ## Concrete recommendation for this vault
 
 1. **Short term:** continue with Cursor/Aider under human validation.
-2. **Medium term:** OpenHands (CLI, or Agent Canvas with scheduled automations and a local LLM profile) or Aider as long as it works, + Ollama + recent agentic model (in Q4 2026, a 27–30B generalist such as Qwen3.8-27B or Muse Glimmer 30B; or the Qwen3.6-35B-A3B MoE recommended by OpenHands in Q2 2026) + SearXNG + maintenance scripts[^2][^6].
+2. **Medium term:** OpenHands (Agent Canvas with scheduled automations and a local LLM profile) or Aider as long as it works, + Ollama + recent agentic model (in Q4 2026, a 27–30B generalist such as Qwen3.8-27B or Muse Glimmer 30B; or the Qwen3.6-35B-A3B MoE recommended by OpenHands in Q2 2026) + SearXNG + maintenance scripts[^2][^6].
 3. **Long term:** [[00-lexique/litellm|LiteLLM]] as gateway (maintained minor line, patched within the month)[^5], vLLM if throughput is needed, OpenHands/Agent Canvas for automations and complex sandboxed tasks[^2][^3].
 
 > [!warning] Do not confuse

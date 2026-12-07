@@ -3,7 +3,7 @@ title: "OpenHuman"
 description: "Open-source agent harness (Rust + Tauri) with hosted memory by default, optional managed subscription and local-only Privacy mode; to configure for on-premise."
 sidebar:
   order: 1
-last_modified: "2026-11-20"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -62,6 +62,8 @@ OpenHuman is relevant as:
 
 Open-source project (GPL-3.0) evolving very rapidly (v0.57.5 in June 2026, v0.64.15 as of 2026-10-09), repositioned as an agent harness (desktop, terminal, headless server, Rust library). Audit before client deployment: OAuth token retention on the backend side, dependency on the backend for login, billing, and integrations even in local-only mode, and self-host options (your own CortexDB, headless core in Docker)[^5][^6].
 
+Twelve security advisories were published on 9 October 2026, including two critical and eight of high severity: an incoming message on a channel could create a scheduled task that runs commands on the machine, with no approval; email sync could trigger actions with no approval; read-only mode could be bypassed; the access token leaked. All are fixed in 0.57.44 at the latest: do not stay on an earlier version. No release has come out since v0.64.15 of 9 October, although the repository is still active (last push on 1 December 2026)[^8].
+
 ## 🔗 See also
 
 - [[00-lexique/memory-tree|Memory Tree]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]]
@@ -78,3 +80,4 @@ Open-source project (GPL-3.0) evolving very rapidly (v0.57.5 in June 2026, v0.64
 [^5]: OpenHuman, *Privacy and security* (where memory lives, what the backend relays), docs read on 2026-10-09. <https://tinyhumans.gitbook.io/openhuman/features/privacy-and-security>
 [^6]: OpenHuman, *Releases* (v0.64.15 as of 2026-10-09, 674 PRs for v0.64.0 "Intelligence Upgrade" of 2026-09-25) and *Billing and usage* (Free, Basic $19.99/month, Pro $199.99/month plans), read on 2026-10-09. <https://github.com/tinyhumansai/openhuman/releases> · <https://tinyhumans.gitbook.io/openhuman/features/billing-and-usage>
 [^7]: OpenHuman, *Local and BYOK models* (model routing: login, billing, and integrations via the backend even with local models), docs read on 2026-10-09. <https://tinyhumans.gitbook.io/openhuman/features/model-routing/local-and-byok-models>
+[^8]: tinyhumansai, *openhuman*: *Security advisories* (12 advisories published on 2026-10-09: 2 critical, 8 high, 2 medium; critical: GHSA-f46p-6vf9-64mm, shell cron tasks created by incoming messages, and GHSA-gg3m-wgmq-vhmx, human approval bypassed through a channel; fixes in 0.56.0, 0.57.5, 0.57.13 and 0.57.44 depending on the advisory) and *Releases* (latest: v0.64.15 of 2026-10-09), GitHub API count of 2026-12-07. <https://github.com/tinyhumansai/openhuman/security/advisories> · <https://github.com/tinyhumansai/openhuman/releases>

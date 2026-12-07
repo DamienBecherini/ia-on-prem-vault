@@ -3,7 +3,7 @@ title: "Nod"
 description: "Open-source personal agent from n8n Labs (Apache-2.0, research preview): local data and local models possible, but app connections go through a hosted service and telemetry is on by default."
 sidebar:
   order: 6
-last_modified: "2026-11-29"
+last_modified: "2026-12-07"
 last_verified: "2026-11-29"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -38,7 +38,7 @@ Nod comes from the team behind n8n, an automation tool widely self-hosted, and i
 - **Retention at Composio**: zero data retention is enabled on the default Composio project, but apps connected through Composio's "Managed OAuth" are not covered yet: Composio can keep the content of their calls for up to a year in its execution logs[^4].
 - **Action check left to a model**: before an action, a checker model judges whether you asked for it; reads and drafts go through by default, otherwise Nod asks you. With a local model, this check uses your model at its lowest reasoning setting by default, and small models decide less reliably[^9][^14].
 - **Only two channels**: Telegram (private chats) and WhatsApp, either through Baileys, an unofficial WhatsApp client ("a small risk of account restrictions"), or through Meta's Cloud API, text only; no documented way to add a channel (Matrix, for instance)[^3].
-- **Research preview**: 28 releases in less than three weeks (v0.6.0 on November 9, 2026, v0.10.3 on November 27)[^2]; behavior and docs move fast.
+- **Research preview**: 34 releases in four weeks (v0.6.0 on November 9, 2026, v0.10.9 on December 6)[^2]; behavior and docs move fast.
 
 ## 🔒 Sovereignty and privacy
 
@@ -66,7 +66,7 @@ Even then, keep in mind that the project is a research preview and that its defa
 
 ## 📊 Project maturity
 
-Public repository created on September 25, 2026, about 5,000 stars and some fifty contributors as of November 29, 2026, no security advisory published at that date[^2]. Released on November 10, 2026 as a "research preview"[^1]. To audit before a client deployment: terms of use of the connection service, retention at Composio for each app used, reliability of the action check with the chosen model.
+Public repository created on September 25, 2026, about 7,000 stars and some fifty contributors as of December 7, 2026, no security advisory published at that date[^2]. Released on November 10, 2026 as a "research preview"[^1]. To audit before a client deployment: terms of use of the connection service, retention at Composio for each app used, reliability of the action check with the chosen model.
 
 ## 🔗 See also
 
@@ -78,7 +78,7 @@ Public repository created on September 25, 2026, about 5,000 stars and some fift
 ## 📚 Sources
 
 [^1]: n8n, *Meet Nod* (research preview from n8n Labs, no n8n account needed), Ophir Prusak, 2026-11-10. <https://blog.n8n.io/meet-nod>
-[^2]: n8n-io, *nod* — GitHub repository: README ("Nod is a research preview"), releases (v0.6.0 of 2026-11-09 to v0.10.3 of 2026-11-27; macOS 14+, Windows 11 with WSL 2, Linux x64 Flatpak preview), security advisories (none), consulted 2026-11-29. <https://github.com/n8n-io/nod> · <https://github.com/n8n-io/nod/releases>
+[^2]: n8n-io, *nod* — GitHub repository: README ("Nod is a research preview"), releases (v0.6.0 of 2026-11-09 to v0.10.9 of 2026-12-06; macOS 14+, Windows 11 with WSL 2, Linux x64 Flatpak preview), security advisories (none), consulted 2026-11-29; releases, stars, contributors and advisories re-read on 2026-12-07. <https://github.com/n8n-io/nod> · <https://github.com/n8n-io/nod/releases>
 [^3]: Nod, *Telegram and WhatsApp*, consulted 2026-11-29. <https://nod.n8n.io/docs/use/channels/>
 [^4]: Nod, *Privacy* (data, telemetry, traces, updates, Exa, Composio Managed OAuth), page dated 2026-11-27, consulted 2026-11-29. <https://nod.n8n.io/docs/trust/privacy/>
 [^5]: Nod, *Connect apps* (connection service hosted by n8n, Composio, tokens), page dated 2026-11-26, consulted 2026-11-29. <https://nod.n8n.io/docs/connect/apps/>
