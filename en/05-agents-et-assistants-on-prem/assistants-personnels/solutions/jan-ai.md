@@ -3,7 +3,7 @@ title: "Jan.ai"
 description: Open-source ChatGPT alternative that runs models locally via llama.cpp, with a local OpenAI-compatible API server.
 sidebar:
   order: 4
-last_modified: "2026-11-20"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -47,7 +47,7 @@ It is less oriented toward "enterprise RAG" than Open WebUI or AnythingLLM, but 
 - **Memory:** local application history.
 - **Telemetry:** opt-in (product analytics can be declined at first launch); nothing leaves the machine with local models[^6].
 - **100% offline mode:** yes after model download.
-- **Verdict:** ✅ native sovereign for local use; ⚠️ if cloud providers enabled.
+- **Verdict:** ✅ native sovereign for local use; ⚠️ if cloud providers enabled. This verdict covers the data path, not the security of the application: see "Project maturity".
 
 See the full grid: [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]].
 
@@ -61,7 +61,7 @@ Jan is ideal as:
 
 ## 📊 Project maturity
 
-Active, popular project on GitHub (about 45,000 stars, v0.8.8 as of 2026-10-28), built on Tauri and llama.cpp. **Install at least v0.8.8**, a security update. Up to v0.8.7, a booby-trapped link in a model or MCP tool response allows one-click remote code execution (critical advisory). The application is also exposed to CSRF on the local API, path traversal outside the data folder, and command injection via the Claude Code launch[^7]. The `jan` CLI (terminal agent) is installed separately and the executable is named `Jan-Desktop`: adapt your scripts[^5]. Distinguish Jan Desktop local from Jan Web / any cloud offerings in every client recommendation.
+Popular project on GitHub (about 46,000 stars, v0.8.8 as of 2026-10-28), built on Tauri and llama.cpp. No release has come out since, as of 7 December 2026, and the last commit dates from 18 November: watch the pace[^8]. **Install at least v0.8.8**, a security update. Up to v0.8.7, a booby-trapped link in a model or MCP tool response allows one-click remote code execution (critical advisory). Eleven advisories were published on 29 October 2026, including two critical and five of high severity[^8]. The application is also exposed to CSRF on the local API, path traversal outside the data folder, and command injection via the Claude Code launch[^7]. The `jan` CLI (terminal agent) is installed separately and the executable is named `Jan-Desktop`: adapt your scripts[^5]. Distinguish Jan Desktop local from Jan Web / any cloud offerings in every client recommendation.
 
 ## 🔗 See also
 
@@ -79,3 +79,4 @@ Active, popular project on GitHub (about 45,000 stars, v0.8.8 as of 2026-10-28),
 [^5]: janhq, *Jan v0.8.5* — release notes, Migration section (bundled llama.cpp, CUDA 13 / Vulkan, end of CUDA 11/12 backends, Intel Macs without local models, `Jan-Desktop` executable, separate `jan` CLI, Trusted Hosts GHSA-x6p8-7cp8-c3p6), 2026-10-08; v0.8.6 released on 2026-10-09. <https://github.com/janhq/jan/releases/tag/v0.8.5>
 [^6]: Jan Docs, *Privacy* ("Zero data collection until you say so": opt-in analytics at first launch, PostHog EU, random identifier, never conversations, files, or prompts), read on 2026-10-09. <https://www.jan.ai/docs/desktop/privacy>
 [^7]: janhq, *Jan v0.8.8* — release notes (security update: links opened in the system browser, browser request origin check, effective CORS switch, paths confined to the data folder, Claude Code shell profile written safely; llama.cpp 0.7.0), 2026-10-28; advisories published on 2026-10-29 and fixed in 0.8.8, including GHSA-j6hv-vhmg-vpj6 (one-click RCE, critical), GHSA-66pg-h682-8cmf (CSRF on the local API, high), GHSA-9qq3-j6jv-qmpv (path traversal via thread_id, high) and GHSA-959c-grmq-2738 (command injection at Claude Code launch, high). <https://github.com/janhq/jan/releases/tag/v0.8.8> · <https://github.com/janhq/jan/security/advisories>
+[^8]: janhq, *jan*: *Security advisories* (11 advisories published on 2026-10-29: 2 critical, 5 high, 3 medium, 1 low; the second critical one, GHSA-p283-6wfr-f93j, has been fixed since 0.7.6), *Releases* (latest: v0.8.8 of 2026-10-28) and commit history (last on 2026-11-18), GitHub API count of 2026-12-07. <https://github.com/janhq/jan/security/advisories> · <https://github.com/janhq/jan/releases> · <https://github.com/janhq/jan/commits>

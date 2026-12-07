@@ -1,9 +1,9 @@
 ---
 title: "OpenHands"
-description: Plateforme d'agents de développement logiciel (CLI, SDK, sandbox Docker, Agent Canvas), puissante mais plus lourde à opérer qu'un CLI simple.
+description: Plateforme d'agents de développement logiciel (Agent Canvas, SDK, sandbox Docker), puissante mais plus lourde à opérer qu'un CLI simple.
 sidebar:
   order: 3
-last_modified: "2026-11-22"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -12,7 +12,7 @@ verified_hitl_url: "https://damien.becherini.fr"
 
 ## 🔍 Vue d'ensemble rapide
 
-OpenHands est une plateforme d'agents de développement logiciel (MIT) : CLI, SDK Python, sandbox Docker et, depuis juin 2026, **Agent Canvas**, un centre de contrôle auto-hébergé qui lance des sessions et des automatisations planifiées ou événementielles (Slack, GitHub, Linear) sur des backends locaux, Docker, VM ou Kubernetes. Agent Canvas pilote l'agent OpenHands ou, via l'Agent Client Protocol (ACP), des agents tiers comme Claude Code, Codex ou Gemini CLI[^1][^5][^6]. L'agent explore, modifie, exécute et itère dans un environnement contrôlé[^2].
+OpenHands est une plateforme d'agents de développement logiciel (MIT) : SDK Python, sandbox Docker et, depuis juin 2026, **Agent Canvas**, un centre de contrôle auto-hébergé qui lance des sessions et des automatisations planifiées ou événementielles (Slack, GitHub, Linear) sur des backends locaux, Docker, VM ou Kubernetes. Agent Canvas pilote l'agent OpenHands ou, via l'Agent Client Protocol (ACP), des agents tiers comme Claude Code, Codex ou Gemini CLI[^1][^5][^6]. L'agent explore, modifie, exécute et itère dans un environnement contrôlé[^2]. La CLI d'origine n'est plus maintenue activement : sa documentation renvoie vers Agent Canvas[^12].
 
 ## 💡 Pourquoi ce projet nous intéresse
 
@@ -55,11 +55,11 @@ OpenHands devient intéressant si l'agent doit :
 
 Depuis juin 2026, Agent Canvas permet de définir une automatisation (planifiée, ou déclenchée par GitHub/Slack/Linear) qui lance l'agent sur un backend Docker ou VM interne, avec un profil LLM dédié pointant vers Ollama ou vLLM : c'est le runner contrôlé de l'étape 2 de la [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|trajectoire]], sans script maison[^5].
 
-Pour la maintenance Markdown simple, Aider reste plus léger, mais son développement est gelé depuis mai 2026 ; la CLI OpenHands (sans Agent Canvas) est l'option maintenue la plus proche[^7].
+Pour la maintenance Markdown simple, Aider reste plus léger, mais son développement est gelé depuis mai 2026[^7]. La CLI OpenHands n'est pas une solution de repli : sa documentation indique qu'elle n'est plus maintenue activement et renvoie vers Agent Canvas, qui s'installe par npm, npx ou Docker[^12].
 
 ## 📊 Maturité du projet
 
-Projet très actif (MIT, environ 90 000 étoiles et plusieurs releases par semaine au T4 2026), large communauté, nombreux composants ; Agent Canvas est encore étiqueté « beta ». Maturité élevée, mais complexité opérationnelle élevée aussi[^1].
+Projet très actif (MIT, environ 95 000 étoiles et plusieurs releases par semaine au T4 2026), large communauté, nombreux composants ; Agent Canvas, sorti en juin 2026, n'est plus étiqueté « beta » dans le README. Maturité élevée, mais complexité opérationnelle élevée aussi[^1].
 
 ## 🔗 Voir aussi
 
@@ -70,7 +70,7 @@ Projet très actif (MIT, environ 90 000 étoiles et plusieurs releases par semai
 
 ## 📚 Sources
 
-[^1]: OpenHands GitHub README (dépôt présenté comme « Agent Canvas (beta) », MIT, v1.26.0 du 2026-10-08), consulté le 2026-10-10. <https://github.com/OpenHands/OpenHands>
+[^1]: OpenHands GitHub README (dépôt présenté comme « Agent Canvas », sans mention « beta », MIT, v1.50.0 du 2026-12-07), consulté le 2026-12-07. <https://github.com/OpenHands/OpenHands>
 [^2]: OpenHands Docs, *Local setup*. <https://docs.openhands.dev/openhands/usage/run-openhands/local-setup>
 [^3]: OpenHands Docs, *Docker Sandbox*. <https://docs.openhands.dev/sdk/guides/agent-server/docker-sandbox>
 [^4]: OpenHands Docs, *Local LLMs* (LM Studio, Ollama, vLLM, SGLang ; Qwen3.6-35B-A3B recommandé, ≥ 24 Go de VRAM en quantifié, contexte 32k), mis à jour le 2026-05-21. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
@@ -81,3 +81,4 @@ Projet très actif (MIT, environ 90 000 étoiles et plusieurs releases par semai
 [^9]: OpenHands, *Release v1.26.0* (PR #18086 : PostHog n'est plus initialisé sous Do Not Track ; avant, `VITE_DO_NOT_TRACK=1` ou le DNT du navigateur n'empêchaient pas les appels vers `z.openhands.dev`), 2026-10-08. <https://github.com/OpenHands/OpenHands/releases/tag/v1.26.0> · <https://github.com/OpenHands/OpenHands/pull/18086>
 [^10]: OpenHands, *Release v1.25.0* (PR #17007 « keep local session keys off externally reachable listeners » ; issue #16879 : écoute sur toutes les interfaces, clé de session dans un `index.html` non authentifié), 2026-10-06. <https://github.com/OpenHands/OpenHands/releases/tag/v1.25.0> · <https://github.com/OpenHands/OpenHands/pull/17007>
 [^11]: ANSSI, *Recommandations de sécurité pour un système d'IA générative* (ANSSI-PA-102, section 5.5, R30 « Contrôler systématiquement le code source généré par IA » : proscrire l'exécution automatique de code généré dans l'environnement de développement et son commit automatique dans les dépôts), 2024-04-29. <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
+[^12]: OpenHands Docs, *CLI : Quick Start* (avertissement en tête de page : « The OpenHands CLI is no longer actively maintained » ; page conservée pour les utilisateurs existants, renvoi vers Agent Canvas par npm, npx ou Docker) et dépôt *OpenHands-CLI* (dernière release 1.16.0 du 2026-05-08, dernier push le 2026-10-22), consultés le 2026-12-07. <https://docs.openhands.dev/openhands/usage/cli/quick-start> · <https://github.com/OpenHands/OpenHands-CLI>

@@ -3,7 +3,7 @@ title: "Aider"
 description: Agent de code terminal-first, open-source, model-agnostic, capable de travailler directement avec Ollama.
 sidebar:
   order: 2
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -60,9 +60,9 @@ Aider reste le candidat le plus simple pour un premier essai souverain, à condi
 
 ## 📊 Maturité du projet
 
-Projet mature (Apache-2.0, environ 49 000 étoiles GitHub) spécialisé dans l'édition de code, mais **gelé de fait au T4 2026** : aucun commit depuis le 2026-05-22, dernière release v0.86.0 (2025-08-09) et dernière publication PyPI 0.86.2 (2026-02-12), sans annonce des mainteneurs[^1][^5]. Il reste plus étroit qu'OpenHands et beaucoup plus simple à opérer, mais les nouveaux modèles ne sont plus référencés et aucun correctif de sécurité n'est à attendre : à utiliser en connaissance de cause, avec un plan de remplacement.
+Projet mature (Apache-2.0, environ 50 000 étoiles GitHub) spécialisé dans l'édition de code, mais **gelé de fait au T4 2026** : aucun commit depuis le 2026-05-22, dernière release v0.86.0 (2025-08-09) et dernière publication PyPI 0.86.2 (2026-02-12), sans annonce des mainteneurs[^1][^5]. Il reste plus étroit qu'OpenHands et beaucoup plus simple à opérer, mais les nouveaux modèles ne sont plus référencés et aucun correctif de sécurité n'est à attendre : à utiliser en connaissance de cause, avec un plan de remplacement.
 
-Pour une cible durable, préférer un agent maintenu et model-agnostic comme [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands|OpenHands]] (CLI, SDK ou Agent Canvas, licence MIT), dont la documentation couvre les modèles locaux via Ollama, vLLM ou SGLang[^6]. Si Aider ne reprend pas, les autres candidats model-agnostic maintenus au T4 2026 sont, à évaluer, Goose (Block, Apache-2.0) et Cline (Apache-2.0, CLI 3.x), tous deux en release hebdomadaire ; leur support des modèles locaux n'a pas été vérifié dans ce vault[^7].
+Pour une cible durable, préférer un agent maintenu et model-agnostic comme [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands|OpenHands]] (SDK ou Agent Canvas, licence MIT ; sa CLI n'est plus maintenue activement), dont la documentation couvre les modèles locaux via Ollama, vLLM ou SGLang[^6]. Si Aider ne reprend pas, les autres candidats model-agnostic maintenus au T4 2026 sont, à évaluer, Goose (Apache-2.0, créé par Block, aujourd'hui rattaché à l'Agentic AI Foundation de la Linux Foundation) et Cline (Apache-2.0, CLI 3.x), tous deux en release hebdomadaire. Le README de Goose annonce le chargement de modèles locaux sans serveur séparé ; ni l'un ni l'autre n'a été essayé avec un modèle local dans ce vault[^7].
 
 ## 🔗 Voir aussi
 
@@ -79,4 +79,4 @@ Pour une cible durable, préférer un agent maintenu et model-agnostic comme [[0
 [^4]: Aider Docs, *Analytics* (opt-in proposé à un sous-ensemble aléatoire d'utilisateurs, `--analytics-disable` définitif), lu le 2026-10-09. <https://aider.chat/docs/more/analytics.html>
 [^5]: PyPI, *aider-chat* (dernière publication 0.86.2 du 2026-02-12), consulté le 2026-10-09. <https://pypi.org/project/aider-chat/>
 [^6]: OpenHands Docs, *Local LLMs* (LM Studio, Ollama, vLLM, SGLang), mis à jour le 2026-05-21. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
-[^7]: Block, *Goose Releases* (v1.54.0 du 2026-10-08, Apache-2.0) et Cline, *Cline Releases* (releases du 2026-10-08, Apache-2.0), consultés le 2026-10-09. <https://github.com/block/goose/releases> · <https://github.com/cline/cline/releases>
+[^7]: Goose, *README* (« goose is part of the Agentic AI Foundation (AAIF) at the Linux Foundation » ; modèles locaux chargés sans serveur d'inférence séparé) et *Releases* (v1.62.0 du 2026-12-04, Apache-2.0 ; l'ancienne adresse `block/goose` redirige vers `aaif-goose/goose`) ; Cline, *Releases* (CLI v3.0.76 et extension v4.1.28 du 2026-11-26, Apache-2.0), consultés le 2026-12-07. <https://github.com/aaif-goose/goose> · <https://github.com/aaif-goose/goose/releases> · <https://github.com/cline/cline/releases>

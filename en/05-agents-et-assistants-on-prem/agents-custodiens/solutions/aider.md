@@ -3,7 +3,7 @@ title: "Aider"
 description: Terminal-first, open-source, model-agnostic code agent capable of working directly with Ollama.
 sidebar:
   order: 2
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -60,9 +60,9 @@ Aider remains the simplest candidate for a first sovereign trial, provided you a
 
 ## 📊 Project maturity
 
-Mature project (Apache-2.0, about 49,000 GitHub stars) specialized in code editing, but **effectively frozen as of Q4 2026**: no commit since 2026-05-22, last release v0.86.0 (2025-08-09) and last PyPI publication 0.86.2 (2026-02-12), with no announcement from the maintainers[^1][^5]. It remains narrower than OpenHands and much simpler to operate, but new models are no longer referenced and no security fix is to be expected: use it knowingly, with a replacement plan.
+Mature project (Apache-2.0, about 50,000 GitHub stars) specialized in code editing, but **effectively frozen as of Q4 2026**: no commit since 2026-05-22, last release v0.86.0 (2025-08-09) and last PyPI publication 0.86.2 (2026-02-12), with no announcement from the maintainers[^1][^5]. It remains narrower than OpenHands and much simpler to operate, but new models are no longer referenced and no security fix is to be expected: use it knowingly, with a replacement plan.
 
-For a durable target, prefer a maintained, model-agnostic agent such as [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands|OpenHands]] (CLI, SDK or Agent Canvas, MIT license), whose documentation covers local models via Ollama, vLLM or SGLang[^6]. If Aider does not resume, the other maintained model-agnostic candidates as of Q4 2026 are, to be evaluated, Goose (Block, Apache-2.0) and Cline (Apache-2.0, CLI 3.x), both on weekly releases; their support for local models has not been verified in this vault[^7].
+For a durable target, prefer a maintained, model-agnostic agent such as [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands|OpenHands]] (SDK or Agent Canvas, MIT license; its CLI is no longer actively maintained), whose documentation covers local models via Ollama, vLLM or SGLang[^6]. If Aider does not resume, the other maintained model-agnostic candidates as of Q4 2026 are, to be evaluated, Goose (Apache-2.0, created by Block, now part of the Agentic AI Foundation of the Linux Foundation) and Cline (Apache-2.0, CLI 3.x), both on weekly releases. Goose's README says it loads local models without a separate server; neither has been tried with a local model in this vault[^7].
 
 ## 🔗 See also
 
@@ -79,4 +79,4 @@ For a durable target, prefer a maintained, model-agnostic agent such as [[05-age
 [^4]: Aider Docs, *Analytics* (opt-in offered to a random subset of users, `--analytics-disable` permanent), read on 2026-10-09. <https://aider.chat/docs/more/analytics.html>
 [^5]: PyPI, *aider-chat* (last publication 0.86.2 on 2026-02-12), accessed 2026-10-09. <https://pypi.org/project/aider-chat/>
 [^6]: OpenHands Docs, *Local LLMs* (LM Studio, Ollama, vLLM, SGLang), updated 2026-05-21. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
-[^7]: Block, *Goose Releases* (v1.54.0 of 2026-10-08, Apache-2.0) and Cline, *Cline Releases* (releases of 2026-10-08, Apache-2.0), accessed 2026-10-09. <https://github.com/block/goose/releases> · <https://github.com/cline/cline/releases>
+[^7]: Goose, *README* ("goose is part of the Agentic AI Foundation (AAIF) at the Linux Foundation"; local models loaded without a separate inference server) and *Releases* (v1.62.0 of 2026-12-04, Apache-2.0; the old address `block/goose` redirects to `aaif-goose/goose`); Cline, *Releases* (CLI v3.0.76 and extension v4.1.28 of 2026-11-26, Apache-2.0), accessed 2026-12-07. <https://github.com/aaif-goose/goose> · <https://github.com/aaif-goose/goose/releases> · <https://github.com/cline/cline/releases>

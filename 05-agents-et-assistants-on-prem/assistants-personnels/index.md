@@ -5,7 +5,7 @@ description: >
   le contrôle du modèle et la persistance de la mémoire.
 sidebar:
   order: 1
-last_modified: "2026-11-29"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -76,4 +76,4 @@ Deux outils apparus en 2026 ne font pas (encore) l'objet d'une fiche : **LM Stud
 [^2]: LM Studio, *Introducing LM Studio Bionic* (agent pour modèles ouverts, modèles locaux via le runtime LM Studio, modèles cloud avec compte et facturation, engagement Zero Data Retention), 2026-07-16. <https://lmstudio.ai/blog/introducing-lm-studio-bionic>
 [^3]: khoj-ai, *pipali* (dépôt GitHub : Apache-2.0, release 0.10.0 du 2026-09-14, modèles cloud via la plateforme Pipali, intégrations MCP), consulté le 2026-10-10. <https://github.com/khoj-ai/pipali>
 [^4]: janhq, *Jan v0.8.5* — notes de release (Mac Intel sans modèles locaux), 2026-10-08. <https://github.com/janhq/jan/releases/tag/v0.8.5>
-[^5]: Open WebUI — *License* (clause de marque au-delà de 50 utilisateurs sur 30 jours, non approuvée OSI) et *Security advisories* (88 avis entre le 2026-06-11 et le 2026-09-28), consultés le 2026-10-10. <https://docs.openwebui.com/license/> · <https://github.com/open-webui/open-webui/security/advisories>
+[^5]: Open WebUI — *License* (clause de marque au-delà de 50 utilisateurs sur 30 jours, non approuvée OSI) et *Security advisories* (88 avis entre le 2026-06-11 et le 2026-09-28 ; 160 sur l'année 2026 au 2026-12-07), consultés le 2026-10-10, les avis relus le 2026-12-07. <https://docs.openwebui.com/license/> · <https://github.com/open-webui/open-webui/security/advisories>

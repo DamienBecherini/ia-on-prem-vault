@@ -3,7 +3,7 @@ title: "🔭 Vision : Qu'est-ce qu'un agent custodien ?"
 description: Définition, périmètre et trajectoire d'architecture d'un agent autonome chargé de maintenir un vault ou un dépôt.
 sidebar:
   order: 2
-last_modified: "2026-11-22"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -83,7 +83,7 @@ Il faut donc distinguer :
 
 1. **MVP simple** : Cursor CLI, un CLI vendeur, ou Aider (gelé depuis mai 2026), run manuel, rapport Markdown[^4].
 2. **Automatisation contrôlée** : scheduled task, branche Git, diff, notification.
-3. **Runner model-agnostic** : OpenHands (CLI ou Agent Canvas) ou Aider derrière [[00-lexique/litellm|LiteLLM]] maintenu à jour (failles exploitées en 2026) + Ollama/vLLM, SearXNG local, logs structurés[^4][^5].
+3. **Runner model-agnostic** : OpenHands (Agent Canvas) ou Aider derrière [[00-lexique/litellm|LiteLLM]] maintenu à jour (failles exploitées en 2026) + Ollama/vLLM, SearXNG local, logs structurés[^4][^5].
 4. **Custodien maison** : règles métier du vault, niveaux d'autonomie, policy de sources.
 
 ## Voir aussi

@@ -3,7 +3,7 @@ title: "Jan.ai"
 description: Alternative open-source à ChatGPT qui fait tourner des modèles localement via llama.cpp, avec serveur API local OpenAI-compatible.
 sidebar:
   order: 4
-last_modified: "2026-11-20"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -47,7 +47,7 @@ Il est moins orienté "RAG entreprise" qu'Open WebUI ou AnythingLLM, mais excell
 - **Mémoire :** historique local de l'application.
 - **Télémétrie :** opt-in (analytics produit refusables au premier lancement) ; rien ne quitte la machine avec des modèles locaux[^6].
 - **Mode 100% offline :** oui après téléchargement des modèles.
-- **Verdict :** ✅ souverain natif pour usage local ; ⚠️ si providers cloud activés.
+- **Verdict :** ✅ souverain natif pour usage local ; ⚠️ si providers cloud activés. Ce verdict porte sur le trajet des données, pas sur la sécurité de l'application : voir « Maturité du projet ».
 
 Voir la grille complète : [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]].
 
@@ -61,7 +61,7 @@ Jan est idéal comme :
 
 ## 📊 Maturité du projet
 
-Projet actif et populaire côté GitHub (environ 45 000 étoiles, v0.8.8 au 2026-10-28), construit sur Tauri et llama.cpp. **Installez au minimum la v0.8.8**, une mise à jour de sécurité. Jusqu'à la v0.8.7, un lien piégé dans une réponse de modèle ou d'outil MCP permet une exécution de code à distance en un clic (avis critique). L'application est aussi exposée à une CSRF sur l'API locale, à une traversée de chemin hors du dossier de données et à une injection de commandes via le lancement de Claude Code[^7]. La CLI `jan` (agent en terminal) s'installe séparément et l'exécutable se nomme `Jan-Desktop` : adaptez vos scripts[^5]. Il faut distinguer Jan Desktop local de Jan Web / éventuelles offres cloud dans toute recommandation client.
+Projet populaire côté GitHub (environ 46 000 étoiles, v0.8.8 au 2026-10-28), construit sur Tauri et llama.cpp. Aucune version n'est sortie depuis, au 7 décembre 2026, et le dernier commit date du 18 novembre : rythme à surveiller[^8]. **Installez au minimum la v0.8.8**, une mise à jour de sécurité. Jusqu'à la v0.8.7, un lien piégé dans une réponse de modèle ou d'outil MCP permet une exécution de code à distance en un clic (avis critique). Onze avis ont été publiés le 29 octobre 2026, dont deux critiques et cinq de sévérité haute[^8]. L'application est aussi exposée à une CSRF sur l'API locale, à une traversée de chemin hors du dossier de données et à une injection de commandes via le lancement de Claude Code[^7]. La CLI `jan` (agent en terminal) s'installe séparément et l'exécutable se nomme `Jan-Desktop` : adaptez vos scripts[^5]. Il faut distinguer Jan Desktop local de Jan Web / éventuelles offres cloud dans toute recommandation client.
 
 ## 🔗 Voir aussi
 
@@ -79,3 +79,4 @@ Projet actif et populaire côté GitHub (environ 45 000 étoiles, v0.8.8 au 2026
 [^5]: janhq, *Jan v0.8.5* — notes de release, section Migration (llama.cpp embarqué, CUDA 13 / Vulkan, fin des backends CUDA 11/12, Mac Intel sans modèles locaux, exécutable `Jan-Desktop`, CLI `jan` séparée, Trusted Hosts GHSA-x6p8-7cp8-c3p6), 2026-10-08 ; v0.8.6 publiée le 2026-10-09. <https://github.com/janhq/jan/releases/tag/v0.8.5>
 [^6]: Jan Docs, *Privacy* (« Zero data collection until you say so » : analytics opt-in au premier lancement, PostHog EU, identifiant aléatoire, jamais les conversations, fichiers ni prompts), lu le 2026-10-09. <https://www.jan.ai/docs/desktop/privacy>
 [^7]: janhq, *Jan v0.8.8* — notes de release (mise à jour de sécurité : liens ouverts dans le navigateur système, contrôle de l'origine des requêtes navigateur, commutateur CORS effectif, chemins confinés au dossier de données, profil shell Claude Code écrit de façon sûre ; llama.cpp 0.7.0), 2026-10-28 ; avis publiés le 2026-10-29 et corrigés en 0.8.8, dont GHSA-j6hv-vhmg-vpj6 (RCE en un clic, critique), GHSA-66pg-h682-8cmf (CSRF sur l'API locale, élevé), GHSA-9qq3-j6jv-qmpv (traversée de chemin via thread_id, élevé) et GHSA-959c-grmq-2738 (injection de commandes au lancement de Claude Code, élevé). <https://github.com/janhq/jan/releases/tag/v0.8.8> · <https://github.com/janhq/jan/security/advisories>
+[^8]: janhq, *jan* : *Security advisories* (11 avis publiés le 2026-10-29 : 2 critical, 5 high, 3 medium, 1 low ; le second critique, GHSA-p283-6wfr-f93j, est corrigé depuis la 0.7.6), *Releases* (dernière : v0.8.8 du 2026-10-28) et historique des commits (dernier le 2026-11-18), décompte API GitHub du 2026-12-07. <https://github.com/janhq/jan/security/advisories> · <https://github.com/janhq/jan/releases> · <https://github.com/janhq/jan/commits>

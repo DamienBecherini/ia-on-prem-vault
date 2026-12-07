@@ -3,7 +3,7 @@ title: "Nod"
 description: "Agent personnel open source de n8n Labs (Apache-2.0, préversion) : données et modèles locaux possibles, mais connexions d'applications par un service hébergé et télémétrie activée par défaut."
 sidebar:
   order: 6
-last_modified: "2026-11-29"
+last_modified: "2026-12-07"
 last_verified: "2026-11-29"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -38,7 +38,7 @@ Nod vient de l'équipe de n8n, outil d'automatisation très répandu en auto-hé
 - **Rétention chez Composio** : la rétention nulle est activée sur le projet Composio par défaut, mais les applications connectées par le « Managed OAuth » de Composio n'en bénéficient pas encore : Composio peut garder le contenu de leurs appels jusqu'à un an dans ses journaux d'exécution[^4].
 - **Contrôle des actions confié à un modèle** : avant une action, un modèle vérificateur juge si vous l'avez demandée ; lectures et brouillons passent par défaut, sinon Nod vous demande. Avec un modèle local, ce contrôle utilise par défaut votre modèle à son niveau de raisonnement le plus bas, et les petits modèles décident de façon moins fiable[^9][^14].
 - **Deux canaux seulement** : Telegram (chats privés) et WhatsApp, soit par Baileys, un client WhatsApp non officiel (« petit risque de restriction du compte »), soit par l'API Cloud de Meta, en texte seulement ; aucun mécanisme documenté pour ajouter un canal (Matrix, par exemple)[^3].
-- **Préversion** : 28 versions en moins de trois semaines (v0.6.0 le 9 novembre 2026, v0.10.3 le 27 novembre)[^2] ; le comportement et la documentation bougent vite.
+- **Préversion** : 34 versions en quatre semaines (v0.6.0 le 9 novembre 2026, v0.10.9 le 6 décembre)[^2] ; le comportement et la documentation bougent vite.
 
 ## 🔒 Souveraineté et confidentialité
 
@@ -66,7 +66,7 @@ Même ainsi, gardez en tête que le projet est en préversion et que ses réglag
 
 ## 📊 Maturité du projet
 
-Dépôt public créé le 25 septembre 2026, environ 5 000 étoiles et une cinquantaine de contributeurs au 29 novembre 2026, aucun avis de sécurité publié à cette date[^2]. Sorti le 10 novembre 2026 en « research preview »[^1]. À auditer avant un déploiement client : conditions d'utilisation du service de connexion, rétention chez Composio pour chaque application utilisée, fiabilité du contrôle des actions avec le modèle choisi.
+Dépôt public créé le 25 septembre 2026, environ 7 000 étoiles et une cinquantaine de contributeurs au 7 décembre 2026, aucun avis de sécurité publié à cette date[^2]. Sorti le 10 novembre 2026 en « research preview »[^1]. À auditer avant un déploiement client : conditions d'utilisation du service de connexion, rétention chez Composio pour chaque application utilisée, fiabilité du contrôle des actions avec le modèle choisi.
 
 ## 🔗 Voir aussi
 
@@ -78,7 +78,7 @@ Dépôt public créé le 25 septembre 2026, environ 5 000 étoiles et une cinqua
 ## 📚 Sources
 
 [^1]: n8n, *Meet Nod* (préversion de recherche de n8n Labs, sans compte n8n), Ophir Prusak, 2026-11-10. <https://blog.n8n.io/meet-nod>
-[^2]: n8n-io, *nod* — dépôt GitHub : README (« Nod is a research preview »), releases (v0.6.0 du 2026-11-09 à v0.10.3 du 2026-11-27 ; macOS 14+, Windows 11 avec WSL 2, Flatpak Linux x64 en préversion), avis de sécurité (aucun), consultés le 2026-11-29. <https://github.com/n8n-io/nod> · <https://github.com/n8n-io/nod/releases>
+[^2]: n8n-io, *nod* — dépôt GitHub : README (« Nod is a research preview »), releases (v0.6.0 du 2026-11-09 à v0.10.9 du 2026-12-06 ; macOS 14+, Windows 11 avec WSL 2, Flatpak Linux x64 en préversion), avis de sécurité (aucun), consultés le 2026-11-29 ; releases, étoiles, contributeurs et avis relus le 2026-12-07. <https://github.com/n8n-io/nod> · <https://github.com/n8n-io/nod/releases>
 [^3]: Nod, *Telegram and WhatsApp*, consulté le 2026-11-29. <https://nod.n8n.io/docs/use/channels/>
 [^4]: Nod, *Privacy* (données, télémétrie, traces, mises à jour, Exa, Composio Managed OAuth), page du 2026-11-27, consultée le 2026-11-29. <https://nod.n8n.io/docs/trust/privacy/>
 [^5]: Nod, *Connect apps* (service de connexion hébergé par n8n, Composio, jetons), page du 2026-11-26, consultée le 2026-11-29. <https://nod.n8n.io/docs/connect/apps/>

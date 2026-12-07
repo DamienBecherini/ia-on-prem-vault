@@ -3,7 +3,7 @@ title: "🔭 Vision: What is a custodian agent?"
 description: Definition, scope, and architecture trajectory of an autonomous agent tasked with maintaining a vault or repository.
 sidebar:
   order: 2
-last_modified: "2026-11-22"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -83,7 +83,7 @@ Distinguish:
 
 1. **Simple MVP:** Cursor CLI, a vendor CLI, or Aider (frozen since May 2026), manual run, Markdown report[^4].
 2. **Controlled automation:** scheduled task, Git branch, diff, notification.
-3. **Model-agnostic runner:** OpenHands (CLI or Agent Canvas) or Aider behind an up-to-date [[00-lexique/litellm|LiteLLM]] (vulnerabilities exploited in 2026) + Ollama/vLLM, local SearXNG, structured logs[^4][^5].
+3. **Model-agnostic runner:** OpenHands (Agent Canvas) or Aider behind an up-to-date [[00-lexique/litellm|LiteLLM]] (vulnerabilities exploited in 2026) + Ollama/vLLM, local SearXNG, structured logs[^4][^5].
 4. **In-house custodian:** vault business rules, autonomy levels, source policy.
 
 ## See also

@@ -3,7 +3,7 @@ title: "Khoj"
 description: Self-hostable personal assistant oriented toward second brain, documents, web, agents, and automations, with local model support via Ollama.
 sidebar:
   order: 5
-last_modified: "2026-10-10"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -24,7 +24,7 @@ In this vault, it bridges Track A (assistant that knows you) and Track B (agent 
 
 ## ✅ Strengths
 
-- **Self-hostable**: local install or private server possible[^1] — but do not expose it beyond a trusted network: a June 2026 advisory (unauthenticated path traversal on `/home/`) lists no fixed version as of 2026-10-10[^5].
+- **Self-hostable**: local install or private server possible[^1] — but do not expose it beyond a trusted network: a June 2026 advisory (unauthenticated path traversal on `/home/`, rated low severity) lists no fixed version as of 2026-12-07, nor does a February 2026 advisory on the Notion connection (medium severity)[^5].
 - **Varied documents**: PDF, Markdown, org-mode, Word, Notion, images per configuration[^1].
 - **Local LLM possible**: Ollama integration via local OpenAI-compatible server[^2].
 - **Agents and automations**: custom agents, schedules, deep research[^1].
@@ -76,4 +76,4 @@ Since 2026 the Khoj team has been publishing **Pipali** (Apache-2.0, 0.10.0 on 2
 [^2]: Khoj docs — Ollama integration and `OPENAI_BASE_URL`. <https://docs.khoj.dev/advanced/ollama>
 [^3]: Khoj Docker Compose — `KHOJ_TELEMETRY_DISABLE=True` and Ollama config. <https://github.com/khoj-ai/khoj/blob/master/docker-compose.yml>
 [^4]: khoj-ai — *khoj* Releases (2.0.0-beta.28 of 2026-03-26), commits (last on 2026-08-02), and README (mention of Pipali); *pipali* (Apache-2.0, release 0.10.0 of 2026-09-14), accessed 2026-10-10. <https://github.com/khoj-ai/khoj/releases> · <https://github.com/khoj-ai/khoj/commits/master> · <https://github.com/khoj-ai/pipali>
-[^5]: khoj-ai, *GHSA-62mm-xwmv-crhg* — "Unauthenticated path traversal in /home/ endpoint allows file read from server filesystem" (affected versions "<= latest", no fixed version listed), 2026-06-24. <https://github.com/khoj-ai/khoj/security/advisories/GHSA-62mm-xwmv-crhg>
+[^5]: khoj-ai, *GHSA-62mm-xwmv-crhg* — "Unauthenticated path traversal in /home/ endpoint allows file read from server filesystem" ("low" severity, affected versions "<= latest", no fixed version listed), 2026-06-24; *GHSA-6whj-7qmg-86qj*: "IDOR in Notion OAuth Flow Enables Index Poisoning" ("medium" severity, no fixed version listed), 2026-02-01; re-read through the GitHub API on 2026-12-07. <https://github.com/khoj-ai/khoj/security/advisories/GHSA-62mm-xwmv-crhg>
