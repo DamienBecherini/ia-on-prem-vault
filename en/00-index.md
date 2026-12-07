@@ -1,7 +1,7 @@
 ---
 title: 🚀 Zero to Hero Index
 description: "Entry point of the Zero to Hero on-premise AI course: why run AI locally, and a table of contents of the vault by chapter, from foundations to implementation."
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -60,6 +60,7 @@ On-premises, you choose the model, customize it, run without an Internet connect
 - [[03-stack-logicielle/clustering-exo-and-ray|🌐 AI Clustering: Connecting GPUs with Exo and Ray]]
 - [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents: The knowledge architecture]]
 - [[03-stack-logicielle/choose-your-model|🗺️ Choosing your local model]] — 2026 families, sizes, specializations, blueprint mapping
+- [[03-stack-logicielle/local-fine-tuning|🎯 Local fine-tuning]] — when it is worth it and when RAG is enough, LoRA on a single card, tools and rules
 
 ### 📁 04 - Architecture blueprints (Scenarios)
 *Ready-to-propose configurations for your clients.*

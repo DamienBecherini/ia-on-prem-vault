@@ -1,7 +1,7 @@
 ---
 title: 🚀 Index Zero to Hero
 description: "Point d'entrée de la formation Zero to Hero sur l'IA on-premise : pourquoi l'héberger en local et sommaire du vault, des fondations à la mise en œuvre."
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -60,6 +60,7 @@ En local, vous choisissez le modèle, vous le personnalisez, il fonctionne sans 
 - [[03-stack-logicielle/clustering-exo-and-ray|🌐 Clustering IA : Relier les GPU avec Exo et Ray]]
 - [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents : L'architecture de la connaissance]]
 - [[03-stack-logicielle/choose-your-model|🗺️ Choisir son modèle local]] — familles 2026, tailles, spécialisations, correspondance blueprints
+- [[03-stack-logicielle/local-fine-tuning|🎯 Ajustement fin local]] — quand il vaut le coup et quand le RAG suffit, LoRA sur une carte, outils et règles
 
 ### 📁 04 - Les Blueprints d'Architecture (Scénarios)
 *Des configurations prêtes à être proposées à vos clients.*

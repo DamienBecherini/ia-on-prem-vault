@@ -1,7 +1,7 @@
 ---
 title: 📖 Glossaire IA
 description: "Glossaire central de l'IA on-premise : notions clés, parcours de lecture pour débutants et par thème, et accès aux fiches détaillées du lexique."
-last_modified: "2026-10-11"
+last_modified: "2026-12-07"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -168,6 +168,7 @@ Utilisez-le comme point d'entrée rapide, puis ouvrez les fiches détaillées.
 | [[00-lexique/multi-tenant\|Multi-tenant]] | Isolation multi-organisations ; risque RAG inter-tenant. |
 | [[00-lexique/context-window\|Fenêtre de contexte]] | Nombre maximal de tokens que le modèle peut traiter en entrée active. |
 | [[00-lexique/quantification\|Quantification]] | Réduction de précision numérique pour diminuer mémoire et coût de calcul. |
+| [[00-lexique/lora\|LoRA]] | Ajustement fin par petites matrices ajoutées ; adaptateur léger, une seule carte. |
 | [[00-lexique/moe\|MoE]] | Architecture avec experts spécialisés activés partiellement par token. |
 
 ---

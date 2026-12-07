@@ -1,7 +1,7 @@
 ---
 title: 📖 AI Glossary
 description: "Central glossary of on-premise AI: key notions, reading paths for beginners and by theme, and access to the detailed lexicon entries."
-last_modified: "2026-10-11"
+last_modified: "2026-12-07"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -168,6 +168,7 @@ Use it as a quick entry point, then open detailed entries.
 | [[00-lexique/multi-tenant\|Multi-tenant]] | Multi-organization isolation; inter-tenant RAG risk. |
 | [[00-lexique/context-window\|Context window]] | Maximum tokens the model can handle in active input. |
 | [[00-lexique/quantification\|Quantization]] | Lower numeric precision to cut memory and compute cost. |
+| [[00-lexique/lora\|LoRA]] | Fine-tuning by adding small matrices; lightweight adapter, a single card. |
 | [[00-lexique/moe\|MoE]] | Architecture with specialized experts partially activated per token. |
 
 ---
