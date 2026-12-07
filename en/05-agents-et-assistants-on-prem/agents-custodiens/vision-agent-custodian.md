@@ -91,6 +91,7 @@ Distinguish:
 - [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|Human-in-the-loop workflow]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|Target architecture recommendation]]
 - [[00-lexique/autonomous-agent|Autonomous agent]]
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]]
 
 ## 📚 Sources and References
 

@@ -56,11 +56,12 @@ It is the second most followed open personal assistant (about 269,000 GitHub sta
 
 ## 🛠️ Minimal setup
 
-In `~/.hermes/config.yaml`[^5][^10]:
+In `~/.hermes/config.yaml`[^5][^10][^11]:
 
 ```yaml
 terminal:
   backend: "docker"      # commands in a hardened container, not on the host
+  docker_network: false  # container with no network (open by default)
 approvals:
   mode: manual           # a human approves every dangerous command
 updates:
@@ -77,6 +78,7 @@ A very active project (MIT, about 269,000 stars), published by Nous Research, wh
 
 - [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openclaw|OpenClaw]] — same family, more widespread, more permissive by default
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Personal assistants: comparison]]
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]]
 - [[00-lexique/prompt-injection|Prompt injection]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Local inference security]]
 
 ## 📚 Sources
@@ -91,3 +93,4 @@ A very active project (MIT, about 269,000 stars), published by Nous Research, wh
 [^8]: NousResearch, security advisories GHSA-8hwc-9vw4-p6q9 (high, 2026-12-02, CVE-2026-144411, `/goal gate add`, fixed in 0.21.1), GHSA-p22p-9ph6-gmrh (high, 2026-11-19, CVE-2026-130164, fixed in 0.23.2) and GHSA-rfch-f32v-386j (medium, 2026-12-07, fixed in 0.23.4), accessed 2026-12-07. <https://github.com/NousResearch/hermes-agent/security/advisories>
 [^9]: NousResearch, *cli-config.yaml.example* ("Shared metrics are disabled by default"; sent only with `send: true`), accessed 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/cli-config.yaml.example>
 [^10]: Hermes Agent Docs, *Updating* (`hermes config set updates.check false`; "The default is `true`"), accessed 2026-12-07. <https://hermesagent.com/docs/getting-started/updating>
+[^11]: Hermes Agent Docs, *Configuration* (`terminal.docker_network`, "default `true`"; `false` starts the container with `--network=none`), accessed 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/configuration.md>

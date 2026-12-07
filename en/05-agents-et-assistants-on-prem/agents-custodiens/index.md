@@ -45,6 +45,7 @@ Human validation protects the output (merge, publication), not the input: what t
 - [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|⚙️ Workflow: End-to-end Human-in-the-loop]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|🏗️ Recommended stack: MVP → sovereign target]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|🧰 Coding agents: comparison]] (which ones work with a local model, what leaves the machine, what they do without asking)
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]] (isolate, cut the network, limit credentials)
 
 ### Go further
 

@@ -56,11 +56,12 @@ C'est le deuxième assistant personnel ouvert le plus suivi (environ 269 000 ét
 
 ## 🛠️ Réglage minimal
 
-Dans `~/.hermes/config.yaml`[^5][^10] :
+Dans `~/.hermes/config.yaml`[^5][^10][^11] :
 
 ```yaml
 terminal:
   backend: "docker"      # commandes dans un conteneur durci, pas sur l'hôte
+  docker_network: false  # conteneur sans réseau (ouvert par défaut)
 approvals:
   mode: manual           # un humain approuve chaque commande dangereuse
 updates:
@@ -77,6 +78,7 @@ Projet très actif (MIT, environ 269 000 étoiles), publié par Nous Research, q
 
 - [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openclaw|OpenClaw]] — même famille, plus répandu, plus permissif par défaut
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Assistants personnels : comparatif]]
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Sécuriser un agent qui agit]]
 - [[00-lexique/prompt-injection|Injection de prompt]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité de l'inférence locale]]
 
 ## 📚 Sources
@@ -91,3 +93,4 @@ Projet très actif (MIT, environ 269 000 étoiles), publié par Nous Research, q
 [^8]: NousResearch, avis de sécurité GHSA-8hwc-9vw4-p6q9 (haute, 2026-12-02, CVE-2026-144411, `/goal gate add`, corrigé en 0.21.1), GHSA-p22p-9ph6-gmrh (haute, 2026-11-19, CVE-2026-130164, corrigé en 0.23.2) et GHSA-rfch-f32v-386j (moyenne, 2026-12-07, corrigé en 0.23.4), consultés le 2026-12-07. <https://github.com/NousResearch/hermes-agent/security/advisories>
 [^9]: NousResearch, *cli-config.yaml.example* (« Shared metrics are disabled by default » ; envoi seulement avec `send: true`), consulté le 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/cli-config.yaml.example>
 [^10]: Hermes Agent Docs, *Updating* (`hermes config set updates.check false` ; « The default is `true` »), consulté le 2026-12-07. <https://hermesagent.com/docs/getting-started/updating>
+[^11]: Hermes Agent Docs, *Configuration* (`terminal.docker_network`, « default `true` » ; `false` lance le conteneur avec `--network=none`), consulté le 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/configuration.md>

@@ -91,6 +91,7 @@ Il faut donc distinguer :
 - [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|Workflow Human-in-the-loop]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|Recommandation d'architecture cible]]
 - [[00-lexique/autonomous-agent|Agent autonome]]
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Sécuriser un agent qui agit]]
 
 ## 📚 Sources
 

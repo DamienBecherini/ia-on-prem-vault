@@ -5,7 +5,7 @@ description: >
   Assistants Personnels et Agents Custodiens.
 sidebar:
   order: 1
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -41,6 +41,9 @@ Elle répond à la question préalable à tout choix d'outil :
 
 - **[[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 Offres d'IA à confidentialité renforcée]]**
   Liste datée : IA sur une infrastructure qualifiée SecNumCloud, API de modèles dans une enclave vérifiée par le client, briques à assembler, assistants prêts à l'emploi.
+
+- **[[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Sécuriser un agent qui agit]]**
+  Pourquoi l'approbation des commandes ne suffit pas, ce que disent le CERT-FR, six agences, l'institut canadien de sûreté de l'IA et l'OWASP, et six règles : isoler, couper le réseau, limiter les identifiants, approuver ce qui compte, traiter les extensions comme du code, journaliser hors de portée.
 
 ---
 

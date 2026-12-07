@@ -19,6 +19,8 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - about.fb.com
 - aclanthology.org
 - acm.org
+- agents.md
+- agentskills.io
 - ai.meta.com
 - aider.chat
 - aleph-alpha.com
@@ -32,6 +34,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - aws.amazon.com
 - blog.google
 - bsi.bund.de
+- canada.ca
 - cisa.gov
 - claude.com
 - cloud-temple.com
@@ -45,6 +48,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - crfm.stanford.edu
 - cursor.com
 - cveawg.mitre.org
+- cyber.gc.ca
 - cyber.gouv.fr
 - deepseek.com
 - developers.googleblog.com
@@ -66,11 +70,14 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - eviden.com
 - exolabs.net
 - firecracker-microvm.github.io
+- forgejo.org
 - frame.work
 - genai.owasp.org
 - gesetze-im-internet.de
+- gitea.com
 - github.com
 - githubusercontent.com
+- gitlab.com
 - goose-docs.ai
 - govinfo.gov
 - grafana.com

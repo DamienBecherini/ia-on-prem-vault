@@ -3,7 +3,7 @@ title: "🔒 Sécurité de l'inférence locale"
 description: Authentification de l'API locale, isolation réseau, chiffrement, OWASP LLM Top 10 et protection contre l'injection de prompt pour une stack d'inférence on-premise.
 sidebar:
   order: 4
-last_modified: "2026-12-01"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -340,6 +340,9 @@ router_settings:
 ---
 
 ## 6. Isolation des agents
+
+> [!tip] Le cadre complet
+> Pourquoi l'approbation des commandes ne suffit pas, réseau coupé par défaut, identifiants limités, extensions (MCP, skills, `AGENTS.md`) : [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Sécuriser un agent qui agit]].
 
 Les [[05-agents-et-assistants-on-prem/agents-custodiens/vision-agent-custodian|agents custodiens]] et les agents avec accès à des outils (code execution, web browsing, file system) représentent une surface d'attaque supplémentaire liée à **LLM06:2025 (Excessive Agency)** — remontée au 3e rang de l'édition 2026 (LLM03:2026), signe que les incidents réels liés aux agents outillés se multiplient[^12]. Deux principes fondamentaux :
 

@@ -81,6 +81,7 @@ An extremely active project (MIT, about 396,000 stars), funded by donors includi
 
 - [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent|Hermes Agent]] — same family, approval by default and built-in local engine
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Personal assistants: comparison]]
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]]
 - [[00-lexique/prompt-injection|Prompt injection]] · [[00-lexique/excessive-agency|Excessive agency]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Local inference security]]
 
 ## 📚 Sources
