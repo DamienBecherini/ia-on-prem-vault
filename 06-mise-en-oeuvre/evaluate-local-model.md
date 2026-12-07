@@ -234,6 +234,31 @@ Le meilleur modèle est rarement le plus gros. Le bon modèle est celui qui pass
 
 ---
 
+## Les outils, branchés sur un modèle local
+
+Tous ceux-ci s'installent en local et parlent à Ollama ou à vLLM. État relevé le 7 décembre 2026.
+
+| Outil | Licence, version | À quoi il sert | Brancher le modèle local | Données envoyées dehors |
+| :-- | :-- | :-- | :-- | :-- |
+| **lm-evaluation-harness** (EleutherAI) | MIT, 0.4.13 (31 août 2026) | rejouer des benchmarks publics (GSM8K, MMLU-Pro…) à l'identique sur votre quantification | `--model local-completions` avec `base_url=http://…:8000/v1/completions`, ou `--model vllm` | rien de documenté |
+| **Inspect AI** (AI Security Institute britannique) | MIT, 0.3.295 (4 décembre 2026) | évaluations d'agents et de sécurité, plus de 200 évaluations prêtes à l'emploi | `--model ollama/<modèle>` ; `vllm/<modèle>` avec `VLLM_BASE_URL` pour un serveur déjà lancé | rien de documenté |
+| **promptfoo** | MIT, 0.127.0 (2 décembre 2026) ; racheté par OpenAI (annoncé le 9 mars 2026), reste open source | tests de prompts en CI (YAML), red teaming | fournisseur `ollama:chat:<modèle>`, ou `openai:chat:<modèle>` avec `apiBaseUrl` vers vLLM | télémétrie d'usage par défaut (`PROMPTFOO_DISABLE_TELEMETRY=1`) ; la génération d'attaques du red teaming passe par un service distant par défaut (`PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION=true`) |
+| **DeepEval** (Confident AI) | Apache 2.0, 4.3.7 (1er décembre 2026) | tests à la manière de pytest, métriques RAG et agents jugées par un LLM | `deepeval set-ollama --model=<modèle>` ou `deepeval set-local-model --base-url=http://localhost:8000/v1/` | télémétrie PostHog par défaut (`DEEPEVAL_TELEMETRY_OPT_OUT=1`) ; la plateforme Confident AI est optionnelle |
+| **RAGAS** | Apache 2.0, 0.4.4 (14 novembre 2026) ; dépôt passé chez `vibrantlabsai` | métriques RAG (fidélité, pertinence, rappel du contexte), génération de jeux de test | client OpenAI pointé sur `http://localhost:11434/v1`, ou adaptateur LiteLLM | statistiques anonymes par défaut (`RAGAS_DO_NOT_TRACK=true`, la valeur `1` ne suffit pas) |
+| **garak** (NVIDIA) | Apache 2.0, 0.18.0 (4 décembre 2026) | scanner de vulnérabilités : plus de 190 sondes (injection de prompt, jailbreak, fuite de données…) | `--target_type ollama --target_name <modèle>`, ou toute API compatible OpenAI | non vérifié |
+
+Sources : dépôts GitHub et documentation de chaque projet[^9][^10][^11][^12][^13][^14].
+
+Quelques précautions :
+
+- **Le juge.** DeepEval et RAGAS font noter les réponses par un LLM, et leurs exemples de démarrage prennent un modèle d'OpenAI avec `OPENAI_API_KEY`. Si cette clé traîne dans l'environnement, vos questions et vos documents partent chez OpenAI : configurez le modèle local *avant* le premier lancement, et lancez l'évaluation sans cette variable. DeepEval prévient que ses métriques sont « optimized for OpenAI's models » : un petit juge local note moins bien (voir [[00-lexique/llm-as-a-judge|LLM-as-a-judge]]).
+- **Les log-probabilités.** lm-evaluation-harness ne peut lancer les questions à choix multiples (MMLU et autres) que si le serveur renvoie les log-probabilités du prompt : passez par l'endpoint `/v1/completions` de vLLM, pas par une API de chat.
+- **La télémétrie.** Coupez-la dans la configuration de la machine d'évaluation : même sans contenu, elle révèle qu'un outil d'évaluation tourne chez vous et à quel rythme.
+
+**Évaluer aussi la sécurité.** Avant la mise en production, passez le modèle et l'application complète (avec RAG et outils) dans un scanner comme garak ou le red teaming de promptfoo. Ce qui est testé : l'injection de prompt, le contournement des consignes, la fuite du prompt système ou de données. Un résultat propre ne prouve pas l'absence de faille (voir [[06-mise-en-oeuvre/local-inference-security|la page sécurité]], section 7). Il sert surtout de test de non-régression quand vous changez de modèle ou de prompt système.
+
+---
+
 ## Matrice de décision
 
 | Besoin | Métrique prioritaire | Benchmark public utile | Test local indispensable |
@@ -298,3 +323,9 @@ flowchart LR
 [^6]: Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*, NeurIPS 2023. <https://arxiv.org/abs/2306.05685>
 [^7]: Vals AI, *SWE-bench Verified* (« performance on this benchmark has saturated, we no longer run this benchmark on new model releases », top 97,0 %), mis à jour le 2026-09-01. <https://www.vals.ai/benchmarks/swebench> ; Scale AI, *SWE-Bench Pro V2* (642 tâches, 11 dépôts), 2026-09-22. <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2>
 [^8]: Artificial Analysis, *Intelligence Index v4.3* (Terminal-Bench 4.0, AutomationBench-AA, 45 % de tâches privées), 2026-09-07. <https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3>
+[^9]: EleutherAI, *lm-evaluation-harness* (MIT ; 0.4.13 du 2026-08-31 ; « use the `local-completions` model type » ; « Models which do not supply logits or logprobs can be used with tasks of type `generate_until` only »), lu le 2026-12-07. <https://github.com/EleutherAI/lm-evaluation-harness>
+[^10]: UK AI Security Institute, *Inspect* (MIT ; 0.3.295 du 2026-12-04 ; « over 200 pre-built evaluations » ; fournisseurs `ollama/` et `vllm/`), lu le 2026-12-07. <https://inspect.aisi.org.uk/providers.html>
+[^11]: promptfoo, *Promptfoo is joining OpenAI* (2026-03-09 : « Promptfoo will remain open source »), <https://www.promptfoo.dev/blog/promptfoo-joining-openai/> ; *Telemetry* (« promptfoo collects basic usage telemetry by default »), <https://www.promptfoo.dev/docs/configuration/telemetry/> ; *Red team configuration* (« By default, promptfoo uses a remote service for generating adversarial inputs »), <https://www.promptfoo.dev/docs/red-team/configuration/>, lus le 2026-12-07.
+[^12]: Confident AI, *DeepEval* (Apache 2.0 ; 4.3.7 sur PyPI du 2026-12-01), <https://github.com/confident-ai/deepeval> ; *Data privacy* (« By default, `deepeval` uses PostHog to track only very basic telemetry data » ; `DEEPEVAL_TELEMETRY_OPT_OUT=1`), <https://deepeval.com/docs/data-privacy>, lus le 2026-12-07.
+[^13]: Vibrant Labs, *Ragas* (Apache 2.0 ; 0.4.4 du 2026-11-14 ; « To opt-out, set the `RAGAS_DO_NOT_TRACK` environment variable to `true` »), lu le 2026-12-07. <https://github.com/vibrantlabsai/ragas>
+[^14]: NVIDIA, *garak* (Apache 2.0 ; 0.18.0 du 2026-12-04 ; « more than 190 probes … covering hallucination, data leakage, prompt injection »), lu le 2026-12-07. <https://github.com/NVIDIA/garak>

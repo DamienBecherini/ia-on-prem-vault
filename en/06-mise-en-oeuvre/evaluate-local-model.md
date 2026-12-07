@@ -234,6 +234,31 @@ The best model is rarely the largest. The right model is the one that meets thre
 
 ---
 
+## Tools, wired to a local model
+
+All of these install locally and talk to Ollama or vLLM. Status as of 7 December 2026.
+
+| Tool | License, version | What it is for | Plugging in the local model | Data sent out |
+| :-- | :-- | :-- | :-- | :-- |
+| **lm-evaluation-harness** (EleutherAI) | MIT, 0.4.13 (31 August 2026) | replaying public benchmarks (GSM8K, MMLU-Pro…) identically on your quantization | `--model local-completions` with `base_url=http://…:8000/v1/completions`, or `--model vllm` | nothing documented |
+| **Inspect AI** (UK AI Security Institute) | MIT, 0.3.295 (4 December 2026) | agent and safety evaluations, more than 200 ready-made evaluations | `--model ollama/<model>`; `vllm/<model>` with `VLLM_BASE_URL` for an already running server | nothing documented |
+| **promptfoo** | MIT, 0.127.0 (2 December 2026); acquired by OpenAI (announced 9 March 2026), remains open source | prompt tests in CI (YAML), red teaming | provider `ollama:chat:<model>`, or `openai:chat:<model>` with `apiBaseUrl` pointing to vLLM | usage telemetry by default (`PROMPTFOO_DISABLE_TELEMETRY=1`); red-teaming attack generation goes through a remote service by default (`PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION=true`) |
+| **DeepEval** (Confident AI) | Apache 2.0, 4.3.7 (1 December 2026) | pytest-style tests, RAG and agent metrics judged by an LLM | `deepeval set-ollama --model=<model>` or `deepeval set-local-model --base-url=http://localhost:8000/v1/` | PostHog telemetry by default (`DEEPEVAL_TELEMETRY_OPT_OUT=1`); the Confident AI platform is optional |
+| **RAGAS** | Apache 2.0, 0.4.4 (14 November 2026); repository moved to `vibrantlabsai` | RAG metrics (faithfulness, relevance, context recall), test set generation | OpenAI client pointed at `http://localhost:11434/v1`, or LiteLLM adapter | anonymous statistics by default (`RAGAS_DO_NOT_TRACK=true`, the value `1` is not enough) |
+| **garak** (NVIDIA) | Apache 2.0, 0.18.0 (4 December 2026) | vulnerability scanner: more than 190 probes (prompt injection, jailbreak, data leakage…) | `--target_type ollama --target_name <model>`, or any OpenAI-compatible API | not verified |
+
+Sources: GitHub repositories and documentation of each project[^9][^10][^11][^12][^13][^14].
+
+A few precautions:
+
+- **The judge.** DeepEval and RAGAS have an LLM grade the answers, and their getting-started examples use an OpenAI model with `OPENAI_API_KEY`. If that key is lying around in the environment, your questions and documents go to OpenAI: configure the local model *before* the first run, and run the evaluation without that variable. DeepEval warns that its metrics are "optimized for OpenAI's models": a small local judge grades less well (see [[00-lexique/llm-as-a-judge|LLM-as-a-judge]]).
+- **Log-probabilities.** lm-evaluation-harness can only run multiple-choice questions (MMLU and others) if the server returns the prompt's log-probabilities: go through vLLM's `/v1/completions` endpoint, not a chat API.
+- **Telemetry.** Turn it off in the evaluation machine's configuration: even without content, it reveals that an evaluation tool is running at your site and at what rate.
+
+**Evaluate security too.** Before going to production, run the model and the complete application (with RAG and tools) through a scanner such as garak or promptfoo's red teaming. What is tested: prompt injection, instruction bypass, leakage of the system prompt or data. A clean result does not prove the absence of flaws (see [[06-mise-en-oeuvre/local-inference-security|the security page]], section 7). Its main use is as a regression test when you change model or system prompt.
+
+---
+
 ## Decision matrix
 
 | Need | Priority metric | Useful public benchmark | Essential local test |
@@ -298,3 +323,9 @@ flowchart LR
 [^6]: Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*, NeurIPS 2023. <https://arxiv.org/abs/2306.05685>
 [^7]: Vals AI, *SWE-bench Verified* ("performance on this benchmark has saturated, we no longer run this benchmark on new model releases", top 97.0%), updated 2026-09-01. <https://www.vals.ai/benchmarks/swebench>; Scale AI, *SWE-Bench Pro V2* (642 tasks, 11 repositories), 2026-09-22. <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2>
 [^8]: Artificial Analysis, *Intelligence Index v4.3* (Terminal-Bench 4.0, AutomationBench-AA, 45% private tasks), 2026-09-07. <https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3>
+[^9]: EleutherAI, *lm-evaluation-harness* (MIT; 0.4.13 of 2026-08-31; "use the `local-completions` model type"; "Models which do not supply logits or logprobs can be used with tasks of type `generate_until` only"), accessed on 2026-12-07. <https://github.com/EleutherAI/lm-evaluation-harness>
+[^10]: UK AI Security Institute, *Inspect* (MIT; 0.3.295 of 2026-12-04; "over 200 pre-built evaluations"; `ollama/` and `vllm/` providers), accessed on 2026-12-07. <https://inspect.aisi.org.uk/providers.html>
+[^11]: promptfoo, *Promptfoo is joining OpenAI* (2026-03-09: "Promptfoo will remain open source"), <https://www.promptfoo.dev/blog/promptfoo-joining-openai/> ; *Telemetry* ("promptfoo collects basic usage telemetry by default"), <https://www.promptfoo.dev/docs/configuration/telemetry/> ; *Red team configuration* ("By default, promptfoo uses a remote service for generating adversarial inputs"), <https://www.promptfoo.dev/docs/red-team/configuration/>, accessed on 2026-12-07.
+[^12]: Confident AI, *DeepEval* (Apache 2.0; 4.3.7 on PyPI of 2026-12-01), <https://github.com/confident-ai/deepeval> ; *Data privacy* ("By default, `deepeval` uses PostHog to track only very basic telemetry data"; `DEEPEVAL_TELEMETRY_OPT_OUT=1`), <https://deepeval.com/docs/data-privacy>, accessed on 2026-12-07.
+[^13]: Vibrant Labs, *Ragas* (Apache 2.0; 0.4.4 of 2026-11-14; "To opt-out, set the `RAGAS_DO_NOT_TRACK` environment variable to `true`"), accessed on 2026-12-07. <https://github.com/vibrantlabsai/ragas>
+[^14]: NVIDIA, *garak* (Apache 2.0; 0.18.0 of 2026-12-04; "more than 190 probes … covering hallucination, data leakage, prompt injection"), accessed on 2026-12-07. <https://github.com/NVIDIA/garak>

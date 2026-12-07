@@ -133,6 +133,21 @@ The CNIL and the Conseil de l'IA et du Numérique (CIANUM) published on 20 July 
 
 The AI Act distinguishes limited-risk systems (general assistants) from high-risk systems (used in healthcare, justice, education, HR, etc.). For the latter, traceability, auditability, and human control will become mandatory from **2 December 2027** (Annex III) and **2 August 2028** (Annex I), deadlines set by Regulation (EU) 2026/1744, the so-called "Digital Omnibus on AI", which replaced the initial deadline of August 2026[^6]. These are requirements that are hard to meet with a "black box" cloud model — better to anticipate them in the architecture.
 
+### AI literacy (Article 4): the day-one obligation
+
+This is the obligation that applies as soon as an organisation puts an AI tool in the hands of its staff, even a simple internal assistant on Ollama: the regulation imposes it on **deployers** as well as providers, with no size threshold. It has applied since 2 February 2025[^3].
+
+Regulation 2026/1744 relaxed it (in force since 27 July 2026)[^6]. The original text required providers and deployers "to ensure, to their best extent, a sufficient level of AI literacy"; the new Article 4 requires them to "take measures to support the development of AI literacy" of their staff and of other persons using the systems on the organisation's behalf, and specifies that "This obligation does not require providers or deployers to guarantee any specific level of AI literacy of any individual."[^29] The obligation remains with the organisation: the Commission's November 2025 proposal, which would have transferred it to the Member States, was not retained. The Commission and the Member States must now help companies, "in particular SMEs", notably through practical examples published by the Commission.
+
+What the Commission's FAQ says (updated 26 November 2026)[^30]:
+
+- no certificate: "Organizations can keep an internal record of trainings and/or other guiding initiatives";
+- no obligation to measure staff knowledge, no mandatory training, no mandatory AI officer or committee;
+- merely having staff read the tool's instructions for use "might be ineffective";
+- supervision falls to the national market surveillance authorities, since 2 August 2026; penalties are a matter of national law, following a proportionate approach, and are more likely after an incident caused by a lack of training.
+
+In practice, for an internal assistant: a short hands-on session (what the tool does well, its typical errors, what not to paste into it, who to contact), adapted to actual uses, and a written record of who attended. Deployers of high-risk systems additionally keep the obligation to train the people in charge of human oversight (Article 26).
+
 ### EU AI Act — Transparency obligations (Article 50)
 
 Since 2 August 2026, Article 50 of Regulation (EU) 2024/1689 (EU AI Act) has imposed transparency obligations on providers and deployers of AI systems that interact with humans[^3][^4]; generative AI systems already on the market at that date had until 2 December 2026 for the machine-readable marking of Art. 50(2); since then, this marking applies to all of them[^6]:
@@ -286,3 +301,5 @@ Between these three tiers there are intermediate setups, and the guarantees of e
 [^26]: Bundesamt für Sicherheit in der Informationstechnik (BSI), *Cloud Computing Compliance Criteria Catalogue (C5)*, read on 2026-12-07. <https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/kriterienkatalog-c5_node.html>
 [^27]: Germany, *Strafgesetzbuch (StGB)*, § 203 "Verletzung von Privatgeheimnissen" (paragraphs 3 and 4), read on 2026-12-07. <https://www.gesetze-im-internet.de/stgb/__203.html>
 [^28]: Ordre des avocats du Barreau de Paris, *Stratégie numérique de l'Ordre des avocats du Barreau de Paris — « Vers un barreau souverain »*, report of 7 May 2026 presented to the Conseil de l'Ordre on 19 May 2026 ("the lawyer remains responsible for the data, including when it is processed by third-party service providers"), read on 2026-12-04. <https://www.avocatparis.org/sites/bdp/files/2026-05/Rapport%20Vers%20un%20barreau%20souverain_Strat%C3%A9gie%20num%C3%A9rique%20du%20Barreau%20de%20Paris_2026.pdf>
+[^29]: Regulation (EU) 2026/1744 of 8 July 2026, Article 1, point 5 (replaces Article 4 of Regulation (EU) 2024/1689), OJ L of 2026-07-24, accessed on EUR-Lex on 2026-12-07. <https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1744>
+[^30]: European Commission, *AI Literacy - Questions & Answers* ("There is no need for a certificate"; "does not entail an obligation to measure the knowledge of AI of employees"; supervision by national authorities "as of 2 August 2026"), updated 2026-11-26, accessed 2026-12-07. <https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers>
