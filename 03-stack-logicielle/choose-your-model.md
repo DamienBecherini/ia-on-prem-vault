@@ -3,7 +3,7 @@ title: "🗺️ Choisir son modèle local"
 description: Guide pratique pour naviguer le paysage des LLM open weights — familles, tailles, spécialisations et correspondance avec les scénarios on-premise.
 sidebar:
   order: 4
-last_modified: "2026-12-07"
+last_modified: "2026-12-08"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -196,6 +196,7 @@ Avant de télécharger un modèle :
 ## Voir aussi
 
 - [[06-mise-en-oeuvre/evaluate-local-model|🧪 Évaluer un modèle local]] — protocole de test, KPI, golden dataset
+- [[03-stack-logicielle/local-fine-tuning|🎯 Ajustement fin local]] — adapter un modèle à un ton, un format ou une tâche, et quand le RAG suffit
 - [[01-fondations/quantization-4bit-8bit|🗜️ La Quantification]] — calculer l'empreinte VRAM
 - [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Moteurs d'inférence]] — choisir le bon moteur selon l'usage
 - [[00-lexique/moe|MoE]] — comprendre les architectures Mixture of Experts

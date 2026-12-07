@@ -3,7 +3,7 @@ title: "🔒 Sécurité de l'inférence locale"
 description: Authentification de l'API locale, isolation réseau, chiffrement, OWASP LLM Top 10 et protection contre l'injection de prompt pour une stack d'inférence on-premise.
 sidebar:
   order: 4
-last_modified: "2026-12-07"
+last_modified: "2026-12-08"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -634,6 +634,7 @@ La traçabilité des interactions est une exigence de sécurité et de responsab
 □ Les agents tournent avec un utilisateur non-root et --cap-drop ALL
 □ Les entrées externes (fichiers, issues, web) sont isolées dans le prompt agent
 □ Une procédure de révocation de clé API existe et a été testée
+□ Aucun jeton en argument de commande ni dans un fichier versionné (section 2, « Où ranger les jetons »)
 □ Les risques OWASP LLM01–LLM10:2025 (et leurs équivalents 2026) ont été évalués pour chaque composant de la stack
 □ Un audit de sécurité avant mise en production est planifié (ANSSI-PA-102, R23 ; prestataire qualifié PASSI possible)
 □ Les mises à jour du moteur d'inférence sont planifiées (CVE tracking)
@@ -641,7 +642,7 @@ La traçabilité des interactions est une exigence de sécurité et de responsab
 □ vLLM : le reverse proxy n'expose que les routes utilisées (liste blanche) ; avec --enable-sleep-mode, /checkpoint/* n'est joignable que par l'orchestrateur
 □ Open WebUI : partage communautaire (actif par défaut) coupé s'il ne sert pas (ENABLE_COMMUNITY_SHARING=false)
 □ llama-server : pas de --sleep-idle-seconds sur un port exposé
-□ Les poids des modèles sont vérifiés par hash SHA-256 avant déploiement en production
+□ Les poids des modèles sont vérifiés par hash SHA-256 avant déploiement en production, et par signature quand l'éditeur en publie une (section 8)
 □ Seuls les modèles des dépôts officiels (meta-llama, Qwen, mistralai...) sont autorisés
 ```
 

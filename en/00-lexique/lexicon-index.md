@@ -69,7 +69,7 @@ Auto-generated at build time. For a guided read, see [[00-lexique/ai-glossary|AI
 | [SmolAgents](/en/00-lexique/smolagents/) | Lightweight Hugging Face framework for local agentic orchestration—a sovereign alternative to LangChain. |
 | [SoC](/en/00-lexique/soc/) | System on a Chip: a single chip that combines processor, graphics, AI accelerator and memory controller; the basis of Apple Silicon Macs and DGX Spark. |
 | [Sparse attention](/en/00-lexique/sparse-attention/) | Attention where each token rereads only a selection of past tokens judged relevant, instead of the whole history, to cut the cost of long contexts. |
-| [Speculative Decoding](/en/00-lexique/speculative-decoding/) | Inference acceleration technique where a small fast model proposes tokens that the large model verifies in a single pass; both models must be loaded. |
+| [Speculative Decoding](/en/00-lexique/speculative-decoding/) | Inference acceleration technique where a small fast model, or prediction heads built into the model, proposes tokens that the large model verifies in a single pass. |
 | [Tensor Parallelism](/en/00-lexique/tensor-parallelism/) | Strategy for distributing an LLM by splitting weight matrices across multiple GPUs on the same node. |
 | [TensorRT-LLM](/en/00-lexique/tensorrt-llm/) | NVIDIA SDK for optimized LLM inference (native PyTorch, FP8/NVFP4) on datacenter GPUs. |
 | [TFLOPS](/en/00-lexique/tflops/) | Unit measuring floating-point compute capacity per second; useful to compare raw compute, but not enough on its own to predict LLM performance. |

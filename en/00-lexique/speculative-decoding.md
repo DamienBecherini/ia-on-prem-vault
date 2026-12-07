@@ -1,6 +1,6 @@
 ---
 title: Speculative Decoding
-description: "Inference acceleration technique where a small fast model proposes tokens that the large model verifies in a single pass; both models must be loaded."
+description: "Inference acceleration technique where a small fast model, or prediction heads built into the model, proposes tokens that the large model verifies in a single pass."
 aliases:
   - Speculative Decoding
   - speculative sampling
@@ -8,7 +8,7 @@ tags:
   - lexique
   - fondations
   - inférence
-last_modified: "2026-11-08"
+last_modified: "2026-12-08"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -57,6 +57,9 @@ The `num_speculative_tokens` key (γ) controls how many tokens the draft model g
 > [!note] Eagle / Eagle-2 variant
 > vLLM also supports advanced variants like **Eagle** (draft model trained specifically to align with the target), which can achieve a higher acceptance rate than a generic draft model. See vLLM documentation for available Eagle models.
 
+> [!note] Without a second model: MTP and EAGLE heads
+> The draft does not always come from a second model. Prediction heads (MTP, EAGLE) built into the model or shipped alongside it propose the next tokens without loading a second full model (the `27b-mtp` tag of Qwen3.8 on Ollama, `--spec-type draft-mtp` in llama.cpp). Measurements and settings: [[01-fondations/memory-bandwidth#🚀 Going beyond the bound: speculative decoding|Going beyond the bound: speculative decoding]].
+
 ## 💡 Why it matters for on-prem AI
 
 For a sovereign stack with a single 70B model in service, speculative decoding can reduce the generation time perceived by users (inter-token latency) without changing hardware — provided you have the memory capacity for the second model. It does not improve [[00-lexique/ttft|TTFT]], which depends on prefill, and may even lengthen it slightly.
@@ -65,7 +68,7 @@ It is particularly attractive on high-capacity blueprints ([[02-materiel/apu-and
 
 ## ⚠️ Common pitfalls
 
-- **Do not load the same model twice.** The draft model must be a *different*, smaller model aligned with the target.
+- **Do not load the same model twice.** With a draft model, it must be a *different*, smaller model aligned with the target (MTP or EAGLE heads do not have this constraint).
 - **Does not improve total throughput (multi-user).** The gain is on **per-request latency**. Under heavy concurrent load, [[00-lexique/pagedattention|PagedAttention]] and continuous batching remain priorities.
 - **Incompatible with some quantization modes.** Very aggressive quantizations (Q2) can degrade acceptance rate and cancel the benefit.
 - **Gain figures: highly variable.** Do not cite a speed multiplier without specifying the model, draft model, measured acceptance rate, and batch size.

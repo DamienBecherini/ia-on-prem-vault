@@ -1,7 +1,7 @@
 ---
 title: "📚 The guide"
 description: "Overview of the Zero to Hero guide on self-hosted AI: who it is for, what it covers, how its information is sourced and under which licence it is published."
-last_modified: "2026-11-09"
+last_modified: "2026-12-08"
 ---
 
 > [!tip] In brief
@@ -18,7 +18,7 @@ last_modified: "2026-11-09"
 | :-- | :-- | :-- |
 | Foundations | Why memory decides everything | [[01-fondations/journey-of-a-prompt\|The journey of a prompt]] |
 | Hardware | PCs, Macs, workstations and GPU servers | [[02-materiel/index\|Hardware index]] |
-| Software stack | Engines, models, clusters, RAG | [[03-stack-logicielle/choose-your-model\|Choose your model]] |
+| Software stack | Engines, models, clusters, RAG, fine-tuning | [[03-stack-logicielle/choose-your-model\|Choose your model]] |
 | Blueprints | Four scenarios, from developer workstation to datacenter | [[04-blueprints/tco-comparison\|Cost comparison]] |
 | Agents and assistants | AIs that use your data or act for you | [[05-agents-et-assistants-on-prem/index\|Overview]] |
 | Implementation | Install, test, monitor, secure | [[06-mise-en-oeuvre/getting-started-with-ollama\|Getting started with Ollama]] |
