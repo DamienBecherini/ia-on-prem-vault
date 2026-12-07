@@ -3,7 +3,7 @@ title: "🧭 Agent chez soi, modèle par API : les solutions intermédiaires"
 description: "Quand le budget ne permet pas une machine de calcul, l'agent et les données restent chez vous et seul le modèle est loué : API sans conservation, API en enclave, puis le cas du serveur loué."
 sidebar:
   order: 6
-last_modified: "2026-12-04"
+last_modified: "2026-12-07"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -115,6 +115,8 @@ Plusieurs hébergeurs européens servent des modèles ouverts et annoncent ne ri
 | **IONOS AI Model Hub** | Requêtes et réponses jamais journalisées ni écrites sur un stockage durable, jamais consultées par son personnel ; seules des métadonnées d'appel sont gardées[^8] | Allemagne |
 | **Infomaniak AI Tools** | Requêtes ni enregistrées ni utilisées pour l'entraînement[^9] | Suisse |
 | **Mistral** | Non-conservation sur demande motivée, accordée à sa discrétion, pour les appels sans état des comptes payants[^10] | France |
+
+« Sans conservation » ne veut pas dire « sans trace » : le fournisseur garde des données de facturation et des métadonnées d'appel[^7][^8], c'est-à-dire, en pratique, qui a appelé, quand et pour quel volume. Le contenu des requêtes n'y figure pas, mais ces traces existent.
 
 Ce sont des déclarations de pages publiques. Avant de signer, lisez les conditions contractuelles et l'accord de sous-traitance, et vérifiez que le modèle proposé tient votre tâche (voir [[06-mise-en-oeuvre/evaluate-local-model|Évaluer un modèle local]]).
 
