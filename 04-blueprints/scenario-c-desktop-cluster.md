@@ -3,7 +3,7 @@ title: "🖥️ Scénario C : Le Cluster Bureau (Exo & Thunderbolt)"
 description: Le blueprint de l'évolutivité. Relier plusieurs Mac mini ou Mac Studio via Thunderbolt pour exécuter des modèles massifs inaccessibles sur une seule machine.
 sidebar:
   order: 3
-last_modified: "2026-12-06"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -32,7 +32,7 @@ L'idée est de créer une "ferme" de calcul posée sur une étagère.
 
 ## ⚙️ La Stack Logicielle et le Mécanisme
 
-Ce miracle matériel est rendu possible par l'inférence distribuée de **MLX** (`mlx.launch` avec un fichier d'hôtes, pipeline parallelism, RDMA sur Thunderbolt 5 depuis macOS 26.2) — l'orchestrateur **[[00-lexique/exo|Exo]]**, qui a popularisé l'approche, doit être considéré comme au ralenti au T4 2026 (état détaillé dans le chapitre [[03-stack-logicielle/clustering-exo-and-ray|Clustering IA]])[^4][^5].
+Ce miracle matériel est rendu possible par l'inférence distribuée de **MLX** (`mlx.launch` avec un fichier d'hôtes, pipeline parallelism, RDMA sur Thunderbolt 5 depuis macOS 26.2) — l'orchestrateur **[[00-lexique/exo|Exo]]**, qui a popularisé l'approche, n'a pas publié de version depuis avril 2026, même si son dépôt a repris en octobre (état détaillé dans le chapitre [[03-stack-logicielle/clustering-exo-and-ray|Clustering IA]])[^4][^5].
 
 1.  Le runtime distribué (MLX, ou Exo) s'installe sur tous les Mac Mini.
 2.  Ils se découvrent via le réseau Thunderbolt.
@@ -118,7 +118,7 @@ cat ~/.ollama/logs/server.log   # macOS ; Linux : journalctl -u ollama --no-page
 [^1]: Exo Labs, *Running DeepSeek V3 671B on M4 Mac Mini Cluster — 12 days of EXO, day 2* (8× Mac mini M4 Pro 64 Go, DeepSeek V3 4 bits, TTFT et tokens/s ; page non datée, série de décembre 2024), relu le 2026-10-09. <https://blog.exolabs.net/day-2>
 [^2]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra* (M5 Ultra jusqu'à 512 Go de mémoire unifiée, 1,2 To/s, configuration 512 Go disponible fin octobre 2026), 2026-08-25. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/> · Apple Store France, *Mac Studio* (M5 Ultra 96 Go à partir de 6 599 € TTC), relevé le 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio>
 [^3]: Apple Newsroom, *Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro* (Mac mini M5 Pro : jusqu'à 64 Go, 307 Go/s, Thunderbolt 5), août 2026. <https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/> · Apple Store France, *Mac mini* (M5 Pro 24 Go 1 999 € TTC) et *Mac Studio* (M5 Max 64 Go 3 659 € TTC), relevé le 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-mini>
-[^4]: Exo Labs, *exo — Releases* (dernière version v1.0.71 du 2026-04-23), consulté le 2026-10-09. <https://github.com/exo-explore/exo/releases> · Exo Labs, *GitHub - exo-explore/exo* (README : backend MLX uniquement, Linux CPU-only, RDMA Thunderbolt 5 + macOS 26.2), relu le 2026-10-09. <https://github.com/exo-explore/exo>
+[^4]: Exo Labs, *exo — Releases* (dernière version v1.0.71 du 2026-04-23) et historique des commits (5 du 2026-06-01 au 2026-10-08 ; 172 du 2026-10-12 au 2026-11-06), consultés le 2026-12-07. <https://github.com/exo-explore/exo/releases> · <https://github.com/exo-explore/exo/commits/main> · Exo Labs, *GitHub - exo-explore/exo* (README : backend MLX uniquement, Linux CPU-only, RDMA Thunderbolt 5 + macOS 26.2), relu le 2026-10-09. <https://github.com/exo-explore/exo>
 [^5]: Apple MLX, *Distributed Communication* (`mlx.launch` et hostfile, backends JACCL — RDMA over Thunderbolt depuis macOS 26.2, Thunderbolt 5 — et ring), consulté le 2026-10-10. <https://ml-explore.github.io/mlx/build/html/usage/distributed.html>
 [^8]: DeepSeek AI, *DeepSeek-V4.1-Flash* (MIT, 8–16B actifs, KV cache FP4 890 octets/token), septembre 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash>
 [^9]: DeepSeek AI — organisation Hugging Face (famille V4 : DeepSeek-V4-Flash 284B-A13B, DeepSeek-V4.1-Flash, DeepSeek-V4-Pro 1,6T ; V3 671B conservé), relevé le 2026-10-09. <https://huggingface.co/deepseek-ai>

@@ -3,7 +3,7 @@ title: "🌐 Clustering IA : Relier les GPU avec Exo et Ray"
 description: Comment fusionner la mémoire de plusieurs machines pour l'IA locale. Comparatif entre Exo (Apple Silicon / Homelab) et Ray Serve (Datacenter).
 sidebar:
   order: 2
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -25,8 +25,8 @@ En 2026, deux écoles logicielles s'affrontent pour le clustering IA : **Exo** p
 
 [Exo](https://github.com/exo-explore/exo) (développé par *Exo Labs*) est la révolution de l'inférence locale "grand public". Son objectif est simple : créer un cluster d'IA à partir de Mac Apple Silicon connectés au même réseau ; au T4 2026 Exo repose uniquement sur **MLX**, Linux n'est supporté qu'en **CPU** (le GPU est « en développement », extras `mlx-cuda12/13` expérimentaux) et Windows n'est pas pris en charge[^1].
 
-> [!warning] Projet au ralenti (état au 2026-10-09)
-> Exo n'a pas publié de version depuis la v1.0.71 (2026-04-23) et son dépôt n'a reçu que deux commits depuis juin 2026 ; le projet reste utilisable mais ne suit plus les nouveaux modèles ni macOS au rythme de MLX[^1][^5]. Depuis macOS 26.2 et MLX 0.32, Apple fournit directement l'équivalent maintenu : `mlx.launch` lance un programme distribué sur un *hostfile* de Mac reliés en Thunderbolt 5 (backend **JACCL**, RDMA) ou en Ethernet (backend *ring*)[^6]. Pour un cluster Mac neuf, comparer MLX distribué (maintenu par Apple) et Exo (interface plus simple, projet au ralenti).
+> [!warning] Pas de version depuis avril 2026 (état au 2026-12-07)
+> Exo n'a pas publié de version depuis la v1.0.71 (2026-04-23). Son dépôt, presque à l'arrêt de juin à début octobre (cinq commits), a repris : plus de 170 commits entre le 12 octobre et le 6 novembre 2026, sans nouvelle version au 7 décembre. La version installable reste donc celle d'avril[^1][^5]. Depuis macOS 26.2 et MLX 0.32, Apple fournit directement l'équivalent maintenu : `mlx.launch` lance un programme distribué sur un *hostfile* de Mac reliés en Thunderbolt 5 (backend **JACCL**, RDMA) ou en Ethernet (backend *ring*)[^6]. Pour un cluster Mac neuf, comparer MLX distribué (maintenu par Apple) et Exo (interface plus simple, pas de version depuis avril 2026).
 
 ### 🌟 Comment ça marche ?
 Exo fonctionne en Peer-to-Peer (P2P). Vous lancez la commande `uv run exo` sur chaque machine. Elles se découvrent automatiquement sur le réseau local et fusionnent leur mémoire disponible[^1]. Lorsqu'une requête est envoyée, Exo découpe le modèle en *pipeline* (couches successives sur des machines successives : la machine A calcule les premières couches du réseau de neurones, puis envoie le résultat à la machine B, qui calcule la suite) ou en *tensor parallel* (chaque couche répartie sur toutes les machines, via RDMA Thunderbolt 5), selon la bande passante mesurée entre nœuds[^1].
@@ -117,7 +117,7 @@ Pour déployer des agents autonomes on-premise chez des clients :
 [^2]: Exo Labs, *Running DeepSeek V3 671B on M4 Mac Mini Cluster — 12 days of EXO* (8 × Mac mini M4 Pro 64 Go, 4-bit, 5,37 tok/s, TTFT 2,91 s ; page non datée, série de décembre 2024), relu le 2026-10-09. <https://blog.exolabs.net/day-2>
 [^3]: Anyscale & vLLM Blog, *Streamlined multi-node serving with Ray symmetric-run* (Lancement vLLM multi-nœuds), Novembre 2025. <https://vllm.ai/blog/2025-11-22-ray-symmetric-run>
 [^4]: Anyscale, *Ray Serve LLM — Wide-EP disaggregated serving with vLLM* (Désagrégation Prefill/Decode, MoE), 2025. <https://www.anyscale.com/blog/ray-serve-llm-anyscale-apis-wide-ep-disaggregated-serving-vllm>
-[^5]: Exo Labs, *exo — Releases* (dernière version v1.0.71 du 2026-04-23), consulté le 2026-10-09. <https://github.com/exo-explore/exo/releases>
+[^5]: Exo Labs, *exo — Releases* (dernière version v1.0.71 du 2026-04-23) et historique des commits (5 du 2026-06-01 au 2026-10-08 ; 172 du 2026-10-12 au 2026-11-06), consultés le 2026-12-07. <https://github.com/exo-explore/exo/releases> · <https://github.com/exo-explore/exo/commits/main>
 [^6]: Apple MLX, *Distributed Communication* (`mlx.launch`, backends JACCL / ring, Thunderbolt 5 RDMA), consulté le 2026-10-09. <https://ml-explore.github.io/mlx/build/html/usage/distributed.html>
 [^7]: Ray Project, *Release ray-2.59.0* (« LLM APIs graduate to general availability » : vLLM 0.27.0 et SGLang, désagrégation prefill/decode, routage KV-aware, multi-LoRA), 2026-10-02 · *Release ray-2.61.0* (« Upgrade vLLM to 0.34.0 » ; authentification par jeton activée sur tous les clusters), 2026-12-05 · Ray Docs, *Serving LLMs*. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0> · <https://docs.ray.io/en/latest/serve/llm/index.html>
 [^8]: Apple Newsroom, *Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro* (Mac mini M5 Pro : jusqu'à 64 Go, 307 Go/s, Thunderbolt 5), août 2026 · Apple, *Mac mini — Technical Specifications*, consultée le 2026-10-09. <https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/> · <https://www.apple.com/mac-mini/specs/>

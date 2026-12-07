@@ -3,7 +3,7 @@ title: 🗜️ La Quantification (4-bit & 8-bit)
 description: Comprendre la physique mathématique de la compression de modèles (GGUF, AWQ, MXFP4) et l'arbitrage Perplexité vs VRAM.
 sidebar:
   order: 4
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -65,7 +65,7 @@ Le format **[[00-lexique/gguf|GGUF]]** (écosystème [llama.cpp](https://github.
 *   **Idéal pour :** Mac Studio, Ryzen x86, inférence CPU-first, déploiements souverains sans stack GPU lourde [^3].
 
 ### 2. AWQ vs GPTQ (standard GPU)
-Ces formats dominent l'inférence GPU de production (vLLM, TGI, etc.) [^5][^6].
+Ces formats dominent l'inférence GPU de production (vLLM en tête) [^5][^6]. TGI, longtemps cité à ses côtés, est en maintenance : son dépôt est archivé, sans commit depuis mars 2026, et renvoie vers vLLM et SGLang[^18].
 
 *   **GPTQ** (*Generative Pre-trained Transformer Quantization*) : quantification PTQ *one-shot* qui minimise l'erreur de reconstruction en utilisant la **matrice Hessienne** pour compenser l'arrondi couche par couche [^5].
 *   **AWQ** (*Activation-aware Weight Quantization*) : identifie ~**1 %** des poids les plus « saillants » via la magnitude des activations et les **protège en plus haute précision** ; le reste est compressé en 4-bit [^6]. En pratique, AWQ rivalise ou dépasse souvent GPTQ sur les benchmarks de qualité à taille égale [^6].
@@ -143,3 +143,4 @@ Pour un déploiement souverain d'agents locaux on-premise :
 [^15]: SGLang Project, *Release v0.5.16* (GEMM NVFP4 via FlashInfer uniquement), 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.16> · NVIDIA, *TensorRT-LLM — Releases* (1.3.0 rc26/rc27 : NVFP4 W4A16 MoE non supporté sur SM120), relevé le 2026-10-09. <https://github.com/NVIDIA/TensorRT-LLM/releases>
 [^16]: NVIDIA Research, *NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB* (experts FC1/FC2 en IQ2_XXS à 2,0625 bits par élément via quantization-aware distillation, couches Mamba en NVFP4, embeddings et attention en Q8_0 ; « better than similarly sized models that are trained from scratch and quantized to 4 bit »), 2026-10-15. <https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/>
 [^17]: Mistral AI, *Mistral-Large-4-1T-A52B-NVFP4* (experts MoE en NVFP4, couches linéaires en FP8, « No accuracy regressions » face au FP8, cible B200 / B300 / GB200 / GB300), octobre 2026. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B* (NVFP4 ≈ 610 Go, FP8 ≈ 1,06 To ; sur MI350 : experts FP8 requantifiés en MXFP4 au chargement ou checkpoint AMD Quark MXFP4 ≈ 578 Go ; NVFP4 non pris en charge sur ROCm), consulté le 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B>
+[^18]: Hugging Face, *text-generation-inference* (README : « text-generation-inference is now in maintenance mode », renvoi vers vLLM et SGLang ; dépôt archivé, dernier push le 2026-03-21, dernière version v3.3.7 du 2025-12-19), consulté le 2026-12-07. <https://github.com/huggingface/text-generation-inference>

@@ -3,7 +3,7 @@ title: "🖥️ Scenario C: Desktop Cluster (Exo & Thunderbolt)"
 description: The scalability blueprint. Connect several Mac minis or Mac Studios via Thunderbolt to run massive models inaccessible on a single machine.
 sidebar:
   order: 3
-last_modified: "2026-12-06"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -32,7 +32,7 @@ The idea is to create a compute "farm" sitting on a shelf.
 
 ## ⚙️ Software stack and mechanism
 
-This hardware miracle is made possible by **MLX** distributed inference (`mlx.launch` with a hostfile, pipeline parallelism, RDMA over Thunderbolt 5 since macOS 26.2) — the **[[00-lexique/exo|Exo]]** orchestrator, which popularized the approach must be considered as slowed down in Q4 2026 (status detailed in the [[03-stack-logicielle/clustering-exo-and-ray|AI Clustering]] chapter)[^4][^5].
+This hardware miracle is made possible by **MLX** distributed inference (`mlx.launch` with a hostfile, pipeline parallelism, RDMA over Thunderbolt 5 since macOS 26.2) — the **[[00-lexique/exo|Exo]]** orchestrator, which popularized the approach, has not published a release since April 2026, even though its repository picked up again in October (status detailed in the [[03-stack-logicielle/clustering-exo-and-ray|AI Clustering]] chapter)[^4][^5].
 
 1.  The distributed runtime (MLX, or Exo) installs on all Mac Minis.
 2.  They discover each other via the Thunderbolt network.
@@ -118,7 +118,7 @@ cat ~/.ollama/logs/server.log   # macOS ; Linux : journalctl -u ollama --no-page
 [^1]: Exo Labs, *Running DeepSeek V3 671B on M4 Mac Mini Cluster — 12 days of EXO, day 2* (8× Mac mini M4 Pro 64 GB, DeepSeek V3 4-bit, TTFT and tokens/s; undated page, December 2024 series), re-read on 2026-10-09. <https://blog.exolabs.net/day-2>
 [^2]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra* (M5 Ultra up to 512 GB unified memory, 1.2 TB/s, 512 GB configuration available late October 2026), 2026-08-25. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/> · Apple Store France, *Mac Studio* (M5 Ultra 96 GB from €6,599 incl. VAT), captured 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio>
 [^3]: Apple Newsroom, *Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro* (Mac mini M5 Pro: up to 64 GB, 307 GB/s, Thunderbolt 5), August 2026. <https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/> · Apple Store France, *Mac mini* (M5 Pro 24 GB €1,999 incl. VAT) and *Mac Studio* (M5 Max 64 GB €3,659 incl. VAT), captured 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-mini>
-[^4]: Exo Labs, *exo — Releases* (latest version v1.0.71 of 2026-04-23), consulted 2026-10-09. <https://github.com/exo-explore/exo/releases> · Exo Labs, *GitHub - exo-explore/exo* (README: MLX backend only, Linux CPU-only, RDMA Thunderbolt 5 + macOS 26.2), re-read on 2026-10-09. <https://github.com/exo-explore/exo>
+[^4]: Exo Labs, *exo — Releases* (latest version v1.0.71 of 2026-04-23) and commit history (5 from 2026-06-01 to 2026-10-08; 172 from 2026-10-12 to 2026-11-06), consulted on 2026-12-07. <https://github.com/exo-explore/exo/releases> · <https://github.com/exo-explore/exo/commits/main> · Exo Labs, *GitHub - exo-explore/exo* (README: MLX backend only, Linux CPU-only, RDMA Thunderbolt 5 + macOS 26.2), re-read on 2026-10-09. <https://github.com/exo-explore/exo>
 [^5]: Apple MLX, *Distributed Communication* (`mlx.launch` and hostfile, JACCL backends — RDMA over Thunderbolt since macOS 26.2, Thunderbolt 5 — and ring), consulted 2026-10-10. <https://ml-explore.github.io/mlx/build/html/usage/distributed.html>
 [^8]: DeepSeek AI, *DeepSeek-V4.1-Flash* (MIT, 8–16B active, FP4 KV cache 890 bytes/token), September 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash>
 [^9]: DeepSeek AI — Hugging Face organization (V4 family: DeepSeek-V4-Flash 284B-A13B, DeepSeek-V4.1-Flash, DeepSeek-V4-Pro 1.6T; V3 671B retained), captured 2026-10-09. <https://huggingface.co/deepseek-ai>

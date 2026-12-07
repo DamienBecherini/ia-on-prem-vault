@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-11-17"
+last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -33,7 +33,7 @@ Lets you exceed a single machine’s limits without datacenter investment. A clu
 - Wi-Fi or 1 Gbps Ethernet destroys performance: the network becomes the bottleneck.
 - TTFT explodes on long prompts (prefill moves a lot of data between nodes).
 - Poor support for high concurrency: not suited to 50 simultaneous users.
-- Slowing project: no release since v1.0.71 (April 2026); for a new Mac cluster, compare with distributed MLX (`mlx.launch`), maintained by Apple.
+- No release since v1.0.71 (April 2026), although the repository picked up again in October 2026; for a new Mac cluster, compare with distributed MLX (`mlx.launch`), maintained by Apple.
 
 ## 📚 Go deeper
 
