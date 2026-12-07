@@ -3,7 +3,7 @@ title: 🏎️ La Bande Passante Mémoire & Le "Memory Wall"
 description: Analyse mathématique et matérielle du véritable goulot d'étranglement de l'inférence locale.
 sidebar:
   order: 1
-last_modified: "2026-11-22"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -82,6 +82,14 @@ Un modèle dense de 70B quantifié en 4-bit occupe environ **40 Go** en mémoire
 
 ---
 
+## 🚀 Dépasser la borne : le décodage spéculatif
+
+Un petit modèle (ou des têtes de prédiction intégrées au modèle, dites MTP) propose plusieurs tokens d'avance ; le grand modèle les vérifie tous en une seule lecture de ses poids. Quand les propositions sont justes, on obtient plusieurs tokens pour le prix d'une lecture : c'est le seul moyen courant de dépasser la borne « bande passante ÷ taille du modèle ». Le résultat ne change pas : la méthode produit la même distribution que le grand modèle seul (« without changing the distribution »)[^14] ; vLLM la dit « theoretically lossless up to the precision limits of hardware numerics »[^15].
+
+- **Le gain dépend de la part des propositions acceptées.** Exemple publié dans llama.cpp, sur un DGX Spark avec un modèle Qwen3.6 en Q8 et ses têtes MTP : de 7,0 à 21,6 tokens/s sur du code (91 % acceptées), de 7,3 à 16,3 sur une explication (66 %) ; le traitement du prompt, lui, ralentit[^16].
+- **Surtout utile à faible charge** : vLLM le recommande « under medium-to-low QPS (queries per second), memory-bound workloads »[^15]. Avec beaucoup d'utilisateurs simultanés, le GPU est déjà occupé et le gain fond.
+- **Où le trouver** : vLLM (EAGLE, MTP, modèle brouillon, n-gramme)[^15] ; llama.cpp (`--spec-type draft-mtp`, `draft-eagle3`, ou un modèle brouillon avec `-md`)[^17] ; Ollama documente un paramètre `draft_num_predict` (non testé par le guide)[^18]. Certains modèles livrent leurs têtes MTP : Qwen3.8-27B a une version `27b-mtp` sur Ollama, Qwen4-35B-A3B inclut un module MTP (voir [[03-stack-logicielle/choose-your-model|Choisir son modèle]]).
+
 ## 📊 Le Grand Comparatif des Technologies de Stockage
 
 Valeurs ci-dessous : ordres de grandeur utiles pour l'architecture (les performances réelles varient selon le stack logiciel et la charge).
@@ -127,3 +135,8 @@ Deux remarques datées (T4 2026). Intel prépare un GPU d'inférence « capacit�
 [^11]: AMD, *AMD Ryzen AI Max+ PRO 495* — fiche produit (192 Go LPDDR5X-8533, bus 256-bit), consultée le 2026-10-09. <https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html> · Framework, *The 192GB Framework Desktop is open for pre-order* (précommandes du 2026-09-30, livraisons novembre 2026), 30 septembre 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order>
 [^12]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US — third-party sellers now demand as much as $9,500* (MSRP 1 999 $), 14 septembre 2026. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu> · NVIDIA, *RTX PRO 6000 Blackwell Workstation Edition* (96 Go GDDR7 ECC, 1 792 Go/s). <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/>
 [^13]: F. Liang et al., *SSD-LLaMA: SSD-Native Inference for Trillion-Parameter MoE at 1+ Token/s on a Consumer PC* (banc : RTX 5090, 16–32 Go de RAM, NVMe 4 To jusqu'à 9 Gio/s en lecture séquentielle ; jusqu'à 14,8 Go/s pour les SSD PCIe 5.0 les plus rapides ; Kimi-K2.7-Code, 543,6 Gio, à 1,03 token/s en génération avec 32 Go de RAM), arXiv:2609.18110, 16 septembre 2026. <https://arxiv.org/abs/2609.18110>
+[^14]: Leviathan, Kalman, Matias (Google), *Fast Inference from Transformers via Speculative Decoding* (« without changing the distribution » ; « 2X-3X acceleration » sur T5-XXL), 2022. <https://arxiv.org/abs/2211.17192>
+[^15]: vLLM Docs, *Speculative Decoding* (EAGLE, MTP, modèle brouillon, n-gramme ; « to reduce inter-token latency under medium-to-low QPS (queries per second), memory-bound workloads » ; « theoretically lossless up to the precision limits of hardware numerics »), consulté le 2026-12-07. <https://docs.vllm.ai/en/latest/features/speculative_decoding/>
+[^16]: llama.cpp, PR #22673 *llama + spec: MTP Support* (fusionnée le 2026-05-16 ; mesures sur DGX Spark ; « Prompt processing (PP) speed typically takes a negative hit when MTP is enabled »). <https://github.com/ggml-org/llama.cpp/pull/22673>
+[^17]: llama.cpp, *Speculative decoding* (`--spec-type` : `draft-mtp`, `draft-eagle3`… ; modèle brouillon `-md`), consulté le 2026-12-07. <https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md>
+[^18]: Ollama, *Modelfile* (« draft_num_predict | Maximum number of speculative draft tokens to predict per step when a draft model is available »), consulté le 2026-12-07. <https://github.com/ollama/ollama/blob/main/docs/modelfile.mdx>

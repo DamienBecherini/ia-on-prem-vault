@@ -7,7 +7,7 @@ prices_valid_as_of: "2026-10"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
-last_modified: "2026-12-06"
+last_modified: "2026-12-07"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
 
@@ -173,6 +173,17 @@ Les modèles open-weights de cette classe (DeepSeek V4, GLM-5.3, Kimi K3) sont d
 
 ---
 
+## Et un cloud GPU français ?
+
+Les comparaisons ci-dessus prennent un loueur américain (Lambda). Deux hébergeurs français publient leurs prix à l'heure, relevés le 7 décembre 2026 :
+
+| Offre | 1 GPU H100 80 Go | 4 ou 8 GPU | En continu (730 h/mois) | SecNumCloud |
+| :-- | :-- | :-- | :-- | :-- |
+| OVHcloud Public Cloud (prix HT)[^16] | 2,80 €/h (instance `h100-380`) | 4 H100 : 11,20 €/h ; 8 H200 : 42,00 €/h | 4 H100 : ≈ 8 200 €/mois | Ces instances ne figurent pas au catalogue de l'ANSSI ; les offres qualifiées d'OVHcloud (SNC Cloud Platform, Bare Metal Pod) sont sur devis[^18] |
+| Scaleway (la page ne dit pas si le prix est HT)[^17] | 2,87 €/h (H100 PCIe) | 8 H100 SXM : 25,33 €/h | 8 H100 SXM : ≈ 18 500 €/mois | Non : Scaleway est absent du catalogue de l'ANSSI[^18] |
+
+Pour le blueprint C, quatre H100 chez OVHcloud en continu (≈ 8 200 € par mois) se situent un peu sous la fourchette du loueur américain cité plus haut (8 600 à 12 600 €). Le calcul de rentabilité ne change donc presque pas. Ce qui change, c'est la loi applicable : un hébergeur français n'est pas soumis au droit américain, mais seule une offre qualifiée SecNumCloud apporte les garanties détaillées dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|Offres d'IA confidentielle]], et ses prix ne sont pas publics.
+
 ## Synthèse — Quand choisir quoi ?
 
 ```
@@ -202,7 +213,7 @@ Modèles 100B+                  Quelconque                → Blueprint C (proto
 > - **Formation et onboarding** de l'équipe sur la stack on-premise
 > - **Temps d'administration** (mises à jour, monitoring, backups) — souvent sous-estimé
 > - **Obsolescence matérielle** : les GPU de 2024-2025 peuvent ne pas supporter les modèles de 2027 optimalement
-> - **Prix de la mémoire** : DRAM contractuelle +10–15 % par trimestre au T4 2026 et hausses attendues chaque trimestre jusqu'en 2027 (TrendForce) ; DGX Spark 128 Go passé de 3 999 $ à ≈ 6 950 $, RTX PRO 6000 doublée à 16 000 $ en un an (voir [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]). Un devis matériel ne vaut que quelques semaines[^9][^14].
+> - **Prix de la mémoire** : DRAM contractuelle +10–15 % par trimestre au T4 2026 ; selon TrendForce (27 novembre 2026), les hausses ralentissent au fil de 2027, avec un plateau possible au second semestre et une baisse attendue en 2028 (dès le T4 2027 dans son scénario pessimiste)[^15] ; DGX Spark 128 Go passé de 3 999 $ à ≈ 6 950 $, RTX PRO 6000 doublée à 16 000 $ en un an (voir [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]). Un devis matériel ne vaut que quelques semaines[^9][^14].
 > - **Coûts de refroidissement et d'espace** pour les blueprints C et D
 
 ---
@@ -291,3 +302,7 @@ Ces deux chiffres sont cohérents : le Mac Studio sert des modèles beaucoup plu
 [^12]: EDF, *Tarif Bleu — offre d'électricité au tarif réglementé* (option Base : 0,2001 € TTC/kWh depuis le 2026-08-01), relevé le 2026-10-09. <https://particulier.edf.fr/fr/accueil/electricite-gaz/offres-electricite/tarif-bleu.html>
 [^13]: AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era* (note 8 : serveur 8× RTX PRO 6000 au prix public OEM de 265 928 $ au 2026-07-16 ; serveur MI350P estimé 327 238 $), 23 juillet 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
 [^14]: TrendForce, communiqué du 30 septembre 2026 (prix contractuels DRAM en hausse de 10–15 % au T4 2026, hausses attendues sur les trimestres suivants). <https://www.trendforce.com/presscenter/news/20260930-13258.html>
+[^15]: TrendForce, communiqué du 27 novembre 2026 (« Under the base case, conventional DRAM contract price increases are expected to narrow progressively throughout 2027, with prices potentially leveling off in the second half of the year before declining in 2028 » ; scénario pessimiste : baisse « in 4Q27 »). <https://www.trendforce.com/presscenter/news/20261127-13327.html>
+[^16]: OVHcloud, catalogue public des prix (API, `ovhSubsidiary=FR`, EUR hors taxes, TVA indiquée à part ; `h100-380` 2,80 €/h, `h100-1520` 11,20 €/h, `h200-1920` 42,00 €/h ; facturation à la seconde), consulté le 2026-12-07. <https://api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR>
+[^17]: Scaleway, *GPU Instances pricing* (zone fr-par-2, prix par instance : H100-1-80G 2,87 €/h ; H100-SXM-8-80G 25,33 €/h, « ~€18,491.48 /month »), consulté le 2026-12-07. <https://www.scaleway.com/en/pricing/gpu/?zone=fr-par-2>
+[^18]: ANSSI, *Catalogue des produits et services qualifiés* (mis à jour le 03/12/2026 : OVH « SNC Cloud Platform » et « Bare Metal Pod », Outscale « IaaS Cloud on Demand » ; Scaleway absent). <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
