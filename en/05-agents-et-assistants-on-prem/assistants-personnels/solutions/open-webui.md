@@ -67,7 +67,7 @@ Very widely used and actively maintained project (about 160,000 GitHub stars, v0
 - [[00-lexique/ollama|Ollama]] · [[00-lexique/vllm|vLLM]] — inference backends
 - [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]] · [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Inference engines]]
 - [[04-blueprints/scenario-b-sme-appliance|Scenario B]] · [[04-blueprints/scenario-d-datacenter|Scenario D]]
-- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/anythingllm|AnythingLLM]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj|Khoj]] — RAG/UI alternatives
+- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/anythingllm|AnythingLLM]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan.ai]] — RAG/UI alternatives
 - [[06-mise-en-oeuvre/local-inference-security|🔐 Inference security]] · [[06-mise-en-oeuvre/evaluate-local-model|🧪 Evaluate a model]]
 
 ## 📚 Sources

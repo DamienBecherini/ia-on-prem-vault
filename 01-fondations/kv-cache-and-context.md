@@ -3,7 +3,7 @@ title: 💾 Le KV Cache & La Gestion du Contexte
 description: "Calcul de la mémoire du KV cache et moyens de la réduire : GQA, quantification, PagedAttention, puis MLA, attention sparse et attention linéaire."
 sidebar:
   order: 3
-last_modified: "2026-12-05"
+last_modified: "2026-12-07"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -258,7 +258,7 @@ Avec un prompt de 57 000 tokens, le premier mot de Qwen3.6-35B-A3B arrive après
 
 Pour tout déploiement d'assistant on-premise, la gestion du KV cache dicte votre stratégie matérielle :
 
-1.  **Injectez le contexte, ne noyez pas le modèle :** Plutôt que de charger des fichiers entiers de 150 000 mots dans la fenêtre du LLM (ce qui saturerait votre VRAM dynamique), récupérez seulement les passages pertinents — via un index hiérarchique de mémoire (chunks Markdown + résumés, à la manière du [[00-lexique/memory-tree|Memory Tree]] local qu'[[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman|OpenHuman]] proposait jusqu'au T2 2026)[^14], un RAG vectoriel, ou les deux combinés.
+1.  **Injectez le contexte, ne noyez pas le modèle :** Plutôt que de charger des fichiers entiers de 150 000 mots dans la fenêtre du LLM (ce qui saturerait votre VRAM dynamique), récupérez seulement les passages pertinents — via un index hiérarchique de mémoire (chunks Markdown + résumés, à la manière du [[00-lexique/memory-tree|Memory Tree]] local qu'OpenHuman proposait jusqu'au T2 2026)[^14], un RAG vectoriel, ou les deux combinés.
 2.  **Activez le FP8 KV Cache, ou NVFP4 :** sur vLLM (`--kv-cache-dtype fp8`, ou `nvfp4` sur Blackwell et, depuis vLLM 0.32 (octobre 2026), aussi sur Ampere et Ada (SM8x) et sur Hopper (SM90)) ou LMDeploy, divisez par deux (FP8) ou par quatre (NVFP4) votre consommation dynamique de VRAM, en calibrant les scales si possible [^8][^12][^18].
 3.  **Surveillez le ratio Batch/Contexte :** Sur un serveur partagé par plusieurs collaborateurs en simultané, le KV Cache se multiplie par le nombre d'utilisateurs actifs ($B$) — dimensionner la VRAM en conséquence.
 

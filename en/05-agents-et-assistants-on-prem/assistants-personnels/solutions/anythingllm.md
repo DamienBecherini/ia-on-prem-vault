@@ -63,7 +63,7 @@ Mature project, very followed on GitHub (about 69,000 stars, v1.20.0 as of 2026-
 
 - [[00-lexique/rag|RAG]] · [[00-lexique/vectordb|Vector database]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]]
 - [[00-lexique/ollama|Ollama]] · [[06-mise-en-oeuvre/getting-started-with-ollama|🚀 Getting started with Ollama]]
-- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj|Khoj]]
+- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan.ai]]
 - [[04-blueprints/scenario-b-sme-appliance|Scenario B]] · [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty]]
 
 ## 📚 Sources

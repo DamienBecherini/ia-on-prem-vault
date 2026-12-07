@@ -28,7 +28,7 @@ Toutes les applications IA locales ne font pas la même chose. Avant de choisir 
 - Déclencheur : l'humain pose une question
 - Autonomie : basse — il répond, il ne *fait* pas
 
-**Exemples :** Open WebUI, Jan.ai, Khoj, AnythingLLM (OpenHuman, devenu un harness d'agents, relève désormais de l'hybride)
+**Exemples :** Open WebUI, Jan.ai, AnythingLLM
 
 **Analogie :** un collègue très bien informé sur vos dossiers, disponible 24h/24, mais qui attend qu'on lui parle.
 
@@ -59,7 +59,7 @@ Toutes les applications IA locales ne font pas la même chose. Avant de choisir 
 - Nécessite une gestion fine des permissions et des niveaux d'autonomie
 - Complexité plus élevée, risque de "side effects" non voulus si mal configuré
 
-**Exemples :** Open WebUI avec tools et sous-agents (v0.11, juillet 2026)[^4], OpenHuman, Khoj (mode agent activé), conversations interactives dans OpenHands Agent Canvas
+**Exemples :** Open WebUI avec tools et sous-agents (v0.11, juillet 2026)[^4], Hermes Agent et OpenClaw (assistants qui agissent, joignables par messagerie), conversations interactives dans OpenHands Agent Canvas
 
 **Avertissement :** la complexité de l'hybride est réelle. Une implémentation mal pensée peut donner à l'IA la capacité de modifier des fichiers, envoyer des emails ou passer des commandes sans garde-fous suffisants. Préférez une architecture explicite (assistant ou custodien) pour commencer.
 
@@ -141,7 +141,7 @@ Ce guide couvre la théorie des architectures. Pour passer à la pratique, voici
 | :-- | :-- |
 | **Open WebUI** | [Documentation officielle](https://docs.openwebui.com/) — installation Docker en 5 minutes, connexion à Ollama |
 | **AnythingLLM** | [GitHub AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) — RAG local complet, interface multi-modèles |
-| **Khoj** | [Khoj self-hosting setup](https://docs.khoj.dev/get-started/setup) — mémoire personnelle + accès fichiers locaux (maintenance ralentie depuis mars 2026)[^5] |
+| **Assistant qui agit** | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent\|Hermes Agent]] — moteur local intégré, à faire tourner dans un conteneur (voir son réglage minimal) |
 
 ### Piste B — Agent Custodien
 
@@ -169,5 +169,4 @@ Ce guide couvre la théorie des architectures. Pour passer à la pratique, voici
 
 [^1]: OpenHands, *Introducing Agent Canvas* (2026-06-16) et *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
 [^4]: Open WebUI, *Release v0.11.0* (sous-agents, synchronisation des groupes LDAP), 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
-[^5]: Khoj, *Self-Host* (installation Docker / pip), lu le 2026-10-10 ; khoj-ai, *khoj* — Releases (dernière version 2.0.0-beta.28 du 2026-03-26). <https://docs.khoj.dev/get-started/setup> · <https://github.com/khoj-ai/khoj/releases>
 [^6]: Hugging Face, *smolagents* — Releases (dernière version v1.26.0 du 2026-05-29, dépôt non archivé), consulté le 2026-10-10. <https://github.com/huggingface/smolagents/releases>

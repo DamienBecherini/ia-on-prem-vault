@@ -55,7 +55,7 @@ to which this vault is attached via a junction. Only the **notes** live here —
 - **Hardware** — APUs & unified memory (Strix Halo, Mac), multi-GPU workstations, AI networking (RoCE, InfiniBand, Thunderbolt).
 - **Software stack** — inference engines (Ollama, vLLM, TensorRT-LLM), clustering (Exo, Ray), RAG & agents, model selection guide.
 - **Blueprints** — four ready-to-use scenarios from dev lab to enterprise datacenter, with TCO comparison.
-- **Agents & assistants** — personal assistants (Open WebUI, AnythingLLM, Khoj, Jan AI), custodian agents (OpenCode, Goose, Codex CLI, OpenHands, LiteLLM), sovereignty & privacy audit grid.
+- **Agents & assistants** — personal assistants (Open WebUI, AnythingLLM, Jan AI, Hermes Agent, OpenClaw), custodian agents (OpenCode, Goose, Codex CLI, OpenHands, LiteLLM), sovereignty & privacy audit grid.
 - **Implementation** — getting started with Ollama, evaluating models, securing local inference, multi-GPU vLLM, Prometheus/Grafana monitoring, Ollama → vLLM migration.
 
 Site content is **French and English** (`en/` locale folder). This README is **English only** (repository documentation).

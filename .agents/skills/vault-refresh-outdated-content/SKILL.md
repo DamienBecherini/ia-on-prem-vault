@@ -68,7 +68,7 @@ Goal: a dated changelog of the on-prem AI ecosystem between `SINCE` and `RUN_DAT
 | Hardware & TCO | APUs and unified-memory machines, workstation/datacenter GPUs, interconnects, new accelerators, list prices, end-of-life |
 | Inference engines & clustering | vLLM, llama.cpp/Ollama, SGLang, TensorRT-LLM, Exo, Ray: major releases, dropped/added hardware support, CLI changes, default behaviour changes |
 | Open-weight models | new families and sizes, licence changes, benchmark leaderboards with disclosed methodology, quantisation formats |
-| Agents & assistants | Open WebUI, AnythingLLM, Khoj, Jan, OpenHands, OpenCode, Goose, Codex CLI, LiteLLM, SearXNG: releases, pricing/licence changes, discontinuations, security advisories |
+| Agents & assistants | Open WebUI, AnythingLLM, Jan, Hermes Agent, OpenClaw, Nod, OpenHands, OpenCode, Goose, Codex CLI, LiteLLM, SearXNG: releases, pricing/licence changes, discontinuations, security advisories |
 | Security & regulation | OWASP GenAI publications, CVEs in inference stacks, EU AI Act milestones and guidance, CNIL/ANSSI publications |
 
 Each scan agent:

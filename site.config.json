@@ -51,7 +51,11 @@
       "/05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider/": "/05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code/",
       "/05-agents-et-assistants-on-prem/agents-custodiens/solutions/cursor-cli/": "/05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code/",
       "/en/05-agents-et-assistants-on-prem/agents-custodiens/solutions/aider/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code/",
-      "/en/05-agents-et-assistants-on-prem/agents-custodiens/solutions/cursor-cli/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code/"
+      "/en/05-agents-et-assistants-on-prem/agents-custodiens/solutions/cursor-cli/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code/",
+      "/05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj/": "/05-agents-et-assistants-on-prem/assistants-personnels/",
+      "/05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman/": "/05-agents-et-assistants-on-prem/assistants-personnels/",
+      "/en/05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj/": "/en/05-agents-et-assistants-on-prem/assistants-personnels/",
+      "/en/05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman/": "/en/05-agents-et-assistants-on-prem/assistants-personnels/"
     }
   },
   "seo": {
