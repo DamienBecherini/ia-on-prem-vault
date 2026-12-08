@@ -16,6 +16,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 
 ## Tier A
 
+- a2a-protocol.org
 - about.fb.com
 - aclanthology.org
 - acm.org
@@ -144,6 +145,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - openclaw.ai
 - opencode.ai
 - openhands.dev
+- opentelemetry.io
 - orange-business.com
 - orange.com
 - outscale.com
@@ -165,6 +167,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - qwenlm.github.io
 - research.meta.ai
 - s3ns.io
+- sbert.net
 - scaleway.com
 - senat.fr
 - spdx.github.io
