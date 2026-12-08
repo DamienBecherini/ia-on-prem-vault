@@ -3,7 +3,7 @@ title: "📊 Monitoring the inference stack"
 description: Setting up Prometheus + Grafana monitoring for a vLLM or Ollama stack — GPU metrics, KV Cache, throughput, and operational alerts.
 sidebar:
   order: 6
-last_modified: "2026-12-07"
+last_modified: "2026-12-08"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -372,6 +372,16 @@ litellm_settings:
 # OTEL_ENDPOINT=http://localhost:4317   # OTLP gRPC
 ```
 
+### GenAI semantic conventions: names that are still changing
+
+So that tools understand each other, OpenTelemetry defines common names for calls to models: `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`… These conventions still have "Development" status. They have left OpenTelemetry's main repository for a separate one, whose first release (v0.1.0, 21 November 2026) still renames metrics: the `gen_ai.client.token.usage` histogram, for example, is replaced there[^16].
+
+What this changes in practice:
+
+- **Tools do not all emit the same names.** vLLM 0.34 still writes `gen_ai.usage.prompt_tokens` and `gen_ai.usage.completion_tokens` in its traces. LiteLLM has a mode that follows the recent conventions, enabled with `OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental`[^17].
+- **Pin versions.** A dashboard or an alert built on these attributes can break when a component is updated. Pin the versions of vLLM, LiteLLM and the collector, and read the release notes before upgrading.
+- **Prompt content.** The specification captures neither prompt nor response by default (`OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT`, value `NO_CONTENT`). But each tool has its own setting, and LiteLLM still documents the old variable name (`OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`). Check what yours actually sends before plugging in a tracing tool: a prompt can contain personal data[^16][^17].
+
 ### Recommended LLM observability stack
 
 For a sovereign on-prem infrastructure, three options:
@@ -491,3 +501,5 @@ cp /qdrant/snapshots/my_collection/*.snapshot /mnt/backup/qdrant/
 [^12]: Arize AI, `Arize-ai/phoenix` repository, `LICENSE` file (Elastic License 2.0) and *Release arize-phoenix-v20.0.0*, 2026-08-11. <https://github.com/Arize-ai/phoenix/blob/main/LICENSE> · <https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v20.0.0>
 [^14]: vLLM Project, `vllm-project/vllm` repository, `examples/observability/prometheus_grafana/` (README, `docker-compose.yaml`, `prometheus.yaml`, `grafana.json`) and `examples/observability/dashboards/grafana/` (`performance_statistics.json`, `query_statistics.json`), `main` tree accessed 2026-10-10. <https://github.com/vllm-project/vllm/tree/main/examples/observability/prometheus_grafana>
 [^15]: Versions checked on 2026-12-07 through the GitHub API: Prometheus v3.16.0 (2026-11-05), Grafana v13.3.2 (2026-11-24), DCGM Exporter 4.10.0 (2026-11-30), Node Exporter v1.13.1 (2026-11-19), OpenTelemetry Collector v0.166.0 (2026-11-24). On Docker Hub, the `grafana/grafana-oss` repository stops at 13.0.2 (2026-06-02); `grafana/grafana` carries 13.3.2. <https://github.com/prometheus/prometheus/releases> · <https://github.com/grafana/grafana/releases> · <https://github.com/NVIDIA/dcgm-exporter/releases> · <https://github.com/prometheus/node_exporter/releases> · <https://github.com/open-telemetry/opentelemetry-collector-releases/releases> · <https://hub.docker.com/r/grafana/grafana-oss/tags>
+[^16]: OpenTelemetry, *Semantic conventions for generative AI systems* ("GenAI semantic conventions have moved to the OpenTelemetry GenAI semantic conventions repository") and `open-telemetry/semantic-conventions-genai` repository (README: "Status: Development"; v0.1.0 CHANGELOG of 2026-11-21, "First standalone release of the GenAI semantic conventions", "Replace the `gen_ai.client.token.usage` histogram"; `gen-ai-spans.md`: `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT`, `NO_CONTENT` "Do not capture content on spans or events. (Default)"), accessed 2026-12-08. <https://opentelemetry.io/docs/specs/semconv/gen-ai/> · <https://github.com/open-telemetry/semantic-conventions-genai>
+[^17]: vLLM Project, `vllm/tracing/utils.py` at v0.34.0 (attributes `gen_ai.usage.prompt_tokens` and `gen_ai.usage.completion_tokens`) · LiteLLM, *OpenTelemetry Integration* ("semconv mode (`OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental`)"; variable `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`), accessed 2026-12-08. <https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/tracing/utils.py> · <https://docs.litellm.ai/docs/observability/opentelemetry_integration>
