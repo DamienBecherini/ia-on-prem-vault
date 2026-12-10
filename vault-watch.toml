@@ -31,6 +31,7 @@ source_tiers = ".agents/vault-maintenance/source-tiers.md"  # candidates scored 
 [rules]                                            # optional: the agent ships defaults
 brief = ".agents/skills/vault-watch/brief.md"
 translation_policy = ".agents/skills/vault-translate-content/references/translation-policy.md"
+scope = ".agents/rules/scope.md"                   # what the guide is for: read by the pruning check (vault-watch-agent after 1.9.2)
 
 [checks]                                           # optional, each one; {out} = a JSON file the agent reads
 audits = "node scripts/run-audits.mjs"
