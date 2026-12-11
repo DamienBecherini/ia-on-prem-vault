@@ -3,7 +3,7 @@ title: "🏭 Serveurs rack GPU"
 description: Guide de choix des serveurs 1U/2U/4U et nœuds HGX pour l'inférence LLM on-premise — entre workstation et datacenter.
 sidebar:
   order: 3
-last_modified: "2026-11-22"
+last_modified: "2026-12-11"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -71,7 +71,7 @@ Au-delà d'un nœud, le fabric [[02-materiel/network-roce-infiniband-thunderbolt
 - **PCIe x16 partagé** : vérifier le découpage des lanes quand 4 GPU partagent le même CPU — voir [[02-materiel/stations-multi-gpu|Stations multi-GPU]] (mêmes principes).
 - **Licences et support** : certains constructeurs restreignent l'usage « datacenter » des cartes gaming — lire les EULA avant déploiement prod.
 - **Oublier le front applicatif** : le rack GPU sert [[00-lexique/vllm|vLLM]] ; l'UI utilisateur reste [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]] ou équivalent.
-- **Sous-estimer la RAM système** : la DRAM augmente encore chaque trimestre (voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]) ; les nœuds qui déchargent du KV cache ou des poids en RAM se chiffrent désormais aussi en euros par Go.
+- **Sous-estimer la RAM système** : la DRAM augmente encore chaque trimestre (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]) ; les nœuds qui déchargent du KV cache ou des poids en RAM se chiffrent désormais aussi en euros par Go.
 - **Partager le serveur GPU avec d'autres applications** : l'ANSSI recommande de dédier les GPU au système d'IA et de ne les partager qu'entre modèles de même niveau de sensibilité. Sous virtualisation, elle demande de dédier les hyperviseurs qui accèdent aux GPU, ou au minimum de restreindre par un filtrage matériel IOMMU l'accès des VM à la mémoire des cartes (recommandation R16, guide ANSSI-PA-102 d'avril 2024)[^13]. Pour partager une carte entre plusieurs modèles cloisonnés, MIG la découpe en instances dont la mémoire, le cache et les pannes sont isolés. Au T4 2026, cela donne jusqu'à 7 instances sur A100, H100, H200, B200 et B300, et 4 sur RTX PRO 6000 Blackwell ; L40S, RTX 6000 Ada et RTX 5090 ne prennent pas MIG en charge[^14]. Pour réserver une carte entière à une VM (passthrough), il faut un CPU et une carte mère compatibles IOMMU (VT-d) et un groupe IOMMU propre à la carte : vérifiez-le avant l'achat[^15].
 
 ---

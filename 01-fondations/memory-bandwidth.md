@@ -3,7 +3,7 @@ title: 🏎️ La Bande Passante Mémoire & Le "Memory Wall"
 description: Analyse mathématique et matérielle du véritable goulot d'étranglement de l'inférence locale.
 sidebar:
   order: 1
-last_modified: "2026-12-07"
+last_modified: "2026-12-11"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -105,7 +105,7 @@ Valeurs ci-dessous : ordres de grandeur utiles pour l'architecture (les performa
 | **Mémoire unifiée Apple M5 Max / M5 Ultra** | $614$ à $1\ 200 \text{ Go/s}$ | [^4] | excellent débit local sans offload PCIe |
 | **VRAM RTX 5090 (GDDR7)** | $\sim 1{,}79 \text{ To/s}$ | [^5][^6] | très haut débit pour decoding rapide |
 
-Deux remarques datées (T4 2026). Intel prépare un GPU d'inférence « capacité d'abord » (Crescent Island, voir [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]) dont la bande passante n'est pas publiée : la formule ci-dessus dit déjà qu'il sera limité en decode mono-requête et pertinent en batch. Et la RAM n'est plus l'option bon marché du tableau : la DRAM augmente encore chaque trimestre (voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]), si bien que l'arbitrage « capacité vs bande passante » se fait désormais aussi en euros par Go.
+Deux remarques datées (T4 2026). Intel prépare un GPU d'inférence « capacité d'abord » (Crescent Island, voir [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]) dont la bande passante n'est pas publiée : la formule ci-dessus dit déjà qu'il sera limité en decode mono-requête et pertinent en batch. Et la RAM n'est plus l'option bon marché du tableau : la DRAM augmente encore chaque trimestre (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]), si bien que l'arbitrage « capacité vs bande passante » se fait désormais aussi en euros par Go.
 
 ---
 

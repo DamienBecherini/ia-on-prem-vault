@@ -3,7 +3,7 @@ title: 🧠 APU & Mémoire Unifiée
 description: "Comparatif des puces Apple Silicon M5 Max / M5 Ultra, des APU AMD Ryzen AI Max PRO 400 et de NVIDIA Grace Blackwell (DGX Spark) pour l'inférence de grands LLM."
 sidebar:
   order: 1
-last_modified: "2026-11-20"
+last_modified: "2026-12-11"
 prerequisites:
   - "00-lexique/vram"
   - "01-fondations/memory-bandwidth"
@@ -136,7 +136,7 @@ sudo sysctl iogpu.wired_limit_mb=122880
 > Les débits Apple sont des **bornes théoriques memory-bound** (bande passante ÷ poids du modèle), pas des mesures : au 2026-10-09, aucun benchmark MLX du M5 Max / M5 Ultra avec méthodologie publiée n'était disponible, et **llama.cpp/Metal** est généralement un peu plus lent que MLX en decode pur. Les chiffres NVIDIA DGX Spark en inférence ne sont pas publiés officiellement — les claims des sources communautaires ne sont pas repris ici. NVIDIA publie en revanche un tableau de capacité (1 × 128 Go ≈ 200 B paramètres, 2 × ≈ 400 B, 4 × ≈ 700 B) sans débit associé [^14]. La méthode de calcul de la borne memory-bound est détaillée dans [[01-fondations/unified-memory-vs-ram-vs-vram|Mémoire unifiée vs RAM vs VRAM]].
 
 > [!warning] Prix mémoire en hausse (T4 2026)
-> La DRAM (les puces de mémoire vive) renchérit encore chaque trimestre (voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]) et Framework prévient que « le prix de la mémoire pour toutes les capacités continuera d'augmenter sur les six prochains mois » [^18]. Les tarifs de ce tableau sont donc à relire à chaque achat ; la mémoire soudée se paie désormais au prix fort.
+> La DRAM (les puces de mémoire vive) renchérit encore chaque trimestre (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]) et Framework prévient que « le prix de la mémoire pour toutes les capacités continuera d'augmenter sur les six prochains mois » [^18]. Les tarifs de ce tableau sont donc à relire à chaque achat ; la mémoire soudée se paie désormais au prix fort.
 
 ---
 

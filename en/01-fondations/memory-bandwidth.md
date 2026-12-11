@@ -3,7 +3,7 @@ title: 🏎️ Memory Bandwidth & The "Memory Wall"
 description: Mathematical and hardware analysis of the real bottleneck in local LLM inference.
 sidebar:
   order: 1
-last_modified: "2026-12-07"
+last_modified: "2026-12-11"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -105,7 +105,7 @@ Values below are order-of-magnitude guides for architecture (real performance va
 | **Apple M5 Max / M5 Ultra unified memory** | $614$ to $1{,}200 \text{ GB/s}$ | [^4] | excellent local throughput without PCIe offload |
 | **RTX 5090 VRAM (GDDR7)** | $\sim 1.79 \text{ TB/s}$ | [^5][^6] | very high throughput for fast decoding |
 
-Two dated remarks (Q4 2026). Intel is preparing a "capacity-first" inference GPU (Crescent Island, see [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]) whose bandwidth is not published: the formula above already says it will be limited in single-request decode and relevant in batch. And RAM is no longer the cheap option in the table: DRAM is still rising every quarter (see [[04-blueprints/tco-comparison|💰 Comparaison TCO]]), so the "capacity vs bandwidth" trade-off is now also made in euros per GB.
+Two dated remarks (Q4 2026). Intel is preparing a "capacity-first" inference GPU (Crescent Island, see [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]) whose bandwidth is not published: the formula above already says it will be limited in single-request decode and relevant in batch. And RAM is no longer the cheap option in the table: DRAM is still rising every quarter (see [[04-blueprints/tco-comparison|💰 What it costs]]), so the "capacity vs bandwidth" trade-off is now also made in euros per GB.
 
 ---
 

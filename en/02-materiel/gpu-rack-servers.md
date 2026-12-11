@@ -3,7 +3,7 @@ title: "🏭 GPU rack servers"
 description: Guide to choosing 1U/2U/4U servers and HGX nodes for on-premise LLM inference — between workstation and datacenter.
 sidebar:
   order: 3
-last_modified: "2026-11-22"
+last_modified: "2026-12-11"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -71,7 +71,7 @@ Beyond one node, the [[02-materiel/network-roce-infiniband-thunderbolt|RoCE or I
 - **Shared PCIe x16**: check lane splitting when 4 GPUs share the same CPU — see [[02-materiel/stations-multi-gpu|Multi-GPU workstations]] (same principles).
 - **Licenses and support**: some vendors restrict "datacenter" use of gaming cards — read EULAs before production deployment.
 - **Forgetting the application front end**: the GPU rack serves [[00-lexique/vllm|vLLM]]; the user UI remains [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]] or equivalent.
-- **Underestimating system RAM**: DRAM is still rising every quarter (see [[04-blueprints/tco-comparison|💰 TCO comparison]]); nodes that offload KV cache or weights to RAM are now also priced in euros per GB.
+- **Underestimating system RAM**: DRAM is still rising every quarter (see [[04-blueprints/tco-comparison|💰 What it costs]]); nodes that offload KV cache or weights to RAM are now also priced in euros per GB.
 - **Sharing the GPU server with other applications**: ANSSI recommends dedicating GPUs to the AI system and sharing them only between models of the same sensitivity level. Under virtualization, it asks that the hypervisors accessing the GPUs be dedicated, or at the very least that VM access to the cards' memory be restricted through IOMMU hardware filtering (recommendation R16, ANSSI-PA-102 guide of April 2024)[^13]. To share one card between several partitioned models, MIG splits it into instances whose memory, cache, and faults are isolated. As of Q4 2026, this gives up to 7 instances on A100, H100, H200, B200, and B300, and 4 on RTX PRO 6000 Blackwell; L40S, RTX 6000 Ada, and RTX 5090 do not support MIG[^14]. To reserve a whole card for a VM (passthrough), you need an IOMMU-capable (VT-d) CPU and motherboard and a clean IOMMU group for the card: check this before buying[^15].
 
 ---

@@ -3,7 +3,7 @@ title: "🖥️ Scenario C: Desktop Cluster (Exo & Thunderbolt)"
 description: The scalability blueprint. Connect several Mac minis or Mac Studios via Thunderbolt to run massive models inaccessible on a single machine.
 sidebar:
   order: 3
-last_modified: "2026-12-07"
+last_modified: "2026-12-11"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -19,14 +19,14 @@ Before 2025, the only solution was to rent a cloud server or buy a prohibitively
 ## 🏗️ Hardware architecture
 
 The idea is to create a compute "farm" sitting on a shelf.
-*   **Nodes:** 4 to 8 compact machines. The standard in 2026 for this scenario is the **Mac mini M5 Pro** (64 GB unified memory, 307 GB/s, Thunderbolt 5, from €1,999 incl. VAT at 24 GB) — or, pricier but faster, the Mac Studio M5 Max 64 GB (€3,659 incl. VAT)[^3]. Exo only uses the GPU on Mac (on Linux, it runs on the CPU only) and RDMA over Thunderbolt requires macOS 26.2: an AMD Ryzen AI Max mini-PC has no place in this scenario[^4].
+*   **Nodes:** 4 to 8 compact machines. The standard in 2026 for this scenario is the **Mac mini M5 Pro** (64 GB unified memory, 307 GB/s, Thunderbolt 5, from €1,999 incl. VAT at 24 GB) — or, pricier but faster, the Mac Studio M5 Max 64 GB (€4,099 incl. VAT)[^3]. Exo only uses the GPU on Mac (on Linux, it runs on the CPU only) and RDMA over Thunderbolt requires macOS 26.2: an AMD Ryzen AI Max mini-PC has no place in this scenario[^4].
 *   **Network:** This is the heart of the system. To prevent data transfer from killing performance, machines are connected with **[[00-lexique/thunderbolt|Thunderbolt 5]]** cables (80 Gb/s symmetric, up to 120 Gb/s in asymmetric mode), the only ones that allow the RDMA over Thunderbolt introduced by macOS 26.2. This RDMA (MLX's JACCL backend) requires a full mesh, with a cable between every pair of machines, which in practice means 2 to 4 Macs (configuration documented by Apple and MLX). Beyond that, or in a daisy chain via a hub, nodes exchange over TCP on Thunderbolt (ring backend, pipeline parallelism), without RDMA — Thunderbolt 4 remains limited to classic IP at 40 Gb/s[^2][^4][^5].
 *   **Total capacity:** With 4 Mac Minis at 64 GB linked in an RDMA mesh, you get a silent cluster with **256 GB aggregated unified memory**; with 6 Mac Minis (384 GB), you must switch to the ring backend over TCP on Thunderbolt, without RDMA.
 
 > [!note] The "one big machine" alternative
 > Since August 2026, a Mac Studio M5 Ultra can be configured up to 512 GB (1.2 TB/s; option price above): a 671B in 4-bit fits on a single machine, with no Thunderbolt or pipeline parallelism. Beyond that, Apple documents RDMA clustering over Thunderbolt 5 directly in MLX (four Mac Studios "up to 3×" faster than one, Apple's measurement)[^2][^5]. On the CUDA side, NVIDIA officially supports DGX Spark clusters of up to eight nodes (1 TB aggregated with 128 GB units; topology and availability in [[02-materiel/apu-and-unified-memory|APU & Mémoire Unifiée]]). At ≈ $6,950 per 128 GB unit, four DGX Sparks (512 GB) cost ≈ $27,800 and eight (1 TB) ≈ $55,600, excluding the switch. The Mac mini cluster remains the cheapest option per GB, but no longer the only one.
 
-**Estimated budget (Q4 2026):** ~€10,000 to €22,000 for 4 to 6 machines (Mac mini M5 Pro 64 GB or Mac Studio M5 Max 64 GB at €3,659 incl. VAT)[^3]. About 10 times cheaper than an equivalent NVIDIA DGX server in VRAM. 64 GB machines follow the DRAM increase (see [[04-blueprints/tco-comparison|💰 Comparaison TCO]]): prices captured in October 2026 must be re-checked at purchase time.
+**Estimated budget (Q4 2026):** ~€10,000 to €25,000 for 4 to 6 machines (Mac mini M5 Pro 64 GB or Mac Studio M5 Max 64 GB at €4,099 incl. VAT)[^3]. About 10 times cheaper than an equivalent NVIDIA DGX server in VRAM. 64 GB machines follow the DRAM increase (see [[04-blueprints/tco-comparison|💰 What it costs]]): prices captured in October and December 2026 must be re-checked at purchase time.
 
 ---
 
@@ -117,7 +117,7 @@ cat ~/.ollama/logs/server.log   # macOS ; Linux : journalctl -u ollama --no-page
 
 [^1]: Exo Labs, *Running DeepSeek V3 671B on M4 Mac Mini Cluster — 12 days of EXO, day 2* (8× Mac mini M4 Pro 64 GB, DeepSeek V3 4-bit, TTFT and tokens/s; undated page, December 2024 series), re-read on 2026-10-09. <https://blog.exolabs.net/day-2>
 [^2]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra* (M5 Ultra up to 512 GB unified memory, 1.2 TB/s, 512 GB configuration available late October 2026), 2026-08-25. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/> · Apple Store France, *Mac Studio* (M5 Ultra 96 GB from €6,599 incl. VAT), captured 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio>
-[^3]: Apple Newsroom, *Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro* (Mac mini M5 Pro: up to 64 GB, 307 GB/s, Thunderbolt 5), August 2026. <https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/> · Apple Store France, *Mac mini* (M5 Pro 24 GB €1,999 incl. VAT) and *Mac Studio* (M5 Max 64 GB €3,659 incl. VAT), captured 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-mini>
+[^3]: Apple Newsroom, *Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro* (Mac mini M5 Pro: up to 64 GB, 307 GB/s, Thunderbolt 5), August 2026. <https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/> · Apple Store France, *Mac mini* (M5 Pro 24 GB €1,999 incl. VAT), captured 2026-10-09, and *Mac Studio* (M5 Max 40-core GPU, 512 GB SSD, 64 GB €4,099 incl. VAT), captured 2026-12-11. <https://www.apple.com/fr/shop/buy-mac/mac-mini>
 [^4]: Exo Labs, *exo — Releases* (latest version v1.0.71 of 2026-04-23) and commit history (5 from 2026-06-01 to 2026-10-08; 172 from 2026-10-12 to 2026-11-06), consulted on 2026-12-07. <https://github.com/exo-explore/exo/releases> · <https://github.com/exo-explore/exo/commits/main> · Exo Labs, *GitHub - exo-explore/exo* (README: MLX backend only, Linux CPU-only, RDMA Thunderbolt 5 + macOS 26.2), re-read on 2026-10-09. <https://github.com/exo-explore/exo>
 [^5]: Apple MLX, *Distributed Communication* (`mlx.launch` and hostfile, JACCL backends — RDMA over Thunderbolt since macOS 26.2, Thunderbolt 5 — and ring), consulted 2026-10-10. <https://ml-explore.github.io/mlx/build/html/usage/distributed.html>
 [^8]: DeepSeek AI, *DeepSeek-V4.1-Flash* (MIT, 8–16B active, FP4 KV cache 890 bytes/token), September 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash>

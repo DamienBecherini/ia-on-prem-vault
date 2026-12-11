@@ -3,7 +3,7 @@ title: ⚔️ Mémoire Unifiée vs RAM vs VRAM
 description: Analyse comparative approfondie des trois architectures physiques de mémoire pour l'inférence de LLM.
 sidebar:
   order: 2
-last_modified: "2026-12-07"
+last_modified: "2026-12-11"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -72,7 +72,7 @@ La mémoire de travail standard d'un PC classique, branchée sur des slots de ca
 
 *   **Le routage physique :** Les données doivent traverser la carte mère pour aller de la RAM au processeur via un bus mémoire étroit (généralement Dual-Channel sur les PC de bureau).
 *   **Pourquoi c'est plus lent en decoding LLM :** la bande passante est souvent de l'ordre de **80 à 100 Go/s** sur des postes dual-channel ; pour de gros modèles, cela limite le débit token/s.
-*   **Le principal avantage :** un coût par Go inférieur à celui de la VRAM et une évolutivité matérielle élevée. Ce coût n'est plus « très bas » : les prix de la DRAM sont en forte hausse fin 2026 (voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]).
+*   **Le principal avantage :** un coût par Go inférieur à celui de la VRAM et une évolutivité matérielle élevée. Ce coût n'est plus « très bas » : les prix de la DRAM sont en forte hausse fin 2026 (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]).
 
 ---
 

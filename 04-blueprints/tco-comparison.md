@@ -1,13 +1,13 @@
 ---
-title: "💰 Comparaison TCO : On-Premise vs Cloud API"
-description: Analyse du coût total de possession (TCO) des quatre blueprints on-premise face aux API cloud IA — matériel, énergie, maintenance et point de rentabilité.
+title: "💰 Combien ça coûte : IA locale ou API en ligne"
+description: "Ce que coûte une IA locale (achat, électricité, entretien) face à une API en ligne payée à l'usage, et au bout de combien de mois la machine est remboursée, pour les quatre scénarios du guide."
 sidebar:
   order: 5
 prices_valid_as_of: "2026-10"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
-last_modified: "2026-12-08"
+last_modified: "2026-12-11"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
 
@@ -68,10 +68,10 @@ Pour rendre la comparaison concrète, utilisons un cas typique de PME :
 
 | Poste | Montant |
 | :-- | :-- |
-| Matériel (PC RTX 3090/4090 d'occasion, ou Mac Studio M5 Max 64 Go à 3 659 € TTC, ou Framework Desktop 64 Go à 2 209 € TTC — prix France relevés le 2026-10-09)[^7][^8] | 1 500 – 3 700 € (amorti 4 ans) |
-| Amortissement mensuel | ~30 – 75 €/mois |
+| Matériel (PC RTX 3090/4090 d'occasion, ou Mac Studio M5 Max 64 Go à 4 099 € TTC, ou Framework Desktop 64 Go à 2 209 € TTC — prix France relevés le 2026-12-11)[^7][^8] | 1 500 – 4 100 € (amorti 4 ans) |
+| Amortissement mensuel | ~30 – 85 €/mois |
 | Électricité (150 W × 8 h/j × 30 j × 0,20 €/kWh, tarif réglementé août 2026)[^12] | ~7 €/mois |
-| **Coût mensuel total** | **~40 – 85 €/mois** |
+| **Coût mensuel total** | **~40 – 90 €/mois** |
 
 **Équivalent cloud (5 M tokens d'entrée + 2,5 M de sortie par mois, tarifs d'octobre 2026 ; Fable 5.2 relevé le 2026-11-20) :**
 - Haiku 5.5 ou GPT-6 Luna (0,10 / 0,50 $) : 0,5 + 1,25 = **~1,75 $/mois (~2 €)**
@@ -80,7 +80,7 @@ Pour rendre la comparaison concrète, utilisons un cas typique de PME :
 - Claude Fable 5.2 (8 / 40 $) : 40 + 100 = **140 $/mois (~129 €)**
 
 > [!note] Point de rentabilité A
-> À faible volume (< 5 M tokens/mois), le cloud est souvent moins cher qu'un poste de travail dédié — sauf face aux modèles frontière les plus chers (Fable 5.2 : ~129 €/mois contre 40 à 85 € on-premise) ou si la **souveraineté des données** est non négociable. L'on-premise se justifie dès le premier token si vos données ne peuvent pas sortir de vos locaux.
+> À faible volume (< 5 M tokens/mois), le cloud est souvent moins cher qu'un poste de travail dédié — sauf face aux modèles frontière les plus chers (Fable 5.2 : ~129 €/mois contre 40 à 90 € on-premise) ou si la **souveraineté des données** est non négociable. L'on-premise se justifie dès le premier token si vos données ne peuvent pas sortir de vos locaux.
 
 ---
 
@@ -90,7 +90,7 @@ Pour rendre la comparaison concrète, utilisons un cas typique de PME :
 
 | Poste | Montant |
 | :-- | :-- |
-| Appliance 128 Go (Framework Desktop 128 Go à 3 889 € TTC, en rupture · Mac Studio M5 Max 128 Go, prix sur configurateur Apple · DGX Spark 128 Go ≈ 6 950 $ ≈ 6 400 € — relevés le 2026-10-09)[^7][^8][^9] | 3 900 – 6 400 €, 4 500 € retenu (amorti 4 ans) |
+| Appliance 128 Go (Framework Desktop 128 Go à 3 889 € TTC, en rupture, et Mac Studio M5 Max 128 Go à 5 859 € TTC, relevés le 2026-12-11 · DGX Spark 128 Go ≈ 6 950 $ ≈ 6 400 €, relevé le 2026-10-09)[^7][^8][^9] | 3 900 – 6 400 €, 4 500 € retenu (amorti 4 ans) |
 | Amortissement mensuel | ~95 €/mois |
 | Électricité (100 W × 12 h/j × 30 j × 0,20 €/kWh, tarif réglementé août 2026)[^12] | ~7 €/mois |
 | Maintenance, sauvegarde, support | ~50 €/mois |
@@ -121,12 +121,12 @@ Pour rendre la comparaison concrète, utilisons un cas typique de PME :
 
 | Poste | Montant |
 | :-- | :-- |
-| 4× Mac mini M5 Pro 64 Go (base 24 Go à 1 999 € TTC, option 64 Go sur configurateur Apple) ou 4× Mac Studio M5 Max 64 Go à 3 659 € TTC — prix France relevés le 2026-10-09[^7] | ~9 000 – 14 600 € (amorti 4 ans) |
+| 4× Mac mini M5 Pro 64 Go (base 24 Go à 1 999 € TTC, option 64 Go sur configurateur Apple) ou 4× Mac Studio M5 Max 64 Go à 4 099 € TTC — prix France relevés le 2026-10-09 (Mac mini) et le 2026-12-11 (Mac Studio)[^7] | ~9 000 – 16 400 € (amorti 4 ans) |
 | Hub Thunderbolt + câbles | ~300 € |
-| Amortissement mensuel | ~195 – 310 €/mois |
+| Amortissement mensuel | ~195 – 350 €/mois |
 | Électricité (4 × 30 W × 16 h/j × 30 j × 0,20 €/kWh, tarif réglementé août 2026)[^12] | ~12 €/mois |
 | Maintenance et administration | ~80 €/mois |
-| **Coût mensuel total** | **~285 – 400 €/mois** |
+| **Coût mensuel total** | **~285 – 440 €/mois** |
 
 **Équivalent cloud pour modèles > 100B :**
 
@@ -141,7 +141,7 @@ Les modèles open-weights de cette classe (DeepSeek V4, GLM-5.3, Kimi K3) sont d
 > [!note] Point de rentabilité C
 > Face à la location de GPU cloud 24 h/24 (8 600 à 12 600 €/mois), le cluster bureau est amorti en un à deux mois. Face aux API serverless qui servent les mêmes modèles open-weights (DeepSeek V4 chez Together AI : 18 à 68 €/mois pour 33,75 M tokens), il n'est jamais amorti sur le seul coût : son avantage est la confidentialité, l'accès permanent et l'absence de quota.
 
-*Calcul : 9 300 à 14 900 € de capital / (8 600 €/mois de GPU cloud − 92 €/mois de fonctionnement du cluster hors amortissement) ≈ 1,1 à 1,8 mois.*
+*Calcul : 9 300 à 16 700 € de capital / (8 600 €/mois de GPU cloud − 92 €/mois de fonctionnement du cluster hors amortissement) ≈ 1,1 à 2,0 mois.*
 
 ---
 
@@ -202,9 +202,9 @@ Modèles 100B+                  Quelconque                → Blueprint C (proto
 
 | Blueprint | Coût/mois | Total 3 ans | Équivalent API cloud 3 ans (tarifs d'octobre 2026, GPU cloud Lambda de novembre 2026, 1 $ ≈ 0,92 €) |
 | :-- | :-- | :-- | :-- |
-| A (labo dev, 5 M in + 2,5 M out/mois) | ~40 – 85 € | ~1 400 – 3 100 € | ~60 € (Haiku 5.5) / ~1 160 € (Sonnet 5.5, GPT-6 Sol) / ~3 300 € (GPT-5.5) / ~4 600 € (Fable 5.2) |
+| A (labo dev, 5 M in + 2,5 M out/mois) | ~40 – 90 € | ~1 400 – 3 200 € | ~60 € (Haiku 5.5) / ~1 160 € (Sonnet 5.5, GPT-6 Sol) / ~3 300 € (GPT-5.5) / ~4 600 € (Fable 5.2) |
 | B (PME, 34 M tok/mois) | ~155 € | ~5 580 € | ~260 € (Haiku 5.5) / ~670 € (DeepSeek V4.1 Flash) / ~1 160 € (Together AI Llama 3.3 70B) / ~5 200 € (Sonnet 5.5) / ~10 400 € (Opus 5.5) / ~14 900 € (GPT-5.5) / ~20 900 € (Fable 5.2) |
-| C (cluster, 34 M tok/mois, modèles 100B+) | ~285 – 400 € | ~10 300 – 14 400 € | ~670 € (DeepSeek V4.1 Flash) / ~2 460 € (DeepSeek V4 Pro, Together AI) / ~309 000 € (4× A100 on-demand 24 h/24) |
+| C (cluster, 34 M tok/mois, modèles 100B+) | ~285 – 440 € | ~10 300 – 15 800 € | ~670 € (DeepSeek V4.1 Flash) / ~2 460 € (DeepSeek V4 Pro, Together AI) / ~309 000 € (4× A100 on-demand 24 h/24) |
 | D (datacenter, 500 M tok/mois) | ~13 600 € | ~489 600 € | ~77 000 € (Sonnet 5.5) / ~221 000 € (GPT-5.5) / ~309 000 € (Fable 5.2) / ~617 000 € (8× A100 on-demand) / ~888 000 € (8× H100 on-demand) / ~1,07 M€ (8× H100 au tarif réservé 1-Click Lambda, 5,54 $/GPU-h) |
 
 *Calcul : coût cloud mensuel des sections A à D × 36 mois (DeepSeek relevé le 2026-10-10, Fable 5.2 le 2026-11-20) ; GPU cloud : 8× A100 on-demand ≈ 18 630 $/mois à 3,19 $/GPU-h, 8× H100 on-demand ≈ 26 810 $/mois à 4,59 $/GPU-h et 8× H100 au tarif réservé 1-Click ≈ 32 350 $/mois à 5,54 $/GPU-h (Lambda, relevé le 2026-11-19)[^6].*
@@ -264,7 +264,7 @@ Pour arbitrer entre deux options matérielles d'inférence, le ratio **tokens pa
 
 Exemple de lecture :
 - RTX 5090 (32 Go, MSRP 1 999 $, mais ≥ 5 000 $ ≈ 4 600 € en magasin en septembre 2026)[^10] : à ~60 tok/s sur un modèle 8B → **~13 tok/s/k€** au prix constaté, ~30 au MSRP — le ratio dépend désormais autant de la pénurie que du silicium. En France, la carte est affichée 9 300 € TTC le 7 décembre 2026 (voir [[02-materiel/stations-multi-gpu|Stations multi-GPU]]) : le ratio tombe à ~6,5 tok/s/k€
-- Mac Studio M5 Max 128 Go (~5 000 €, 614 Go/s) : si elle délivre ~12–15 tok/s sur un 70B Q4 → **~2,5–3 tok/s/k€**[^7]
+- Mac Studio M5 Max 128 Go (5 859 € TTC le 11 décembre 2026, 614 Go/s) : si elle délivre ~12–15 tok/s sur un 70B Q4 → **~2–2,5 tok/s/k€**[^7]
 
 Ces deux chiffres sont cohérents : le Mac Studio sert des modèles beaucoup plus gros que la RTX 5090 (32 Go), donc la comparaison directe n'a de sens que pour le **même modèle et la même quantification**.
 
@@ -295,8 +295,8 @@ Ces deux chiffres sont cohérents : le Mac Studio sert des modèles beaucoup plu
 [^4]: Groq, *GroqCloud — Models* (openai/gpt-oss-120b 0,15 / 0,60 $ par million de tokens ; Llama 3.3 70B et Llama 3.1 8B passés « Enterprise / Contact sales », sans prix public), relevé le 2026-10-09. <https://console.groq.com/docs/models>
 [^5]: Together AI, *Pricing* (Llama 3.3 70B 1,04 / 1,04 $ ; DeepSeek V4 Pro 1,32 / 3,96 $, DeepSeek V4.1 Flash 0,30 / 1,20 $, GLM-5.3 1,40 / 4,40 $ et Kimi K3 3 / 15 $ en API OpenAI-compatible), relevé le 2026-10-09. <https://www.together.ai/pricing>
 [^6]: Lambda, *GPU Cloud Pricing* (on-demand, prix par GPU-heure : H100 SXM 4,59 $ en instance 8 GPU et 4,69 $ en instance 4 GPU, HGX A100 80 Go 3,19 $ en instance 8 GPU ; H100 réservé 1-Click Clusters 2 semaines à 1 an : 5,54 – 6,16 $), relevé le 2026-11-19. <https://lambda.com/pricing>
-[^7]: Apple, *Mac Studio* et *Mac mini* — Apple Store France (Mac Studio M5 Max 64 Go 3 659 € TTC ; Mac mini M5 Pro 24 Go 1 999 € TTC ; options 128 Go et 64 Go sur configurateur uniquement), relevé le 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio> · <https://www.apple.com/fr/shop/buy-mac/mac-mini>
-[^8]: Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (64 Go 2 209 € TTC, 128 Go 3 889 € TTC, en rupture), relevé le 2026-10-09. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
+[^7]: Apple, *Mac Studio* et *Mac mini* — Apple Store France : configurateur du Mac Studio (M5 Max CPU 18 cœurs, GPU 40 cœurs, SSD 512 Go : 48 Go 3 659 €, 64 Go 4 099 €, 128 Go 5 859 € TTC), relevé le 2026-12-11 ; *Mac mini* (M5 Pro 24 Go 1 999 € TTC, option 64 Go sur configurateur uniquement), relevé le 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio> · <https://www.apple.com/fr/shop/buy-mac/mac-mini>
+[^8]: Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (64 Go 2 209 € TTC, 128 Go 3 889 € TTC, sans SSD, « En rupture de stock »), relevé le 2026-12-11. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
 [^9]: ServeTheHome, *NVIDIA DGX Spark 64GB Launched and Big 128GB GB10 Price Increases* (DGX Spark 128 Go ≈ 6 950 $, lancé à 3 999 $ ; version 64 Go à 4 999 $ via OEM), 2026-10-03. <https://www.servethehome.com/nvidia-dgx-spark-64gb-launched-and-big-128gb-gb10-price-increases/> · NVIDIA Blog, *NVIDIA DGX Spark 64GB Gives Developers More Ways to Build and Scale Local AI* (même GB10, à partir de 4 999 $, modèles jusqu'à 100 B paramètres, OEM Acer, ASUS, Dell, Gigabyte, HP, MSI à partir du vendredi 23 octobre ; deux unités reliées en QSFP = 128 Go, modèles jusqu'à 200 B), 2 octobre 2026. <https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/>
 [^10]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US* (jusqu'à 9 500 $ chez les revendeurs tiers pour un MSRP de 1 999 $), 2026-09-14. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu>
 [^11]: DeepSeek, *Models & Pricing* (`deepseek-flash`, servi par DeepSeek-V4.1-Flash : 0,30 / 1,20 $ par million de tokens en heures pleines — 01h–04h et 06h–10h UTC du lundi au vendredi hors jours fériés chinois — et moitié prix le reste du temps ; `deepseek-v4-pro` 1,32 / 3,96 $), relevé le 2026-10-10. <https://api-docs.deepseek.com/quick_start/pricing> · DeepSeek, *Privacy Policy* (« we directly collect, process and store your Personal Data in People's Republic of China »), 2026-02-10. <https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html>

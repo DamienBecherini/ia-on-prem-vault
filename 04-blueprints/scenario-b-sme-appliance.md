@@ -3,7 +3,7 @@ title: "🏢 Scénario B : L'Appliance PME (Mémoire Unifiée)"
 description: Le blueprint idéal pour les PME. Comment servir une équipe de 10 à 50 personnes avec un modèle 70B en utilisant un Mac Studio ou un APU AMD.
 sidebar:
   order: 2
-last_modified: "2026-12-01"
+last_modified: "2026-12-11"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -28,7 +28,7 @@ Trois choix s'offrent à vous :
 > [!note] Au-delà de 128 Go
 > Le Mac Studio M5 Ultra se configure jusqu'à 512 Go de mémoire unifiée (1,2 To/s, à partir de 6 599 € TTC en 96 Go ; option 512 Go : prix et délais dans [[02-materiel/apu-and-unified-memory|🧠 APU & Mémoire Unifiée]]) et se chaîne en cluster RDMA sur Thunderbolt 5 (jusqu'à quatre machines). Pour une PME, c'est l'option qui repousse le plus loin la limite « mémoire soudée » du verdict ci-dessous[^1][^3].
 
-**Budget estimé (T4 2026) :** entre 3 900 € et plus de 8 000 € TTC selon la puce et la mémoire soudée — et en hausse : la DRAM monte chaque trimestre (voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]) et Framework annonce des hausses de prix mémoire sur toutes les capacités pendant six mois[^4]. Les prix cités ici sont ceux d'octobre 2026 : à revérifier à l'achat.
+**Budget estimé (T4 2026) :** entre 3 900 € et plus de 8 000 € TTC selon la puce et la mémoire soudée — et en hausse : la DRAM monte chaque trimestre (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]) et Framework annonce des hausses de prix mémoire sur toutes les capacités pendant six mois[^4]. Les prix cités ici sont ceux d'octobre 2026 : à revérifier à l'achat.
 **Avantages physiques :** Consommation électrique très faible (souvent moins de 150W en pleine charge), format compact, aucun bruit de ventilation excessif.
 
 ---
@@ -102,7 +102,7 @@ Pour dépasser cette contrainte de capacité fixe et rester sur du matériel de 
 
 [^1]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra* (bande passante mémoire M5 Max 614 Go/s et M5 Ultra 1,2 To/s, capacités jusqu'à 128 Go et 512 Go, clustering Thunderbolt 5), 2026-08-25. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/>
 [^2]: ServeTheHome & ignasivt (GitHub), *Strix Halo / Gorgon Halo 192GB Unified Memory Benchmarks* (Débit decoding attendu sur modèle dense 70B), Mai 2026. <https://www.servethehome.com/amd-reveals-ryzen-ai-max-pro-400-series-192gb-ram-for-ai-systems/> · <https://github.com/ignasivt/strix-halo-guide>
-[^3]: Apple, *Mac Studio* — Apple Store France (M5 Max 36 Go à partir de 2 999 € TTC, M5 Max 64 Go 3 659 € TTC, M5 Ultra 96 Go à partir de 6 599 € TTC, option 512 Go « fin octobre »), relevé le 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio>
+[^3]: Apple, *Mac Studio* — Apple Store France (M5 Max 36 Go à partir de 2 999 € TTC, M5 Ultra 96 Go à partir de 6 599 € TTC, option 512 Go « fin octobre »), relevé le 2026-10-09 ; M5 Max GPU 40 cœurs, SSD 512 Go : 48 Go 3 659 €, 64 Go 4 099 €, 128 Go 5 859 € TTC, relevé le 2026-12-11. <https://www.apple.com/fr/shop/buy-mac/mac-studio>
 [^4]: Framework, *The 192GB Framework Desktop is open for pre-order* (Ryzen AI Max+ PRO 495, 192 Go à 6 799 $, précommandes du 2026-09-30, livraisons novembre 2026, avertissement sur la hausse des prix mémoire), 30 septembre 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order> · Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (128 Go 3 889 € TTC, en rupture), relevé le 2026-10-09. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
 [^6]: Qwen, *Qwen3.8-27B* (dense, Apache 2.0, contexte 262k ; Q4 via Ollama ≈ 18 Go), août 2026. <https://huggingface.co/Qwen/Qwen3.8-27B> · Ollama, *qwen3.8*. <https://ollama.com/library/qwen3.8> · ignasivt, *Strix Halo Guide* (gpt-oss-120b ≈ 70 Go, 34–38 tok/s ; Llama 3.1 70B Q4_K_M 4,7–4,9 tok/s sur Ryzen AI Max+ 395 128 Go), relu le 2026-10-10. <https://github.com/ignasivt/strix-halo-guide>
 [^9]: Ollama, *Release v0.40.0* (MLX utilisé par défaut sur Apple Silicon), octobre 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.0> · ggml-org, *llama.cpp — Release b11521* (port par défaut de `llama-server` passé de 8080 à 9931), 9 octobre 2026. <https://github.com/ggml-org/llama.cpp/releases/tag/b11521>
