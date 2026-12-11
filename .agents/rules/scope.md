@@ -1,6 +1,6 @@
 # Scope of the guide
 
-**Draft of 2026-12-10, not validated by the editor yet.** What the guide is for, whom it serves, what earns a
+**Draft of 2026-12-10, not validated by the editor yet, except the size (decided on 2026-12-11).** What the guide is for, whom it serves, what earns a
 place in it and what does not. The pruning check of `vault-watch-agent` reads this file (`[rules] scope` in
 `vault-watch.toml`) and lists what the guide could drop; an addition should pass the same test before it is written.
 Not reader-facing: the public statement is `projet/guide.md`.
@@ -38,7 +38,9 @@ compare benchmark scores.
 - The physics behind a sizing rule (why memory decides), explained once, in the foundations.
 - For each choice, the option the guide recommends and the alternatives a reader will really be offered or already
   owns, with what separates them. A few, not all.
-- A tool sheet (`solutions/`) for a tool the guide recommends or names as a main alternative in a comparison page.
+- A tool sheet (`solutions/`) only for a tool that meets the conditions its comparison page states (« Ce qui donne
+  droit à une fiche »: a living project, an open licence, a local model without an account). The others hold in one
+  line of the comparison table.
 - A security advisory for as long as a version the guide still allows is affected. A legal obligation for as long as
   it is in force or announced.
 - A piece of news (a release, an announcement, a study) when it changed one of the decisions: a new memory tier, a
@@ -68,6 +70,17 @@ compare benchmark scores.
 - The source of a statement that stays: a footnote goes only with its sentence.
 - The pages under `projet/`.
 
+## The size of the guide
+
+Decided by the editor on 2026-12-11, for a guide the public reads easily and that costs less to maintain:
+
+- **Hard limit: the French pages stay under 500,000 tokens.** Above it, an addition says what it replaces.
+- **Aim: as close to 400,000 tokens as the decisions above allow.**
+
+Counted as the agent's whole-guide reading counts it (Claude Code, Opus 5.5): 575,000 tokens on 2026-12-10 for
+142 French pages and 1,206 KB, about 2.1 bytes per token. So 500,000 tokens is about 1,050 KB (157 KB to remove)
+and 400,000 about 840 KB, the size of the guide on 2026-11-21.
+
 ## Where the guide stands
 
 On 2026-12-10: 142 French pages, 1,206 KB, of which a quarter is sources and references. It weighed 572 KB from
@@ -78,9 +91,8 @@ beside current facts.
 
 The editor has not settled these. The pruning check lists no finding that depends on one of them.
 
-- A target size for the whole guide, or per chapter.
+- How the size is shared between the chapters.
 - How long a piece of news that changed no decision may stay (a quarter?).
 - Whether the page that lists who sells confidential AI offers (`confidential-ai-offers.md`) is a catalogue to
   shorten or a comparison the decision « local or not » needs.
 - How far the datacenter blueprint (D) goes: the decision and its orders of magnitude, or also its operation.
-- How many tool sheets a comparison keeps.
