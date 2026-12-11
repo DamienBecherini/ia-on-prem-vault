@@ -3,7 +3,7 @@ title: "🗺️ Choisir son modèle local"
 description: Guide pratique pour naviguer le paysage des LLM open weights — familles, tailles, spécialisations et correspondance avec les scénarios on-premise.
 sidebar:
   order: 4
-last_modified: "2026-12-08"
+last_modified: "2026-12-11"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -37,8 +37,8 @@ Voir [[01-fondations/quantization-4bit-8bit|Quantification]] pour calculer l'emp
 | :-- | :-- |
 | 8–12 Go | Qwen3.5-9B (6,6 Go)[^24] ou Gemma 4 E4B (6,6 Go)[^30] ; Ternary-Bonsai-2.5-27B tient en 5,99 Go, mais seulement avec le llama.cpp modifié de Prism ML (sa version Q2_0, 7,67 Go, tourne sur llama.cpp b11556 ou plus récent, sans place pour le contexte sur 8 Go)[^25] |
 | 16 Go | MiniCPM5-15B-A2.5B (9,1 Go, llama.cpp b12847 ou plus récent ; pas encore dans la bibliothèque Ollama)[^26] ou Gemma 4 12B (8,0 Go)[^30] |
-| 24 Go | Qwen3.8-27B (18 Go)[^31], Inkling 2 Mini (19 Go ; l'éditeur recommande 32 Go)[^27] ou Gemma 4 31B (19 Go)[^30] ; malgré son nom, Nemotron 3.5 Bolt 74B-A9B « 24GB » n'a pas de recette NVIDIA pour une carte de 24 Go (la plus légère : 28 Go, pour un GPU de 32 Go ou plus)[^21] |
-| 48 Go | Qwen4-35B-A3B (33 à 37 Go)[^28] ; Qwen3.8-27B en Q8 (30 Go)[^31] ; Inkling 2 Mini en Q8 (27,8 Go)[^27] |
+| 24 Go | Qwen3.8-27B (18 Go)[^31], Inkling 2 Mini (19 Go ; l'éditeur recommande 32 Go)[^27] ou Gemma 4 31B (19 Go)[^30] ; Qwen4-35B-A3B en Q4, sans marge (21 à 25 Go en mémoire, sa table n-gram restant sur le SSD)[^32] ; malgré son nom, Nemotron 3.5 Bolt 74B-A9B « 24GB » n'a pas de recette NVIDIA pour une carte de 24 Go (la plus légère : 28 Go, pour un GPU de 32 Go ou plus)[^21] |
+| 48 Go | Qwen4-35B-A3B en Q4 avec de la marge pour le contexte, ou en Q8 (41 Go en mémoire)[^32] ; Qwen3.8-27B en Q8 (30 Go)[^31] ; Inkling 2 Mini en Q8 (27,8 Go)[^27] |
 | 80 Go (H100) | 70B en FP8/Q8 (~70 Go, contexte court) ou jusqu'à ~120B en Q4 (≈ 0,55–0,6 octet/paramètre, contexte court)[^7] |
 | 96 Go | Qwen4-35B-A3B en FP8 officiel (60 Go)[^28] ou gpt-oss-120b (65 Go)[^29] ; Qwen3.5-122B-A10B (81 Go) laisse peu de place au cache[^24] |
 | 128–160 Go (APU) | 70B Q8 ou ~150–230B en Q4 selon la mémoire allouable au GPU et la marge KV |
@@ -76,7 +76,7 @@ Nativement multimodaux (texte + image), architecture MoE, sortis en avril 2025[^
 La famille la plus polyvalente du paysage open weights, avec une excellente couverture multilingue (dont le français). Au T4 2026 :
 
 - **Qwen3.8-27B** (dense, Apache 2.0, vision + vidéo, 262k tokens) : ~18 Go en Q4 via Ollama, le choix par défaut pour un GPU 24 Go et pour les agents de code (SWE-bench Pro 61,7)[^7].
-- **Qwen4-35B-A3B** (3 décembre 2026, Apache 2.0, texte + image + vidéo, contexte de 1 048 576 tokens) : 35B paramètres dont 3B actifs, **plus 20B d'« embeddings n-gram »**, d'où 33 à 37 Go en Q4 : un modèle pour 48 Go, pas pour 24. Ollama, llama.cpp, vLLM et SGLang le prennent en charge depuis sa sortie[^28]. **Candidat** à essayer, pas encore le choix par défaut : il a quatre jours et le guide ne l'a pas testé.
+- **Qwen4-35B-A3B** (3 décembre 2026, Apache 2.0, texte + image + vidéo, contexte de 1 048 576 tokens) : 35B paramètres dont 3B actifs, **plus 20B d'« embeddings n-gram »**, d'où un fichier de 33 à 37 Go en Q4[^28]. Cette table n-gram (11,5 Go en Q4) n'a pas besoin d'être en mémoire : elle se lit sur le SSD, à la demande. Unsloth compte ainsi 21 à 25 Go de RAM + VRAM, ou de mémoire unifiée, en 4 bits (17 à 19 Go en 3 bits) et conseille le 4 bits dès une carte ou un Mac de 24 Go[^32]. Sur une carte de 24 Go, ce qui dépasse va en RAM, ce qu'un [[00-lexique/moe|MoE]] à 3B actifs supporte bien (voir [[00-lexique/offloading|Offloading]]). Débits publiés, une machine chacun : avec llama.cpp, 91 tokens/s sur un Mac M5 Max de 128 Go et 169 à 175 sur une RTX 5090 (mesures d'Unsloth)[^32] ; 112 à 116 tokens/s sur une carte AMD de 24 Go avec 32 Go de RAM et le moteur Strata, d'après le rapport d'un utilisateur[^33]. Ollama, llama.cpp, vLLM et SGLang le prennent en charge depuis sa sortie[^28]. **Candidat** à essayer, pas encore le choix par défaut : il est sorti début décembre 2026 et le guide ne l'a pas testé.
 - **Qwen3-30B-A3B** (MoE, Apache 2.0) : 3B actifs, ~18 Go en Q4, excellent débit sur APU ; même classe que **Nemotron 3.5 Lightning 30B-A3B** (NVIDIA, NVFP4 officiel ≈ 22 Go, licence OpenMDW 1.1 commerciale)[^13].
 - **Qwen3.8-Flash-Next** et **Qwen3.8-2.4T-A95B** (« Qwen3.8-Max ») : flagships sous licences **custom** (qwen-community-1.0, qwen3.8-max), à lire avant tout usage commercial ; taille datacenter.
 
@@ -237,4 +237,5 @@ Avant de télécharger un modèle :
 [^29]: Ollama, *gpt-oss* (`120b` 65 Go), consulté le 2026-12-07. <https://ollama.com/library/gpt-oss/tags>
 [^30]: Ollama, *gemma4* (`e4b-it-q4_K_M` 6,6 Go ; `12b-it-q4_K_M` 8,0 Go ; `31b-it-qat` 19 Go), consulté le 2026-12-07. <https://ollama.com/library/gemma4/tags>
 [^31]: Ollama, *qwen3.8* (`27b-q4_K_M` 18 Go ; `27b-q8_0` 30 Go ; `27b-mtp-q4_K_M` avec têtes MTP), consulté le 2026-12-07. <https://ollama.com/library/qwen3.8/tags>
-
+[^32]: Unsloth, *Qwen4-35B-A3B: How to Run Locally* (« Qwen4 stores the n-gram embedding table (engram) on SSD » ; besoins en RAM + VRAM ou mémoire unifiée : 3 bits 17-19 GB, 4 bits 21-25 GB, 8 bits 41 GB ; « Start with 4-bit UD-IQ4_XS on a Mac with 24 GB of unified memory or a 24 GB GPU » ; `UD-Q4_K_XL`, llama.cpp, sans brouillon MTP : RTX 5090 174,9 / 168,6 tokens/s en code / prose, Mac M5 Max 128 Go 91,2 ; mesures de l'éditeur), mis à jour le 2026-12-08, consulté le 2026-12-11. <https://unsloth.ai/docs/models/qwen4> ; Unsloth, *Qwen4-35B-A3B-GGUF* (chaque quantification de 1 à 4 bits en deux fichiers, dont la table n-gram de 11,52 Go ; `UD-Q4_K_M` : 23,66 + 11,52 Go), consulté le 2026-12-11. <https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF>
+[^33]: Niko1221, *Strata* (MIT ; première version en septembre 2026 ; moteur qui garde sur la carte les experts les plus demandés et les autres en RAM ; cartes NVIDIA, AMD et Intel Arc, puces Apple Silicon), rapport d'un utilisateur du 2026-12-06 publié dans le dépôt (Radeon RX 7900 XTX 24 Go, 32 Go de RAM, Windows 11, `UD-Q4_K_XL`, contexte de 262 144 tokens : génération 116,3 / 112,2 tokens/s avec MTP, lecture d'un prompt de 61 000 tokens à 3 766 tokens/s après un réglage de la mémoire réservée ; une seule machine, non reproduit par le guide), consulté le 2026-12-11. <https://github.com/Niko1221/Strata/blob/main/docs/bench-results/2026-12-06-community-rx-7900-xtx-32gb-ram-qwen4-ud-q4-k-xl/README.md>
