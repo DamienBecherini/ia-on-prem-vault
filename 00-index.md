@@ -1,7 +1,7 @@
 ---
 title: 🚀 Index Zero to Hero
 description: "Point d'entrée de la formation Zero to Hero sur l'IA on-premise : pourquoi l'héberger en local et sommaire du vault, des fondations à la mise en œuvre."
-last_modified: "2026-12-07"
+last_modified: "2026-12-11"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -26,7 +26,7 @@ Chaque prompt envoyé à un service cloud est traité sur des serveurs tiers, so
 Un assistant en ligne garde ce que vous lui écrivez, parfois pendant des années, et peut s'en servir pour entraîner ses modèles. Certains services s'en servent aussi pour choisir les publicités que vous voyez, et la recherche montre qu'un assistant chargé de vendre peut orienter un achat sans que l'utilisateur le remarque. Un modèle qui tourne chez vous n'a ni annonceur, ni profil à compléter, ni journal hors de votre disque. Le détail, sources à l'appui : [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]].
 
 **3. Coût prévisible à l'échelle**
-Une API cloud facture à la requête. À faible volume, c'est négligeable. À fort volume, tout dépend de l'API comparée : aux prix de novembre 2026, une appliance PME est amortie en 9 à 19 mois face aux modèles haut de gamme et frontière, mais jamais face aux API facturées sous 1 $ le million de tokens (voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]]).
+Une API cloud facture à la requête. À faible volume, c'est négligeable. À fort volume, tout dépend de l'API comparée : aux prix de novembre 2026, une appliance PME est amortie en 9 à 19 mois face aux modèles haut de gamme et frontière, mais jamais face aux API facturées sous 1 $ le million de tokens (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]).
 
 **4. Contrôle total : modèle, comportement, disponibilité**
 En local, vous choisissez le modèle, vous le personnalisez, il fonctionne sans connexion Internet et sa disponibilité ne dépend pas des politiques tarifaires ou des conditions d'utilisation d'un tiers.
@@ -68,7 +68,7 @@ En local, vous choisissez le modèle, vous le personnalisez, il fonctionne sans 
 - [[04-blueprints/scenario-b-sme-appliance|🏢 Scénario B : L'Appliance PME (Mémoire Unifiée)]]
 - [[04-blueprints/scenario-c-desktop-cluster|🖥️ Scénario C : Le Cluster Bureau (Exo & Thunderbolt)]]
 - [[04-blueprints/scenario-d-datacenter|🏭 Scénario D : Datacenter (RoCE & Multi-GPU)]]
-- [[04-blueprints/tco-comparison|💰 Comparaison TCO : On-Premise vs Cloud API]] — point de rentabilité par scénario
+- [[04-blueprints/tco-comparison|💰 Combien ça coûte : IA locale ou API en ligne]] — prix d'achat, coût par mois et point de rentabilité par scénario
 
 ### 📁 05 - Agents & Assistants On-Premise
 *La couche applicative : l'IA qui vous connaît et l'IA qui agit pour vous.*
@@ -99,10 +99,10 @@ En local, vous choisissez le modèle, vous le personnalisez, il fonctionne sans 
 
 | Utilisateurs simultanés | Taille de modèle | Budget matériel | → Blueprint |
 | :--: | :--: | :--: | :-- |
-| 1 (dev / test) | 8–14B | 1 500 à 3 700 € (oct. 2026 ; > 6 000 € avec une RTX 5090 neuve) | [[04-blueprints/scenario-a-dev-lab\|🛠️ A — Labo Dev]] |
+| 1 (dev / test) | 8–14B | 1 500 à 4 100 € (déc. 2026 ; plus de 10 000 € avec une RTX 5090 neuve) | [[04-blueprints/scenario-a-dev-lab\|🛠️ A — Labo Dev]] |
 | 1 (dev / test) | 70B avec offloading | 1 500 à 2 500 € (GPU 24 Go d'occasion, oct. 2026) | [[04-blueprints/scenario-a-dev-lab\|🛠️ A — Labo Dev]] *(performances limitées)* |
 | 2–20 (PME, équipe de 10–50 personnes) | 70B | 3 900 € à plus de 8 000 € TTC (oct. 2026, en hausse) | [[04-blueprints/scenario-b-sme-appliance\|🏢 B — Appliance PME]] |
-| 2–20 (PME, équipe) | 200B+ / MoE | 10 000–22 000 € | [[04-blueprints/scenario-c-desktop-cluster\|🖥️ C — Cluster Bureau]] |
+| 2–20 (PME, équipe) | 200B+ / MoE | 10 000–25 000 € | [[04-blueprints/scenario-c-desktop-cluster\|🖥️ C — Cluster Bureau]] |
 | 50+ (production) | 70B–400B | > 280 000 € | [[04-blueprints/scenario-d-datacenter\|🏭 D — Datacenter]] |
 | Contrainte SLA < 500 ms | Tout | — | [[04-blueprints/scenario-d-datacenter\|🏭 D — Datacenter]] |
 

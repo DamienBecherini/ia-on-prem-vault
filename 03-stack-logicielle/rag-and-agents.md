@@ -3,7 +3,7 @@ title: "🧩 RAG & Agents : L'architecture de la connaissance"
 description: "Comment donner une mémoire privée et de l'autonomie à un LLM local : du RAG standard aux workflows agentiques (SmolAgents, LangGraph) et au Memory Tree."
 sidebar:
   order: 3
-last_modified: "2026-12-08"
+last_modified: "2026-12-11"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -200,7 +200,7 @@ response = llm.generate(prompt=f"Contexte :\n{context}\n\nQuestion : {user_query
 Sur un cas d'usage de type "copilot documentaire", passer de 20 résultats (pratique courante) à 3 résultats filtrés réduit les tokens envoyés au LLM d'un facteur 5 à 10, sans dégradation perceptible de la qualité si la recherche sémantique est bien calibrée.
 
 > [!tip] Voir aussi
-> Pour la stratégie FinOps côté matériel (L40S vs A100, TCO par token), voir [[04-blueprints/tco-comparison|💰 Comparaison TCO]] et [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]].
+> Pour la stratégie FinOps côté matériel (L40S vs A100, TCO par token), voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]] et [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]].
 
 ---
 

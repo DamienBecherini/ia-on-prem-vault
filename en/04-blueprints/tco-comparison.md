@@ -1,13 +1,13 @@
 ---
-title: "💰 TCO Comparison: On-Premise vs Cloud API"
-description: Total cost of ownership (TCO) analysis of the four on-premise blueprints versus cloud AI APIs — hardware, energy, maintenance, and break-even point.
+title: "💰 What it costs: local AI or online API"
+description: "What a local AI costs (purchase, electricity, upkeep) compared with an online API paid per use, and after how many months the machine pays for itself, for the guide's four scenarios."
 sidebar:
   order: 5
 prices_valid_as_of: "2026-10"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
-last_modified: "2026-12-08"
+last_modified: "2026-12-11"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
 
@@ -68,10 +68,10 @@ To make the comparison concrete, use a typical SME case:
 
 | Item | Amount |
 | :-- | :-- |
-| Hardware (used RTX 3090/4090 PC, or Mac Studio M5 Max 64 GB at €3,659 incl. VAT, or Framework Desktop 64 GB at €2,209 incl. VAT — French prices captured 2026-10-09)[^7][^8] | €1,500 – €3,700 (4-year amortization) |
-| Monthly amortization | ~€30 – €75/month |
+| Hardware (used RTX 3090/4090 PC, or Mac Studio M5 Max 64 GB at €4,099 incl. VAT, or Framework Desktop 64 GB at €2,209 incl. VAT — French prices captured 2026-12-11)[^7][^8] | €1,500 – €4,100 (4-year amortization) |
+| Monthly amortization | ~€30 – €85/month |
 | Electricity (150 W × 8 h/day × 30 days × €0.20/kWh, regulated tariff August 2026)[^12] | ~€7/month |
-| **Total monthly cost** | **~€40 – €85/month** |
+| **Total monthly cost** | **~€40 – €90/month** |
 
 **Cloud equivalent (5 M input tokens + 2.5 M output tokens per month, October 2026 prices; Fable 5.2 captured 2026-11-20):**
 - Haiku 5.5 or GPT-6 Luna ($0.10 / $0.50): 0.5 + 1.25 = **~$1.75/month (~€2)**
@@ -80,7 +80,7 @@ To make the comparison concrete, use a typical SME case:
 - Claude Fable 5.2 ($8 / $40): 40 + 100 = **$140/month (~€129)**
 
 > [!note] Break-even point A
-> At low volume (< 5 M tokens/month), cloud is often cheaper than a dedicated workstation — except against the most expensive frontier models (Fable 5.2: ~€129/month versus €40 to €85 on-premise) or if **data sovereignty** is non-negotiable. On-premise is justified from the first token if your data cannot leave your premises.
+> At low volume (< 5 M tokens/month), cloud is often cheaper than a dedicated workstation — except against the most expensive frontier models (Fable 5.2: ~€129/month versus €40 to €90 on-premise) or if **data sovereignty** is non-negotiable. On-premise is justified from the first token if your data cannot leave your premises.
 
 ---
 
@@ -90,7 +90,7 @@ To make the comparison concrete, use a typical SME case:
 
 | Item | Amount |
 | :-- | :-- |
-| 128 GB appliance (Framework Desktop 128 GB at €3,889 incl. VAT, out of stock · Mac Studio M5 Max 128 GB, price on Apple's configurator · DGX Spark 128 GB ≈ $6,950 ≈ €6,400 — captured 2026-10-09)[^7][^8][^9] | €3,900 – €6,400, €4,500 retained (4-year amortization) |
+| 128 GB appliance (Framework Desktop 128 GB at €3,889 incl. VAT, out of stock, and Mac Studio M5 Max 128 GB at €5,859 incl. VAT, captured 2026-12-11 · DGX Spark 128 GB ≈ $6,950 ≈ €6,400, captured 2026-10-09)[^7][^8][^9] | €3,900 – €6,400, €4,500 retained (4-year amortization) |
 | Monthly amortization | ~€95/month |
 | Electricity (100 W × 12 h/day × 30 days × €0.20/kWh, regulated tariff August 2026)[^12] | ~€7/month |
 | Maintenance, backup, support | ~€50/month |
@@ -120,12 +120,12 @@ To make the comparison concrete, use a typical SME case:
 
 | Item | Amount |
 | :-- | :-- |
-| 4× Mac mini M5 Pro 64 GB (base 24 GB at €1,999 incl. VAT, 64 GB option on Apple's configurator) or 4× Mac Studio M5 Max 64 GB at €3,659 incl. VAT — French prices captured 2026-10-09[^7] | ~€9,000 – €14,600 (4-year amortization) |
+| 4× Mac mini M5 Pro 64 GB (base 24 GB at €1,999 incl. VAT, 64 GB option on Apple's configurator) or 4× Mac Studio M5 Max 64 GB at €4,099 incl. VAT — French prices captured 2026-10-09 (Mac mini) and 2026-12-11 (Mac Studio)[^7] | ~€9,000 – €16,400 (4-year amortization) |
 | Thunderbolt hub + cables | ~€300 |
-| Monthly amortization | ~€195 – €310/month |
+| Monthly amortization | ~€195 – €350/month |
 | Electricity (4 × 30 W × 16 h/day × 30 days × €0.20/kWh, regulated tariff August 2026)[^12] | ~€12/month |
 | Maintenance and administration | ~€80/month |
-| **Total monthly cost** | **~€285 – €400/month** |
+| **Total monthly cost** | **~€285 – €440/month** |
 
 **Cloud equivalent for models > 100B:**
 
@@ -140,7 +140,7 @@ Open-weights models in this class (DeepSeek V4, GLM-5.3, Kimi K3) are available 
 > [!note] Break-even point C
 > Against 24/7 GPU cloud rental (€8,600 to €12,600/month), the desktop cluster is amortized in one to two months. Against serverless APIs serving the same open-weights models (DeepSeek V4 at Together AI: €18 to €68/month for 33.75 M tokens), it is never amortized on cost alone: its advantage is confidentiality, permanent access, and the absence of quotas.
 
-*Calculation: €9,300 to €14,900 of capital / (€8,600/month of GPU cloud − €92/month of cluster running cost excluding amortization) ≈ 1.1 to 1.8 months.*
+*Calculation: €9,300 to €16,700 of capital / (€8,600/month of GPU cloud − €92/month of cluster running cost excluding amortization) ≈ 1.1 to 2.0 months.*
 
 ---
 
@@ -201,9 +201,9 @@ Monthly token volume          Sovereignty constraint   → Recommended blueprint
 
 | Blueprint | Cost/month | 3-year total | Equivalent cloud API 3 years (October 2026 prices, Lambda GPU cloud of November 2026, $1 ≈ €0.92) |
 | :-- | :-- | :-- | :-- |
-| A (dev lab, 5 M in + 2.5 M out/month) | ~€40 – €85 | ~€1,400 – €3,100 | ~€60 (Haiku 5.5) / ~€1,160 (Sonnet 5.5, GPT-6 Sol) / ~€3,300 (GPT-5.5) / ~€4,600 (Fable 5.2) |
+| A (dev lab, 5 M in + 2.5 M out/month) | ~€40 – €90 | ~€1,400 – €3,200 | ~€60 (Haiku 5.5) / ~€1,160 (Sonnet 5.5, GPT-6 Sol) / ~€3,300 (GPT-5.5) / ~€4,600 (Fable 5.2) |
 | B (SME, 34 M tok/month) | ~€155 | ~€5,580 | ~€260 (Haiku 5.5) / ~€670 (DeepSeek V4.1 Flash) / ~€1,160 (Together AI Llama 3.3 70B) / ~€5,200 (Sonnet 5.5) / ~€10,400 (Opus 5.5) / ~€14,900 (GPT-5.5) / ~€20,900 (Fable 5.2) |
-| C (cluster, 34 M tok/month, 100B+ models) | ~€285 – €400 | ~€10,300 – €14,400 | ~€670 (DeepSeek V4.1 Flash) / ~€2,460 (DeepSeek V4 Pro, Together AI) / ~€309,000 (4× A100 on-demand 24/7) |
+| C (cluster, 34 M tok/month, 100B+ models) | ~€285 – €440 | ~€10,300 – €15,800 | ~€670 (DeepSeek V4.1 Flash) / ~€2,460 (DeepSeek V4 Pro, Together AI) / ~€309,000 (4× A100 on-demand 24/7) |
 | D (datacenter, 500 M tok/month) | ~€13,600 | ~€489,600 | ~€77,000 (Sonnet 5.5) / ~€221,000 (GPT-5.5) / ~€309,000 (Fable 5.2) / ~€617,000 (8× A100 on-demand) / ~€888,000 (8× H100 on-demand) / ~€1.07M (8× H100 at Lambda 1-Click reserved rate, $5.54/GPU-h) |
 
 *Calculation: monthly cloud cost from sections A to D × 36 months (DeepSeek captured 2026-10-10, Fable 5.2 on 2026-11-20); GPU cloud: 8× A100 on-demand ≈ $18,630/month at $3.19/GPU-h, 8× H100 on-demand ≈ $26,810/month at $4.59/GPU-h and 8× H100 at the 1-Click reserved rate ≈ $32,350/month at $5.54/GPU-h (Lambda, captured 2026-11-19)[^6].*
@@ -263,7 +263,7 @@ To arbitrate between two inference hardware options, the ratio **tokens per seco
 
 Example reading:
 - RTX 5090 (32 GB, MSRP $1,999, but ≥ $5,000 ≈ €4,600 in stores in September 2026)[^10]: at ~60 tok/s on an 8B model → **~13 tok/s/k€** at the observed price, ~30 at MSRP — the ratio now depends as much on the shortage as on the silicon. In France, the card is listed at €9,300 incl. VAT on 7 December 2026 (see [[02-materiel/stations-multi-gpu|Multi-GPU Workstations]]): the ratio falls to ~6.5 tok/s/k€
-- Mac Studio M5 Max 128 GB (~€5,000, 614 GB/s): if it delivers ~12–15 tok/s on a 70B Q4 → **~2.5–3 tok/s/k€**[^7]
+- Mac Studio M5 Max 128 GB (€5,859 incl. VAT on 11 December 2026, 614 GB/s): if it delivers ~12–15 tok/s on a 70B Q4 → **~2–2.5 tok/s/k€**[^7]
 
 These two figures are consistent: the Mac Studio serves much larger models than the RTX 5090 (32 GB), so direct comparison only makes sense for the **same model and same quantization**.
 
@@ -294,8 +294,8 @@ These two figures are consistent: the Mac Studio serves much larger models than 
 [^4]: Groq, *GroqCloud — Models* (openai/gpt-oss-120b $0.15 / $0.60 per million tokens; Llama 3.3 70B and Llama 3.1 8B moved to "Enterprise / Contact sales", no public price), captured 2026-10-09. <https://console.groq.com/docs/models>
 [^5]: Together AI, *Pricing* (Llama 3.3 70B $1.04 / $1.04; DeepSeek V4 Pro $1.32 / $3.96, DeepSeek V4.1 Flash $0.30 / $1.20, GLM-5.3 $1.40 / $4.40 and Kimi K3 $3 / $15 via OpenAI-compatible API), captured 2026-10-09. <https://www.together.ai/pricing>
 [^6]: Lambda, *GPU Cloud Pricing* (on-demand, price per GPU-hour: H100 SXM $4.59 in an 8-GPU instance and $4.69 in a 4-GPU instance, HGX A100 80 GB $3.19 in an 8-GPU instance; H100 reserved 1-Click Clusters 2 weeks to 1 year: $5.54 – 6.16), captured 2026-11-19. <https://lambda.com/pricing>
-[^7]: Apple, *Mac Studio* and *Mac mini* — Apple Store France (Mac Studio M5 Max 64 GB €3,659 incl. VAT; Mac mini M5 Pro 24 GB €1,999 incl. VAT; 128 GB and 64 GB options on the configurator only), captured 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio> · <https://www.apple.com/fr/shop/buy-mac/mac-mini>
-[^8]: Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (64 GB €2,209 incl. VAT, 128 GB €3,889 incl. VAT, out of stock), captured 2026-10-09. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
+[^7]: Apple, *Mac Studio* and *Mac mini* — Apple Store France: Mac Studio configurator (M5 Max 18-core CPU, 40-core GPU, 512 GB SSD: 48 GB €3,659, 64 GB €4,099, 128 GB €5,859 incl. VAT), captured 2026-12-11; *Mac mini* (M5 Pro 24 GB €1,999 incl. VAT, 64 GB option on the configurator only), captured 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio> · <https://www.apple.com/fr/shop/buy-mac/mac-mini>
+[^8]: Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (64 GB €2,209 incl. VAT, 128 GB €3,889 incl. VAT, without SSD, "Out of stock"), captured 2026-12-11. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
 [^9]: ServeTheHome, *NVIDIA DGX Spark 64GB Launched and Big 128GB GB10 Price Increases* (DGX Spark 128 GB ≈ $6,950, launched at $3,999; 64 GB version at $4,999 via OEMs), 2026-10-03. <https://www.servethehome.com/nvidia-dgx-spark-64gb-launched-and-big-128gb-gb10-price-increases/> · NVIDIA Blog, *NVIDIA DGX Spark 64GB Gives Developers More Ways to Build and Scale Local AI* (same GB10, from $4,999, models up to 100B parameters, OEMs Acer, ASUS, Dell, Gigabyte, HP, MSI from Friday 23 October; two units linked over QSFP = 128 GB, models up to 200B), 2 October 2026. <https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/>
 [^10]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US* (up to $9,500 from third-party sellers for an MSRP of $1,999), 2026-09-14. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu>
 [^11]: DeepSeek, *Models & Pricing* (`deepseek-flash`, served by DeepSeek-V4.1-Flash: $0.30 / $1.20 per million tokens at peak hours — 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday excluding Chinese public holidays — and half price the rest of the time; `deepseek-v4-pro` $1.32 / $3.96), captured 2026-10-10. <https://api-docs.deepseek.com/quick_start/pricing> · DeepSeek, *Privacy Policy* ("we directly collect, process and store your Personal Data in People's Republic of China"), 2026-02-10. <https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html>

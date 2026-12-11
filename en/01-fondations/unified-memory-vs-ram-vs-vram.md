@@ -3,7 +3,7 @@ title: ⚔️ Unified Memory vs RAM vs VRAM
 description: In-depth comparative analysis of the three physical memory architectures for LLM inference.
 sidebar:
   order: 2
-last_modified: "2026-12-07"
+last_modified: "2026-12-11"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -72,7 +72,7 @@ Standard working memory on a conventional PC, installed in motherboard slots (DI
 
 *   **Physical routing:** Data must cross the motherboard to travel from RAM to the processor over a narrow memory bus (typically dual-channel on desktop PCs).
 *   **Why it is slower for LLM decoding:** bandwidth is often on the order of **80 to 100 GB/s** on dual-channel desktops; for large models, this caps token/s throughput.
-*   **The main advantage:** a lower cost per GB than VRAM and high hardware expandability. That cost is no longer "very low": DRAM prices are rising sharply in late 2026 (see [[04-blueprints/tco-comparison|💰 TCO comparison]]).
+*   **The main advantage:** a lower cost per GB than VRAM and high hardware expandability. That cost is no longer "very low": DRAM prices are rising sharply in late 2026 (see [[04-blueprints/tco-comparison|💰 What it costs]]).
 
 ---
 

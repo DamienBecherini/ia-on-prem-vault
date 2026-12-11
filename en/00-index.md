@@ -1,7 +1,7 @@
 ---
 title: 🚀 Zero to Hero Index
 description: "Entry point of the Zero to Hero on-premise AI course: why run AI locally, and a table of contents of the vault by chapter, from foundations to implementation."
-last_modified: "2026-12-07"
+last_modified: "2026-12-11"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -26,7 +26,7 @@ Every prompt sent to a cloud service is processed on third-party servers, often 
 An online assistant keeps what you write to it, sometimes for years, and may use it to train its models. Some services also use it to choose the ads you see, and research shows that an assistant told to sell can steer a purchase without the user noticing. A model that runs at your place has no advertiser, no profile to fill in and no log outside your disk. The details, with sources: [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]].
 
 **3. Predictable cost at scale**
-Cloud APIs bill per request. At low volume, that's negligible. At high volume, it all depends on the API you compare against: at November 2026 prices, an SME appliance pays for itself in 9 to 19 months against high-end and frontier models, but never against APIs billed at under $1 per million tokens (see [[04-blueprints/tco-comparison|💰 TCO comparison]]).
+Cloud APIs bill per request. At low volume, that's negligible. At high volume, it all depends on the API you compare against: at November 2026 prices, an SME appliance pays for itself in 9 to 19 months against high-end and frontier models, but never against APIs billed at under $1 per million tokens (see [[04-blueprints/tco-comparison|💰 What it costs]]).
 
 **4. Full control: model, behavior, availability**
 On-premises, you choose the model, customize it, run without an Internet connection, and availability does not depend on a third party's pricing or terms of service.
@@ -68,7 +68,7 @@ On-premises, you choose the model, customize it, run without an Internet connect
 - [[04-blueprints/scenario-b-sme-appliance|🏢 Scenario B: SME Appliance (Unified Memory)]]
 - [[04-blueprints/scenario-c-desktop-cluster|🖥️ Scenario C: Desktop Cluster (Exo & Thunderbolt)]]
 - [[04-blueprints/scenario-d-datacenter|🏭 Scenario D: Datacenter (RoCE & Multi-GPU)]]
-- [[04-blueprints/tco-comparison|💰 TCO comparison: On-premise vs Cloud API]] — break-even by scenario
+- [[04-blueprints/tco-comparison|💰 What it costs: local AI or online API]] — purchase price, monthly cost and break-even by scenario
 
 ### 📁 05 - On-Premise Agents & Assistants
 *The application layer: AI that knows you, and AI that acts for you.*
@@ -99,10 +99,10 @@ On-premises, you choose the model, customize it, run without an Internet connect
 
 | Concurrent users | Model size | Hardware budget | → Blueprint |
 | :--: | :--: | :--: | :-- |
-| 1 (dev / test) | 8–14B | €1,500 to €3,700 (Oct. 2026; > €6,000 with a new RTX 5090) | [[04-blueprints/scenario-a-dev-lab\|🛠️ A — Dev Lab]] |
+| 1 (dev / test) | 8–14B | €1,500 to €4,100 (Dec. 2026; over €10,000 with a new RTX 5090) | [[04-blueprints/scenario-a-dev-lab\|🛠️ A — Dev Lab]] |
 | 1 (dev / test) | 70B with offloading | €1,500 to €2,500 (used 24 GB GPU, Oct. 2026) | [[04-blueprints/scenario-a-dev-lab\|🛠️ A — Dev Lab]] *(limited performance)* |
 | 2–20 (SME, team of 10–50 people) | 70B | €3,900 to over €8,000 incl. VAT (Oct. 2026, rising) | [[04-blueprints/scenario-b-sme-appliance\|🏢 B — SME Appliance]] |
-| 2–20 (SME, team) | 200B+ / MoE | €10,000–22,000 | [[04-blueprints/scenario-c-desktop-cluster\|🖥️ C — Desktop Cluster]] |
+| 2–20 (SME, team) | 200B+ / MoE | €10,000–25,000 | [[04-blueprints/scenario-c-desktop-cluster\|🖥️ C — Desktop Cluster]] |
 | 50+ (production) | 70B–400B | > €280,000 | [[04-blueprints/scenario-d-datacenter\|🏭 D — Datacenter]] |
 | SLA constraint < 500 ms | Any | — | [[04-blueprints/scenario-d-datacenter\|🏭 D — Datacenter]] |
 
