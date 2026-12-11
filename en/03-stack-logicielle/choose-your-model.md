@@ -3,7 +3,7 @@ title: "🗺️ Choosing your local model"
 description: Practical guide to navigating the open-weights LLM landscape — families, sizes, specializations, and on-premise scenario mapping.
 sidebar:
   order: 4
-last_modified: "2026-12-08"
+last_modified: "2026-12-11"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -37,8 +37,8 @@ See [[01-fondations/quantization-4bit-8bit|Quantization]] to calculate exact foo
 | :-- | :-- |
 | 8–12 GB | Qwen3.5-9B (6.6 GB)[^24] or Gemma 4 E4B (6.6 GB)[^30]; Ternary-Bonsai-2.5-27B fits in 5.99 GB, but only with Prism ML's modified llama.cpp (its Q2_0 version, 7.67 GB, runs on llama.cpp b11556 or newer, with no room for context on 8 GB)[^25] |
 | 16 GB | MiniCPM5-15B-A2.5B (9.1 GB, llama.cpp b12847 or newer; not yet in the Ollama library)[^26] or Gemma 4 12B (8.0 GB)[^30] |
-| 24 GB | Qwen3.8-27B (18 GB)[^31], Inkling 2 Mini (19 GB; the publisher recommends 32 GB)[^27] or Gemma 4 31B (19 GB)[^30]; despite its name, Nemotron 3.5 Bolt 74B-A9B "24GB" has no NVIDIA recipe for a 24 GB card (the lightest: 28 GB, for a GPU with 32 GB or more)[^21] |
-| 48 GB | Qwen4-35B-A3B (33 to 37 GB)[^28]; Qwen3.8-27B in Q8 (30 GB)[^31]; Inkling 2 Mini in Q8 (27.8 GB)[^27] |
+| 24 GB | Qwen3.8-27B (18 GB)[^31], Inkling 2 Mini (19 GB; the publisher recommends 32 GB)[^27] or Gemma 4 31B (19 GB)[^30]; Qwen4-35B-A3B in Q4, with no headroom (21 to 25 GB of memory, its n-gram table staying on the SSD)[^32]; despite its name, Nemotron 3.5 Bolt 74B-A9B "24GB" has no NVIDIA recipe for a 24 GB card (the lightest: 28 GB, for a GPU with 32 GB or more)[^21] |
+| 48 GB | Qwen4-35B-A3B in Q4 with headroom for the context, or in Q8 (41 GB of memory)[^32]; Qwen3.8-27B in Q8 (30 GB)[^31]; Inkling 2 Mini in Q8 (27.8 GB)[^27] |
 | 80 GB (H100) | 70B in FP8/Q8 (~70 GB, short context) or up to ~120B in Q4 (≈ 0.55–0.6 byte/parameter, short context)[^7] |
 | 96 GB | Qwen4-35B-A3B in official FP8 (60 GB)[^28] or gpt-oss-120b (65 GB)[^29]; Qwen3.5-122B-A10B (81 GB) leaves little room for the cache[^24] |
 | 128–160 GB (APU) | 70B Q8 or ~150–230B in Q4 depending on the memory allocatable to the GPU and the KV headroom |
@@ -76,7 +76,7 @@ Natively multimodal (text + image), MoE architecture, released in April 2025[^2]
 The most versatile family in the open-weights landscape, with excellent multilingual coverage (including French). As of Q4 2026:
 
 - **Qwen3.8-27B** (dense, Apache 2.0, vision + video, 262k tokens): ~18 GB in Q4 via Ollama, the default choice for a 24 GB GPU and for code agents (SWE-bench Pro 61.7)[^7].
-- **Qwen4-35B-A3B** (3 December 2026, Apache 2.0, text + image + video, context of 1,048,576 tokens): 35B parameters with 3B active, **plus 20B of "n-gram embeddings"**, hence 33 to 37 GB in Q4: a model for 48 GB, not for 24. Ollama, llama.cpp, vLLM and SGLang have supported it since release[^28]. A **candidate** to try, not yet the default choice: it is four days old and the guide has not tested it.
+- **Qwen4-35B-A3B** (3 December 2026, Apache 2.0, text + image + video, context of 1,048,576 tokens): 35B parameters with 3B active, **plus 20B of "n-gram embeddings"**, hence a 33 to 37 GB file in Q4[^28]. This n-gram table (11.5 GB in Q4) does not need to be in memory: it is read from the SSD, on demand. Unsloth thus counts 21 to 25 GB of RAM + VRAM, or unified memory, in 4-bit (17 to 19 GB in 3-bit) and advises 4-bit from a 24 GB card or Mac[^32]. On a 24 GB card, whatever does not fit goes to RAM, which a [[00-lexique/moe|MoE]] with 3B active handles well (see [[00-lexique/offloading|Offloading]]). Published throughputs, one machine each: with llama.cpp, 91 tokens/s on a 128 GB Mac M5 Max and 169 to 175 on an RTX 5090 (Unsloth measurements)[^32]; 112 to 116 tokens/s on a 24 GB AMD card with 32 GB of RAM and the Strata engine, according to a user report[^33]. Ollama, llama.cpp, vLLM and SGLang have supported it since release[^28]. A **candidate** to try, not yet the default choice: it was released in early December 2026 and the guide has not tested it.
 - **Qwen3-30B-A3B** (MoE, Apache 2.0): 3B active, ~18 GB in Q4, excellent throughput on APUs; same class as **Nemotron 3.5 Lightning 30B-A3B** (NVIDIA, official NVFP4 ≈ 22 GB, commercial OpenMDW 1.1 license)[^13].
 - **Qwen3.8-Flash-Next** and **Qwen3.8-2.4T-A95B** ("Qwen3.8-Max"): flagships under **custom** licenses (qwen-community-1.0, qwen3.8-max), to be read before any commercial use; datacenter size.
 
@@ -237,3 +237,5 @@ Before downloading a model:
 [^29]: Ollama, *gpt-oss* (`120b` 65 GB), accessed 2026-12-07. <https://ollama.com/library/gpt-oss/tags>
 [^30]: Ollama, *gemma4* (`e4b-it-q4_K_M` 6.6 GB; `12b-it-q4_K_M` 8.0 GB; `31b-it-qat` 19 GB), accessed 2026-12-07. <https://ollama.com/library/gemma4/tags>
 [^31]: Ollama, *qwen3.8* (`27b-q4_K_M` 18 GB; `27b-q8_0` 30 GB; `27b-mtp-q4_K_M` with MTP heads), accessed 2026-12-07. <https://ollama.com/library/qwen3.8/tags>
+[^32]: Unsloth, *Qwen4-35B-A3B: How to Run Locally* ("Qwen4 stores the n-gram embedding table (engram) on SSD"; RAM + VRAM or unified memory requirements: 3-bit 17-19 GB, 4-bit 21-25 GB, 8-bit 41 GB; "Start with 4-bit UD-IQ4_XS on a Mac with 24 GB of unified memory or a 24 GB GPU"; `UD-Q4_K_XL`, llama.cpp, without MTP draft: RTX 5090 174.9 / 168.6 tokens/s on code / prose, 128 GB Mac M5 Max 91.2; publisher's measurements), updated 2026-12-08, accessed 2026-12-11. <https://unsloth.ai/docs/models/qwen4> · Unsloth, *Qwen4-35B-A3B-GGUF* (each 1- to 4-bit quantization in two files, including the 11.52 GB n-gram table; `UD-Q4_K_M`: 23.66 + 11.52 GB), accessed 2026-12-11. <https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF>
+[^33]: Niko1221, *Strata* (MIT; first release in September 2026; engine that keeps the most requested experts on the card and the others in RAM; NVIDIA, AMD and Intel Arc cards, Apple Silicon chips), user report of 2026-12-06 published in the repository (Radeon RX 7900 XTX 24 GB, 32 GB of RAM, Windows 11, `UD-Q4_K_XL`, context of 262,144 tokens: generation 116.3 / 112.2 tokens/s with MTP, reading a 61,000-token prompt at 3,766 tokens/s after tuning the reserved memory; a single machine, not reproduced by the guide), accessed 2026-12-11. <https://github.com/Niko1221/Strata/blob/main/docs/bench-results/2026-12-06-community-rx-7900-xtx-32gb-ram-qwen4-ud-q4-k-xl/README.md>
