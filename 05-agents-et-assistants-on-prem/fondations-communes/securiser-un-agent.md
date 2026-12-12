@@ -3,7 +3,7 @@ title: "🛡️ Sécuriser un agent qui agit"
 description: "Pourquoi l'approbation des commandes ne protège pas assez un agent qui agit, ce qu'en disent le CERT-FR, six agences anglo-saxonnes, l'institut canadien de sûreté de l'IA et l'OWASP, et les six règles à appliquer : isoler, couper le réseau, limiter les identifiants, approuver ce qui compte, traiter les extensions comme du code, journaliser hors de portée."
 sidebar:
   order: 9
-last_modified: "2026-12-07"
+last_modified: "2026-12-12"
 freshness: volatile
 prerequisites:
   - "05-agents-et-assistants-on-prem/fondations-communes/possible-architectures"
@@ -123,7 +123,7 @@ Source : OWASP, *Top 10 for Agentic Applications for 2026*[^10]. Le risque d'[[0
 
 ## 🛠️ Mettre en œuvre
 
-Le réglage minimal de chaque agent est dans sa fiche : [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]], [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openclaw|OpenClaw]], [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent|Hermes Agent]].
+Chaque fiche dit quoi régler : [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]], [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openclaw|OpenClaw]], [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent|Hermes Agent]].
 
 Le choix du bac à sable (conteneur, gVisor, microVM), d'un proxy de sortie et des garde-fous : [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]].
 

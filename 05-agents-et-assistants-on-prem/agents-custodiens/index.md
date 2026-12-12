@@ -5,7 +5,7 @@ description: >
   et attendent la validation humaine avant d'agir.
 sidebar:
   order: 1
-last_modified: "2026-12-07"
+last_modified: "2026-12-12"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -62,9 +62,10 @@ La validation humaine protège la sortie (merge, publication), pas l'entrée : c
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode\|OpenCode]] | Agent de code en ligne de commande (MIT), détecte seul Ollama, LM Studio et vLLM ; tout autorisé par défaut, à régler[^8] | ✅ une fois réglé |
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose\|Goose]] | Agent ouvert (Apache-2.0) de l'Agentic AI Foundation, ligne de commande et bureau ; mode autonome par défaut, à régler[^8] | ✅ une fois réglé |
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli\|Codex CLI]] | Agent de code d'OpenAI (Apache-2.0), `--oss` pour Ollama et LM Studio ; bac à sable sans réseau par défaut, statistiques d'usage vers OpenAI à couper[^8] | ✅ une fois réglé |
-| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] | Agent Docker/sandbox, Agent Canvas (automatisations planifiées, agents tiers via ACP), modèles locaux supportés[^6] | ⚠️ configurable |
+| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] | Plateforme d'agents avec interface web, Agent Canvas (automatisations planifiées, agents tiers via ACP), modèles locaux ; bac à sable seulement avec l'installation Docker[^6] | ⚠️ configurable |
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM]] / [[00-lexique/litellm\|lexique]] | Proxy unificateur (Ollama, vLLM, cloud) ; failles exploitées en 2026, à patcher chaque mois[^5] | ✅ si local-only et à jour |
-| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng\|SearXNG]] | Méta-search auto-hébergé, sans API key | ✅ web privacy |
+
+La recherche web (SearXNG) et les autres outils à placer autour d'un agent sont dans [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]].
 
 Les autres agents de code (Cline, Pi, Qwen Code, Mistral Vibe, Kilo Code, mini-swe-agent, Gemini CLI, Crush) tiennent en une ligne dans le [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|comparatif]], qui liste aussi les outils sortis de la sélection le 7 décembre 2026 : Aider (développement arrêté) et Cursor CLI (service en ligne, sans modèle local).
 
@@ -82,5 +83,5 @@ Les autres agents de code (Cline, Pi, Qwen Code, Mistral Vibe, Kilo Code, mini-s
 [^2]: CNIL et Conseil de l'IA et du Numérique, *IA agentique et données personnelles : note exploratoire* (autonomie décisionnelle accrue, responsabilités diluées, risques cyber étendus à tous les services connectés), 2026-07-20. <https://www.cnil.fr/fr/ia-agentique-cnil-cianum-note>
 [^3]: MITRE, *CVE-2026-102697* (Ollama 0.14.0 → < 0.31.2 : opérateurs de contrôle shell ajoutés à une commande approuvée en mode agent, CVSS 3.1 7.8 / 4.0 8.5), publiée le 2026-09-29. <https://cveawg.mitre.org/api/cve/CVE-2026-102697>
 [^5]: CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822 LiteLLM), catalogue daté 2026-10-08 ; LiteLLM, *Version Support Policy* (quatre lignes mineures maintenues depuis le 2026-06-29), 2026-06-20. <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json> · <https://docs.litellm.ai/blog/version-support>
-[^6]: OpenHands GitHub README (dépôt présenté comme « Agent Canvas (beta) », MIT), consulté le 2026-10-10 ; OpenHands, *Introducing Agent Canvas* (2026-06-16) et *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://github.com/OpenHands/OpenHands> · <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
+[^6]: OpenHands, README (MIT ; « Option 1: Without a Sandbox »), consulté le 2026-12-12 ; OpenHands, *Introducing Agent Canvas* (2026-06-16) et *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://github.com/OpenHands/OpenHands> · <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
 [^8]: Dépôts GitHub `anomalyco/opencode` (MIT), `aaif-goose/goose` (Apache-2.0) et `openai/codex` (Apache-2.0) et documentation de chaque projet, consultés le 2026-12-07 ; citations dans chaque fiche. <https://github.com/anomalyco/opencode> · <https://github.com/aaif-goose/goose> · <https://github.com/openai/codex>
