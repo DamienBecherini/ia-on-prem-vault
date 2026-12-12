@@ -13,7 +13,22 @@
 - Never invent sources. Performance claims must be cited with relevant context or written as cautious order-of-magnitude statements.
 - Use Obsidian wikilinks for internal references and footnotes for external sources. Inside a Markdown table, write the alias separator as `\|` (`[[path\|label]]`): a bare `|` ends the cell and breaks the link (`npm test` fails on it).
 - Write the address of a source once, between angle brackets: `<https://example.org/page>`, never `[https://example.org/page](https://example.org/page)`. Obsidian and the site show the same link for both, and the short form halves the weight of the address (the notes are a fifth of the guide). Markdown pages only: in an `.mdx` file (`index.mdx`), `<…>` is read as a tag, so keep `[text](url)` there.
+- A footnote carries the source of what its sentence says today. When a newer release or announcement replaces the fact, its source replaces the older one in the note: no list of successive versions (measured on 2026-12-11: 87 notes cite three sources or more and weigh 56 KB). Applies to notes written or touched from now on, not as a rewriting campaign.
+- The parenthesis of a footnote is the proof, not a summary: the exact words of the source or the precise place (section, release, pull request, article of law), with its date. It does not say again what the sentence already says.
 - If the user explicitly asks not to use project skills or workflows, respect that request while keeping factuality and source constraints.
+
+## Tool sheets (`solutions/`): what the tool's documentation does not say
+
+A sheet is a verdict and the traps, about 6 KB, not a presentation of the tool. Features, installation, general strengths, stars, current version and release pace stay in the tool's own documentation (template decided on 2026-12-12; the Goose sheet is the model). In this order:
+
+1. `> [!tip] En bref` (three-storey rule below).
+2. `> [!warning] Verdict : …`: when to choose the tool, on what conditions (minimum version included), and what it needs to work with a local model.
+3. `## 📤 Ce qui sort de la machine par défaut`.
+4. `## ⚠️ Ce qu'il fait sans demander` (or `## ⚠️ Pièges` for a tool that does not act by itself): one bullet per trap, with the name of the setting to change next to it. No configuration block: the reader's own AI writes it from the name of the setting, and the syntax ages.
+5. `## 🛡️ Avis de sécurité`: what is still open and the minimum version; the fixed ones in one sentence, their identifiers in the note.
+6. `## 🔗 Voir aussi` on one line, without the pages already in `prerequisites`.
+
+A rule that holds for every tool of a comparison is written once, in the comparison page.
 
 ## Lisibilité : lecture à trois étages
 
