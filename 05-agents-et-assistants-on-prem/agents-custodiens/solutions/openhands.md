@@ -23,7 +23,7 @@ prerequisites:
 
 ## 📤 Ce qui sort de la machine par défaut
 
-- **Un signal d'installation, avant tout accord.** Il part au premier lancement ; les autres statistiques (PostHog) attendent votre accord[^4]. À régler : `VITE_DO_NOT_TRACK=1`, qui ne coupe vraiment tout que depuis la 1.26.0[^5].
+- **Un signal d'installation, avant tout accord.** Il part au premier lancement ; les autres statistiques (PostHog) attendent votre accord[^4]. À régler : `VITE_DO_NOT_TRACK=1`, qui ne coupe vraiment tout que depuis la 1.26.0[^5] ; par prudence, bloquer aussi `z.openhands.dev` en sortie.
 - **Vos sessions, si vous choisissez « OpenHands Cloud »** parmi les machines d'exécution : ne garder que des machines internes (locale, Docker, machine virtuelle)[^1].
 
 ## ⚠️ Ce qu'il fait sans demander

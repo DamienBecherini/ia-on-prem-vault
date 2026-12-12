@@ -19,7 +19,7 @@ prerequisites:
 > [!warning] Verdict : ⚠️ configurable, sur une machine isolée seulement
 > Cette fiche existe parce que c'est l'assistant ouvert le plus répandu, pas parce que le guide le conseille : [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/hermes-agent|Hermes Agent]] rend le même service avec des réglages plus prudents. Si vous y tenez : une machine virtuelle ou un ordinateur dédié, la version 2026.11.4 au moins, et une passerelle par personne, car il n'est pas conçu pour séparer des utilisateurs qui ne se font pas confiance[^2].
 >
-> **Modèle local** : llama.cpp géré par OpenClaw, [[00-lexique/ollama|Ollama]], LM Studio, [[00-lexique/vllm|vLLM]] ou SGLang, sans compte[^3]. Éviter les petits modèles : la documentation juge le risque d'[[00-lexique/prompt-injection|injection de prompt]] « souvent trop élevé » avec eux dès que l'agent a des outils ou lit du contenu extérieur[^4].
+> **Modèle local** : llama.cpp géré par OpenClaw, [[00-lexique/ollama|Ollama]], LM Studio, [[00-lexique/vllm|vLLM]] ou SGLang, sans compte[^3]. Un modèle local n'a pas les filtres de sécurité des services en ligne[^3]. Éviter surtout les petits : la documentation juge le risque d'[[00-lexique/prompt-injection|injection de prompt]] « souvent trop élevé » avec eux dès que l'agent a des outils ou lit du contenu extérieur[^4].
 
 ## 📤 Ce qui sort de la machine par défaut
 
@@ -33,7 +33,7 @@ prerequisites:
 - **Lire les conversations de tous ses agents.** Chaque agent voit les sessions des autres, sur toute la passerelle. À régler : `tools.sessions.visibility: "agent"` et `tools.agentToAgent.enabled: false`[^9].
 - **Donner ses droits aux compétences installées.** Le registre public ClawHub distribue du code que la documentation demande de traiter comme « non fiable »[^10], et le CERT-FR cite des compétences qui ont servi à diffuser un logiciel malveillant[^1]. N'en installer aucune sans l'avoir lue.
 
-Deux protections sont en place dès le départ, à ne pas retirer : la passerelle n'écoute que sur la machine et exige un jeton ; un inconnu qui écrit reçoit un code d'appairage et reste ignoré jusqu'à votre accord[^11]. Après chaque changement, lancer `openclaw security audit --deep`.
+Deux protections sont en place dès le départ, à ne pas retirer : la passerelle n'écoute que sur la machine et exige un jeton ; un inconnu qui écrit reçoit un code d'appairage et reste ignoré jusqu'à votre accord[^11]. Dans un groupe, exiger qu'on le mentionne pour qu'il réponde[^8]. Après chaque changement, lancer `openclaw security audit --deep`.
 
 ## 🛡️ Avis de sécurité
 
