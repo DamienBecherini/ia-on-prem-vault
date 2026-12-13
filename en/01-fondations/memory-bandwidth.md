@@ -3,7 +3,7 @@ title: 🏎️ Memory Bandwidth & The "Memory Wall"
 description: Mathematical and hardware analysis of the real bottleneck in local LLM inference.
 sidebar:
   order: 1
-last_modified: "2026-12-11"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -125,18 +125,18 @@ Two dated remarks (Q4 2026). Intel is preparing a "capacity-first" inference GPU
 ## 📚 Sources and references
 
 [^1]: Amir Gholami et al., *AI and Memory Wall* (arXiv:2403.14123), 2024. <https://arxiv.org/abs/2403.14123>
-[^2]: Meta, *Llama 4 Model Card* (Scout/Maverick, MoE, no dense "70B" variant), 2025. <https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/MODEL_CARD.md>
+[^2]: Meta, *Llama 4 Model Card*, 2025. <https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/MODEL_CARD.md>
 [^3]: ServeTheHome, *AMD Ups Ante With 192GB Ryzen AI Max PRO 400 Chips for AI Systems*, 2026. <https://www.servethehome.com/amd-reveals-ryzen-ai-max-pro-400-series-192gb-ram-for-ai-systems/>
-[^4]: Apple, *Mac Studio — Technical Specifications* (M5 Max 614 GB/s, M5 Ultra 1.2 TB/s; the page has described the M5 generation since 2026-08-25, the M4 Max 546 GB/s / M3 Ultra 819 GB/s values remain on the "Mac Studio (2025)" sheet), re-read on 2026-10-09. <https://www.apple.com/mac-studio/specs/> · Apple Support, *Mac Studio (2025) — Tech Specs*. <https://support.apple.com/en-us/122211>
+[^4]: Apple, *Mac Studio — Technical Specifications*, re-read on 2026-10-09. <https://www.apple.com/mac-studio/specs/> · Apple Support, *Mac Studio (2025) — Tech Specs*. <https://support.apple.com/en-us/122211>
 [^5]: NVIDIA, *GeForce RTX 5090 product page* (32 GB GDDR7, 512-bit bus, TGP 575 W). <https://www.nvidia.com/fr-fr/geforce/graphics-cards/50-series/rtx-5090/>
 [^6]: TechPowerUp, *NVIDIA GeForce RTX 5090 Specs* (memory bandwidth 1.79 TB/s), 2026. <https://www.techpowerup.com/gpu-specs/geforce-rtx-5090.c4216>
-[^7]: NVIDIA, *DGX Spark* — product page (Grace Blackwell GB10, 128 GB LPDDR5x, ~273 GB/s, native FP4), re-read on 2026-10-09. <https://www.nvidia.com/en-us/products/workstations/dgx-spark/>
-[^10]: Apple MLX, *Distributed Communication* ("Starting from macOS 26.2, RDMA over thunderbolt is available"; JACCL backend), consulted 2026-10-10. <https://ml-explore.github.io/mlx/build/html/usage/distributed.html>
-[^11]: AMD, *AMD Ryzen AI Max+ PRO 495* — product page (192 GB LPDDR5X-8533, 256-bit bus), consulted 2026-10-09. <https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html> · Framework, *The 192GB Framework Desktop is open for pre-order* (pre-orders from 2026-09-30, shipping November 2026), 30 September 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order>
+[^7]: NVIDIA, *DGX Spark* — product page, re-read on 2026-10-09. <https://www.nvidia.com/en-us/products/workstations/dgx-spark/>
+[^10]: Apple MLX, *Distributed Communication*, consulted 2026-10-10. <https://ml-explore.github.io/mlx/build/html/usage/distributed.html>
+[^11]: AMD, *AMD Ryzen AI Max+ PRO 495* — product page (192 GB LPDDR5X-8533, 256-bit bus), consulted 2026-10-09. <https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html> · Framework, *The 192GB Framework Desktop is open for pre-order*, 30 September 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order>
 [^12]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US — third-party sellers now demand as much as $9,500* (MSRP $1,999), 14 September 2026. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu> · NVIDIA, *RTX PRO 6000 Blackwell Workstation Edition* (96 GB GDDR7 ECC, 1,792 GB/s). <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/>
-[^13]: F. Liang et al., *SSD-LLaMA: SSD-Native Inference for Trillion-Parameter MoE at 1+ Token/s on a Consumer PC* (test bench: RTX 5090, 16–32 GB of RAM, 4 TB NVMe up to 9 GiB/s sequential read; up to 14.8 GB/s for the fastest PCIe 5.0 SSDs; Kimi-K2.7-Code, 543.6 GiB, at 1.03 tokens/s in generation with 32 GB of RAM), arXiv:2609.18110, 16 September 2026. <https://arxiv.org/abs/2609.18110>
-[^14]: Leviathan, Kalman, Matias (Google), *Fast Inference from Transformers via Speculative Decoding* ("without changing the distribution"; "2X-3X acceleration" on T5-XXL), 2022. <https://arxiv.org/abs/2211.17192>
-[^15]: vLLM Docs, *Speculative Decoding* (EAGLE, MTP, draft model, n-gram; "to reduce inter-token latency under medium-to-low QPS (queries per second), memory-bound workloads"; "theoretically lossless up to the precision limits of hardware numerics"), accessed 2026-12-07. <https://docs.vllm.ai/en/latest/features/speculative_decoding/>
-[^16]: llama.cpp, PR #22673 *llama + spec: MTP Support* (merged 2026-05-16; measurements on DGX Spark; "Prompt processing (PP) speed typically takes a negative hit when MTP is enabled"). <https://github.com/ggml-org/llama.cpp/pull/22673>
-[^17]: llama.cpp, *Speculative decoding* (`--spec-type`: `draft-mtp`, `draft-eagle3`…; draft model `-md`), accessed 2026-12-07. <https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md>
-[^18]: Ollama, *Modelfile* ("draft_num_predict | Maximum number of speculative draft tokens to predict per step when a draft model is available"), accessed 2026-12-07. <https://github.com/ollama/ollama/blob/main/docs/modelfile.mdx>
+[^13]: F. Liang et al., *SSD-LLaMA: SSD-Native Inference for Trillion-Parameter MoE at 1+ Token/s on a Consumer PC*, arXiv:2609.18110, 16 September 2026. <https://arxiv.org/abs/2609.18110>
+[^14]: Leviathan, Kalman, Matias (Google), *Fast Inference from Transformers via Speculative Decoding* ("without changing the distribution"), 2022. <https://arxiv.org/abs/2211.17192>
+[^15]: vLLM Docs, *Speculative Decoding* ("to reduce inter-token latency under medium-to-low QPS (queries per second), memory-bound workloads"; "theoretically lossless up to the precision limits of hardware numerics"), accessed 2026-12-07. <https://docs.vllm.ai/en/latest/features/speculative_decoding/>
+[^16]: llama.cpp, PR #22673 *llama + spec: MTP Support* (merged 2026-05-16). <https://github.com/ggml-org/llama.cpp/pull/22673>
+[^17]: llama.cpp, *Speculative decoding*, accessed 2026-12-07. <https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md>
+[^18]: Ollama, *Modelfile*, accessed 2026-12-07. <https://github.com/ollama/ollama/blob/main/docs/modelfile.mdx>

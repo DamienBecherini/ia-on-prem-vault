@@ -49,14 +49,14 @@ prerequisites:
 
 ## 📚 Sources
 
-[^1]: OpenHands, *Introducing Agent Canvas* (« from a local setup to Docker containers, remote VMs, Kubernetes clusters » ; « OpenHands is MIT licensed »), 2026-06-16, consulté le 2026-12-13. <https://www.openhands.dev/blog/introducing-agent-canvas>
-[^2]: OpenHands, *Use any coding agent in OpenHands with ACP* (« Claude Code, Codex, or the Gemini CLI »), 2026-06-18. <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
-[^3]: OpenHands, README, « Option 1: Without a Sandbox » (« the agent will have full access to your filesystem! »), options 2 et 3, consulté le 2026-12-12. <https://github.com/OpenHands/OpenHands>
-[^4]: OpenHands Docs, *Local LLMs* (« A recent GPU with at least 24GB of VRAM for quantized variants »), consulté le 2026-12-12. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
+[^1]: OpenHands, *Introducing Agent Canvas*, 2026-06-16, consulté le 2026-12-13. <https://www.openhands.dev/blog/introducing-agent-canvas>
+[^2]: OpenHands, *Use any coding agent in OpenHands with ACP*, 2026-06-18. <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
+[^3]: OpenHands, README, « Option 1: Without a Sandbox », options 2 et 3, consulté le 2026-12-12. <https://github.com/OpenHands/OpenHands>
+[^4]: OpenHands Docs, *Local LLMs*, consulté le 2026-12-12. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
 [^5]: OpenHands, `src/services/settings.ts` (`confirmation_mode: false`), consulté le 2026-12-12. <https://github.com/OpenHands/OpenHands/blob/main/src/services/settings.ts>
 [^6]: ANSSI, *Recommandations de sécurité pour un système d'IA générative* (ANSSI-PA-102, R30), 2024-04-29. <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
-[^7]: OpenHands, *Release v1.25.0*, PR #17007 (« keep local session keys off externally reachable listeners »), 2026-10-06. <https://github.com/OpenHands/OpenHands/pull/17007>
+[^7]: OpenHands, *Release v1.25.0*, PR #17007, 2026-10-06. <https://github.com/OpenHands/OpenHands/pull/17007>
 [^8]: OpenHands, `docs/SELF_HOSTING.md` (`LOCAL_BACKEND_API_KEY`, `--public`), consulté le 2026-12-12. <https://github.com/OpenHands/OpenHands/blob/main/docs/SELF_HOSTING.md>
 [^9]: OpenHands, avis GHSA-7h8w-hj9j-8rjw (2026-03-23), consulté le 2026-12-12. <https://github.com/OpenHands/OpenHands/security/advisories>
-[^10]: OpenHands, `src/services/telemetry.ts` (« Install event (canvas_install): Sent immediately on first use, regardless of consent »), consulté le 2026-12-12. <https://github.com/OpenHands/OpenHands/blob/main/src/services/telemetry.ts>
-[^11]: OpenHands, *Release v1.26.0*, PR #18086 (avant, l'interface contactait `z.openhands.dev` malgré ce réglage), 2026-10-08. <https://github.com/OpenHands/OpenHands/pull/18086>
+[^10]: OpenHands, `src/services/telemetry.ts`, consulté le 2026-12-12. <https://github.com/OpenHands/OpenHands/blob/main/src/services/telemetry.ts>
+[^11]: OpenHands, *Release v1.26.0*, PR #18086, 2026-10-08. <https://github.com/OpenHands/OpenHands/pull/18086>

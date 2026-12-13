@@ -1,9 +1,9 @@
 ---
 title: "⚙️ Configurer vLLM en production multi-GPU"
-description: Installation, configuration tensor parallel, déploiement multi-nœuds avec Ray, et bonnes pratiques de production pour vLLM sur GPU NVIDIA.
+description: Tensor parallelism, déploiement multi-nœuds avec Ray et paramètres critiques de production pour vLLM sur GPU NVIDIA.
 sidebar:
   order: 5
-last_modified: "2026-12-07"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -11,7 +11,7 @@ verified_hitl_url: "https://damien.becherini.fr"
 ---
 
 > [!tip] En bref
-> vLLM transforme un serveur GPU en API d'inférence haute performance. Ce guide couvre l'installation, la configuration mono et multi-GPU, le déploiement multi-nœuds via Ray, et les paramètres critiques pour la production.
+> vLLM transforme un serveur GPU en API d'inférence haute performance. Cette page couvre les choix de configuration mono et multi-GPU, le déploiement multi-nœuds via Ray et les paramètres critiques pour la production.
 
 > [!info] Prérequis
 > Ce guide suppose des GPU NVIDIA (capacité de calcul ≥ 7.5) avec un pilote compatible **CUDA 13.0** — la cible par défaut des roues et images vLLM depuis la 0.28 (août 2026) et la seule depuis la 0.33 (novembre 2026), qui ne publie plus de variantes CUDA 12.9 — et **Python 3.11 à 3.14**[^1][^9]. Pour Apple Silicon ou AMD ROCm, les instructions d'installation diffèrent — voir la [documentation officielle vLLM](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/).
@@ -20,59 +20,20 @@ verified_hitl_url: "https://damien.becherini.fr"
 
 ## 1. Installation
 
-### Via pip (recommandé)
-
-```bash
-# Python 3.11-3.14 ; roue par défaut CUDA 13.0
-# (depuis vLLM 0.33 : CUDA 13.0 uniquement, plus de variante CUDA 12.9)
-pip install vllm
-
-# Vérification
-python -c "import vllm; print(vllm.__version__)"
-```
-
-### Via Docker (production recommandée)
-
-L'image officielle évite les conflits de dépendances CUDA[^1] :
-
-```bash
-docker pull vllm/vllm-openai:latest
-
-docker run --runtime nvidia --gpus all \
-  -p 8000:8000 \
-  -v ~/.cache/huggingface:/root/.cache/huggingface \
-  vllm/vllm-openai:latest \
-  --model meta-llama/Llama-3.1-8B-Instruct \
-  --dtype auto
-```
-
-> [!note] Cache Hugging Face
-> Montez le cache HF pour éviter de retélécharger les modèles à chaque redémarrage du container. En production, utilisez un volume Docker dédié plutôt que `~/.cache`.
+vLLM s'installe par `pip` (Python 3.11 à 3.14 ; la roue par défaut vise CUDA 13.0, seule variante depuis vLLM 0.33) ou par Docker, recommandé en production : l'image officielle `vllm/vllm-openai` évite les conflits de dépendances CUDA[^1].
 
 ---
 
 ## 2. Configuration mono-GPU
 
-### Démarrage minimal
-
-```bash
-vllm serve meta-llama/Llama-3.1-8B-Instruct \
-  --host 0.0.0.0 \
-  --port 8000
-```
-
 ### Paramètres essentiels
 
-```bash
-vllm serve meta-llama/Llama-3.1-70B-Instruct \
-  --host 0.0.0.0 \
-  --port 8000 \
-  --dtype bfloat16 \                    # bf16 natif sur Ampere+, plus stable que fp16
-  --max-model-len 8192 \               # fenêtre de contexte max (limite le KV Cache)
-  --gpu-memory-utilization 1.0 \      # fraction de VRAM allouée à vLLM (défaut 1.0 depuis la 0.34 ; à omettre sur un GPU dédié)
-  --max-num-seqs 256 \                 # requêtes concurrentes max en continuous batching
-  --served-model-name llama-70b        # alias dans l'API (évite d'exposer le chemin HF)
-```
+Quatre paramètres décident du comportement d'un serveur mono-GPU :
+
+- `--max-model-len` : fenêtre de contexte maximale, qui borne le KV Cache ;
+- `--max-num-seqs` : requêtes traitées en même temps (continuous batching) ;
+- `--gpu-memory-utilization` : fraction de VRAM allouée à vLLM (1.0 par défaut depuis la 0.34, voir ci-dessous) ;
+- `--served-model-name` : alias du modèle dans l'API, qui évite d'exposer le chemin Hugging Face.
 
 **Paramètre critique — `gpu-memory-utilization` :**
 vLLM réserve la fraction indiquée de VRAM pour l'ensemble du moteur (poids, activations et KV Cache). Depuis la 0.34, le cache KV extensible est actif par défaut : vLLM mesure la mémoire libre après la capture des graphes CUDA, et `gpu-memory-utilization` vaut 1.0 par défaut (0.92 auparavant). Sur un GPU dédié, ne fixez plus de valeur : une valeur explicite comme 0.92 donne désormais un cache plus petit. Contrepartie annoncée par les notes de version de la 0.34 : sous forte concurrence, ce cache plus grand augmente le débit et réduit le TTFT, mais la latence par token généré (TPOT) peut monter de 6 à 18 % sur certains modèles (H200, concurrence 128). Si votre SLA porte sur la vitesse de génération, comparez `vllm:inter_token_latency_seconds` avant et après la mise à jour. Si la hausse se confirme, revenez à `--gpu-memory-utilization 0.9` ou passez `--no-enable-extensible-kv-cache`[^16]. Fixez une valeur (0.85-0.9) seulement si d'autres processus partagent le GPU ou la mémoire (DGX Spark) ; `--no-enable-extensible-kv-cache` rétablit l'ancien dimensionnement[^2][^16].
@@ -87,50 +48,16 @@ vLLM réserve la fraction indiquée de VRAM pour l'ensemble du moteur (poids, ac
 
 ### Modèles quantifiés (AWQ / GPTQ / FP8)
 
-```bash
-# Modèle AWQ (meilleure qualité à iso-mémoire vs GGUF Q4)
-vllm serve TheBloke/Llama-2-70B-Chat-AWQ \
-  --quantization awq \
-  --dtype auto
-
-# Modèle GPTQ
-vllm serve TheBloke/Llama-2-70B-GPTQ \
-  --quantization gptq \
-  --dtype float16
-
-# FP8 en ligne, sans checkpoint pré-quantifié (Ada Lovelace / Hopper / Blackwell)
-# vLLM ≥ 0.31 : la méthode s'appelle fp8_per_tensor ; l'ancien nom "fp8" redirige
-vllm serve meta-llama/Llama-3.1-70B-Instruct \
-  --quantization fp8_per_tensor
-```
-
-Depuis vLLM 0.31, la quantification FP8 en ligne s'appelle `fp8_per_tensor` ; l'ancien nom `fp8` est redirigé vers elle[^13].
+vLLM sert les checkpoints déjà quantifiés en AWQ ou en GPTQ. Sans checkpoint pré-quantifié, `--quantization fp8_per_tensor` quantifie en FP8 au chargement (Ada Lovelace, Hopper, Blackwell) ; depuis vLLM 0.31, l'ancien nom `fp8` est redirigé vers elle[^13].
 
 > [!warning] GGUF : expérimental seulement
-> vLLM peut charger un GGUF via le plugin `vllm-gguf-plugin` (ex. `vllm serve unsloth/Qwen3-0.6B-GGUF:Q4_K_M --tokenizer Qwen/Qwen3-0.6B`), mais le projet qualifie ce support de « hautement expérimental et peu optimisé »[^10]. En production, utilisez des poids HuggingFace natifs (safetensors) ou des quantifications AWQ/GPTQ/FP8. Pour convertir un modèle, voir [[06-mise-en-oeuvre/migrate-ollama-to-vllm|Migration Ollama → vLLM]].
+> vLLM peut charger un GGUF via le plugin `vllm-gguf-plugin`, mais le projet qualifie ce support de « hautement expérimental et peu optimisé »[^10]. En production, utilisez des poids HuggingFace natifs (safetensors) ou des quantifications AWQ/GPTQ/FP8. Pour convertir un modèle, voir [[06-mise-en-oeuvre/migrate-ollama-to-vllm|Migration Ollama → vLLM]].
 
 ---
 
 ## 3. Configuration multi-GPU (Tensor Parallelism)
 
-Le **Tensor Parallelism** répartit les poids d'une même couche sur plusieurs GPU du même serveur via NVLink ou PCIe. C'est le mode recommandé pour les modèles qui ne tiennent pas dans une seule carte[^3].
-
-```bash
-# 2 GPU — modèle 70B dans 2 × 40 Go
-vllm serve meta-llama/Llama-3.1-70B-Instruct \
-  --tensor-parallel-size 2 \
-  --dtype bfloat16
-
-# 4 GPU — modèle 70B avec marges confortables
-vllm serve meta-llama/Llama-3.1-70B-Instruct \
-  --tensor-parallel-size 4
-
-# 8 GPU — modèle 405B ou MoE massif
-vllm serve meta-llama/Llama-3.1-405B-Instruct \
-  --tensor-parallel-size 8 \
-  --pipeline-parallel-size 1 \
-  --dtype bfloat16
-```
+Le **Tensor Parallelism** répartit les poids d'une même couche sur plusieurs GPU du même serveur via NVLink ou PCIe. C'est le mode recommandé pour les modèles qui ne tiennent pas dans une seule carte (option `--tensor-parallel-size`)[^3].
 
 **Règle de dimensionnement :**
 - `tensor-parallel-size` doit diviser le nombre de têtes d'attention du modèle (en pratique 1, 2, 4 ou 8 pour les modèles courants)[^3]
@@ -155,56 +82,17 @@ Pour dépasser la capacité d'un seul serveur, vLLM s'appuie sur **Ray** pour di
 
 ### Prérequis réseau
 
-Les nœuds doivent se voir sur un réseau à faible latence. Idéalement RoCE/InfiniBand : la doc vLLM recommande d'activer InfiniBand (`--privileged -e NCCL_IB_HCA=mlx5` dans `run_cluster.sh`) et de vérifier avec `NCCL_DEBUG=TRACE` que NCCL utilise `NET/IB/GDRDMA` et non `NET/Socket`[^4]. Un Ethernet 25 Gb reste exploitable pour du Pipeline Parallelism (moins exigeant en bande passante que le Tensor Parallelism), au prix d'un TTFT plus élevé — la doc vLLM ne donne pas de seuil chiffré, mesurez sur votre charge.
+Les nœuds doivent se voir sur un réseau à faible latence. Idéalement RoCE/InfiniBand : la doc vLLM recommande d'activer InfiniBand et de vérifier que NCCL passe bien par lui (`NET/IB/GDRDMA`) et non par des sockets (`NET/Socket`)[^4]. Un Ethernet 25 Gb reste exploitable pour du Pipeline Parallelism (moins exigeant en bande passante que le Tensor Parallelism), au prix d'un TTFT plus élevé — la doc vLLM ne donne pas de seuil chiffré, mesurez sur votre charge.
 
-### Configuration du cluster Ray
+### vLLM sur le cluster
 
-```bash
-# === Sur le nœud HEAD (nœud 0) ===
-pip install ray vllm
-
-# Démarrer le processus Ray head
-# Ray ≥ 2.61 : créer le jeton d'abord, puis copier ~/.ray/auth_token sur chaque worker et chaque client
-ray get-auth-token --generate
-ray start --head --port=6379
-
-# === Sur chaque nœud WORKER (nœuds 1, 2, ...) ===
-pip install ray vllm
-
-# Rejoindre le cluster (remplacer HEAD_IP par l'IP du nœud head)
-ray start --address='HEAD_IP:6379'
-
-# === Vérifier le cluster ===
-ray status
-# → affiche les nœuds connectés et les GPU disponibles
-```
-
-### Lancer vLLM sur le cluster
-
-```bash
-# Sur le nœud HEAD — vLLM utilise Ray pour distribuer automatiquement
-vllm serve meta-llama/Llama-3.1-405B-Instruct \
-  --tensor-parallel-size 4 \        # 4 GPU par nœud
-  --pipeline-parallel-size 2 \      # 2 nœuds
-  --distributed-executor-backend ray \
-  --host 0.0.0.0 \
-  --port 8000
-```
-
-vLLM et Ray gèrent automatiquement la répartition : les 4 premiers GPU (nœud 0) traitent les premières couches, les 4 suivants (nœud 1) les suivantes[^4]. La doc officielle fournit `examples/ray_serving/run_cluster.sh` pour démarrer head et workers dans l'image `vllm/vllm-openai` (une `VLLM_HOST_IP` par nœud) ; sans Ray, lancez `vllm serve … --nnodes 2 --node-rank 0 --master-addr HEAD_IP` sur le head et `--node-rank 1 --headless` sur le worker[^4].
+`vllm serve` se lance sur le nœud de tête avec `--distributed-executor-backend ray` ; le Tensor Parallelism s'applique dans chaque nœud (`--tensor-parallel-size`), le Pipeline Parallelism entre les nœuds (`--pipeline-parallel-size`) : avec 4 GPU par nœud et 2 nœuds, les 4 premiers GPU traitent les premières couches, les 4 suivants les suivantes[^4]. La doc officielle fournit un script qui démarre le cluster dans l'image `vllm/vllm-openai` (`examples/ray_serving/run_cluster.sh`), et vLLM sait aussi se déployer sur plusieurs nœuds sans Ray (`--nnodes`, `--node-rank`)[^4]. Depuis Ray 2.61, un jeton est exigé sur chaque nœud et chaque client du cluster : voir [[00-lexique/ray|Ray]].
 
 ### Désagrégation Prefill / Decode
 
 Architecture avancée (expérimentale) qui isole des nœuds dédiés au **Prefill** (lecture du prompt, compute-bound) et d'autres au **Decode** (génération, memory-bandwidth-bound)[^5]. Le gain de TTFT dépend du connecteur KV et de la longueur des prompts — la doc vLLM ne publie pas de chiffre : mesurez-le avec `vllm bench serve`[^5].
 
-```bash
-# Désagrégation P/D — même flag sur les deux rôles, connecteur NIXL
-# (kv_role : "kv_producer" côté Prefill, "kv_consumer" côté Decode, "kv_both" pour les deux)
-vllm serve ... \
-  --kv-transfer-config '{"kv_connector":"NixlConnector","kv_role":"kv_both"}'
-```
-
-Les connecteurs disponibles au T4 2026 sont `NixlConnector`, `LMCacheConnectorV1`, `MooncakeConnector`, `OffloadingConnector` (déport CPU) et `MultiConnector` ; la fonctionnalité est documentée comme « expérimentale et susceptible de changer »[^5]. Les flags `--role` et `--num-speculative-tokens` n'existent pas dans `vllm serve` (la spéculation se configure via `--speculative-config`)[^8].
+Les connecteurs disponibles au T4 2026 sont `NixlConnector`, `LMCacheConnectorV1`, `MooncakeConnector`, `OffloadingConnector` (déport CPU) et `MultiConnector` ; la fonctionnalité est documentée comme « expérimentale et susceptible de changer »[^5].
 
 > [!note] Stabilité
 > La désagrégation Prefill/Decode est disponible mais encore en évolution active en 2026. À tester en staging avant tout déploiement production. Côté sécurité, utilisez vLLM ≥ 0.34.0 avec un connecteur KV (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]).
@@ -215,38 +103,15 @@ Les connecteurs disponibles au T4 2026 sont `NixlConnector`, `LMCacheConnectorV1
 
 ### Authentification API
 
-```bash
-vllm serve ... \
-  --api-key "VOTRE-TOKEN-A-REMPLACER"
-```
-
-Ou via variable d'environnement :
-```bash
-export VLLM_API_KEY="VOTRE-TOKEN-A-REMPLACER"
-vllm serve ...
-```
-
-Préférez la variable à l'option : une option de commande est lisible par tous les utilisateurs de la machine (`ps`). Pour ne pas écrire le jeton dans l'unité systemd non plus, voir [[06-mise-en-oeuvre/local-inference-security#Où ranger les jetons|où ranger les jetons]]. Les clients doivent envoyer `Authorization: Bearer VOTRE-TOKEN-A-REMPLACER`. Attention : `--api-key` ne couvre pas toutes les routes : en production, placez un reverse proxy authentifiant devant *tous* les chemins (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]]). Depuis vLLM 0.32.0 (18 octobre 2026), `--allowed-origins` vaut `[]` par défaut au lieu de `["*"]` (CVE-2026-115917). Une interface web qui appelle vLLM directement depuis le navigateur doit déclarer son origine (`--allowed-origins '["https://chat.interne.example"]'`). Les clients côté serveur (SDK, curl, LiteLLM) ne sont pas concernés[^15].
+Le jeton se donne par l'option `--api-key` ou par la variable d'environnement `VLLM_API_KEY`. Préférez la variable à l'option : une option de commande est lisible par tous les utilisateurs de la machine (`ps`). Pour ne pas écrire le jeton dans l'unité systemd non plus, voir [[06-mise-en-oeuvre/local-inference-security#Où ranger les jetons|où ranger les jetons]]. Les clients doivent envoyer `Authorization: Bearer VOTRE-TOKEN-A-REMPLACER`. Attention : `--api-key` ne couvre pas toutes les routes : en production, placez un reverse proxy authentifiant devant *tous* les chemins (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]]). Depuis vLLM 0.32.0 (18 octobre 2026), `--allowed-origins` vaut `[]` par défaut au lieu de `["*"]` (CVE-2026-115917). Une interface web qui appelle vLLM directement depuis le navigateur doit déclarer son origine (`--allowed-origins '["https://chat.interne.example"]'`). Les clients côté serveur (SDK, curl, LiteLLM) ne sont pas concernés[^15].
 
 ### Limites et timeouts
 
-```bash
-vllm serve ... \
-  --max-num-seqs 512 \              # séquences traitées par itération (batch continu)
-  --max-num-queued-reqs 1024        # requêtes en vol max ; au-delà : HTTP 503 (vLLM ≥ 0.29)
-# Les logs de requêtes sont désactivés par défaut (--enable-log-requests pour déboguer)[^8]
-```
-
-`--max-num-seqs` borne le nombre de séquences traitées par itération, pas la file d'attente (illimitée par défaut) : c'est `--max-num-queued-reqs` (vLLM 0.29) qui produit le 503, à dimensionner autour de `data_parallel_size × max_num_seqs` plus la profondeur de file souhaitée[^2][^8]. vLLM n'a pas de timeout par requête côté moteur : fixez-le dans le reverse proxy (Caddy `reverse_proxy … { transport http { response_header_timeout 120s } }`, Nginx `proxy_read_timeout 120s`) ou côté client[^8].
+Les journaux de requêtes sont désactivés par défaut (`--enable-log-requests` pour déboguer)[^8]. `--max-num-seqs` borne le nombre de séquences traitées par itération, pas la file d'attente (illimitée par défaut) : c'est `--max-num-queued-reqs` (vLLM 0.29) qui produit le 503, à dimensionner autour de `data_parallel_size × max_num_seqs` plus la profondeur de file souhaitée[^2][^8]. vLLM n'a pas de timeout par requête côté moteur : fixez-le dans le reverse proxy ou côté client[^8].
 
 ### Optimisation KV Cache — quantification FP8
 
-Sur GPU NVIDIA (CUDA 11.8+) et AMD ROCm, la quantification du KV Cache en FP8 divise par deux son empreinte par rapport au BF16 ; sans calibration, toutes les échelles valent 1.0 — la doc recommande de calibrer avec `llm-compressor` et d'exclure les couches à fenêtre glissante (`--kv-cache-dtype-skip-layers sliding_window`)[^6] :
-
-```bash
-vllm serve ... \
-  --kv-cache-dtype fp8
-```
+Sur GPU NVIDIA (CUDA 11.8+) et AMD ROCm, la quantification du KV Cache en FP8 divise par deux son empreinte par rapport au BF16 ; sans calibration, toutes les échelles valent 1.0 — la doc recommande de calibrer avec `llm-compressor` et d'exclure les couches à fenêtre glissante (`--kv-cache-dtype-skip-layers sliding_window`)[^6]. L'option : `--kv-cache-dtype fp8`.
 
 La taille du KV Cache effectivement allouée est écrite dans les logs de démarrage (« GPU KV cache size: … tokens ») ; il n'existe pas de flag dédié pour l'afficher[^8].
 
@@ -254,83 +119,16 @@ La taille du KV Cache effectivement allouée est écrite dans les logs de démar
 
 En environnement multi-utilisateurs ou multi-agents, plusieurs requêtes partagent souvent le même **System Prompt** (500-2000 tokens) ou le même document RAG en contexte. Sans APC, vLLM calcule et stocke le KV Cache de ce préfixe **N fois** — une fois par requête — gaspillant VRAM et temps de calcul. Depuis l'architecture V1, l'APC est activé par défaut : il n'y a rien à faire pour en bénéficier[^7].
 
-```bash
-vllm serve meta-llama/Llama-3.1-70B-Instruct \
-  --max-model-len 8192
-# L'APC est actif par défaut ; --no-enable-prefix-caching pour le couper,
-# --prefix-caching-hash-algo xxhash pour un hachage plus rapide (sha256 par défaut)
-```
+Pour le couper : `--no-enable-prefix-caching`. Pour un hachage plus rapide : `--prefix-caching-hash-algo xxhash` (`sha256` par défaut).
 
 **Fonctionnement :** vLLM hache chaque bloc de KV Cache (taille `--block-size`, 64 tokens par défaut depuis la 0.34 au lieu de 16 ; seuls les blocs complets sont réutilisés, donc un préfixe partagé court peut ne plus profiter du cache : comparez avec `--block-size 16`)[^2]. Si une nouvelle requête commence par la même séquence de blocs qu'une requête précédente encore en cache GPU, les vecteurs Key/Value sont réutilisés directement — sans recalcul du Prefill[^7].
-
-**Impact mesuré :**
-
-| Scénario | Sans APC | Avec APC |
-| :-- | :-- | :-- |
-| 20 agents parallèles, même system prompt 800 tokens | TTFT 3-8s chacun | TTFT < 100ms dès la 2e requête |
-| Pipeline RAG : même contexte document partagé | recalcul intégral × N | hit cache : ~96% VRAM économisée sur le préfixe |
 
 > [!note] Compatibilité
 > Vérifiez la matrice de compatibilité du connecteur KV choisi (NIXL, LMCache) avant de combiner APC et désagrégation Prefill/Decode (`--kv-transfer-config`) ; la documentation vLLM ne pose pas d'incompatibilité générale[^5]. L'APC est compatible avec le Tensor Parallelism et la quantification FP8 du KV Cache[^7].
 
-### Systemd service (Linux)
+### Service système (Linux)
 
-```ini
-# /etc/systemd/system/vllm.service
-[Unit]
-Description=vLLM Inference Server
-After=network.target
-
-[Service]
-Type=simple
-User=vllm
-Environment="HF_HOME=/data/models"
-Environment="CUDA_VISIBLE_DEVICES=0,1,2,3"
-# `python -m vllm.entrypoints.openai.api_server` est déprécié depuis vLLM 0.29 : utiliser `vllm serve`
-# (adapter le chemin de `vllm` à l'environnement virtuel ; le modèle est l'argument positionnel)
-ExecStart=/usr/local/bin/vllm serve meta-llama/Llama-3.1-70B-Instruct \
-  --tensor-parallel-size 4 \
-  --host 127.0.0.1 \
-  --port 8000
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Sur ROCm, `CUDA_VISIBLE_DEVICES` est déprécié depuis vLLM 0.24 (le moteur ne positionne plus lui-même cette variable) ; utilisez l'argument `device_ids`. Rien ne change pour NVIDIA[^12].
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now vllm
-sudo journalctl -u vllm -f   # suivre les logs
-```
-
----
-
-## 6. Vérification et tests
-
-```bash
-# Health check
-curl http://localhost:8000/health
-
-# Liste des modèles chargés
-curl http://localhost:8000/v1/models | python3 -m json.tool
-
-# Test de génération
-curl http://localhost:8000/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer VOTRE-TOKEN-A-REMPLACER" \
-  -d '{
-    "model": "llama-70b",
-    "messages": [{"role": "user", "content": "Bonjour, tu fonctionnes ?"}],
-    "max_tokens": 100
-  }'
-
-# Métriques Prometheus
-curl http://localhost:8000/metrics | grep vllm
-```
+Faites tourner vLLM sous un utilisateur dédié, à l'écoute sur la machine seulement (`--host 127.0.0.1`), derrière le reverse proxy. Deux dépréciations à connaître en écrivant l'unité systemd : `python -m vllm.entrypoints.openai.api_server` depuis vLLM 0.29 (appelez `vllm serve`)[^8], et, sur ROCm, `CUDA_VISIBLE_DEVICES` depuis vLLM 0.24 (le moteur ne positionne plus lui-même cette variable ; utilisez l'argument `device_ids`). Rien ne change pour NVIDIA[^12].
 
 ---
 
@@ -344,17 +142,17 @@ curl http://localhost:8000/metrics | grep vllm
 
 ## Sources et Références
 
-[^1]: vLLM Project, *Installation — GPU* (image officielle `vllm/vllm-openai`, Python 3.11–3.14, capacité de calcul ≥ 7.5, roue par défaut CUDA 13.0 et variante `cu129`), consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/getting_started/installation/gpu/>
-[^2]: vLLM Project, *Engine Arguments* (`--gpu-memory-utilization`, `--max-model-len`, `--max-num-seqs`, `--max-num-queued-reqs`, comportement KV Cache), consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/configuration/engine_args/>
-[^3]: vLLM Project, *Parallelism and Scaling — Tensor Parallelism* (`--tensor-parallel-size`, sharding des poids, recommandations NVLink). <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
-[^4]: vLLM Project, *Parallelism and Scaling — Multi-node deployment* (`run_cluster.sh`, `--distributed-executor-backend ray`, `--nnodes` / `--node-rank` / `--headless`, InfiniBand et NCCL), consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
-[^5]: vLLM Project, *Disaggregated Prefill and Decode* (`--kv-transfer-config`, connecteurs NIXL / LMCache / Mooncake / Offloading, statut expérimental), consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/features/disagg_prefill/>
-[^6]: vLLM Project, *Quantized KV Cache* (`--kv-cache-dtype fp8` / `fp8_e5m2`, CUDA 11.8+ et ROCm, calibration `llm-compressor`, `--kv-cache-dtype-skip-layers`), consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/features/quantization/quantized_kvcache/>
-[^7]: vLLM Project, *Automatic Prefix Caching* (hachage par blocs de KV Cache, impact TTFT, compatibilité tensor parallelism), consulté le 2026-10-10. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/>
-[^8]: vLLM Project, *CLI Reference — `vllm serve`* (liste exhaustive des flags : absence de `--role`, `--request-timeout`, `--calculate-kv-cache-size` ; `--speculative-config`), consulté le 2026-10-09 · vLLM Project, *Release v0.29.0* (ajout de `--max-num-queued-reqs`), 2026-09-09. <https://docs.vllm.ai/en/stable/cli/serve/> · <https://github.com/vllm-project/vllm/releases/tag/v0.29.0>
-[^9]: vLLM Project, *Release v0.28.0* (roue PyPI et image Docker par défaut en CUDA 13.0, variantes `-cu129`), 2026-08-26 · *Release v0.33.0* (roues et images CUDA 13.0 uniquement, variantes `-cu129` retirées), 2026-11-02. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
-[^10]: vLLM Project, *GGUF* (plugin `vllm-gguf-plugin`, support « highly experimental and under-optimized », tokenizer du modèle de base), consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/features/quantization/gguf/>
-[^12]: vLLM Project, *Release v0.24.0* (vLLM ne positionne plus `CUDA_VISIBLE_DEVICES` ; argument `device_ids` ; variable dépréciée sur ROCm), 2026-06-29. <https://github.com/vllm-project/vllm/releases/tag/v0.24.0>
-[^13]: vLLM Project, *Release v0.31.0* (`quantization="fp8"` renommé `fp8_per_tensor`, ancien nom redirigé), 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
-[^15]: vLLM Project, *Release v0.32.0* (« Default CORS settings no longer allow every origin in the Python and Rust frontends; set `--allowed-origins` to permit browser origins », #61009 ; liste vide par défaut ; corrige CVE-2026-115917, vLLM ≤ 0.31.x), 18 octobre 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.32.0> · <https://github.com/vllm-project/vllm/pull/61009>
-[^16]: vLLM Project, *Release v0.34.0* (« Before you upgrade » : Model Runner V1 retiré ; `--block-size` 64 par défaut au lieu de 16 ; cache KV extensible actif par défaut et `gpu_memory_utilization` à 1.0, ancien dimensionnement via `--gpu-memory-utilization 0.9` ou `--no-enable-extensible-kv-cache` ; « Trade-off » : TPOT +6–18 % sur certains modèles H200 à concurrence 128 ; artefacts ROCm 7.2 retirés), 16 novembre 2026 · PR #56492 *[Core] Extensible KV cache* (à 0.92 explicite, cache 1–4 % plus petit qu'avant). <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · <https://github.com/vllm-project/vllm/pull/56492>
+[^1]: vLLM Project, *Installation — GPU*, consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/getting_started/installation/gpu/>
+[^2]: vLLM Project, *Engine Arguments*, consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/configuration/engine_args/>
+[^3]: vLLM Project, *Parallelism and Scaling — Tensor Parallelism*. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
+[^4]: vLLM Project, *Parallelism and Scaling — Multi-node deployment*, consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
+[^5]: vLLM Project, *Disaggregated Prefill and Decode*, consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/features/disagg_prefill/>
+[^6]: vLLM Project, *Quantized KV Cache*, consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/features/quantization/quantized_kvcache/>
+[^7]: vLLM Project, *Automatic Prefix Caching*, consulté le 2026-10-10. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/>
+[^8]: vLLM Project, *CLI Reference — `vllm serve`*, consulté le 2026-10-09 · vLLM Project, *Release v0.29.0* (ajout de `--max-num-queued-reqs`), 2026-09-09. <https://docs.vllm.ai/en/stable/cli/serve/> · <https://github.com/vllm-project/vllm/releases/tag/v0.29.0>
+[^9]: vLLM Project, *Release v0.28.0*, 2026-08-26 · *Release v0.33.0*, 2026-11-02. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
+[^10]: vLLM Project, *GGUF*, consulté le 2026-10-09. <https://docs.vllm.ai/en/stable/features/quantization/gguf/>
+[^12]: vLLM Project, *Release v0.24.0*, 2026-06-29. <https://github.com/vllm-project/vllm/releases/tag/v0.24.0>
+[^13]: vLLM Project, *Release v0.31.0*, 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
+[^15]: vLLM Project, *Release v0.32.0* (corrige CVE-2026-115917, vLLM ≤ 0.31.x), 18 octobre 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.32.0> · <https://github.com/vllm-project/vllm/pull/61009>
+[^16]: vLLM Project, *Release v0.34.0*, 16 novembre 2026 · PR #56492 *[Core] Extensible KV cache*. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · <https://github.com/vllm-project/vllm/pull/56492>

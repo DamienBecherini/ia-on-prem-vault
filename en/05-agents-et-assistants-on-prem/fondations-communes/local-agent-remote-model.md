@@ -3,7 +3,7 @@ title: "🧭 Local Agent, Remote Model: the Intermediate Solutions"
 description: "When the budget does not allow a compute machine, the agent and the data stay with you and only the model is rented: API with no retention, API in an enclave, then the case of the rented server."
 sidebar:
   order: 6
-last_modified: "2026-12-07"
+last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -179,14 +179,14 @@ The same organization often combines two setups: everyday work through an API, s
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Possible Architectures]] — taxonomy of agents and sizing
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 
-[^1]: Anthropic, *I have a paid Claude subscription. Why do I have to pay separately to use the Claude API and Console?* ("the Claude API is billed separately"), updated 30 October 2026, read on 2026-12-04. <https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console>
-[^2]: Anthropic, *API and data retention* (request to the sales team, covered and excluded scope, models subject to 30-day retention, retention on flagging, role of the cloud provider on Amazon Bedrock), read on 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention>
-[^3]: Anthropic, *Data residency* (`inference_geo`: `global` or `us`; rate multiplied by 1.1 for `us`), read on 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/data-residency>
-[^4]: AWS, *Amazon Bedrock — Data protection* ("the model providers don't have access to those accounts") and *Amazon Bedrock FAQs* (inputs and outputs neither shared with model providers nor used for training), read on 2026-12-04. <https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html> · <https://aws.amazon.com/bedrock/faqs/>
-[^5]: AWS, *Amazon Bedrock — Data retention* (modes `none`, `default`, `aws_review`; setting per account and per region; `allowed_modes` per model; Claude Fable models retained for up to 30 days), read on 2026-12-04. <https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html>
-[^6]: Anthropic, *Claude in Amazon Bedrock* (models and access conditions, regions, "EU" inference profile, "Regional endpoints carry a 10 percent pricing premium over global endpoints"), read on 2026-12-04. <https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock>
-[^7]: OVHcloud, *AI Endpoints* ("We keep only the data required for billing purposes"; service hosted in the European Union), commercial page read on 2026-12-04. <https://www.ovhcloud.com/en/public-cloud/ai-endpoints/>
-[^8]: IONOS, *AI Model Hub — Data handling* (content "never logged", nor written "to persistent storage"; inference in data centers in Germany), read on 2026-12-04. <https://docs.ionos.com/cloud/ai/ai-model-hub/governance-and-compliance/data-handling.md>
-[^9]: Infomaniak, *AI Services* ("Your queries are neither recorded nor used to train models"; data centers in Switzerland), commercial page read on 2026-12-04. <https://www.infomaniak.com/en/hosting/ai-services>
-[^10]: Mistral AI, *Can I activate Zero Data Retention (ZDR)?* ("available only with pay-as-you-go and only for stateless API calls"; request reviewed "at our discretion"), read on 2026-12-04. <https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr>
-[^11]: Presidio, project repository (MIT license; "there is no guarantee that Presidio will find all sensitive information"), read on 2026-12-04. <https://github.com/data-privacy-stack/presidio>
+[^1]: Anthropic, *I have a paid Claude subscription. Why do I have to pay separately to use the Claude API and Console?*, updated 30 October 2026, read on 2026-12-04. <https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console>
+[^2]: Anthropic, *API and data retention*, read on 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention>
+[^3]: Anthropic, *Data residency*, read on 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/data-residency>
+[^4]: AWS, *Amazon Bedrock — Data protection* and *Amazon Bedrock FAQs*, read on 2026-12-04. <https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html> · <https://aws.amazon.com/bedrock/faqs/>
+[^5]: AWS, *Amazon Bedrock — Data retention*, read on 2026-12-04. <https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html>
+[^6]: Anthropic, *Claude in Amazon Bedrock*, read on 2026-12-04. <https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock>
+[^7]: OVHcloud, *AI Endpoints*, commercial page read on 2026-12-04. <https://www.ovhcloud.com/en/public-cloud/ai-endpoints/>
+[^8]: IONOS, *AI Model Hub — Data handling*, read on 2026-12-04. <https://docs.ionos.com/cloud/ai/ai-model-hub/governance-and-compliance/data-handling.md>
+[^9]: Infomaniak, *AI Services*, commercial page read on 2026-12-04. <https://www.infomaniak.com/en/hosting/ai-services>
+[^10]: Mistral AI, *Can I activate Zero Data Retention (ZDR)?*, read on 2026-12-04. <https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr>
+[^11]: Presidio, project repository, read on 2026-12-04. <https://github.com/data-privacy-stack/presidio>

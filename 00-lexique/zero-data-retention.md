@@ -10,7 +10,7 @@ tags:
   - conformité
 sidebar:
   order: 71
-last_modified: "2026-12-04"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
@@ -60,8 +60,8 @@ Au 4 décembre 2026, la liste des *Covered Models* d'Anthropic comprend aussi Cl
 - [[00-lexique/confidential-computing|Calcul confidentiel]]
 - [[00-lexique/ai-glossary|📖 Glossaire IA]]
 
-[^1]: OpenAI, *Your data — data controls in the OpenAI platform* (Zero Data Retention, Modified Abuse Monitoring, Private Safety Processing), lu le 2026-10-09. <https://developers.openai.com/api/docs/guides/your-data>
-[^2]: Microsoft, *Data, privacy, and security for Foundry Models sold by Azure in Microsoft Foundry* (abuse monitoring modifié, pas d'entraînement sur les prompts), mis à jour le 2026-06-05. <https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy>
-[^3]: Anthropic, *Covered Models* (Claude Fable 5 / 5.1 et Mythos 5 / 5.1 : rétention d'au moins 30 jours sur toutes les plateformes, ZDR indisponible ; désignations du 2026-06-09 et du 2026-08-31), *API and data retention* et annonce *Enterprise Frontier Safeguards* (2026-09-01), lus le 2026-10-10. <https://support.claude.com/en/articles/15425695-covered-models> · <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention> · <https://www.anthropic.com/news/enterprise-frontier-safeguards>
-[^4]: Mistral AI, *Commercial Terms of Service* (en vigueur 2026-09-25 : modèles Labs/Preview exclus de ZDR et de l'opt-out d'entraînement) et *Can I activate Zero Data Retention (ZDR)?* (plans payants, sur demande, appels stateless seulement ; agents, conversations, libraries, batch et `/v1/files` exclus), lus le 2026-10-09. <https://legal.mistral.ai/terms/commercial-terms-of-service> · <https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr>
-[^5]: Anthropic, *API and data retention* (« Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, and Claude Mythos 5 are designated Covered Models »), lu le 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention>
+[^1]: OpenAI, *Your data — data controls in the OpenAI platform*, lu le 2026-10-09. <https://developers.openai.com/api/docs/guides/your-data>
+[^2]: Microsoft, *Data, privacy, and security for Foundry Models sold by Azure in Microsoft Foundry*, mis à jour le 2026-06-05. <https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy>
+[^3]: Anthropic, *Covered Models*, *API and data retention* et annonce *Enterprise Frontier Safeguards* (2026-09-01), lus le 2026-10-10. <https://support.claude.com/en/articles/15425695-covered-models> · <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention> · <https://www.anthropic.com/news/enterprise-frontier-safeguards>
+[^4]: Mistral AI, *Commercial Terms of Service* et *Can I activate Zero Data Retention (ZDR)?*, lus le 2026-10-09. <https://legal.mistral.ai/terms/commercial-terms-of-service> · <https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr>
+[^5]: Anthropic, *API and data retention*, lu le 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention>

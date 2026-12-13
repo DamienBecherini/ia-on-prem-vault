@@ -5,7 +5,7 @@ description: >
   Comparison table, hardware requirements, and relationship between the two tracks.
 sidebar:
   order: 3
-last_modified: "2026-12-12"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -168,5 +168,5 @@ This guide covers architecture theory. To move to practice, here are the recomme
 ## 📚 Sources and References
 
 [^1]: OpenHands, *Introducing Agent Canvas* (2026-06-16) and *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
-[^4]: Open WebUI, *Release v0.11.0* (sub-agents, LDAP group synchronization), 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
-[^6]: Hugging Face, *smolagents* — Releases (latest version v1.26.0 of 2026-05-29, repository not archived), accessed 2026-10-10. <https://github.com/huggingface/smolagents/releases>
+[^4]: Open WebUI, *Release v0.11.0*, 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
+[^6]: Hugging Face, *smolagents* — Releases, accessed 2026-10-10. <https://github.com/huggingface/smolagents/releases>

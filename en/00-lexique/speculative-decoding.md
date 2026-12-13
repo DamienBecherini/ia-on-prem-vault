@@ -8,13 +8,12 @@ tags:
   - lexique
   - fondations
   - inférence
-last_modified: "2026-12-08"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
-
 
 ## 📝 Short definition
 
@@ -29,13 +28,6 @@ The bottleneck in LLM generation is its **autoregressive** nature: each token mu
 
 If the draft model correctly predicts k tokens out of γ, you get k+1 tokens at the cost of a single call to the large model.
 
-```
-Draft model (7B)  →  [tok1, tok2, tok3, tok4]  (4 candidate tokens)
-                              ↓
-Target model (70B) →  ✅ tok1  ✅ tok2  ❌ tok3  [stop, correction]
-                     →  Result: tok1, tok2, tok3-corrected  (3 tokens in 1 pass)
-```
-
 ### Efficiency condition
 
 Real gains depend on the **acceptance rate** of candidate tokens. When the draft model correctly predicts 70 to 90% of tokens (strong distribution correlation with the target model), acceleration is significant. If the acceptance rate is low (< 50%), frequent verifications cancel the benefit.
@@ -45,17 +37,7 @@ Real gains depend on the **acceptance rate** of candidate tokens. When the draft
 
 ## ⚙️ Support in vLLM
 
-[[03-stack-logicielle/inference-engines-vllm-ollama|vLLM]] supports speculative decoding via the `--speculative-config` parameter (JSON object) at server startup; the former `--speculative-model` flag no longer appears in the documentation as of 2026-10-10 [^1]:
-
-```bash
-vllm serve meta-llama/Llama-3.1-70B-Instruct \
-  --speculative-config '{"method": "draft_model", "model": "meta-llama/Llama-3.2-1B-Instruct", "num_speculative_tokens": 5}'
-```
-
-The `num_speculative_tokens` key (γ) controls how many tokens the draft model generates at each step. A value between 3 and 8 is generally recommended per vLLM docs.
-
-> [!note] Eagle / Eagle-2 variant
-> vLLM also supports advanced variants like **Eagle** (draft model trained specifically to align with the target), which can achieve a higher acceptance rate than a generic draft model. See vLLM documentation for available Eagle models.
+[[03-stack-logicielle/inference-engines-vllm-ollama|vLLM]] enables it at server startup with `--speculative-config`, a JSON object that names the method, the draft model and the number of tokens proposed at each step (γ); the former `--speculative-model` flag no longer appears in the documentation as of 2026-10-10 [^1].
 
 > [!note] Without a second model: MTP and EAGLE heads
 > The draft does not always come from a second model. Prediction heads (MTP, EAGLE) built into the model or shipped alongside it propose the next tokens without loading a second full model (the `27b-mtp` tag of Qwen3.8 on Ollama, `--spec-type draft-mtp` in llama.cpp). Measurements and settings: [[01-fondations/memory-bandwidth#🚀 Going beyond the bound: speculative decoding|Going beyond the bound: speculative decoding]].
@@ -63,8 +45,6 @@ The `num_speculative_tokens` key (γ) controls how many tokens the draft model g
 ## 💡 Why it matters for on-prem AI
 
 For a sovereign stack with a single 70B model in service, speculative decoding can reduce the generation time perceived by users (inter-token latency) without changing hardware — provided you have the memory capacity for the second model. It does not improve [[00-lexique/ttft|TTFT]], which depends on prefill, and may even lengthen it slightly.
-
-It is particularly attractive on high-capacity blueprints ([[02-materiel/apu-and-unified-memory|128 GB+ unified memory]]) where loading a 1B–7B draft model adds only a few extra gigabytes.
 
 ## ⚠️ Common pitfalls
 
@@ -89,4 +69,4 @@ It is particularly attractive on high-capacity blueprints ([[02-materiel/apu-and
 
 ## 📚 Sources
 
-[^1]: vLLM Project, *Speculative Decoding* — official documentation (`--speculative-config` with the `method`, `model`, `num_speculative_tokens` keys; draft model, EAGLE, MTP, n-gram variants), accessed 2026-10-10. <https://docs.vllm.ai/en/stable/features/speculative_decoding/>
+[^1]: vLLM Project, *Speculative Decoding* — official documentation, accessed 2026-10-10. <https://docs.vllm.ai/en/stable/features/speculative_decoding/>

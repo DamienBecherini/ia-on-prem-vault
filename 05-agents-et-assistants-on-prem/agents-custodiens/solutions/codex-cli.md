@@ -49,12 +49,12 @@ prerequisites:
 ## 📚 Sources
 
 [^1]: openai, *codex*, licence Apache-2.0, consulté le 2026-12-13. <https://github.com/openai/codex>
-[^2]: OpenAI, *Agent approvals & security* (« Defaults include no network access and write permissions limited to the active workspace » ; « Linux uses bwrap plus seccomp by default » ; Seatbelt sur macOS ; bac à sable Windows ; « In Windows Subsystem for Linux 2 (WSL2), Codex uses the Linux sandbox implementation » ; dossiers suivis par git : `Auto`, autres : `read-only`), consulté le 2026-12-13. <https://learn.chatgpt.com/docs/agent-approvals-security>
-[^3]: OpenAI, *Codex : Non-interactive mode* (« By default, `codex exec` runs in a read-only sandbox »), consulté le 2026-12-12. <https://developers.openai.com/codex/noninteractive>
-[^4]: OpenAI, *Codex : Configuration reference* (`web_search` : « cached uses an OpenAI-maintained index » ; « if you use --yolo […] it defaults to "live" » ; `feedback.enabled` ; `check_for_update_on_startup` ; clés ignorées dans un `.codex/config.toml` de projet), consulté le 2026-12-12. <https://developers.openai.com/codex/config-reference>
+[^2]: OpenAI, *Agent approvals & security*, consulté le 2026-12-13. <https://learn.chatgpt.com/docs/agent-approvals-security>
+[^3]: OpenAI, *Codex : Non-interactive mode*, consulté le 2026-12-12. <https://developers.openai.com/codex/noninteractive>
+[^4]: OpenAI, *Codex : Configuration reference*, consulté le 2026-12-12. <https://developers.openai.com/codex/config-reference>
 [^5]: OpenAI, *Codex : CLI reference*, `--dangerously-bypass-approvals-and-sandbox`, consulté le 2026-12-07. <https://developers.openai.com/codex/cli/reference>
 [^6]: OpenAI, *Codex GitHub Action*, prérequis, consulté le 2026-12-07. <https://learn.chatgpt.com/docs/github-action>
 [^7]: openai/codex, avis GHSA-w5fx-fh39-j5rw (haute, 2025-09-19), consulté le 2026-12-12. <https://github.com/openai/codex/security/advisories>
-[^8]: OpenAI, *Codex : Advanced configuration*, sections « OSS mode (local providers) », « Metrics » (« By default, Codex periodically sends a small amount of anonymous usage and health data back to OpenAI ») et OpenTelemetry (« Disabled by default; opt in via [otel] »), consulté le 2026-12-13. <https://developers.openai.com/codex/config-advanced>
-[^9]: openai/codex, `codex-rs/tui/src/lib.rs`, fonction `should_show_login_screen` (« For OSS/other providers, skip login entirely »), consulté le 2026-12-12. <https://github.com/openai/codex/blob/main/codex-rs/tui/src/lib.rs>
-[^10]: OpenAI, *Codex : Config basics* (« Codex enables web search by default for local chats and serves results from a web search cache »), consulté le 2026-12-13. <https://developers.openai.com/codex/config-basic>
+[^8]: OpenAI, *Codex : Advanced configuration*, sections « OSS mode (local providers) », « Metrics » et OpenTelemetry, consulté le 2026-12-13. <https://developers.openai.com/codex/config-advanced>
+[^9]: openai/codex, `codex-rs/tui/src/lib.rs`, fonction `should_show_login_screen`, consulté le 2026-12-12. <https://github.com/openai/codex/blob/main/codex-rs/tui/src/lib.rs>
+[^10]: OpenAI, *Codex : Config basics*, consulté le 2026-12-13. <https://developers.openai.com/codex/config-basic>

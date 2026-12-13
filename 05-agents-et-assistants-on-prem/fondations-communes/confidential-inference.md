@@ -3,7 +3,7 @@ title: "🛡️ Inférence confidentielle : le modèle dans une enclave"
 description: "Des services font tourner le modèle dans une enclave matérielle que le client vérifie avant d'envoyer ses données : principe, fournisseurs européens et non européens, faux amis et limites connues."
 sidebar:
   order: 5
-last_modified: "2026-12-05"
+last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -65,38 +65,32 @@ Au 4 décembre 2026, un seul service européen réunit une enclave pour le proce
 
 | Critère | Constat |
 | :-- | :-- |
-| Hébergement | Sous-traitants déclarés : Scaleway (France) et Lyceum Technology (Allemagne) ; traitement exclusivement dans l'Union européenne ou l'Espace économique européen[^1] |
 | Conservation | « By design », le service ne stocke pas durablement les requêtes et les réponses[^1] |
 | Vérification | Un proxy installé chez vous vérifie l'attestation et chiffre ; le code de la base de confiance est publié[^2] |
 | Modèles de discussion | GLM-5.3 et GLM-5.3-Flash (contexte d'un million de tokens), gpt-oss-120b (128 000 tokens)[^3] |
 | Autres modèles | Embeddings (Qwen3-Embedding 4B), transcription (Voxtral Mini 3B, Whisper large-v3), lecture de documents en préversion[^3] |
 | Agents | Tous les modèles de discussion gèrent l'[[00-lexique/appel-outils\|appel d'outils]], les sorties structurées et le streaming[^3] |
 | API | Chemins au format d'OpenAI (`/v1/chat/completions`) et d'Anthropic (`/v1/messages`)[^3] |
-| Prix, hors taxes | GLM-5.3 : 1,55 € par million de tokens en entrée, 5,74 € en sortie. GLM-5.3-Flash et gpt-oss-120b : 0,20 € et 0,65 €[^4] |
 | Formules | Essai de 5 millions de tokens ; paiement à l'usage sans engagement ; formule Business à partir de 250 € par mois[^4] |
+
+Hébergeurs et prix au million de tokens : [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|tableau des offres]].
 
 Deux réserves. L'attestation est vérifiée au démarrage du proxy et des serveurs, pas à chaque requête[^2]. Et les deux hébergeurs gardent l'accès physique aux machines, ce qui renvoie aux limites décrites plus bas.
 
 ### Les autres acteurs européens
 
-- **Prem AI (Suisse)** propose une API en enclave avec vérification côté client. Sa documentation mentionne du matériel en Suisse, mais aussi du matériel loué en Europe et aux États-Unis. Elle publie ses modèles et ses prix : au 5 décembre 2026, Qwen 3.8 27B à 0,30 $ par million de tokens en entrée et 2,40 $ en sortie[^5]. La même plateforme vend aussi un mode « Zero Data Retention » sans enclave : choisissez le mode confidentiel explicitement.
+- **Prem AI (Suisse)** propose une API en enclave avec vérification côté client ; lieux, modèles et prix sont dans le [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|tableau des offres]]. La même plateforme vend aussi un mode « Zero Data Retention » sans enclave : choisissez le mode confidentiel explicitement[^5].
 - **Les hébergeurs européens** (OVHcloud, Scaleway, IONOS, Infomaniak, STACKIT) vendent des API de modèles avec un engagement de non-conservation, et pour certains des machines virtuelles confidentielles à assembler soi-même. Aucun ne vend, à cette date, une API de modèles attestée côté client. Leurs engagements restent contractuels : voir [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]].
 
 ---
 
 ## 🌐 Fournisseurs non européens
 
-| Service | Pays | Particularités |
-| :-- | :-- | :-- |
-| **Tinfoil** | États-Unis | Vérification de l'attestation à chaque connexion par ses bibliothèques ; API au format d'OpenAI ; appel d'outils ; GLM-5.3 à 1,80 $ par million de tokens en entrée et 5,75 $ en sortie, GPT-OSS à 0,15 $ et 0,60 $[^6] |
-| **NEAR AI Cloud** | Non précisé | Modèles ouverts en enclave ; les accès directs s'arrêtent le 18 décembre 2026, tout passe ensuite par la passerelle du service ; attention au niveau où des modèles propriétaires sont appelés à travers cette passerelle : le modèle, lui, n'est pas en enclave[^7] |
-| **Phala Cloud** | Non précisé | Large catalogue de modèles ouverts ; les bibliothèques standard ne vérifient rien d'elles-mêmes, il faut utiliser le vérificateur ou le proxy fournis[^8] |
+**Tinfoil** (États-Unis) vérifie l'attestation à chaque connexion par ses bibliothèques, avec une API au format d'OpenAI et l'appel d'outils[^6]. **NEAR AI Cloud** et **Phala Cloud** servent des modèles ouverts en enclave. Chez NEAR AI, un modèle propriétaire appelé à travers la passerelle du service n'est pas, lui, en enclave[^7] ; chez Phala, les bibliothèques standard ne vérifient rien d'elles-mêmes, il faut le vérificateur ou le proxy fournis[^8]. Lieux, prix et dates de vérification : [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|tableau des offres]].
 
 Une enclave limite ce que le fournisseur peut lire, pas le droit qui s'applique à lui. Un fournisseur américain reste soumis au Cloud Act : il ne peut pas livrer le contenu de vos requêtes s'il ne peut pas le lire, mais il peut livrer les métadonnées et les données de facturation.
 
-Les grands services d'IA n'offrent pas cette garantie à ce jour : ni Claude, ni les modèles d'OpenAI, ni ceux de Mistral ne sont proposés à tous dans une enclave que le client peut vérifier. Deux mouvements sont à suivre. Le dirigeant d'OpenAI a annoncé le 25 novembre 2026 le test d'une « Private Inference » avec un petit groupe de clients, sans modèles, prix ni date publiés[^12]. Cohere documente un mode chiffré de son service Model Vault, vérifié par un proxy installé chez le client, disponible aux États-Unis seulement à cette date[^13]. Choisir le meilleur modèle du marché, c'est donc encore accepter une garantie contractuelle.
-
-La liste datée des offres, famille par famille, est dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|Offres d'IA à confidentialité renforcée]].
+Les grands services d'IA n'offrent pas cette garantie à ce jour : ni Claude, ni les modèles d'OpenAI, ni ceux de Mistral ne sont proposés à tous dans une enclave que le client peut vérifier. Deux mouvements sont à suivre, détaillés dans le [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|tableau des offres]] : OpenAI teste depuis le 25 novembre 2026 une « Private Inference » avec un petit groupe de clients[^12], et Cohere documente un mode chiffré de son service Model Vault, vérifié par un proxy installé chez le client, aux États-Unis seulement à cette date[^13]. Choisir le meilleur modèle du marché, c'est donc encore accepter une garantie contractuelle.
 
 ---
 
@@ -148,16 +142,16 @@ Pour l'assemblage complet, avec l'agent sur votre machine ou sur un serveur lou�
 - [[00-lexique/confidential-computing|Calcul confidentiel]]
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 
-[^1]: Edgeless Systems, *Privatemode — Data Processing Agreement*, mise à jour du 24 juillet 2026 (sections 9 à 11 : sous-traitants, lieu du traitement, conservation), lu le 2026-12-04. <https://www.privatemode.ai/dpa>
+[^1]: Edgeless Systems, *Privatemode — Data Processing Agreement*, mise à jour du 24 juillet 2026, lu le 2026-12-04. <https://www.privatemode.ai/dpa>
 [^2]: Edgeless Systems, *Privatemode documentation — Attestation overview* et dépôt du code publié, lus le 2026-12-04. <https://docs.privatemode.ai/security/attestation/overview/> · <https://github.com/edgelesssys/privatemode-public>
-[^3]: Edgeless Systems, *Privatemode documentation — Models overview* (« All chat models support streaming, tool calling, and structured outputs »), lu le 2026-12-04. <https://docs.privatemode.ai/models/overview>
+[^3]: Edgeless Systems, *Privatemode documentation — Models overview*, lu le 2026-12-04. <https://docs.privatemode.ai/models/overview>
 [^4]: Edgeless Systems, *Privatemode — Pricing* (prix hors TVA), relevé le 2026-12-04. <https://www.privatemode.ai/pricing>
 [^5]: Prem AI, *Trust and compliance* et *Security model*, lus le 2026-12-04 ; *Models and pricing*, relevé le 2026-12-05. <https://docs.prem.io/trust-and-compliance> · <https://docs.prem.io/basics/learn-more/security-model> · <https://docs.prem.io/models-and-pricing>
 [^6]: Tinfoil, *Pricing* et *Attestation architecture*, relevés le 2026-12-04. <https://tinfoil.sh/pricing> · <https://docs.tinfoil.sh/verification/attestation-architecture>
-[^7]: NEAR AI, *Private inference*, lu le 2026-12-05. <https://docs.near.ai/cloud/private-inference/>
+[^7]: NEAR AI, *Private inference* et *Available Models*, lus le 2026-12-13. <https://docs.near.ai/cloud/private-inference/> · <https://docs.near.ai/cloud/models>
 [^8]: Phala, *Confidential AI API*, lu le 2026-12-04. <https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api>
 [^9]: BleepingComputer, *TEE.Fail attack breaks confidential computing on Intel, AMD, NVIDIA CPUs*, octobre 2025. <https://www.bleepingcomputer.com/news/security/teefail-attack-breaks-confidential-computing-on-intel-amd-nvidia-cpus/>
-[^10]: Intel, *Security announcement 2025-10-28-001* (attaques physiques par interposition sur la mémoire). <https://intel.com/content/www/us/en/security-center/announcement/intel-security-announcement-2025-10-28-001.html>
+[^10]: Intel, *Security announcement 2025-10-28-001*. <https://intel.com/content/www/us/en/security-center/announcement/intel-security-announcement-2025-10-28-001.html>
 [^11]: Équipe de recherche de l'ETH Zurich, *XCA attacks — overview* (Fabricked, USENIX Security 2026). <https://xca-attacks.github.io/overview/>
 [^12]: Channel Insider, *OpenAI Begins Alpha Testing Private Inference to Protect Data During AI Processing*, 26 novembre 2026. <https://www.channelinsider.com/enterprise/news-openai-private-inference-alpha-msp/>
 [^13]: Cohere, documentation *Model Vault Encrypted* (présentation et questions fréquentes), lue le 2026-12-05. <https://docs.cohere.com/docs/model-vault/encrypted> · <https://docs.cohere.com/docs/model-vault/encrypted/faq>

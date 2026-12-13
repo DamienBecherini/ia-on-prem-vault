@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-12-05"
+last_modified: "2026-12-13"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -45,4 +45,4 @@ La disponibilité et le débit VRAM déterminent quels modèles peuvent tourner 
 - [[00-lexique/unified-memory|Mémoire unifiée]]
 - [[01-fondations/unified-memory-vs-ram-vs-vram|⚔️ Mémoire Unifiée vs RAM vs VRAM]]
 
-[^1]: Qwen, *Qwen3.6-35B-A3B*, `config.json` (40 couches dont 10 à attention classique, 2 têtes KV, dimension de tête 256, contexte 262 144). <https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json> ; Qwen, *Qwen3.6-27B*, `config.json` (64 couches dont 16 à attention classique, 4 têtes KV, dimension de tête 256). <https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/config.json> ; consultés le 2026-12-05. Calcul : 2 × couches à attention classique × têtes KV × dimension de tête × 2 octets.
+[^1]: Qwen, *Qwen3.6-35B-A3B*, `config.json`. <https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json> ; Qwen, *Qwen3.6-27B*, `config.json`. <https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/config.json> ; consultés le 2026-12-05. Calcul : 2 × couches à attention classique × têtes KV × dimension de tête × 2 octets.

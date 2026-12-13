@@ -10,7 +10,7 @@ tags:
   - security
 sidebar:
   order: 39
-last_modified: "2026-11-20"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 ---
@@ -27,18 +27,7 @@ Isolation cannot rely solely on the application layer — a forgotten `tenant_id
 
 ## 💡 Mitigation patterns
 
-### Row-Level Security (RLS) with pgvector
-
-PostgreSQL RLS applies a `tenant_id` filter **at the engine level** during each vector similarity search. Even if the application omits the filter, the RLS policy blocks access to another tenant's rows[^2].
-
-### Payload partitioning with Qdrant
-
-Qdrant allows scoping vector searches via *payload* filters (tenant-specific access keys), without multiplying collections — one shared collection, logical partitions per tenant[^3].
-
-| Pattern | Engine | Advantage |
-| :-- | :-- | :-- |
-| RLS + pgvector | PostgreSQL | SQL-level isolation, native auditability |
-| Payload partitioning | Qdrant | Vector scalability, native per-tenant filtering |
+Two patterns make the engine enforce the filter, even if the application forgets it: PostgreSQL **Row-Level Security** with pgvector[^2], and Qdrant **payload partitioning**, in a shared collection[^3]. Mechanism, advantages and limits: [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]], multi-tenant section.
 
 ## ⚠️ Common pitfalls
 
@@ -49,8 +38,7 @@ Qdrant allows scoping vector searches via *payload* filters (tenant-specific acc
 
 ## 📚 To go deeper
 
-1. [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]] — multi-tenant section
-2. [[06-mise-en-oeuvre/local-inference-security|🔒 Local inference security]] — LLM08 OWASP
+1. [[06-mise-en-oeuvre/local-inference-security|🔒 Local inference security]] — LLM08 OWASP
 
 ## 🔗 See also
 
@@ -62,4 +50,4 @@ Qdrant allows scoping vector searches via *payload* filters (tenant-specific acc
 [^1]: OWASP GenAI Security Project, *LLM Top 10 for LLM Applications (2025)*. <https://genai.owasp.org/llm-top-10/>
 [^2]: Crunchy Data, *Row Level Security for Tenants in Postgres*. <https://www.crunchydata.com/blog/row-level-security-for-tenants-in-postgres>
 [^3]: Qdrant, *Multitenancy*. <https://qdrant.tech/documentation/manage-data/multitenancy/>
-[^4]: vLLM, advisories *GHSA-rhcx-5729-88vg* (cross-tenant DoS via `prompt_logprobs`, fixed 0.31.0) and *GHSA-gx7p-2j49-hfq4* (unauthenticated DoS via `mm_processor_kwargs`, fixed 0.31.0), 6–9 October 2026 · *GHSA-q9v9-qpjp-fc24* (engine shutdown under `--skip-tokenizer-init`, fixed 0.33.0), 2 November 2026 · *GHSA-xgh8-qwjh-q853* (chat template lock bypass via `/v1/systemone`, fixed 0.34.0), 18 November 2026. <https://github.com/vllm-project/vllm/security/advisories/GHSA-rhcx-5729-88vg> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-gx7p-2j49-hfq4> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-q9v9-qpjp-fc24> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-xgh8-qwjh-q853>
+[^4]: vLLM, advisories *GHSA-rhcx-5729-88vg* and *GHSA-gx7p-2j49-hfq4*, 6–9 October 2026 · *GHSA-q9v9-qpjp-fc24*, 2 November 2026 · *GHSA-xgh8-qwjh-q853*, 18 November 2026. <https://github.com/vllm-project/vllm/security/advisories/GHSA-rhcx-5729-88vg> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-gx7p-2j49-hfq4> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-q9v9-qpjp-fc24> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-xgh8-qwjh-q853>

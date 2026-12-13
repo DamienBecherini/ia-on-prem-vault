@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - stack
-last_modified: "2026-12-05"
+last_modified: "2026-12-13"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -23,11 +23,7 @@ Quand un modèle de 40 Go ne tient pas dans une VRAM de 24 Go, llama.cpp peut en
 
 Le goulot d'étranglement est la **bande passante de la RAM système** (~80–100 Go/s en DDR5 dual-channel) ; le PCIe ne devient limitant que si des poids sont recopiés vers le GPU à chaque passe :
 
-| Connexion | Bande passante réelle | Impact token/s |
-| :-- | :-- | :-- |
-| PCIe 5.0 x16 | ~64 Go/s par direction (~128 Go/s bidirectionnel) | Limitant si les poids sont recopiés à chaque passe |
-| PCIe 4.0 x16 | ~32 Go/s par direction (~64 Go/s bidirectionnel) | Idem, deux fois plus lent |
-| Thunderbolt 4 (GPU externe) | ~4 Go/s (tunnel PCIe 32 Gb/s) | Rédhibitoire si les poids sont recopiés à chaque passe ; sinon, ne ralentit que le chargement initial |
+Les débits par génération sont dans [[00-lexique/pcie|PCIe]] (~64 Go/s par direction en PCIe 5.0 x16, moitié moins en 4.0) ; un GPU externe en Thunderbolt 4 (~4 Go/s, tunnel PCIe 32 Gb/s) est rédhibitoire si les poids sont recopiés à chaque passe, et ne ralentit sinon que le chargement initial.
 
 Formule approchée du débit en offloading partiel (P_VRAM et P_RAM : Go de poids placés en VRAM et en RAM ; D : bande passante en Go/s) :
 
@@ -38,9 +34,7 @@ $$\text{tokens/s} \approx \frac{1}{\frac{P_{VRAM}}{D_{VRAM}} + \frac{P_{RAM}}{D_
 Dans un [[00-lexique/moe|MoE]], les experts font l'essentiel du poids du fichier, mais chaque token n'en utilise que quelques-uns. Au lieu de couper le modèle par couches, on peut donc garder sur la carte ce qui sert à chaque token (l'attention, les embeddings et le [[00-lexique/kv-cache|KV Cache]]) et placer les experts en RAM :
 
 - **llama.cpp** : `--cpu-moe` garde tous les experts côté CPU, `--n-cpu-moe N` ceux des N premières couches. Depuis décembre 2025, l'option `--fit`, active par défaut, ajuste seule les réglages que vous n'avez pas fixés pour que le modèle tienne sur la carte. Elle choisit aussi le contexte, qui peut descendre jusqu'à 4 096 tokens : fixez-le avec `-c`[^3].
-- **NInfer-all** (Apache-2.0) : `--expert-residency host` épingle les experts en RAM, `disk` les lit dans le fichier. Cartes NVIDIA seulement, et un format de fichier propre au moteur (`.ninfer`), converti par exemple depuis un GGUF[^4].
-- **Basalt** (MIT) : place en RAM ce qui ne tient pas en VRAM, sur les cartes NVIDIA Blackwell (série RTX 50)[^4].
-- **Colibri** (Apache-2.0) : moteur en C qui répartit les experts entre la carte, la RAM et le SSD, et tourne aussi sans GPU. Son dépôt le présente comme une plateforme de recherche[^4].
+- **Trois moteurs dédiés**[^4] : **NInfer-all** (Apache-2.0) épingle les experts en RAM ou les lit dans le fichier (`--expert-residency host` ou `disk`), sur cartes NVIDIA seulement et dans un format de fichier propre (`.ninfer`), converti par exemple depuis un GGUF ; **Basalt** (MIT) place en RAM ce qui ne tient pas en VRAM, sur les cartes NVIDIA Blackwell (série RTX 50) ; **Colibri** (Apache-2.0), moteur en C qui répartit les experts entre la carte, la RAM et le SSD et tourne aussi sans GPU, se présente comme une plateforme de recherche.
 
 Le dimensionnement ne se résume plus à « le modèle tient-il en VRAM ? » :
 
@@ -51,10 +45,7 @@ Le dimensionnement ne se résume plus à « le modèle tient-il en VRAM ? » :
 
 Le contexte passe avant les experts : chaque Go de cache de contexte en plus est un Go d'experts en moins sur la carte, donc un débit plus bas[^1]. Calculez d'abord le cache pour le contexte dont vous avez besoin (voir [[01-fondations/kv-cache-and-context|💾 KV Cache & Contexte]]).
 
-Deux séries de mesures publiées donnent l'ordre de grandeur :
-
-- **XDA, octobre 2026** (un portable à RTX 3070 de 8 Go, llama.cpp, prompt de 512 tokens) : Qwen3.6-35B-A3B en IQ4_XS génère 32,8 tokens/s avec `--n-cpu-moe 28`, contre 4,0 sans ; la lecture du prompt passe de 110 à 341 tokens/s[^5].
-- **Dépôt de NInfer-all** (mesures de l'éditeur sur des machines louées, Inkling 2 Mini, experts en RAM) : sur une RTX 5060 de 8 Go, 33,1 tokens/s en génération contre 14,7 pour llama.cpp, puis 28,8 contre 14,4 après un prompt de 10 000 tokens ; sur une RTX 5060 Ti de 16 Go, 72,1 contre 45,6[^6].
+Deux séries de mesures publiées donnent l'ordre de grandeur : sur un portable à RTX 3070 de 8 Go, Qwen3.6-35B-A3B génère 32,8 tokens/s avec les experts déportés, contre 4,0 sans[^5] (détail dans [[04-blueprints/scenario-a-dev-lab|Scénario A]]) ; sur une RTX 5060 de 8 Go, l'éditeur de NInfer-all mesure 33,1 tokens/s contre 14,7 pour llama.cpp[^6] (détail dans [[01-fondations/kv-cache-and-context|💾 KV Cache & Contexte]]).
 
 ## 💡 Pourquoi c'est important en IA on-premise
 
@@ -80,9 +71,9 @@ L'offloading est le cœur du **Scénario A (Labo Dev)** : une machine à moins d
 - [[00-lexique/vram|VRAM]]
 - [[00-lexique/memory-bandwidth|Bande passante mémoire]]
 
-[^1]: WiCi, *InferSSD* (Apache-2.0 ; tranches d'experts alignées sur 4 Kio, cache d'experts RAM et VRAM ; DeepSeek-V4.1-Flash-1017 Q8_0 sur RTX 5090 + 32 Go de RAM : 7,27 tokens/s en génération contre 0,87 pour llama.cpp, mesures de l'éditeur ; première version v0.1.0 du 2026-10-30), consulté le 2026-11-22. <https://github.com/wici-ai/inferssd> ; F. Liang et al., *SSD-LLaMA: SSD-Native Inference for Trillion-Parameter MoE at 1+ Token/s on a Consumer PC* (RTX 5090, 16–32 Go de RAM, NVMe 4 To ; Kimi-K2.7-Code à 1,03 token/s ; batch 1 uniquement), arXiv:2609.18110, 16 septembre 2026. <https://arxiv.org/abs/2609.18110> ; sybil-solutions, *dsv41-flash-offload* (« Every extra GiB of KV is a GiB less for the expert cache, which lowers decode speed »), consulté le 2026-11-22. <https://github.com/sybil-solutions/dsv41-flash-offload>
-[^2]: K. Kyung, S. Yun, J. H. Ahn, *SSD Offloading for LLM Mixture-of-Experts Weights Considered Harmful in Energy Efficiency* (énergie par token jusqu'à ~12× la référence HBM), IEEE CAL, 2025. <https://arxiv.org/abs/2508.06978>
-[^3]: ggml-org, *llama.cpp — llama-server README* (`--cpu-moe` : garde tous les poids des experts côté CPU ; `--n-cpu-moe N` : ceux des N premières couches ; `--fit` : ajuste les réglages non fixés pour tenir dans la mémoire de la carte, actif par défaut ; `--fit-ctx` : contexte minimal que `--fit` peut choisir, 4096 par défaut ; `--kv-offload` : cache KV placé sur la carte, actif par défaut), relu le 2026-12-05. <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md> ; ggml-org, *llama : add --n-cpu-moe option* (PR #15077, fusionnée le 2025-08-04). <https://github.com/ggml-org/llama.cpp/pull/15077> ; ggml-org, PR #16653 (ajustement automatique des réglages non fixés, fusionnée le 2025-12-15). <https://github.com/ggml-org/llama.cpp/pull/16653>
-[^4]: iamwavecut, *NInfer-all — Command-line options* (Apache-2.0 ; cartes NVIDIA de Volta à Blackwell ; `--expert-residency device|host|disk` ; `--expert-host-mib` : par défaut, sous Windows et WSL2, le bloc épinglé se limite à ce que le segment de mémoire partagée de la carte peut verrouiller, environ la moitié de la mémoire de Windows, moins 4 Gio ; le reste est lu dans le fichier), consulté le 2026-12-05. <https://github.com/iamwavecut/ninfer-all/blob/HEAD/docs/cli.md> ; jesdga95, *Basalt* (MIT ; cartes NVIDIA Blackwell, Linux et Windows ; ce qui ne tient pas en VRAM, les experts d'un MoE, va en RAM), consulté le 2026-12-05. <https://github.com/jesdga95/basalt> ; JustVugg, *colibri* (Apache-2.0 ; écrit en C, GPU facultatif, CUDA et Vulkan ; la carte garde les experts les plus sollicités et les couches denses, les autres experts sont lus sur le disque ; « open research platform »), consulté le 2026-12-05. <https://github.com/JustVugg/colibri>
-[^5]: A. Raj, *I changed one llama.cpp flag, and my 8GB laptop GPU now runs a 35B model faster than I can read*, XDA, 2026-10-22 (Lenovo Legion 5, RTX 3070 Mobile 8 Go, RAM non indiquée ; Qwen3.6-35B-A3B UD-IQ4_XS, 16,50 Gio ; `llama-bench -ngl 99 -ncmoe 0,28 -p 512 -n 128 -r 3`, cache KV en q8_0 ; avec `-ncmoe 28` : 341,4 tokens/s en lecture du prompt et 32,8 en génération ; sans : 109,7 et 4,0 ; Qwen3.6-27B dense IQ4_XS : 38,8 et 0,75). <https://www.xda-developers.com/i-stopped-thinking-my-8gb-gpu-was-too-small-after-learning-to-offload-moe-llm-layers-to-ram/>
-[^6]: iamwavecut, *NInfer-all — Inkling 2 Mini*, section « Experts in host memory » (poids de 15,1 Gio ; mesures de l'éditeur sur des machines louées, PCIe 4.0 ; NInfer-all / llama.cpp en tokens/s : RTX 5060 8 Go, génération 33,1 / 14,7, puis 28,8 / 14,4 après un prompt de 10 000 tokens ; RTX 5060 Ti 16 Go, 72,1 / 45,6 puis 64,4 / 43,8), consulté le 2026-12-05. <https://github.com/iamwavecut/ninfer-all/blob/HEAD/docs/inkling2.md> ; Thinking Machines, *Inkling 2 Mini* (Apache 2.0 ; 26,4 B de paramètres dont 3,4 B actifs par token, 8 experts sur 128 par couche), novembre 2026. <https://huggingface.co/thinkingmachines/Inkling-2-Mini>
+[^1]: WiCi, *InferSSD*, consulté le 2026-11-22. <https://github.com/wici-ai/inferssd> ; F. Liang et al., *SSD-LLaMA: SSD-Native Inference for Trillion-Parameter MoE at 1+ Token/s on a Consumer PC*, arXiv:2609.18110, 16 septembre 2026. <https://arxiv.org/abs/2609.18110> ; sybil-solutions, *dsv41-flash-offload*, consulté le 2026-11-22. <https://github.com/sybil-solutions/dsv41-flash-offload>
+[^2]: K. Kyung, S. Yun, J. H. Ahn, *SSD Offloading for LLM Mixture-of-Experts Weights Considered Harmful in Energy Efficiency*, IEEE CAL, 2025. <https://arxiv.org/abs/2508.06978>
+[^3]: ggml-org, *llama.cpp — llama-server README*, relu le 2026-12-05. <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md> ; ggml-org, *llama : add --n-cpu-moe option* (PR #15077, fusionnée le 2025-08-04). <https://github.com/ggml-org/llama.cpp/pull/15077> ; ggml-org, PR #16653 (fusionnée le 2025-12-15). <https://github.com/ggml-org/llama.cpp/pull/16653>
+[^4]: iamwavecut, *NInfer-all — Command-line options*, consulté le 2026-12-05. <https://github.com/iamwavecut/ninfer-all/blob/HEAD/docs/cli.md> ; jesdga95, *Basalt*, consulté le 2026-12-05. <https://github.com/jesdga95/basalt> ; JustVugg, *colibri*, consulté le 2026-12-05. <https://github.com/JustVugg/colibri>
+[^5]: A. Raj, *I changed one llama.cpp flag, and my 8GB laptop GPU now runs a 35B model faster than I can read*, XDA, 2026-10-22. <https://www.xda-developers.com/i-stopped-thinking-my-8gb-gpu-was-too-small-after-learning-to-offload-moe-llm-layers-to-ram/>
+[^6]: iamwavecut, *NInfer-all — Inkling 2 Mini*, section « Experts in host memory », consulté le 2026-12-05. <https://github.com/iamwavecut/ninfer-all/blob/HEAD/docs/inkling2.md> ; Thinking Machines, *Inkling 2 Mini*, novembre 2026. <https://huggingface.co/thinkingmachines/Inkling-2-Mini>

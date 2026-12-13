@@ -51,16 +51,16 @@ prerequisites:
 ## 📚 Sources
 
 [^1]: CERT-FR, *Vulnérabilités et risques des produits d'automatisation par IA agentique sur les postes de travail* (CERTFR-2026-ACT-016), 2026-04-13. <https://cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-016/>
-[^2]: openclaw, *openclaw*, README (“an independent 501(c)(3), and has no paid tier, hosted service”; “Your prompts go to the model provider and chat platforms you configure”), accessed 2026-12-13. <https://github.com/openclaw/openclaw>
-[^3]: OpenClaw Docs, *Local models* (“Managed llama.cpp setup checks available RAM, supported GPU memory, and disk space”; “Local models do not provide hosted providers' safety filters”), accessed 2026-12-13. <https://docs.openclaw.ai/gateway/local-models>
-[^4]: OpenClaw Docs, *Memory* (“OpenClaw remembers things by writing plain Markdown files in your agent's workspace”; “OpenClaw uses OpenAI embeddings by default”), accessed 2026-12-13. <https://docs.openclaw.ai/concepts/memory>
-[^5]: OpenClaw Docs, *Security* (trust model, hardened configuration, `openclaw security audit`), accessed 2026-12-13. <https://docs.openclaw.ai/gateway/security>
-[^6]: OpenClaw Docs, *Access control* (“Unknown senders get a pairing code; bot ignores them until approved”) and *Network exposure*, accessed 2026-12-12. <https://docs.openclaw.ai/gateway/security/access-control> · <https://docs.openclaw.ai/gateway/security/network-exposure>
-[^7]: OpenClaw Docs, *Trust model* (“host exec on gateway/node is allowed without approval prompts”; “one trust boundary per gateway”), accessed 2026-12-12. <https://docs.openclaw.ai/gateway/security/trust-model>
-[^8]: OpenClaw Docs, *Sandboxing* (“Sandboxing is off by default”), accessed 2026-12-12. <https://docs.openclaw.ai/gateway/sandboxing>
+[^2]: openclaw, *openclaw*, README, accessed 2026-12-13. <https://github.com/openclaw/openclaw>
+[^3]: OpenClaw Docs, *Local models*, accessed 2026-12-13. <https://docs.openclaw.ai/gateway/local-models>
+[^4]: OpenClaw Docs, *Memory*, accessed 2026-12-13. <https://docs.openclaw.ai/concepts/memory>
+[^5]: OpenClaw Docs, *Security*, accessed 2026-12-13. <https://docs.openclaw.ai/gateway/security>
+[^6]: OpenClaw Docs, *Access control* and *Network exposure*, accessed 2026-12-12. <https://docs.openclaw.ai/gateway/security/access-control> · <https://docs.openclaw.ai/gateway/security/network-exposure>
+[^7]: OpenClaw Docs, *Trust model*, accessed 2026-12-12. <https://docs.openclaw.ai/gateway/security/trust-model>
+[^8]: OpenClaw Docs, *Sandboxing*, accessed 2026-12-12. <https://docs.openclaw.ai/gateway/sandboxing>
 [^9]: OpenClaw Docs, *Hardened baseline*, accessed 2026-12-12. <https://docs.openclaw.ai/gateway/security/hardened-baseline>
-[^10]: OpenClaw Docs, *Cross-agent, session, and subagent tools* (“Cross-agent access is on by default”), accessed 2026-12-12. <https://docs.openclaw.ai/gateway/config-tools/sessions-and-subagents>
+[^10]: OpenClaw Docs, *Cross-agent, session, and subagent tools*, accessed 2026-12-12. <https://docs.openclaw.ai/gateway/config-tools/sessions-and-subagents>
 [^11]: OpenClaw Docs, *Skills* (“Treat third-party skills as untrusted code”), accessed 2026-12-12. <https://docs.openclaw.ai/tools/skills>
-[^12]: OpenClaw Docs, *Prompt injection* (“prompt-injection risk with older/smaller models is often too high”), accessed 2026-12-12. <https://docs.openclaw.ai/gateway/security/prompt-injection>
-[^13]: openclaw, security advisories, including GHSA-gv46-4xfq-jv58 (code execution by approval bypass), GHSA-qrq5-wjgg-rvqw (path traversal when installing a module), GHSA-9p3r-hh9g-5cmg (sandbox escape) and GHSA-pw3x-g8v8-fvj2 (high, 2026-11-19), count of 2026-12-12. <https://github.com/openclaw/openclaw/security/advisories>
-[^14]: OpenClaw Docs, *Telemetry* (“Automatic update checks send a daily request by default”; “Anonymous feature statistics are off by default”), accessed 2026-12-13. <https://docs.openclaw.ai/gateway/telemetry>
+[^12]: OpenClaw Docs, *Prompt injection*, accessed 2026-12-12. <https://docs.openclaw.ai/gateway/security/prompt-injection>
+[^13]: openclaw, security advisories, including GHSA-gv46-4xfq-jv58, GHSA-qrq5-wjgg-rvqw, GHSA-9p3r-hh9g-5cmg (sandbox escape) and GHSA-pw3x-g8v8-fvj2 (high, 2026-11-19), count of 2026-12-12. <https://github.com/openclaw/openclaw/security/advisories>
+[^14]: OpenClaw Docs, *Telemetry*, accessed 2026-12-13. <https://docs.openclaw.ai/gateway/telemetry>

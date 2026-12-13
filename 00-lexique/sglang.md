@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 62
-last_modified: "2026-12-05"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
@@ -23,7 +23,7 @@ SGLang (*Structured Generation Language*) est un moteur d'inférence conçu pour
 
 ### RadixAttention
 
-[[00-lexique/radixattention|RadixAttention]] organise le [[00-lexique/kv-cache|KV Cache]] sous forme d'arbre radix (arbre de préfixes). Lorsque plusieurs requêtes partagent un long préfixe commun — prompt système, contexte RAG récupéré, schéma d'outils — SGLang ne recalcule ce préfixe qu'une fois et le réutilise. L'effet est une réduction notable du [[00-lexique/ttft|TTFT]] dans les boucles agentiques où le LLM enchaîne les appels d'outils avec le même cadre contextuel[^2].
+[[00-lexique/radixattention|RadixAttention]] organise le [[00-lexique/kv-cache|KV Cache]] en arbre de préfixes : un long préfixe commun à plusieurs requêtes (prompt système, contexte RAG, schéma d'outils) n'est calculé qu'une fois, ce qui réduit le [[00-lexique/ttft|TTFT]] dans les boucles agentiques[^2].
 
 ### Génération JSON structurée
 
@@ -60,7 +60,7 @@ vLLM reste la référence pour le débit maximal (CUDA 13 seul depuis la 0.33, c
 - [[00-lexique/ttft|TTFT]]
 - [[00-lexique/ai-glossary|📖 Glossaire IA]]
 
-[^1]: SGLang — dépôt officiel GitHub. <https://github.com/sgl-project/sglang> ; L. Zheng et al., *SGLang: Efficient Execution of Structured Language Model Programs* (arXiv:2312.07104, première version du 12 décembre 2023). <https://arxiv.org/abs/2312.07104>
+[^1]: SGLang — dépôt officiel GitHub. <https://github.com/sgl-project/sglang> ; L. Zheng et al., *SGLang: Efficient Execution of Structured Language Model Programs* (arXiv:2312.07104 ; 12 décembre 2023). <https://arxiv.org/abs/2312.07104>
 [^2]: LMSys, *Fast and Expressive LLM Inference with RadixAttention*, janvier 2024. <https://lmsys.org/blog/2024-01-17-sglang/>
-[^3]: SGLang Project, README (« SGLang supports a wide range of GPUs, TPUs, NPUs, CPUs, and Apple Silicon platforms » : NVIDIA B200 → A100 et RTX 30/40/50, AMD Instinct MI300X → MI355X, TPU v6e/v7, Intel Arc et Xeon, Apple Silicon via Metal/MLX, Ascend, Moore Threads), consulté le 2026-10-10 · *Release v0.5.20* (« The CUDA 12 lane is retired »), 18 septembre 2026 · vLLM Project, *Release v0.33.0* (roues et images CUDA 13.0 uniquement), 2 novembre 2026. <https://github.com/sgl-project/sglang> · <https://github.com/sgl-project/sglang/releases/tag/v0.5.20> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
-[^4]: vLLM Project, *Structured Outputs* (backends `xgrammar` et `guidance`, schémas JSON, regex, grammaires), consulté le 2026-10-10. <https://docs.vllm.ai/en/stable/features/structured_outputs/>
+[^3]: SGLang Project, README, consulté le 2026-10-10 · *Release v0.5.20*, 18 septembre 2026 · vLLM Project, *Release v0.33.0* (roues et images CUDA 13.0 uniquement), 2 novembre 2026. <https://github.com/sgl-project/sglang> · <https://github.com/sgl-project/sglang/releases/tag/v0.5.20> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
+[^4]: vLLM Project, *Structured Outputs*, consulté le 2026-10-10. <https://docs.vllm.ai/en/stable/features/structured_outputs/>

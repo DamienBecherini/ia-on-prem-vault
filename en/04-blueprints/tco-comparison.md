@@ -7,7 +7,7 @@ prices_valid_as_of: "2026-10"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
-last_modified: "2026-12-11"
+last_modified: "2026-12-13"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
 
@@ -33,19 +33,15 @@ Before comparing, align the units. LLM usage is measured in **millions of tokens
 | OpenAI GPT-5.6 Sol[^1] | $5.00/M tok | $30.00/M tok | Proprietary, frontier |
 | OpenAI GPT-6 Sol[^1] | $2.00/M tok | $10.00/M tok | Proprietary, mid-range |
 | OpenAI GPT-6 Luna[^1] | $0.10/M tok | $0.50/M tok | Proprietary, budget |
-| OpenAI GPT-4o (legacy)[^1] | $2.50/M tok | $10.00/M tok | Proprietary, previous generation |
 | Anthropic Claude Fable 5.2 / Mythos 5.2 (since 2026-11-09)[^2] | $8.00/M tok | $40.00/M tok | Proprietary, frontier + (Mythos 5.2 on request, via Anthropic's cyber and life-sciences verification programs) |
 | Anthropic Claude Opus 5.5[^2] | $4.00/M tok | $20.00/M tok | Proprietary, high-end |
 | Anthropic Claude Sonnet 5.5[^2] | $2.00/M tok | $10.00/M tok | Proprietary, mid-range |
 | Anthropic Claude Haiku 5.5 (prompt ≤ 100k)[^2] | $0.10/M tok | $0.50/M tok | Proprietary, budget |
-| Mistral Large 3 (deprecated since 2026-10-31, replaced by Mistral Large 4)[^3] | $0.50/M tok | $1.50/M tok | Proprietary (open weights) |
 | Mistral Large 4 (API, price since the weights release on 2026-10-29)[^3] | $0.70/M tok ($0.07 cached) | $2.10/M tok | Open weights (Mistral Ecosystem Open-Weight license, modified MIT) |
 | Groq (openai/gpt-oss-120b)[^4] | $0.15/M tok | $0.60/M tok | Open weights, cloud (Llama 3.3 70B: quote-based pricing since 2026) |
 | Together AI (Llama 3.3 70B)[^5] | $1.04/M tok | $1.04/M tok | Open weights, cloud |
 | DeepSeek V4.1 Flash (DeepSeek API, `deepseek-flash` model, peak hours; captured 2026-10-10)[^11] | $0.30/M tok | $1.20/M tok | Open weights, Chinese cloud — half price off-peak; **data processed in China, outside the EU and the United States** (see [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy\|Sovereignty & Privacy]]) |
 | Open-weights cloud API (70B–300B MoE)[^4][^5] | ~$0.15–1.40/M tok | ~$0.30–4.40/M tok | Together AI / Groq range, October 2026 |
-
-*Note: prices change frequently. Verify current rates before building a business case.*
 
 **On-premise side:** cost is fixed (hardware amortization) + variable (electricity, maintenance). No per-token billing.
 
@@ -219,13 +215,7 @@ Monthly token volume          Sovereignty constraint   → Recommended blueprint
 
 ## Software FinOps: reduce cost per request before hardware
 
-Before investing in more GPUs, two software optimizations can divide the real per-token cost by a significant factor:
-
-**1. RAG pre-filtering:** by limiting the context sent to the LLM to the K best results (Top-3 instead of Top-20), input tokens are reduced by a factor of 5 to 10 without perceptible quality degradation. On a cloud API billed per input token, the savings are direct. On a local model, that frees VRAM and compute time. See [[03-stack-logicielle/rag-and-agents|RAG & Agents — FinOps section]].
-
-**2. CPU/GPU routing:** offloading embeddings and voice transcription (Whisper) to CPU frees all GPU VRAM for generation. On a 2× L40S server, this routing frees a few GB of VRAM for the KV Cache, hence a few more simultaneous users, without changing hardware: the real gain depends on the load and must be measured.
-
-These two levers apply to all blueprints, but their impact is strongest on Blueprints B and D where multi-user concurrency is the sizing factor.
+Before investing in more GPUs, two software optimizations reduce the cost per request: sending the LLM only the few most relevant chunks (RAG pre-filtering, reranking), and offloading embeddings and voice transcription to the CPU, which leaves the VRAM for generation. These two levers apply to all blueprints, but their impact is strongest on Blueprints B and D where multi-user concurrency is the sizing factor: see [[03-stack-logicielle/rag-and-agents|RAG & Agents — FinOps section]].
 
 ---
 
@@ -246,26 +236,13 @@ To build your business case, collect this data:
 
 The TCO comparison above focuses mainly on **inference** (frozen model, text generation). The required hardware profile changes significantly depending on the model lifecycle phase.
 
-| Phase | Memory need | Suitable hardware profile | Example |
-| :-- | :-- | :-- | :-- |
-| **Inference** (frozen model, generation) | Weights + KV cache | Fast GPU with sufficient VRAM | RTX 5090 (32 GB), L40S (48 GB), APU 128 GB |
-| **QLoRA fine-tuning** (adapter, base model in 4-bit) | Close to Q4 inference, a bit more: about 22 GB for a 27B, 41 GB for a 70B | A single 24 to 48 GB card | RTX 3090/4090 (24 GB), RTX PRO 5000 (48 GB); see [[03-stack-logicielle/local-fine-tuning\|Local fine-tuning]] |
-| **16-bit LoRA fine-tuning** (adapter, unquantized base model) | Much more: about 64 GB for a 27B, 164 GB for a 70B | High-capacity unified memory or multi-GPU | Mac Studio M5 Ultra 256–512 GB, AMD Gorgon Halo 192 GB, DGX Spark 128 GB |
-| **Full fine-tuning (complete SFT)** | Very high — often 2–4× raw weights in FP16 | Multi-GPU server or datacenter | 2–4× A100 80 GB, or DGX Station |
-| **Full training (pre-training)** | Several hundred GB to several TB | Datacenter clusters — beyond SMB on-prem scope | H100, HGX/DGX systems |
-
-> [!warning] Do not confuse profiles
-> A GPU fast at inference (RTX 5090, 32 GB of VRAM) cannot fine-tune a 70B model: it takes about 41 GB with 4-bit QLoRA and 164 GB with 16-bit LoRA (minimums published by Unsloth, see [[03-stack-logicielle/local-fine-tuning|Local fine-tuning]]). Conversely, a high-capacity but slow-bandwidth system (e.g. AMD Gorgon Halo at ~273 GB/s) is suboptimal for serving 50 simultaneous users on a 7B model.
+Fine-tuning a model takes more memory than serving it: a GPU fast at inference (RTX 5090, 32 GB of VRAM) cannot fine-tune a 70B model, it takes about 41 GB with 4-bit QLoRA and 164 GB with 16-bit LoRA (minimums published by Unsloth, see [[03-stack-logicielle/local-fine-tuning|Local fine-tuning]]). Conversely, a high-capacity but slow-bandwidth system (e.g. AMD Gorgon Halo at ~273 GB/s) is suboptimal for serving 50 simultaneous users on a 7B model. Full model training remains beyond SMB on-prem scope.
 
 ### The "tokens/s per k€" KPI for comparing inference options
 
 To arbitrate between two inference hardware options, the ratio **tokens per second per thousand euros invested** (tokens/s/k€) is more meaningful than raw speed alone.
 
-Example reading:
-- RTX 5090 (32 GB, MSRP $1,999, but ≥ $5,000 ≈ €4,600 in stores in September 2026)[^10]: at ~60 tok/s on an 8B model → **~13 tok/s/k€** at the observed price, ~30 at MSRP — the ratio now depends as much on the shortage as on the silicon. In France, the card is listed at €9,300 incl. VAT on 7 December 2026 (see [[02-materiel/stations-multi-gpu|Multi-GPU Workstations]]): the ratio falls to ~6.5 tok/s/k€
-- Mac Studio M5 Max 128 GB (€5,859 incl. VAT on 11 December 2026, 614 GB/s): if it delivers ~12–15 tok/s on a 70B Q4 → **~2–2.5 tok/s/k€**[^7]
-
-These two figures are consistent: the Mac Studio serves much larger models than the RTX 5090 (32 GB), so direct comparison only makes sense for the **same model and same quantization**.
+Direct comparison only makes sense for the **same model and same quantization**.
 
 > [!warning] Limits of the tokens/s/k€ ratio
 > This ratio depends strongly on **model**, **quantization**, and **batch size**:
@@ -288,21 +265,20 @@ These two figures are consistent: the Mac Studio serves much larger models than 
 
 ## 📚 Sources and References
 
-[^1]: OpenAI, *API pricing* (GPT-5.5 $5 / $30, GPT-5.6 Sol $5 / $30, GPT-6 Sol $2 / $10, GPT-6 Luna $0.10 / $0.50, GPT-4o legacy $2.50 / $10 per million tokens), captured 2026-10-09; GPT-5.6 Sol re-checked on 2026-12-05. <https://developers.openai.com/api/docs/pricing>
-[^2]: Anthropic, *Pricing* (Claude Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10, Haiku 5.5 $0.10 / $0.50 per million tokens, captured 2026-10-09; Claude Fable 5.2 $8 / $40, captured 2026-11-20; Claude 3.5 Sonnet removed from the page); Anthropic, *Claude Fable 5.2 and Mythos 5.2* ($8 / $40 per million tokens, versus $10 / $50 for Fable 5.1 and Mythos 5.1; Mythos 5.2 available via the cyber and life-sciences verification programs), 2026-11-09. <https://platform.claude.com/docs/en/about-claude/pricing> · <https://www.anthropic.com/claude-fable-and-mythos-5-2>
-[^3]: Mistral AI, *Pricing* (Mistral Large 3: $0.50 / $1.50 per million tokens), captured 2026-10-09; Mistral AI, *Mistral Large 3* (model deprecated on 2026-10-31, replaced by Mistral Large 4), accessed 2026-11-20. <https://mistral.ai/pricing> · <https://docs.mistral.ai/models/mistral-large-3-25-12> · Mistral AI, announcement of the Mistral Large 4 weights release ($0.70 input, $0.07 cached input, $2.10 output per million tokens, versus $1.36 / $4.18 during the 2026-10-06 preview), 2026-10-29. <https://mistral.ai/news/mistral-large-4-oss/> · <https://docs.mistral.ai/models/mistral-large-4-0>
-[^4]: Groq, *GroqCloud — Models* (openai/gpt-oss-120b $0.15 / $0.60 per million tokens; Llama 3.3 70B and Llama 3.1 8B moved to "Enterprise / Contact sales", no public price), captured 2026-10-09. <https://console.groq.com/docs/models>
-[^5]: Together AI, *Pricing* (Llama 3.3 70B $1.04 / $1.04; DeepSeek V4 Pro $1.32 / $3.96, DeepSeek V4.1 Flash $0.30 / $1.20, GLM-5.3 $1.40 / $4.40 and Kimi K3 $3 / $15 via OpenAI-compatible API), captured 2026-10-09. <https://www.together.ai/pricing>
-[^6]: Lambda, *GPU Cloud Pricing* (on-demand, price per GPU-hour: H100 SXM $4.59 in an 8-GPU instance and $4.69 in a 4-GPU instance, HGX A100 80 GB $3.19 in an 8-GPU instance; H100 reserved 1-Click Clusters 2 weeks to 1 year: $5.54 – 6.16), captured 2026-11-19. <https://lambda.com/pricing>
-[^7]: Apple, *Mac Studio* and *Mac mini* — Apple Store France: Mac Studio configurator (M5 Max 18-core CPU, 40-core GPU, 512 GB SSD: 48 GB €3,659, 64 GB €4,099, 128 GB €5,859 incl. VAT), captured 2026-12-11; *Mac mini* (M5 Pro 24 GB €1,999 incl. VAT, 64 GB option on the configurator only), captured 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio> · <https://www.apple.com/fr/shop/buy-mac/mac-mini>
-[^8]: Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (64 GB €2,209 incl. VAT, 128 GB €3,889 incl. VAT, without SSD, "Out of stock"), captured 2026-12-11. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
-[^9]: ServeTheHome, *NVIDIA DGX Spark 64GB Launched and Big 128GB GB10 Price Increases* (DGX Spark 128 GB ≈ $6,950, launched at $3,999; 64 GB version at $4,999 via OEMs), 2026-10-03. <https://www.servethehome.com/nvidia-dgx-spark-64gb-launched-and-big-128gb-gb10-price-increases/> · NVIDIA Blog, *NVIDIA DGX Spark 64GB Gives Developers More Ways to Build and Scale Local AI* (same GB10, from $4,999, models up to 100B parameters, OEMs Acer, ASUS, Dell, Gigabyte, HP, MSI from Friday 23 October; two units linked over QSFP = 128 GB, models up to 200B), 2 October 2026. <https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/>
-[^10]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US* (up to $9,500 from third-party sellers for an MSRP of $1,999), 2026-09-14. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu>
-[^11]: DeepSeek, *Models & Pricing* (`deepseek-flash`, served by DeepSeek-V4.1-Flash: $0.30 / $1.20 per million tokens at peak hours — 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday excluding Chinese public holidays — and half price the rest of the time; `deepseek-v4-pro` $1.32 / $3.96), captured 2026-10-10. <https://api-docs.deepseek.com/quick_start/pricing> · DeepSeek, *Privacy Policy* ("we directly collect, process and store your Personal Data in People's Republic of China"), 2026-02-10. <https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html>
-[^12]: EDF, *Tarif Bleu — offre d'électricité au tarif réglementé* (Base option: €0.2001 incl. VAT/kWh since 2026-08-01), captured 2026-10-09. <https://particulier.edf.fr/fr/accueil/electricite-gaz/offres-electricite/tarif-bleu.html>
-[^13]: AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era* (note 8: 8× RTX PRO 6000 server at an OEM list price of $265,928 as of 2026-07-16; MI350P server estimated at $327,238), 23 July 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
-[^14]: TrendForce, press release of 30 September 2026 (contract DRAM prices up 10–15% in Q4 2026, increases expected over the following quarters). <https://www.trendforce.com/presscenter/news/20260930-13258.html>
-[^15]: TrendForce, press release of 27 November 2026 ("Under the base case, conventional DRAM contract price increases are expected to narrow progressively throughout 2027, with prices potentially leveling off in the second half of the year before declining in 2028"; pessimistic scenario: decline "in 4Q27"). <https://www.trendforce.com/presscenter/news/20261127-13327.html>
-[^16]: OVHcloud, public price catalogue (API, `ovhSubsidiary=FR`, EUR excl. taxes, VAT shown separately; `h100-380` €2.80/h, `h100-1520` €11.20/h, `h200-1920` €42.00/h; per-second billing), accessed 2026-12-07. <https://api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR>
-[^17]: Scaleway, *GPU Instances pricing* (zone fr-par-2, per-instance prices: H100-1-80G €2.87/h; H100-SXM-8-80G €25.33/h, "~€18,491.48 /month"), accessed 2026-12-07. <https://www.scaleway.com/en/pricing/gpu/?zone=fr-par-2>
-[^18]: ANSSI, *Catalogue of qualified products and services* (updated 03/12/2026: OVH "SNC Cloud Platform" and "Bare Metal Pod", Outscale "IaaS Cloud on Demand"; Scaleway absent). <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
+[^1]: OpenAI, *API pricing*, captured 2026-10-09; GPT-5.6 Sol re-checked on 2026-12-05. <https://developers.openai.com/api/docs/pricing>
+[^2]: Anthropic, *Pricing* (2026-10-09); Anthropic, *Claude Fable 5.2 and Mythos 5.2*, 2026-11-09. <https://platform.claude.com/docs/en/about-claude/pricing> · <https://www.anthropic.com/claude-fable-and-mythos-5-2>
+[^3]: Mistral AI, *Pricing*, captured 2026-10-09; Mistral AI, *Mistral Large 3*, accessed 2026-11-20. <https://mistral.ai/pricing> · <https://docs.mistral.ai/models/mistral-large-3-25-12> · Mistral AI, announcement of the Mistral Large 4 weights release, 2026-10-29. <https://mistral.ai/news/mistral-large-4-oss/> · <https://docs.mistral.ai/models/mistral-large-4-0>
+[^4]: Groq, *GroqCloud — Models*, captured 2026-10-09. <https://console.groq.com/docs/models>
+[^5]: Together AI, *Pricing*, captured 2026-10-09. <https://www.together.ai/pricing>
+[^6]: Lambda, *GPU Cloud Pricing*, captured 2026-11-19. <https://lambda.com/pricing>
+[^7]: Apple, *Mac Studio* and *Mac mini* — Apple Store France: Mac Studio configurator, captured 2026-12-11; *Mac mini*, captured 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio> · <https://www.apple.com/fr/shop/buy-mac/mac-mini>
+[^8]: Framework, *Framework Desktop — AMD Ryzen AI Max+ 395*, captured 2026-12-11. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
+[^9]: ServeTheHome, *NVIDIA DGX Spark 64GB Launched and Big 128GB GB10 Price Increases*, 2026-10-03. <https://www.servethehome.com/nvidia-dgx-spark-64gb-launched-and-big-128gb-gb10-price-increases/> · NVIDIA Blog, *NVIDIA DGX Spark 64GB Gives Developers More Ways to Build and Scale Local AI*, 2 October 2026. <https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/>
+[^11]: DeepSeek, *Models & Pricing*, captured 2026-10-10. <https://api-docs.deepseek.com/quick_start/pricing> · DeepSeek, *Privacy Policy*, 2026-02-10. <https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html>
+[^12]: EDF, *Tarif Bleu — offre d'électricité au tarif réglementé*, captured 2026-10-09. <https://particulier.edf.fr/fr/accueil/electricite-gaz/offres-electricite/tarif-bleu.html>
+[^13]: AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era*, 23 July 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
+[^14]: TrendForce, press release of 30 September 2026. <https://www.trendforce.com/presscenter/news/20260930-13258.html>
+[^15]: TrendForce, press release of 27 November 2026. <https://www.trendforce.com/presscenter/news/20261127-13327.html>
+[^16]: OVHcloud, public price catalogue, accessed 2026-12-07. <https://api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR>
+[^17]: Scaleway, *GPU Instances pricing*, accessed 2026-12-07. <https://www.scaleway.com/en/pricing/gpu/?zone=fr-par-2>
+[^18]: ANSSI, *Catalogue of qualified products and services* (updated 03/12/2026: OVH "SNC Cloud Platform" and "Bare Metal Pod", Outscale "IaaS Cloud on Demand"). <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>

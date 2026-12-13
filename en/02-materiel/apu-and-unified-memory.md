@@ -3,7 +3,7 @@ title: 🧠 APU & Unified Memory
 description: "Comparison of Apple Silicon M5 Max / M5 Ultra chips, AMD Ryzen AI Max PRO 400 APUs and NVIDIA Grace Blackwell (DGX Spark) for large LLM inference."
 sidebar:
   order: 1
-last_modified: "2026-12-11"
+last_modified: "2026-12-13"
 prerequisites:
   - "00-lexique/vram"
   - "01-fondations/memory-bandwidth"
@@ -35,18 +35,14 @@ Three ecosystems share the high-performance unified memory market as of Q4 2026:
 ### 1. Apple Silicon (Mac Studio M5, August 2026)
 Apple integrates CPU, GPU, and NPU on a single package and houses the unified memory inside the chip's package, a design introduced with the M1 chip [^29]. The Mac Studio M5 was announced on 2026-08-25 [^17].
 
-*   **Mac Studio M5 Max** (18c CPU / 40c GPU): up to **128 GB** unified, **614 GB/s** bandwidth (460 GB/s with the 32-core GPU), from US$2,499 [^4][^17].
-*   **Mac Studio M5 Ultra** (up to 36c CPU / 80c GPU): **96, 256, or 512 GB** unified, **1.2 TB/s**, from US$5,499; the 512 GB option, reserved for the M5 Ultra with 36c CPU / 80c GPU, has been orderable since 28 October 2026 from US$22,299 ($6,799 + $15,500) and €25,079 incl. VAT in France, with shipping lead times reported at 13 to 15 weeks in early November 2026 [^4][^17][^33].
+*   **Two chips:** M5 Max (up to **128 GB**, **614 GB/s**) and M5 Ultra (**96, 256, or 512 GB**, **1.2 TB/s**); the 512 GB option, orderable since 28 October 2026, costs from €25,079 incl. VAT in France [^4][^17][^33]. Details and prices: trade-off table below.
 *   **Strengths:** very high bandwidth, mature **MLX** (Apple's AI framework for its chips) and **Metal** (its GPU compute interface) ecosystems, silence and low power draw [^3][^17].
 *   **Limits:** macOS (operating system imposed), non-upgradable soldered memory, high price at 128 GB+ configurations [^4].
 
 ### 2. AMD Ryzen AI Max PRO 400 (“Gorgon Halo”)
 Professional refresh of the **Strix Halo** platform (Zen 5 + RDNA 3.5); as of Q4 2026 the flagship Max+ PRO 495 is listed by AMD and shipping in the 192 GB Framework Desktop (deliveries from November 2026) [^1][^2][^18].
 
-*   **Architecture:** up to **16 Zen 5 cores**, **Radeon 8065S** integrated GPU (iGPU) with 40 compute units (CUs) on the flagship model **Max+ PRO 495**, **256-bit** LPDDR5X-8533 memory bus [^1][^2].
-*   **Capacity:** up to **192 GB** unified (+50% vs the 300 series at 128 GB) [^1][^2].
-*   **Bandwidth:** **~273 GB/s** (vs ~256 GB/s theoretical on Strix Halo 128 GB — ~7% gain from memory clock) [^1][^2].
-*   **GPU allocation:** up to **160 GB** reservable as iGPU VRAM, **32 GB** left for the system [^1][^2].
+*   **Architecture:** up to **16 Zen 5 cores** and **Radeon 8065S** integrated GPU (iGPU) with 40 compute units (CUs) on the flagship model **Max+ PRO 495**, LPDDR5X-8533 memory on a **256-bit** bus: up to **192 GB** unified (128 GB on the 300 series), of which **160 GB** reservable as VRAM, at **~273 GB/s** (~256 GB/s theoretical on Strix Halo 128 GB) [^1][^2].
 *   **Strengths:** open x86 PC architecture (native Linux / Windows / Docker), capacity/price ratio still attractive but deteriorating fast: the 128 GB **Ryzen AI Halo** development platform sold for US$3,999 (July 2026) and the 128 GB Framework Desktop is listed at €3,889 incl. VAT and out of stock as of 2026-10-09 — the LPDDR5X price surge is hitting every capacity tier [^18][^20][^25].
 *   **Limits:** bandwidth roughly **2.2× lower** than the M5 Max (614 GB/s) and ~4.4× lower than the M5 Ultra (1.2 TB/s) — decoding dense 70B models stays memory-bound, that is, limited by memory (~5 [[00-lexique/tokens-per-second|tok/s]] measured on Strix Halo 395, similar profile expected on PRO 400) [^2][^4][^6].
 
@@ -55,19 +51,13 @@ Professional refresh of the **Strix Halo** platform (Zen 5 + RDNA 3.5); as of Q4
 The **DGX Spark** is NVIDIA's first product combining an ARM SoC (a processor architecture that comes from smartphones) and a Blackwell GPU in a desktop form factor [^14].
 
 *   **Architecture:** **Grace Blackwell** SoC (GB10) — 20-core ARM CPU (Grace) + Blackwell GPU, co-developed with MediaTek, manufactured in 3 nm by TSMC (the Taiwanese foundry) [^14].
-*   **Unified LPDDR5x memory:** **128 GB** on DGX Spark (≈ $6,950 as of 2026-10-02); a **64 GB** variant (same GB10, models up to ~100B parameters according to NVIDIA, ~200B with two units linked through their QSFP ports: a high-speed network link) from $4,999, sold exclusively by OEMs (Acer, ASUS, Dell, Gigabyte, HP, MSI) starting 2026-10-23 [^14][^16][^28]. DGX Station scales to **748 GB** for models > 400B [^14].
-*   **Bandwidth:** ~273 GB/s (LPDDR5x) — close to AMD Gorgon Halo [^14].
+*   **Unified LPDDR5x memory:** **128 GB** on DGX Spark; a **64 GB** variant (same GB10, models up to ~100B parameters according to NVIDIA, ~200B with two units linked through their QSFP ports: a high-speed network link), sold exclusively by OEMs (Acer, ASUS, Dell, Gigabyte, HP, MSI) since 2026-10-23 [^14][^16][^28]. DGX Station scales to **748 GB** for models > 400B [^14].
 *   **Power draw:** 240 W power supply, GB10 TDP (power to dissipate) ~140 W (DGX Spark) — versus > 1,000 W for a dual discrete-GPU workstation [^14].
 *   **Native [[00-lexique/quantification|FP4]] (Blackwell):** numbers encoded on 4 bits, a quantization format. Unlike the Ada Lovelace architecture (RTX 4090 — emulated FP4), Blackwell implements FP4 in silicon — without software overhead [^15].
 *   **ConnectX-7 200 Gbps scale-out:** ConnectX-7 is NVIDIA's built-in network card; two QSFP ports link up to **four** DGX Spark units in a ring, without an external switch (512 GB aggregated, models up to ~700B according to NVIDIA). Since 22 October 2026, NVIDIA also officially supports clusters of **eight** nodes connected through a switch (1 TB aggregated, enough to load the full GLM 5.3, 753B) [^14][^34].
 *   **NVIDIA Sync software:** full [[00-lexique/cuda|CUDA]] (the software platform of NVIDIA GPUs) environment pre-installed to reduce startup friction.
 
-NVIDIA and Microsoft are marketing the **RTX Spark**, distinct from the DGX Spark: Blackwell RTX GPU with up to 6,144 cores, Grace CPU with up to 20 cores, up to **128 GB** of unified memory and a theoretical 1 [[00-lexique/tflops|PFLOPS]] FP4, running **Windows** with full CUDA, from Acer, ASUS, Dell, Gigabyte, HP, Lenovo, Microsoft and MSI (laptops first; compact desktops available since 2026-11-18 from ASUS, Dell and MSI, with those from Acer, Gigabyte and HP announced as "coming soon") [^26][^35].
-
-On the desktop side, the **Surface RTX Spark Dev Box** (128 GB) costs $5,999 (United States only, deliveries in November 2026); Microsoft specifies that the 1 PFLOPS FP4 assumes sparsity and that the GPU addresses only part of the 128 GB, and no memory bandwidth is published as of 2026-10-10 [^27].
-
-> [!tip] DGX Spark positioning
-> DGX Spark shines on **capacity** (128 GB LPDDR5x accessible to CUDA without friction) and **native FP4** — useful for loading 70B+ models and training with LoRA (lightweight fine-tuning of a model) without precision compromises. However, for pure [[00-lexique/inference|inference]] (using the model, without training) on models ≤ 34B, a discrete-GPU workstation (RTX 5090 32 GB or RTX PRO 6000 96 GB) remains significantly faster thanks to its dedicated very-high-bandwidth GDDR7 (graphics card memory) — but as of Q4 2026 an RTX 5090 trades at ≥ $5,000 and an RTX PRO 6000 at ~$16,000 (see [[02-materiel/stations-multi-gpu|🧩 Multi-GPU Workstations]]), which erases the price gap with unified-memory workstations. DGX Spark is the right choice when **memory capacity and CUDA simplicity** take priority over raw throughput.
+NVIDIA and Microsoft are marketing the **RTX Spark**, distinct from the DGX Spark: Blackwell RTX GPU with up to 6,144 cores, Grace CPU with up to 20 cores, up to **128 GB** of unified memory, running **Windows** with full CUDA, in laptops and, since 2026-11-18, in compact desktops [^26][^35]. Microsoft specifies that the announced 1 [[00-lexique/tflops|PFLOPS]] FP4 assumes sparsity and that the GPU addresses only part of the 128 GB, and no memory bandwidth is published as of 2026-10-10; its **Surface RTX Spark Dev Box** (128 GB) costs $5,999, in the United States only [^27].
 
 ---
 
@@ -85,16 +75,12 @@ The RAM → PCIe → VRAM copy on a PC with a discrete GPU, and its elimination 
 Operating systems (OS) cap the share of unified RAM usable by the GPU by default — you must raise this ceiling for heavy LLMs.
 
 ### 1. AMD Side (Ryzen AI Max 300 / PRO 400)
-On Strix Halo and Gorgon Halo, allocation is mainly via **OEM BIOS/firmware** [^1][^2]:
-
-1.  Reboot → **BIOS/UEFI** (the boot firmware).
-2.  *Advanced* menu → **UMA Frame Buffer Size**, i.e. the share of unified memory (UMA) reserved for the GPU (label varies by OEM).
-3.  On a **192 GB** system, AMD documents up to **160 GB** for the GPU and **32 GB** for the OS [^1][^2].
+On Strix Halo and Gorgon Halo, allocation is set in the **BIOS** (*UMA Frame Buffer Size* setting, label varies by OEM): on a **192 GB** system, AMD documents up to **160 GB** for the GPU and **32 GB** for the OS [^1][^2].
 
 > [!warning] Pitfall: page cache during load
 > If the model lives on SSD (the disk) and weighs **140 GB** (e.g. Llama 3.1 70B in Q8), the OS will fill its **page cache** in the 32 GB system partition while reading the [[00-lexique/gguf|GGUF]] file — before inference even starts. Result: OOM (*out of memory*, a crash for lack of memory) or heavy swap on the remaining 32 GB. Best practice: leave **at least 10–15% of total RAM** outside GPU allocation, i.e. ~20–28 GB free on a 192 GB system, to cover OS + page cache + load buffers.
 
-The first **PRO 400** systems have been on pre-order since Q4 2026 (192 GB Framework Desktop; HP, Lenovo and ASUS announced); Strix Halo 395 guides remain the practical reference for llama.cpp/Vulkan/ROCm (AMD's GPU software stack, the equivalent of CUDA), and [[00-lexique/sglang|SGLang]] has published a ROCm image for `gfx1151` (Strix Halo) since v0.5.20 [^6][^18][^19].
+Strix Halo 395 guides remain the practical reference for llama.cpp/Vulkan/ROCm (AMD's GPU software stack, the equivalent of CUDA), and [[00-lexique/sglang|SGLang]] has published a ROCm image for `gfx1151` (Strix Halo) since v0.5.20 [^6][^18][^19].
 
 ### 2. Apple Silicon Side (macOS)
 By default, macOS caps the GPU **Metal working set** at about **75%** of unified RAM (via `recommendedMaxWorkingSetSize`) — on 128 GB, only ~96 GB is usable without tweaks [^12][^13].
@@ -106,13 +92,8 @@ To raise the limit (e.g. **~120 GB** on a 128 GB machine), the community-documen
 sudo sysctl iogpu.wired_limit_mb=122880
 ```
 
-*   Verify: `sysctl iogpu.wired_limit_mb` (`0` = default policy).
-*   Revert to default: `sudo sysctl iogpu.wired_limit_mb=0` [^12][^13].
 *   **Leave 8–16 GB** for the system to avoid memory pressure / swap [^12][^13].
 *   The change is **volatile** (lost on reboot); for persistence, use a LaunchDaemon or equivalent — not officially supported by Apple [^12][^13].
-
-> [!warning] Obsolete documentation
-> The legacy key `iogpu.wired_mem_limit` (in kilobytes) and the `apple-silicon-inference/guide` repository still circulate online but are **not** the reliable current reference.
 
 ---
 
@@ -146,38 +127,38 @@ For sovereign on-premise deployment:
 
 1.  **x86 sovereignty + Docker (AMD Halo / PRO 400):** if your stack relies on **Linux, Docker, and Python**, the AMD platform is the most rational: 160 GB allocatable VRAM, open ecosystem, lower price than an equivalent-capacity Mac Studio [^1][^2][^7]. Accept **~5 tok/s** on a dense 70B — favor **MoE** models (Qwen3.5-A3B, etc.) for interactivity [^6].
 2.  **Speed and comfort (Mac Studio):** for the best feel on a **dense 70B** (memory-bound ceiling ~30 tok/s on M5 Ultra, measurements not published), the **Mac Studio M5 Ultra 256–512 GB** (1.2 TB/s) remains the unified-bandwidth reference as of Q4 2026; the **M5 Max 128 GB** (614 GB/s) is an excellent compromise if 128 GB is enough [^4][^17]. Budget for macOS and containers.
-3.  **CUDA + FP4 + scale-out (NVIDIA DGX Spark):** if your team is already in the NVIDIA ecosystem (CUDA, TensorRT, vLLM), DGX Spark offers 128 GB LPDDR5x natively accessible via CUDA, native Blackwell FP4, and the ability to interconnect up to four enclosures in a ring via ConnectX-7 200 Gbps without a switch, and up to eight with a switch since October 2026 [^14][^34]. It is not the best choice for pure inference on models ≤ 34B: a discrete-GPU workstation (RTX 5090, RTX PRO 6000) remains faster for that use case — at a price now comparable or higher as of Q4 2026 (see the "DGX Spark positioning" callout).
+3.  **CUDA + FP4 + scale-out (NVIDIA DGX Spark):** if your team is already in the NVIDIA ecosystem (CUDA, TensorRT, vLLM), DGX Spark offers 128 GB LPDDR5x natively accessible via CUDA, native Blackwell FP4, and the ability to interconnect up to four enclosures in a ring via ConnectX-7 200 Gbps without a switch, and up to eight with a switch since October 2026 [^14][^34]. It is not the best choice for pure inference on models ≤ 34B: a discrete-GPU workstation (RTX 5090, RTX PRO 6000) remains faster for that use case — at a price now comparable or higher as of Q4 2026 (see [[02-materiel/stations-multi-gpu|🧩 Multi-GPU Workstations]]).
 4.  **Size at purchase time:** LPDDR5X is **soldered** — no post-purchase upgrade. Plan margin for **weights + KV cache + OS + load page cache** (see foundation chapters). On a 192 GB AMD system, allocating 160 GB to the GPU leaves 32 GB for the system — sufficient at idle, but tight on first load of a model ≥ 100 GB.
 
 ---
 
 ## 📚 Sources and References
 
-[^1]: AMD, *AMD Ryzen AI Max+ PRO 495* — product sheet (16 Zen 5 cores, Radeon 8065S 40 CU, 192 GB LPDDR5X-8533, 256-bit bus, cTDP 45–120 W), accessed 2026-10-09 · AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era* (Halo PRO 400 platforms "later this year"), 2026-07-23. <https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html> · <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
+[^1]: AMD, *AMD Ryzen AI Max+ PRO 495* — product sheet, accessed 2026-10-09 · AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era*, 2026-07-23. <https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html> · <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
 [^2]: ServeTheHome, *AMD Ups Ante With 192GB Ryzen AI Max PRO 400 Chips for AI Systems*, May 2026. <https://www.servethehome.com/amd-reveals-ryzen-ai-max-pro-400-series-192gb-ram-for-ai-systems/>
 [^3]: Apple Newsroom, *Apple introduces M4 Pro and M4 Max*, October 2024 (546 GB/s, 128 GB max M4 Max). <https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/>
-[^4]: Apple, *Mac Studio — Technical Specifications* (M5 Max 614 GB/s / M5 Ultra 1.2 TB/s, 96 / 256 / 512 GB RAM tiers), re-read on 2026-10-09. <https://www.apple.com/mac-studio/specs/>
-[^6]: ignasivt, *Strix Halo Guide* (llama.cpp benchmarks Llama 3.1 70B Q4 ~4.7–4.9 tok/s), 2026. <https://github.com/ignasivt/strix-halo-guide>
+[^4]: Apple, *Mac Studio — Technical Specifications*, re-read on 2026-10-09. <https://www.apple.com/mac-studio/specs/>
+[^6]: ignasivt, *Strix Halo Guide*, 2026. <https://github.com/ignasivt/strix-halo-guide>
 [^7]: TweakTown, *AMD launches Ryzen AI Max PRO 400 — up to 192GB unified memory*, May 2026. <https://www.tweaktown.com/news/111752/amd-launches-the-ryzen-ai-max-pro-400-series-of-cpus-up-to-16-cores-with-192gb-of-unified-memory/index.html>
 [^11]: NVIDIA Technical Blog, *Mastering LLM Techniques: Inference Optimization* (memory bottlenecks, quantization), November 2023. <https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/>
 [^12]: ggml-org/llama.cpp, *Issue #16646* (`iogpu.wired_limit_mb`), 2025. <https://github.com/ggml-org/llama.cpp/issues/16646>
 [^13]: ivanopcode, *Override macOS Metal VRAM cap* (`iogpu.wired_limit_mb`, tables by RAM), 2025. <https://github.com/ivanopcode/devnote-override-macos-metal-vram-cap>
-[^14]: NVIDIA, *DGX Spark* — official product page (Grace Blackwell SoC GB10, 128 GB LPDDR5x, ~273 GB/s, ConnectX-7 200 Gbps and cluster of up to 4 systems, 64 GB variant "Coming Soon" from OEMs, "RTX Spark" pre-order link), re-read on 2026-10-09. <https://www.nvidia.com/en-us/products/workstations/dgx-spark/>
-[^15]: NVIDIA, *NVIDIA Blackwell Architecture Technical Brief* (native FP4 Tensor Cores vs emulated FP4 Ada Lovelace). <https://resources.nvidia.com/en-us-blackwell-architecture>
-[^16]: ServeTheHome, *NVIDIA DGX Spark 64GB Launched and Big 128GB GB10 Price Increases* (128 GB ≈ $6,950, 64 GB $4,999 OEM from 2026-10-23), October 3, 2026. <https://www.servethehome.com/nvidia-dgx-spark-64gb-launched-and-big-128gb-gb10-price-increases/>
-[^17]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra* (M5 Max 614 GB/s, M5 Ultra 1.2 TB/s, 96 / 256 / 512 GB, US starting prices, 512 GB option announced for late October 2026, Thunderbolt 5 + RDMA clustering under macOS 26.2 up to 4 Mac Studios), August 25, 2026. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/>
-[^18]: Framework, *The 192GB Framework Desktop is open for pre-order* (Ryzen AI Max+ PRO 495, 192 GB, pre-orders from 2026-09-30, deliveries November 2026, warning about rising memory prices), September 30, 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order>
-[^19]: SGLang Project, *Release v0.5.20* (ROCm image for `gfx1151` Strix Halo; CUDA 13 required on the NVIDIA side), September 18, 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20>
-[^20]: Framework, *Framework Desktop (AMD Ryzen AI Max 300)* — product page (128 GB: €3,889 incl. VAT, "Out of stock"), accessed 2026-10-09. <https://frame.work/products/desktop-diy-amd-aimax300>
+[^14]: NVIDIA, *DGX Spark* — official product page, re-read on 2026-10-09. <https://www.nvidia.com/en-us/products/workstations/dgx-spark/>
+[^15]: NVIDIA, *NVIDIA Blackwell Architecture Technical Brief*. <https://resources.nvidia.com/en-us-blackwell-architecture>
+[^16]: ServeTheHome, *NVIDIA DGX Spark 64GB Launched and Big 128GB GB10 Price Increases*, October 3, 2026. <https://www.servethehome.com/nvidia-dgx-spark-64gb-launched-and-big-128gb-gb10-price-increases/>
+[^17]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra*, August 25, 2026. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/>
+[^18]: Framework, *The 192GB Framework Desktop is open for pre-order*, September 30, 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order>
+[^19]: SGLang Project, *Release v0.5.20*, September 18, 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20>
+[^20]: Framework, *Framework Desktop (AMD Ryzen AI Max 300)* — product page, accessed 2026-10-09. <https://frame.work/products/desktop-diy-amd-aimax300>
 [^23]: Phoronix, *Framework Desktop With AMD Ryzen AI Max+ PRO 495 "Gorgon Halo" Now Available For Pre-Order* (192 GB: $6,799 DIY / $7,449 assembled), September 30, 2026. <https://www.phoronix.com/news/Framework-Desktop-Gorgon-Halo>
-[^25]: Tom's Hardware, *AMD challenges Nvidia's DGX Spark with $3,999 Ryzen AI Halo* (Ryzen AI Max+ 395 development platform, 128 GB, Micro Center, available July 10, 2026), July 2026. <https://www.tomshardware.com/desktops/mini-pcs/amd-challenges-nvidias-dgx-spark-with-usd3-999-ryzen-ai-halo-with-windows-11-support-strix-halo-desktop-undercuts-nvidia-by-usd700-packs-128gb-of-unified-memory>
-[^26]: NVIDIA Blog, *NVIDIA, Microsoft Kick Off a New Beginning for Windows PCs With RTX Spark and AI Agents* (Blackwell RTX GPU with up to 6,144 cores, Grace CPU with up to 20 cores, up to 128 GB of unified memory, 1 PFLOPS FP4; Acer, ASUS, Dell, HP, Lenovo, Microsoft, MSI, Gigabyte; laptops available for pre-order on 7 October and available on 16 October, compact form factors in November), 7 October 2026. <https://blogs.nvidia.com/blog/local-ai-rtx-spark-microsoft-windows-event/>
-[^27]: Microsoft Devices Blog, *Pre-order our most powerful Surface devices ever* (Surface RTX Spark Dev Box: 128 GB of unified memory, $5,999 suggested price, pre-order on Microsoft.com in the United States only, deliveries from November; theoretical 1 PFLOPS FP4 with sparsity; GPU-addressable memory lower than the total), 7 October 2026. <https://blogs.windows.com/devices/2026/10/07/pre-order-our-most-powerful-surface-devices-ever/>
-[^28]: NVIDIA Blog, *NVIDIA DGX Spark 64GB Gives Developers More Ways to Build and Scale Local AI* (same GB10, from $4,999, models up to 100B parameters, OEMs Acer, ASUS, Dell, Gigabyte, HP, MSI from Friday 23 October; two units linked over QSFP = 128 GB, models up to 200B), 2 October 2026. <https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/>
-[^29]: Apple Newsroom, *Apple unleashes M1* ("a unified memory architecture that brings together high-bandwidth, low-latency memory into a single pool within a custom package", with no copying between multiple memory pools), 10 November 2020. <https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/>
-[^30]: Framework, *Introducing the Framework Desktop* (LPDDR5x soldered to reach the Ryzen AI Max's memory bandwidth; modular memory judged not technically feasible at high throughput on the 256-bit bus), 25 February 2025. <https://frame.work/blog/introducing-the-framework-desktop>
+[^25]: Tom's Hardware, *AMD challenges Nvidia's DGX Spark with $3,999 Ryzen AI Halo*, July 2026. <https://www.tomshardware.com/desktops/mini-pcs/amd-challenges-nvidias-dgx-spark-with-usd3-999-ryzen-ai-halo-with-windows-11-support-strix-halo-desktop-undercuts-nvidia-by-usd700-packs-128gb-of-unified-memory>
+[^26]: NVIDIA Blog, *NVIDIA, Microsoft Kick Off a New Beginning for Windows PCs With RTX Spark and AI Agents*, 7 October 2026. <https://blogs.nvidia.com/blog/local-ai-rtx-spark-microsoft-windows-event/>
+[^27]: Microsoft Devices Blog, *Pre-order our most powerful Surface devices ever*, 7 October 2026. <https://blogs.windows.com/devices/2026/10/07/pre-order-our-most-powerful-surface-devices-ever/>
+[^28]: NVIDIA Blog, *NVIDIA DGX Spark 64GB Gives Developers More Ways to Build and Scale Local AI*, 2 October 2026. <https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/>
+[^29]: Apple Newsroom, *Apple unleashes M1*, 10 November 2020. <https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/>
+[^30]: Framework, *Introducing the Framework Desktop*, 25 February 2025. <https://frame.work/blog/introducing-the-framework-desktop>
 [^31]: NVIDIA, *RTX PRO 6000 Blackwell Workstation Edition* — product page (96 GB GDDR7 ECC, 1,792 GB/s), accessed 2026-10-12. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/>
 [^32]: NVIDIA, *H200 Tensor Core GPU* — product page (141 GB HBM3e, 4.8 TB/s), accessed 2026-10-12. <https://www.nvidia.com/en-us/data-center/h200/>
-[^33]: MacRumors, *Mac Studio With M5 Ultra Now Available With 512GB RAM for $22,299* (512 GB option reserved for the M5 Ultra with 36c CPU / 80c GPU at $6,799, $15,500 surcharge), 28 October 2026 · MacGeneration, *Mac Studio M5 Ultra : l'option 512 Go de RAM coûte plus cher qu'un second Mac Studio* (€12,429 for 256 GB + €12,650 for 512 GB, i.e. €25,079 incl. VAT; lead times of 13 to 15 weeks), 4 November 2026 · Apple Support, *Mac Studio (M5 Max or M5 Ultra) — Tech Specs* ("256GB or 512GB (M5 Ultra with 36‑core CPU and 80‑core GPU)"). <https://www.macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/> · <https://www.macg.co/mac/2026/11/mac-studio-m5-ultra-loption-512-go-de-ram-coute-plus-cher-quun-second-mac-studio-312149> · <https://support.apple.com/en-us/128107>
-[^34]: NVIDIA Technical Blog, *Running Frontier-Class AI Models Across 8 NVIDIA DGX Spark Nodes* (official support for 8-node clusters, 1 TB; switchless ring recommended up to 4 nodes, switch required at 8; 8-node support in NVIDIA Sync planned for late 2026), 22 October 2026. <https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/>
-[^35]: NVIDIA Blog, *NVIDIA RTX Spark Compact Desktops Out Now* (compact desktops from ASUS, Dell and MSI available; mini-PCs from Acer, GIGABYTE and HP and the Surface RTX Spark Dev Box "coming soon"; 20-core Grace CPU, Blackwell RTX GPU with 6,144 CUDA cores, up to 128 GB of unified memory), 18 November 2026. <https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now/>
+[^33]: MacRumors, *Mac Studio With M5 Ultra Now Available With 512GB RAM for $22,299*, 28 October 2026 · MacGeneration, *Mac Studio M5 Ultra : l'option 512 Go de RAM coûte plus cher qu'un second Mac Studio*, 4 November 2026 · Apple Support, *Mac Studio (M5 Max or M5 Ultra) — Tech Specs*. <https://www.macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/> · <https://www.macg.co/mac/2026/11/mac-studio-m5-ultra-loption-512-go-de-ram-coute-plus-cher-quun-second-mac-studio-312149> · <https://support.apple.com/en-us/128107>
+[^34]: NVIDIA Technical Blog, *Running Frontier-Class AI Models Across 8 NVIDIA DGX Spark Nodes*, 22 October 2026. <https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/>
+[^35]: NVIDIA Blog, *NVIDIA RTX Spark Compact Desktops Out Now*, 18 November 2026. <https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now/>

@@ -51,12 +51,12 @@ prerequisites:
 ## 📚 Sources
 
 [^1]: Open WebUI Docs, *License* (clause de marque depuis la v0.6.6), consulté le 2026-12-12. <https://docs.openwebui.com/license/>
-[^2]: Open WebUI Docs, accueil (« plugins and tool calling to system models, context management, RAG, web search »), consulté le 2026-12-13. <https://docs.openwebui.com/>
-[^3]: Open WebUI, README (« Connect local models through Ollama, use OpenAI-compatible APIs for local and cloud models » ; images `:ollama` et `:cuda` ; `pip install open-webui`), consulté le 2026-12-13. <https://github.com/open-webui/open-webui>
-[^4]: Open WebUI, *Release v0.10.0* (« Share folders with your team » ; « External knowledge bases »), 2026-06-29. <https://github.com/open-webui/open-webui/releases/tag/v0.10.0>
-[^5]: Open WebUI, *Release v0.11.0* (« Sub-agents » ; « LDAP group synchronization »), 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
-[^6]: Open WebUI Docs, *Environment variable configuration*, entrées `ENABLE_OTEL`, `ENABLE_ADMIN_CHAT_ACCESS` (« It hides chats in the product only »), `CORS_ALLOW_ORIGIN`, `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS`, `OLLAMA_BASE_URL` et `OFFLINE_MODE` (« External model APIs, OAuth and web search keep working »), consulté le 2026-12-13. <https://docs.openwebui.com/reference/env-configuration/>
-[^7]: Open WebUI Docs, *Hardening* (« Open WebUI listens on every network interface (0.0.0.0) by default » ; « Tools and Functions run arbitrary Python code on your server »), consulté le 2026-12-12. <https://docs.openwebui.com/getting-started/advanced-topics/hardening>
+[^2]: Open WebUI Docs, accueil, consulté le 2026-12-13. <https://docs.openwebui.com/>
+[^3]: Open WebUI, README, consulté le 2026-12-13. <https://github.com/open-webui/open-webui>
+[^4]: Open WebUI, *Release v0.10.0*, 2026-06-29. <https://github.com/open-webui/open-webui/releases/tag/v0.10.0>
+[^5]: Open WebUI, *Release v0.11.0*, 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
+[^6]: Open WebUI Docs, *Environment variable configuration*, entrées `ENABLE_OTEL`, `ENABLE_ADMIN_CHAT_ACCESS`, `CORS_ALLOW_ORIGIN`, `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS`, `OLLAMA_BASE_URL` et `OFFLINE_MODE`, consulté le 2026-12-13. <https://docs.openwebui.com/reference/env-configuration/>
+[^7]: Open WebUI Docs, *Hardening*, consulté le 2026-12-12. <https://docs.openwebui.com/getting-started/advanced-topics/hardening>
 [^8]: Open WebUI, *Release v0.14.0*, « Security Advisory » et « Database Migrations », 2026-12-07. <https://github.com/open-webui/open-webui/releases/tag/v0.14.0>
 [^9]: Open WebUI, *Open WebUI v0.13.4: AI that does the work, not just answers*, 2026-11-19. <https://openwebui.com/blog/v0-13-4-ai-that-does-the-work-not-just-answers>
 [^10]: Open WebUI, avis de sécurité, dont GHSA-2r4p-jpmg-48f4 (critique, corrigé en 0.9.0), décompte du 2026-12-12. <https://github.com/open-webui/open-webui/security/advisories>

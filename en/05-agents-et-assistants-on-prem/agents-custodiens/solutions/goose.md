@@ -46,17 +46,17 @@ prerequisites:
 
 ## 📚 Sources
 
-[^1]: aaif-goose, *goose*, README (“part of the Agentic AI Foundation (AAIF) at the Linux Foundation”) and Apache-2.0 license, accessed 2026-12-13. <https://github.com/aaif-goose/goose>
+[^1]: aaif-goose, *goose*, README and Apache-2.0 license, accessed 2026-12-13. <https://github.com/aaif-goose/goose>
 [^2]: Goose Docs, *Running Tasks* (`--recipe`; “For automation, scripting, and CI/CD integration, you can get structured output from goose run using the --output-format flag”), accessed 2026-12-13. <https://goose-docs.ai/docs/guides/running-tasks>
 [^3]: Goose Docs, *CLI Commands*, `schedule` and `local-models` (“Search Hugging Face for compatible GGUF and MLX models”), accessed 2026-12-13. <https://goose-docs.ai/docs/guides/goose-cli-commands>
-[^4]: Goose Docs, *goose Permission Modes* (“Autonomous Mode is applied by default”; “best effort attempt at classifying read or write tools. This is interpreted by your LLM provider”), accessed 2026-12-12. <https://goose-docs.ai/docs/guides/managing-tools/goose-permissions>
-[^5]: Goose Docs, *Managing Tool Permissions* (“Ask Before”, “Never Allow”), accessed 2026-12-12. <https://goose-docs.ai/docs/guides/managing-tools/tool-permissions>
-[^6]: Goose Docs, *Environment Variables* (`GOOSE_MODE`: `auto` by default; `GOOSE_TELEMETRY_ENABLED`: `false` by default), accessed 2026-12-13. <https://goose-docs.ai/docs/guides/environment-variables>
-[^7]: Goose Docs, *Headless goose* (“Operations requiring approval will either use default permissions or fail”), accessed 2026-12-12. <https://goose-docs.ai/docs/tutorials/headless-goose>
-[^8]: Goose Docs, *Desktop Extension Link Allowlist* (“It does not apply to the CLI, recipes, schedules, extensions in `config.yaml`”), accessed 2026-12-12. <https://goose-docs.ai/docs/guides/allowlist>
+[^4]: Goose Docs, *goose Permission Modes* (“Autonomous Mode is applied by default”), accessed 2026-12-12. <https://goose-docs.ai/docs/guides/managing-tools/goose-permissions>
+[^5]: Goose Docs, *Managing Tool Permissions*, accessed 2026-12-12. <https://goose-docs.ai/docs/guides/managing-tools/tool-permissions>
+[^6]: Goose Docs, *Environment Variables*, accessed 2026-12-13. <https://goose-docs.ai/docs/guides/environment-variables>
+[^7]: Goose Docs, *Headless goose*, accessed 2026-12-12. <https://goose-docs.ai/docs/tutorials/headless-goose>
+[^8]: Goose Docs, *Desktop Extension Link Allowlist*, accessed 2026-12-12. <https://goose-docs.ai/docs/guides/allowlist>
 [^9]: Goose Docs, *Prompt Injection Detection* (“These checks provide a safeguard, not a guarantee”), accessed 2026-12-12. <https://goose-docs.ai/docs/guides/security/prompt-injection-detection>
-[^10]: Goose Docs, *Adversary Mode* (“If the reviewer fails for any reason, the tool call is allowed through”), accessed 2026-12-12. <https://goose-docs.ai/docs/guides/security/adversary-mode>
-[^11]: Goose Docs, *Supported LLM Providers* (“you keep your data private […] and can work entirely offline”; “models without it can only do chat completion”), accessed 2026-12-12. <https://goose-docs.ai/docs/getting-started/providers>
-[^12]: Goose Docs, *Tool Shim* (“The tool shim is an experimental feature”; “It requires a separate interpreter model”), accessed 2026-12-13. <https://goose-docs.ai/docs/guides/tool-shim>
+[^10]: Goose Docs, *Adversary Mode*, accessed 2026-12-12. <https://goose-docs.ai/docs/guides/security/adversary-mode>
+[^11]: Goose Docs, *Supported LLM Providers*, accessed 2026-12-12. <https://goose-docs.ai/docs/getting-started/providers>
+[^12]: Goose Docs, *Tool Shim*, accessed 2026-12-13. <https://goose-docs.ai/docs/guides/tool-shim>
 [^13]: aaif-goose, advisories GHSA-422j-768j-jmgx, GHSA-5pvv-4hwj-j3mj and GHSA-48cx-gcc2-3hmh (high, 2026-11-26, fixed in 1.61.1) and GHSA-r5pp-p5r8-466r (high, 2026-07-24, fixed in 1.44.0), accessed 2026-12-12. <https://github.com/aaif-goose/goose/security/advisories>
-[^14]: Goose Docs, *Usage Data* (“On first use, goose asks for permission to collect anonymous usage data”; “Collected usage data doesn't include your conversations, code, tool arguments”), accessed 2026-12-12. <https://goose-docs.ai/docs/guides/usage-data>
+[^14]: Goose Docs, *Usage Data*, accessed 2026-12-12. <https://goose-docs.ai/docs/guides/usage-data>

@@ -3,7 +3,7 @@ title: "🧠 Le Voyage d'un Prompt : Comment fonctionne un LLM ?"
 description: "Le parcours d'un prompt, du clavier à la réponse, sans magie : tokenisation, prefill, KV Cache et decoding expliqués étape par étape."
 sidebar:
   order: 0
-last_modified: "2026-06-04"
+last_modified: "2026-12-13"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -85,4 +85,4 @@ Quand un utilisateur se plaint que *"l'IA est lente"*, vous devez savoir de quel
 > Maintenant que vous avez compris que le Decoding est limité par la vitesse de la mémoire, passez au chapitre sur [[01-fondations/memory-bandwidth|La Bande Passante Mémoire]].
 
 ## 📚 Sources et Références
-[^1]: Meta, *Llama 3.1 Model Card* (Architecture, vocabulaire 128 256 tokens, tokenizer Tiktoken), 2024. [GitHub — llama-models](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md)
+[^1]: Meta, *Llama 3.1 Model Card*, 2024. [GitHub — llama-models](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md)

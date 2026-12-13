@@ -3,7 +3,7 @@ title: "🎯 Local fine-tuning: when it is worth it, and when RAG is enough"
 description: "Fine-tuning an open model on a single card with LoRA or QLoRA: what it is for (tone, format, vocabulary, repetitive tasks) and what it is not for (teaching it your documents), memory and data needed, tools, deployment, licenses, the AI Act and GDPR."
 sidebar:
   order: 5
-last_modified: "2026-12-07"
+last_modified: "2026-12-13"
 freshness: volatile
 prerequisites:
   - "03-stack-logicielle/rag-and-agents"
@@ -82,15 +82,7 @@ For a first try on an NVIDIA machine, **Unsloth** is the most direct: graphical 
 
 Two ways: keep the adapter separate and load it alongside the base model, or **merge** it into the weights to get a complete model.
 
-- **vLLM** loads one or more adapters on a single base model; each appears as a separate model in the API:
-
-```bash
-vllm serve Qwen/Qwen3.8-27B \
-  --enable-lora \
-  --lora-modules meeting-minutes=/srv/adapters/meeting-minutes \
-  --max-lora-rank 64
-```
-
+- **vLLM** loads one or more adapters on a single base model (`--enable-lora`, `--lora-modules name=path`); each appears as a separate model in the API.
   Hot-loading of adapters (`VLLM_ALLOW_RUNTIME_LORA_UPDATING`) should be avoided in production: the vLLM documentation warns that it "comes with security risks"[^13].
 - **llama.cpp** loads an adapter in GGUF format with `--lora`, after conversion by `convert_lora_to_gguf.py`; `llama-export-lora` merges it into the base model[^14].
 - **Ollama no longer loads adapters.** The `ADAPTER` instruction disappeared from the Modelfile documentation in September 2026, and the code of version 0.40.21 (4 December 2026) refuses creation: "LoRA adapters are no longer supported"[^15]. Merge the adapter (Unsloth's GGUF export, `llamafactory-cli export`, `axolotl merge-lora`), then import the complete model. Tutorials that show `ADAPTER ./adapter.gguf` are out of date.
@@ -122,23 +114,23 @@ For strictly internal use, these distribution conditions do not apply, but the b
 ## Sources
 
 [^1]: Ovadia et al., *Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs*, arXiv 2312.05934 ("while unsupervised fine-tuning offers some improvement, RAG consistently outperforms it, both for existing knowledge encountered during training and entirely new knowledge"), accessed 2026-12-07. <https://arxiv.org/abs/2312.05934>
-[^2]: Gekhman et al., *Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?*, arXiv 2405.05904 ("as the examples with new knowledge are eventually learned, they linearly increase the model's tendency to hallucinate"), accessed 2026-12-07. <https://arxiv.org/abs/2405.05904>
-[^3]: Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*, arXiv 2106.09685 ("LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times"; "no additional inference latency"), accessed 2026-12-07. <https://arxiv.org/abs/2106.09685>
+[^2]: Gekhman et al., *Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations?*, arXiv 2405.05904, accessed 2026-12-07. <https://arxiv.org/abs/2405.05904>
+[^3]: Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*, arXiv 2106.09685, accessed 2026-12-07. <https://arxiv.org/abs/2106.09685>
 [^4]: Dettmers et al., *QLoRA: Efficient Finetuning of Quantized LLMs*, arXiv 2305.14314 ("finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance"), accessed 2026-12-07. <https://arxiv.org/abs/2305.14314>
-[^5]: Biderman et al., *LoRA Learns Less and Forgets Less*, arXiv 2405.09673 ("LoRA substantially underperforms full finetuning. Nevertheless, LoRA better maintains the base model's performance on tasks outside the target domain"), accessed 2026-12-07. <https://arxiv.org/abs/2405.09673>
-[^6]: Zhou et al., *LIMA: Less Is More for Alignment*, arXiv 2305.11206 ("only limited instruction tuning data is necessary to teach models to produce high quality output"), accessed 2026-12-07. <https://arxiv.org/abs/2305.11206>
-[^7]: Unsloth, repository `unslothai/unsloth` (dual Apache 2.0 and AGPL-3.0 license; statistics can be disabled with `UNSLOTH_DISABLE_STATISTICS`; `--disable-tools`), <https://github.com/unslothai/unsloth>; *Unsloth Requirements* (memory table, "absolute minimums"), <https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements>; *Datasets Guide* ("a bare minimum of at least 100 rows of data"), <https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/datasets-guide>; *Saving to GGUF*, <https://unsloth.ai/docs/basics/inference-and-deployment/saving-to-gguf>, accessed 2026-12-07.
-[^8]: LLaMA-Factory, repository `hiyouga/LLaMA-Factory` (Apache 2.0; 0.9.5 of 2026-05-30; "Hardware Requirement" table, estimates), accessed 2026-12-07. <https://github.com/hiyouga/LLaMA-Factory>
-[^9]: Axolotl, repository `axolotl-ai-cloud/axolotl` (Apache 2.0; 0.21.1 of 2026-10-27; "Telemetry is enabled by default. To disable it, set AXOLOTL_DO_NOT_TRACK=1"), <https://github.com/axolotl-ai-cloud/axolotl>; *Export*, <https://docs.axolotl.ai/docs/export.html>, accessed 2026-12-07.
-[^10]: Hugging Face, repositories `huggingface/peft` (0.22.0 of 2026-11-19) and `huggingface/trl` (1.19.0 of 2026-11-25), <https://github.com/huggingface/peft>; *huggingface_hub, Environment variables* (`HF_HUB_DISABLE_TELEMETRY`, `HF_HUB_OFFLINE`), <https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables>, accessed 2026-12-07.
-[^11]: PyTorch, repository `pytorch/torchtune` ("Torchtune is no longer actively maintained: torchtune development wound down in 2025"; 0.6.1 of 2025-04-07), accessed 2026-12-07. <https://github.com/pytorch/torchtune>
-[^12]: Apple, repository `ml-explore/mlx-lm` (MIT; 0.32.2 of 2026-10-16), *LORA.md* ("If --model points to a quantized model, then the training will use QLoRA"; GGUF export "limited to Mistral, Mixtral, and Llama style models in fp16 precision"), accessed 2026-12-07. <https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md>
+[^5]: Biderman et al., *LoRA Learns Less and Forgets Less*, arXiv 2405.09673, accessed 2026-12-07. <https://arxiv.org/abs/2405.09673>
+[^6]: Zhou et al., *LIMA: Less Is More for Alignment*, arXiv 2305.11206, accessed 2026-12-07. <https://arxiv.org/abs/2305.11206>
+[^7]: Unsloth, repository `unslothai/unsloth`, <https://github.com/unslothai/unsloth>; *Unsloth Requirements*, <https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements>; *Datasets Guide* ("a bare minimum of at least 100 rows of data"), <https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/datasets-guide>; *Saving to GGUF*, <https://unsloth.ai/docs/basics/inference-and-deployment/saving-to-gguf>, accessed 2026-12-07.
+[^8]: LLaMA-Factory, repository `hiyouga/LLaMA-Factory`, accessed 2026-12-07. <https://github.com/hiyouga/LLaMA-Factory>
+[^9]: Axolotl, repository `axolotl-ai-cloud/axolotl` (2026-10-27), <https://github.com/axolotl-ai-cloud/axolotl>; *Export*, <https://docs.axolotl.ai/docs/export.html>, accessed 2026-12-07.
+[^10]: Hugging Face, repositories `huggingface/peft` (0.22.0 of 2026-11-19) and `huggingface/trl` (1.19.0 of 2026-11-25), <https://github.com/huggingface/peft>; *huggingface_hub, Environment variables*, <https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables>, accessed 2026-12-07.
+[^11]: PyTorch, repository `pytorch/torchtune` ("Torchtune is no longer actively maintained: torchtune development wound down in 2025"), accessed 2026-12-07. <https://github.com/pytorch/torchtune>
+[^12]: Apple, repository `ml-explore/mlx-lm` (MIT; 0.32.2 of 2026-10-16), *LORA.md*, accessed 2026-12-07. <https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md>
 [^13]: vLLM, *LoRA Adapters* (`--enable-lora`, `--lora-modules {name}={path}`, `--max-lora-rank`; hot-loading: "This feature comes with security risks"), accessed 2026-12-07. <https://docs.vllm.ai/en/latest/features/lora/>
-[^14]: llama.cpp, *llama-server* (`--lora FNAME`), <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md>; `convert_lora_to_gguf.py` ("Convert a Hugging Face PEFT LoRA adapter to a GGUF file") and *export-lora*, <https://github.com/ggml-org/llama.cpp/tree/master/tools/export-lora>, accessed 2026-12-07.
-[^15]: Ollama, `server/create.go` at version 0.40.21 (`errAdaptersUnsupported = errors.New("LoRA adapters are no longer supported")`), <https://github.com/ollama/ollama/blob/v0.40.21/server/create.go>; `ADAPTER` instruction removed from *docs/modelfile.mdx* by the commit "create: add server-side MLX imports and drop GGUF conversion (#14969)" of 2026-09-15, accessed 2026-12-07.
-[^16]: Qwen, *Qwen3-8B*, `LICENSE` file (Apache 2.0, section 2: "prepare Derivative Works of … and distribute the Work and such Derivative Works"), accessed 2026-12-07. <https://huggingface.co/Qwen/Qwen3-8B/blob/main/LICENSE>
+[^14]: llama.cpp, *llama-server* (`--lora FNAME`), <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md>; `convert_lora_to_gguf.py` and *export-lora*, <https://github.com/ggml-org/llama.cpp/tree/master/tools/export-lora>, accessed 2026-12-07.
+[^15]: Ollama, `server/create.go` at version 0.40.21, <https://github.com/ollama/ollama/blob/v0.40.21/server/create.go>; `ADAPTER` instruction removed from *docs/modelfile.mdx* by the commit "create: add server-side MLX imports and drop GGUF conversion (#14969)" of 2026-09-15, accessed 2026-12-07.
+[^16]: Qwen, *Qwen3-8B*, `LICENSE` file, accessed 2026-12-07. <https://huggingface.co/Qwen/Qwen3-8B/blob/main/LICENSE>
 [^17]: Meta, *Llama 3.1 Community License* and *Llama 4 Community License* ("If you use the Llama Materials … to create, train, fine tune, or otherwise improve an AI model, which is distributed or made available, you shall also include "Llama" at the beginning of any such AI model name"), accessed 2026-12-07. <https://www.llama.com/llama3_1/license/>
-[^18]: Google, *Gemma Terms of Use* (last modified 2026-04-01; "Model Derivatives": "all (i) modifications to Gemma, (ii) works based on Gemma…"; distribution includes making available "as a hosted service via API"), accessed 2026-12-07. <https://ai.google.dev/gemma/terms>
-[^19]: European Commission, *Guidelines on the scope of the obligations for providers of general-purpose AI models established by Regulation (EU) 2024/1689* (adopted 2025-07-18; version served on 2026-12-07: C(2025) 7719 of 2025-11-19), points 59 to 65 ("the training compute used for the modification is greater than a third of the training compute of the original model"; "currently few modifications may meet the criterion"), accessed 2026-12-07. <https://digital-strategy.ec.europa.eu/en/library/guidelines-scope-obligations-providers-general-purpose-ai-models-under-ai-act>
+[^18]: Google, *Gemma Terms of Use* ("Model Derivatives": "all (i) modifications to Gemma, (ii) works based on Gemma…"), accessed 2026-12-07. <https://ai.google.dev/gemma/terms>
+[^19]: European Commission, *Guidelines on the scope of the obligations for providers of general-purpose AI models established by Regulation (EU) 2024/1689*, points 59 to 65 ("currently few modifications may meet the criterion"), accessed 2026-12-07. <https://digital-strategy.ec.europa.eu/en/library/guidelines-scope-obligations-providers-general-purpose-ai-models-under-ai-act>
 [^20]: CNIL, *IA : analyser le statut d'un modèle d'IA au regard du RGPD* (in French: « L'utilisation de données personnelles lors de l'ajustement du modèle, ou fine-tuning […] peut conduire à la mémorisation des données d'apprentissage » ["The use of personal data when adjusting the model, or fine-tuning […] can lead to the memorization of training data"]), accessed 2026-12-07. <https://www.cnil.fr/fr/ia-analyser-le-statut-dun-modele-dia-au-regard-du-rgpd>
-[^21]: CNIL, *IA : Mobiliser la base légale de l'intérêt légitime pour développer un système d'IA* (2025-06-19; example of fine-tuning on a platform's users' exchanges; in French: « Il faudra alors recueillir le consentement des personnes » ["Consent will then have to be collected from the individuals"]), accessed 2026-12-07. <https://www.cnil.fr/fr/base-legale-interet-legitime-developpement-systeme>
+[^21]: CNIL, *IA : Mobiliser la base légale de l'intérêt légitime pour développer un système d'IA*, accessed 2026-12-07. <https://www.cnil.fr/fr/base-legale-interet-legitime-developpement-systeme>

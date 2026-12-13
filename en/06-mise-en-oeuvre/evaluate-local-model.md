@@ -3,7 +3,7 @@ title: "🧪 Evaluate a local model"
 description: Practical protocol to compare local LLMs on quality, factuality, hallucinations, RAG, code editing, and performance.
 sidebar:
   order: 2
-last_modified: "2026-12-07"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -271,6 +271,14 @@ A few precautions:
 
 ---
 
+## Progressive deployment strategy
+
+After out-of-production evaluation, three phases reduce the risk of exposing users to an uncontrolled model:
+
+1. **Mock-first.** Before connecting a real LLM, all async infrastructure (API, queue, workers, interface) is validated with deterministic mock responses.
+2. **Shadow mode.** The real LLM receives production traffic, but its outputs are **only logged**, never shown. This phase measures the JSON formatting error rate, p95 latency under real load, and the relevance of retrieved documents. Typical duration: 1 to 2 weeks.
+3. **Activation with [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|human validation]].** Results become visible; any write action (auto-classification, pre-fill, content modification) requires explicit confirmation, and a response below the confidence threshold is silently discarded.
+
 ## See also
 
 - [[01-fondations/quantization-4bit-8bit|4-bit & 8-bit quantization]]
@@ -280,39 +288,6 @@ A few precautions:
 - [[00-lexique/llm-as-a-judge|LLM-as-a-judge]]
 - [[00-lexique/ragas|RAGAS]]
 
-## Progressive deployment strategy
-
-Beyond out-of-production evaluation, progressive rollout reduces the risk of exposing users to an uncontrolled model. Three sequential phases constitute the recommended pattern.
-
-### Phase 1 — Mock-First
-
-Before connecting a real LLM, all async infrastructure (API, queue, workers, frontend reactions) is validated with deterministic mock responses. This phase verifies that the system handles latency correctly and that the interface degrades gracefully — without introducing the non-determinism of a real model.
-
-### Phase 2 — Shadow Mode
-
-The real LLM is connected to production traffic, but its outputs are **only logged** — never shown to users. This phase measures:
-
-- JSON formatting error rate (does the model reliably respect the output schema?);
-- p95 latency under real load;
-- RAG relevance (are retrieved documents useful for the query?).
-
-Typical duration: 1 to 2 weeks on real traffic before moving to the next phase.
-
-### Phase 3 — Human-in-the-Loop activation
-
-AI results become visible to users. Any write action (auto-classification, pre-fill, content modification) requires explicit human confirmation before execution. This is the last safety barrier before full automation.
-
-```mermaid
-flowchart LR
-    A[Mock-First] --> B[Shadow Mode]
-    B --> C{Metrics OK?}
-    C -- No --> B
-    C -- Yes --> D[HITL activation]
-    D --> E{Confidence ≥ threshold?}
-    E -- No --> F[Silent degradation]
-    E -- Yes --> G[Automatic action]
-```
-
 ## Sources
 
 [^1]: Stanford CRFM, *Holistic Evaluation of Language Models (HELM)*. <https://crfm.stanford.edu/helm/>
@@ -321,11 +296,11 @@ flowchart LR
 [^4]: Es et al., *RAGAS: Automated Evaluation of Retrieval Augmented Generation*, EACL 2024. <https://aclanthology.org/2024.eacl-demo.16/>
 [^5]: Jimenez et al., *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?*, ICLR 2024. <https://www.swebench.com/original.html>
 [^6]: Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*, NeurIPS 2023. <https://arxiv.org/abs/2306.05685>
-[^7]: Vals AI, *SWE-bench Verified* ("performance on this benchmark has saturated, we no longer run this benchmark on new model releases", top 97.0%), updated 2026-09-01. <https://www.vals.ai/benchmarks/swebench>; Scale AI, *SWE-Bench Pro V2* (642 tasks, 11 repositories), 2026-09-22. <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2>
-[^8]: Artificial Analysis, *Intelligence Index v4.3* (Terminal-Bench 4.0, AutomationBench-AA, 45% private tasks), 2026-09-07. <https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3>
-[^9]: EleutherAI, *lm-evaluation-harness* (MIT; 0.4.13 of 2026-08-31; "use the `local-completions` model type"; "Models which do not supply logits or logprobs can be used with tasks of type `generate_until` only"), accessed on 2026-12-07. <https://github.com/EleutherAI/lm-evaluation-harness>
-[^10]: UK AI Security Institute, *Inspect* (MIT; 0.3.295 of 2026-12-04; "over 200 pre-built evaluations"; `ollama/` and `vllm/` providers), accessed on 2026-12-07. <https://inspect.aisi.org.uk/providers.html>
-[^11]: promptfoo, *Promptfoo is joining OpenAI* (2026-03-09: "Promptfoo will remain open source"), <https://www.promptfoo.dev/blog/promptfoo-joining-openai/> ; *Telemetry* ("promptfoo collects basic usage telemetry by default"), <https://www.promptfoo.dev/docs/configuration/telemetry/> ; *Red team configuration* ("By default, promptfoo uses a remote service for generating adversarial inputs"), <https://www.promptfoo.dev/docs/red-team/configuration/>, accessed on 2026-12-07.
-[^12]: Confident AI, *DeepEval* (Apache 2.0; 4.3.7 on PyPI of 2026-12-01), <https://github.com/confident-ai/deepeval> ; *Data privacy* ("By default, `deepeval` uses PostHog to track only very basic telemetry data"; `DEEPEVAL_TELEMETRY_OPT_OUT=1`), <https://deepeval.com/docs/data-privacy>, accessed on 2026-12-07.
-[^13]: Vibrant Labs, *Ragas* (Apache 2.0; 0.4.4 of 2026-11-14; "To opt-out, set the `RAGAS_DO_NOT_TRACK` environment variable to `true`"), accessed on 2026-12-07. <https://github.com/vibrantlabsai/ragas>
-[^14]: NVIDIA, *garak* (Apache 2.0; 0.18.0 of 2026-12-04; "more than 190 probes … covering hallucination, data leakage, prompt injection"), accessed on 2026-12-07. <https://github.com/NVIDIA/garak>
+[^7]: Vals AI, *SWE-bench Verified*, updated 2026-09-01. <https://www.vals.ai/benchmarks/swebench>; Scale AI, *SWE-Bench Pro V2* (642 tasks, 11 repositories), 2026-09-22. <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2>
+[^8]: Artificial Analysis, *Intelligence Index v4.3*, 2026-09-07. <https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3>
+[^9]: EleutherAI, *lm-evaluation-harness*, accessed on 2026-12-07. <https://github.com/EleutherAI/lm-evaluation-harness>
+[^10]: UK AI Security Institute, *Inspect*, accessed on 2026-12-07. <https://inspect.aisi.org.uk/providers.html>
+[^11]: promptfoo, *Promptfoo is joining OpenAI* (2026-03-09), <https://www.promptfoo.dev/blog/promptfoo-joining-openai/> ; *Telemetry*, <https://www.promptfoo.dev/docs/configuration/telemetry/> ; *Red team configuration*, <https://www.promptfoo.dev/docs/red-team/configuration/>, accessed on 2026-12-07.
+[^12]: Confident AI, *DeepEval* (2026-12-01), <https://github.com/confident-ai/deepeval> ; *Data privacy*, <https://deepeval.com/docs/data-privacy>, accessed on 2026-12-07.
+[^13]: Vibrant Labs, *Ragas*, accessed on 2026-12-07. <https://github.com/vibrantlabsai/ragas>
+[^14]: NVIDIA, *garak*, accessed on 2026-12-07. <https://github.com/NVIDIA/garak>

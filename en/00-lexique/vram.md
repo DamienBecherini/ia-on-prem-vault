@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-12-05"
+last_modified: "2026-12-13"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: "Damien BECHERINI"
@@ -45,4 +45,4 @@ VRAM capacity and bandwidth determine which models can run fast without heavy of
 - [[00-lexique/unified-memory|Unified memory]]
 - [[01-fondations/unified-memory-vs-ram-vs-vram|⚔️ Unified Memory vs RAM vs VRAM]]
 
-[^1]: Qwen, *Qwen3.6-35B-A3B*, `config.json` (40 layers of which 10 with classic attention, 2 KV heads, head dimension 256, context 262,144). <https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json> ; Qwen, *Qwen3.6-27B*, `config.json` (64 layers of which 16 with classic attention, 4 KV heads, head dimension 256). <https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/config.json> ; accessed 2026-12-05. Calculation: 2 × classic-attention layers × KV heads × head dimension × 2 bytes.
+[^1]: Qwen, *Qwen3.6-35B-A3B*, `config.json`. <https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json> ; Qwen, *Qwen3.6-27B*, `config.json`. <https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/config.json> ; accessed 2026-12-05. Calculation: 2 × classic-attention layers × KV heads × head dimension × 2 bytes.

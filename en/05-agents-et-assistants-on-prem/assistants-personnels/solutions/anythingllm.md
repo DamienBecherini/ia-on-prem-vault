@@ -48,13 +48,13 @@ prerequisites:
 
 ## 📚 Sources
 
-[^1]: Mintplex Labs, README (“built-in agents, multi-user support, vector databases, and document pipelines”; telemetry and “Other outbound connections” sections), accessed 2026-12-13. <https://github.com/Mintplex-Labs/anything-llm/blob/master/README.md>
+[^1]: Mintplex Labs, README, accessed 2026-12-13. <https://github.com/Mintplex-Labs/anything-llm/blob/master/README.md>
 [^2]: Mintplex Labs, *How to use Dockerized AnythingLLM* (Ollama for the model and the embeddings; `-p 3001:3001`), accessed 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/blob/master/docker/HOW_TO_USE_DOCKER.md>
-[^3]: Mintplex Labs, *Release v1.19.0* (Lemonade engine on llama.cpp in the container; “The built-in LLM is off by default”), 2026-10-26. <https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.19.0>
-[^4]: Mintplex Labs, *Self-Hosted Terms* (“Mintplex Labs Inc. does not host, store, or have access to any documents, chat histories, workspace settings, or embeddings”; “Air-Gap Capability”), accessed 2026-12-13. <https://github.com/Mintplex-Labs/anything-llm/blob/master/TERMS_SELF_HOSTED.md>
-[^5]: Mintplex Labs, *AnythingLLM Pro overview* (“only available on AnythingLLM Desktop v1.15.0 and later”; “Whatever is free today stays free — forever”) and `LICENSE` (MIT), accessed 2026-12-13. <https://docs.anythingllm.com/pro/overview> · <https://github.com/Mintplex-Labs/anything-llm/blob/master/LICENSE>
-[^6]: Mintplex Labs, `server/utils/middleware/validatedRequest.js` (“if the user simply did not set an Auth token or JWT Secret”), accessed 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/blob/master/server/utils/middleware/validatedRequest.js>
-[^7]: AnythingLLM Docs, *Security & Access* (“Anyone with the password to the instance, if set, will be able to use the instance, change any configuration or settings, and view all chats”), accessed 2026-12-12. <https://docs.anythingllm.com/features/security-and-access>
+[^3]: Mintplex Labs, *Release v1.19.0*, 2026-10-26. <https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.19.0>
+[^4]: Mintplex Labs, *Self-Hosted Terms*, accessed 2026-12-13. <https://github.com/Mintplex-Labs/anything-llm/blob/master/TERMS_SELF_HOSTED.md>
+[^5]: Mintplex Labs, *AnythingLLM Pro overview* and `LICENSE` (MIT), accessed 2026-12-13. <https://docs.anythingllm.com/pro/overview> · <https://github.com/Mintplex-Labs/anything-llm/blob/master/LICENSE>
+[^6]: Mintplex Labs, `server/utils/middleware/validatedRequest.js`, accessed 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/blob/master/server/utils/middleware/validatedRequest.js>
+[^7]: AnythingLLM Docs, *Security & Access*, accessed 2026-12-12. <https://docs.anythingllm.com/features/security-and-access>
 [^8]: Mintplex Labs, security advisories, including GHSA-rrmw-2j6x-4mf2 (critical, 2026-03-13), count of 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/security/advisories>
 [^9]: Mintplex Labs, advisory GHSA-24qj-pw4h-3jmm (2026-03-12) and `server/index.js` (`cors({ origin: true })`), accessed 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-24qj-pw4h-3jmm> · <https://github.com/Mintplex-Labs/anything-llm/blob/master/server/index.js>
-[^10]: Mintplex Labs, *AnythingLLM and You.com bring real-time web search to everyone* (“Web search is on from your first chat”), accessed 2026-12-12. <https://anythingllm.com/blog/you-com-search>
+[^10]: Mintplex Labs, *AnythingLLM and You.com bring real-time web search to everyone*, accessed 2026-12-12. <https://anythingllm.com/blog/you-com-search>

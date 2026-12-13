@@ -48,9 +48,9 @@ prerequisites:
 
 ## 📚 Sources
 
-[^1]: janhq, *Jan v0.8.5*, “Migration” section (“The engine (llama.cpp 0.5.0, build b11146) is bundled in the installer”; CUDA 13 for NVIDIA, Vulkan for the other cards; Intel Macs without local models), 2026-10-08. <https://github.com/janhq/jan/releases/tag/v0.8.5>
+[^1]: janhq, *Jan v0.8.5*, “Migration” section, 2026-10-08. <https://github.com/janhq/jan/releases/tag/v0.8.5>
 [^2]: Jan Docs, *API Server* (“Jan provides a built-in, OpenAI-compatible API server that runs entirely on your computer”; `http://127.0.0.1:1337/v1`), accessed 2026-12-13. <https://www.jan.ai/docs/desktop/api-server>
-[^3]: Jan Docs, *Privacy* (“Zero data collection until you say so”; “Jan will never peek at your chats, settings, or model choices”; “PostHog EU handles our analytics”; “Everything's tied to a random ID”), accessed 2026-12-13. <https://www.jan.ai/docs/desktop/privacy>
+[^3]: Jan Docs, *Privacy*, accessed 2026-12-13. <https://www.jan.ai/docs/desktop/privacy>
 [^4]: janhq, *Jan v0.8.8*, 2026-10-28, and security advisories, including GHSA-j6hv-vhmg-vpj6 (critical), accessed 2026-12-12. <https://github.com/janhq/jan/releases/tag/v0.8.8> · <https://github.com/janhq/jan/security/advisories>
 [^5]: janhq, *jan*, releases and commit history, accessed 2026-12-12. <https://github.com/janhq/jan/releases> · <https://github.com/janhq/jan/commits>
-[^6]: janhq, *jan*, README (“Everything runs locally when you want it to”), accessed 2026-12-12. <https://github.com/janhq/jan>
+[^6]: janhq, *jan*, README, accessed 2026-12-12. <https://github.com/janhq/jan>

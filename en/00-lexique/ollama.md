@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 64
-last_modified: "2026-12-05"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 ---
@@ -50,6 +50,6 @@ Under the hood, Ollama relies on **llama.cpp** (C/C++) — aggressive [[00-lexiq
 - [[00-lexique/ai-glossary|📖 AI Glossary]]
 
 [^1]: Ollama — site and documentation. <https://ollama.com/>
-[^2]: Ollama, *FAQ — How does Ollama handle concurrent requests?* (`OLLAMA_NUM_PARALLEL` unset: value chosen according to memory by MLX on Metal, 1 for other engines; `OLLAMA_MAX_LOADED_MODELS`, queueing), accessed 2026-12-05. <https://docs.ollama.com/faq> — see also [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Inference engines]].
-[^3]: Ollama, *Release v0.40.0* ("Models run on MLX on Apple Silicon by default"), October 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.0>
-[^4]: Ollama, *Release v0.32.0* (`ollama` with no argument launches an agent, default entry `glm-5.2:cloud`), 11 July 2026 · *Release v0.32.6* (`ollama run kimi-k3` offers `kimi-k3:cloud` "for cloud-only models that publish no default tag"), 4 August 2026 · *Release v0.34.2* (first-run screen "sign in or continue locally"), 15 September 2026. <https://github.com/ollama/ollama/releases/tag/v0.32.0> · <https://github.com/ollama/ollama/releases/tag/v0.32.6> · <https://github.com/ollama/ollama/releases/tag/v0.34.2>
+[^2]: Ollama, *FAQ — How does Ollama handle concurrent requests?*, accessed 2026-12-05. <https://docs.ollama.com/faq> — see also [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Inference engines]].
+[^3]: Ollama, *Release v0.40.0*, October 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.0>
+[^4]: Ollama, *Release v0.32.0*, 11 July 2026 · *Release v0.32.6*, 4 August 2026 · *Release v0.34.2*, 15 September 2026. <https://github.com/ollama/ollama/releases/tag/v0.32.0> · <https://github.com/ollama/ollama/releases/tag/v0.32.6> · <https://github.com/ollama/ollama/releases/tag/v0.34.2>
