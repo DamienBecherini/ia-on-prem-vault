@@ -53,18 +53,18 @@ prerequisites:
 ## 📚 Sources
 
 [^1]: n8n-io, *nod*, `LICENSE` (Apache License 2.0) and `NOTICE` (GPL-3.0-or-later for the phonemizer), accessed 2026-12-13. <https://github.com/n8n-io/nod/blob/main/LICENSE> · <https://github.com/n8n-io/nod/blob/main/NOTICE>
-[^2]: Nod, *Security review* (PostgreSQL; “AES-256-GCM, bound to owner, record and purpose”), accessed 2026-12-13. <https://nod.n8n.io/docs/trust/security-review/>
-[^3]: Nod, *Desktop app* (“A private WSL 2 distribution”; private Ubuntu virtual machine on macOS; “Nod checks for updates when it starts, every six hours while open”; “Nod tries to turn on Open at login”), accessed 2026-12-13. <https://nod.n8n.io/docs/deploy/desktop-app/>
-[^4]: Nod, *Memory* (“Notes come only from your own messages”; “Select Export for a Markdown file”), accessed 2026-12-13. <https://nod.n8n.io/docs/use/memory/>
+[^2]: Nod, *Security review*, accessed 2026-12-13. <https://nod.n8n.io/docs/trust/security-review/>
+[^3]: Nod, *Desktop app*, accessed 2026-12-13. <https://nod.n8n.io/docs/deploy/desktop-app/>
+[^4]: Nod, *Memory*, accessed 2026-12-13. <https://nod.n8n.io/docs/use/memory/>
 [^5]: Nod, *MCP, API and CLI*, accessed 2026-12-13. <https://nod.n8n.io/docs/connect/mcp-api-cli/>
-[^6]: Nod, *Sandbox and browser* (“commands run as an unprivileged user in a workspace container”; “Provider keys and the owner access key stay in the server process”), accessed 2026-12-13. <https://nod.n8n.io/docs/how-it-works/sandbox-and-browser/>
+[^6]: Nod, *Sandbox and browser*, accessed 2026-12-13. <https://nod.n8n.io/docs/how-it-works/sandbox-and-browser/>
 [^7]: n8n-io, *nod*, README (“Nod is a research preview”), releases and security advisories, accessed 2026-12-12. <https://github.com/n8n-io/nod>
-[^8]: Nod, *Local models* (“smaller models decide less reliably”; “some cut Nod's instructions off without an error”), accessed 2026-12-12. <https://nod.n8n.io/docs/connect/local-models/>
+[^8]: Nod, *Local models*, accessed 2026-12-12. <https://nod.n8n.io/docs/connect/local-models/>
 [^9]: Nod, *Approvals*, accessed 2026-12-12. <https://nod.n8n.io/docs/trust/approvals/>
-[^10]: Nod, *Telegram and WhatsApp* (“It uses Baileys, an unofficial WhatsApp client”), accessed 2026-12-12. <https://nod.n8n.io/docs/use/channels/>
+[^10]: Nod, *Telegram and WhatsApp*, accessed 2026-12-12. <https://nod.n8n.io/docs/use/channels/>
 [^11]: Nod, *Connect apps*, accessed 2026-12-12. <https://nod.n8n.io/docs/connect/apps/>
-[^12]: Nod, *Privacy* (“Composio can keep the content of their calls in its execution logs for up to a year”), accessed 2026-12-12. <https://nod.n8n.io/docs/trust/privacy/>
+[^12]: Nod, *Privacy*, accessed 2026-12-12. <https://nod.n8n.io/docs/trust/privacy/>
 [^13]: Nod, *Configuration*, “Apps and Composio” section, accessed 2026-12-12. <https://nod.n8n.io/docs/deploy/configuration/>
-[^14]: Nod, *How memory works* (“It holds up to 256 KiB”), accessed 2026-12-13. <https://nod.n8n.io/docs/how-it-works/memory/>
-[^15]: Nod, *Analytics* (“including from independent source installations”), accessed 2026-12-12. <https://nod.n8n.io/docs/deploy/analytics/>
-[^16]: Nod, *Install the desktop app* (“the app and its runtime are about 1.8 GB to download”), accessed 2026-12-13. <https://nod.n8n.io/docs/get-started/install-desktop/>
+[^14]: Nod, *How memory works*, accessed 2026-12-13. <https://nod.n8n.io/docs/how-it-works/memory/>
+[^15]: Nod, *Analytics*, accessed 2026-12-12. <https://nod.n8n.io/docs/deploy/analytics/>
+[^16]: Nod, *Install the desktop app*, accessed 2026-12-13. <https://nod.n8n.io/docs/get-started/install-desktop/>

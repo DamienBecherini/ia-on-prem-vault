@@ -8,13 +8,12 @@ tags:
   - lexique
   - fondations
   - inférence
-last_modified: "2026-12-08"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
 verified_hitl_url: "https://damien.becherini.fr"
 ---
-
 
 ## 📝 Définition courte
 
@@ -29,13 +28,6 @@ Le goulot d'étranglement de la génération LLM est sa nature **autoregressive*
 
 Si le draft model prédit correctement k tokens sur γ, on obtient k+1 tokens au prix d'un seul appel du grand modèle.
 
-```
-Draft model (7B)  →  [tok1, tok2, tok3, tok4]  (4 tokens candidats)
-                              ↓
-Target model (70B) →  ✅ tok1  ✅ tok2  ❌ tok3  [arrêt, correction]
-                     →  Résultat : tok1, tok2, tok3-corrigé  (3 tokens en 1 pass)
-```
-
 ### Condition d'efficacité
 
 Le gain réel dépend du **taux d'acceptation** des tokens candidats. Quand le draft model prédit correctement 70 à 90 % des tokens (forte corrélation de distribution avec le modèle cible), l'accélération est significative. Si le taux d'acceptation est bas (< 50 %), les vérifications fréquentes annulent le bénéfice.
@@ -45,26 +37,14 @@ Le gain réel dépend du **taux d'acceptation** des tokens candidats. Quand le d
 
 ## ⚙️ Support dans vLLM
 
-[[03-stack-logicielle/inference-engines-vllm-ollama|vLLM]] supporte le speculative decoding via le paramètre `--speculative-config` (objet JSON) au démarrage du serveur ; l'ancien flag `--speculative-model` n'apparaît plus dans la documentation au 2026-10-10 [^1] :
-
-```bash
-vllm serve meta-llama/Llama-3.1-70B-Instruct \
-  --speculative-config '{"method": "draft_model", "model": "meta-llama/Llama-3.2-1B-Instruct", "num_speculative_tokens": 5}'
-```
-
-La clé `num_speculative_tokens` (γ) contrôle le nombre de tokens générés par le draft model à chaque étape. Une valeur entre 3 et 8 est généralement recommandée selon les docs vLLM.
+[[03-stack-logicielle/inference-engines-vllm-ollama|vLLM]] l'active au démarrage du serveur par `--speculative-config`, un objet JSON qui nomme la méthode, le modèle brouillon et le nombre de tokens proposés à chaque étape (γ) ; l'ancien flag `--speculative-model` n'apparaît plus dans la documentation au 2026-10-10 [^1].
 
 > [!note] Sans second modèle : têtes MTP et EAGLE
 > Le brouillon ne vient pas toujours d'un second modèle. Des têtes de prédiction (MTP, EAGLE) intégrées au modèle ou livrées à côté proposent les tokens suivants sans charger un deuxième modèle complet (étiquette `27b-mtp` de Qwen3.8 sur Ollama, `--spec-type draft-mtp` dans llama.cpp). Mesures et réglages : [[01-fondations/memory-bandwidth#🚀 Dépasser la borne : le décodage spéculatif|Dépasser la borne : le décodage spéculatif]].
 
-> [!note] Variante Eagle / Eagle-2
-> vLLM supporte aussi des variantes avancées comme **Eagle** (draft model entraîné spécifiquement pour s'aligner sur le target), qui peuvent atteindre un taux d'acceptation plus élevé qu'un draft model générique. Consulter la documentation vLLM pour les modèles Eagle disponibles.
-
 ## 💡 Pourquoi c'est important en IA on-premise
 
 Pour une stack souveraine avec un seul modèle 70B en service, le speculative decoding peut réduire le temps de génération perçu par utilisateur (latence entre tokens) sans changer le matériel — à condition de disposer de la capacité mémoire pour le second modèle. Il n'améliore pas le [[00-lexique/ttft|TTFT]], qui dépend du prefill, et peut même l'allonger légèrement.
-
-Il est particulièrement attractif sur les blueprints haute capacité ([[02-materiel/apu-and-unified-memory|mémoire unifiée 128 Go+]]) où charger un draft model 1B–7B ne représente que quelques gigaoctets supplémentaires.
 
 ## ⚠️ Pièges fréquents
 
@@ -89,4 +69,4 @@ Il est particulièrement attractif sur les blueprints haute capacité ([[02-mate
 
 ## 📚 Sources
 
-[^1]: vLLM Project, *Speculative Decoding* — documentation officielle (`--speculative-config` avec les clés `method`, `model`, `num_speculative_tokens` ; variantes draft model, EAGLE, MTP, n-gram), consulté le 2026-10-10. <https://docs.vllm.ai/en/stable/features/speculative_decoding/>
+[^1]: vLLM Project, *Speculative Decoding* — documentation officielle, consulté le 2026-10-10. <https://docs.vllm.ai/en/stable/features/speculative_decoding/>

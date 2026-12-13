@@ -3,7 +3,7 @@ title: "🧩 Multi-GPU Workstations: NVIDIA, PCIe, and VRAM"
 description: "Understand when multiple discrete GPUs truly help on-premise AI inference, and why interconnect often matters more than card count."
 sidebar:
   order: 2
-last_modified: "2026-12-11"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -47,7 +47,7 @@ Professional workstation cards maximize flexibility: they fit standard x86 tower
 | NVIDIA RTX PRO 5500 Blackwell | 84 GB GDDR7 ECC | 1,398 GB/s | PCIe 5.0 | up to 600 W |
 | NVIDIA RTX PRO 6000 Blackwell Workstation | 96 GB GDDR7 ECC | 1,792 GB/s | PCIe 5.0 | 600 W |
 
-The RTX 6000 Ada remains a solid workstation base with 48 GB GDDR6 ECC and PCIe Gen 4 x16 [^1]. The RTX PRO 6000 Blackwell doubles capacity to 96 GB, moves to GDDR7 ECC, advertises 1,792 GB/s memory bandwidth, and PCIe Gen 5 support [^2].
+Sources: datasheets of the RTX 6000 Ada [^1] and of the RTX PRO 6000 Blackwell [^2].
 
 In Q3 2026, NVIDIA lists the RTX PRO 6000 Blackwell at **US$16,000** on its store, double its 2025 pre-order price (under $8,000); the RTX 5090 (32 GB, 1,792 GB/s, 575 W) disappeared from first-hand retail in the US in September 2026 and trades at $5,000 and up from third-party sellers against a $1,999 MSRP [^10][^11]. These increases track memory prices (see [[04-blueprints/tco-comparison|💰 What it costs]]). Every price in this chapter is therefore dated and must be re-checked with each quote.
 
@@ -141,23 +141,7 @@ Consequence: if an inference engine must synchronize two GPUs heavily over PCIe,
 
 ### PCIe Switches (Broadcom PLX) — P2P Without the CPU
 
-In a standard workstation, GPU↔GPU traffic goes through the CPU: GPU 0 writes to system RAM, the CPU reads, and sends to GPU 1. That is slow and loads the processor unnecessarily.
-
-The best AI workstations (and some dense workstation servers) use **PCIe switch chips** — mainly **Broadcom PLX PEX** series — on the motherboard or an expansion card. These enable direct **Peer-to-Peer (P2P DMA)** transfer:
-
-```mermaid
-flowchart LR
-    A["GPU 0 VRAM"] -->|"P2P DMA\n(no CPU or system RAM)"| B["PCIe Switch (PLX)"]
-    B --> C["GPU 1 VRAM"]
-```
-
-**Concrete benefits:**
-- Inter-GPU transfer latency drops significantly
-- The CPU is free for other work during synchronization
-- Throughput remains capped at ~64 GB/s per direction (PCIe 5.0 x16) — but with much lower latency than the CPU path
-
-**Identifying a motherboard with PLX switch:**
-Look in motherboard specs for “PCIe switch”, “PLX”, “PEX switch”, or “NVMe bifurcation with PLX”. HEDT (High-End Desktop) boards and entry-level server platforms (AMD EPYC, Intel Xeon) often include these natively.
+In a standard workstation, traffic between two cards goes through the CPU and system RAM. Some workstation motherboards (HEDT) and entry-level server boards include a **PCIe switch** chip (Broadcom PLX PEX series), which lets two cards exchange data directly, *Peer-to-Peer*: the CPU is freed and latency drops, but throughput stays that of PCIe.
 
 > [!note] P2P PCIe limits
 > Even with a PLX switch, bandwidth stays ~64 GB/s per direction — 7 to 14 times less than an NVLink/NVSwitch fabric (450 GB/s per direction on Hopper, 900 GB/s on Blackwell). P2P PCIe is enough for *pipeline parallelism* with low exchange frequency, not for intensive *tensor parallelism* that requires per-layer traffic.
@@ -231,8 +215,6 @@ Beyond NVIDIA, several vendors position alternatives for on-premise inference an
 
 Tenstorrent (founded by Jim Keller) sells **Wormhole** accelerators (N150, N300) and, since 2026, the **Blackhole** generation (p100a cards at $999 and p150a/p150b at $1,399, in stock on the Tenstorrent store as of 2026-10-10)[^15]. The architecture is software-first, based on **RISC-V** cores with massive local SRAM and external **GDDR6**, and integrated **Ethernet** interconnection between chips [^9].
 
-**Claimed advantages:** purchase cost significantly lower than equivalent NVIDIA GPUs in TFLOPS, open-source **TT-Forge** software stack (TT-Metal + MLIR compiler), native Ethernet interconnection for scale-out without proprietary switch.
-
 **Real limits in 2026:**
 
 - **Standard vLLM incompatible:** you must use the `tenstorrent/vllm` fork with a manually compiled `tt-metal` environment — a non-trivial procedure, not maintained by the main vLLM team. Community source [^9] — see also the note in [[03-stack-logicielle/inference-engines-vllm-ollama|Inference Engines]].
@@ -251,24 +233,24 @@ At Hot Chips (2026-08-24), Intel detailed **Crescent Island**, a 350 W air-coole
 ## 📚 Sources and References
 
 [^1]: NVIDIA, *RTX 6000 Ada Generation Graphics Card* (48 GB GDDR6 ECC, PCIe Gen 4 x16, 300 W). <https://www.nvidia.com/en-us/products/workstations/rtx-6000/>
-[^2]: NVIDIA, *RTX PRO 6000 Blackwell Workstation Edition* (96 GB GDDR7 ECC, 1,792 GB/s, PCIe Gen 5, 600 W). <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/>
-[^3]: NVIDIA Technical Blog, *NVIDIA NVLink and NVIDIA NVSwitch Supercharge Large Language Model Inference* (NVLink/NVSwitch, 900 GB/s Hopper, 1,800 GB/s Blackwell). <https://developer.nvidia.com/blog/nvidia-nvlink-and-nvidia-nvswitch-supercharge-large-language-model-inference/>
+[^2]: NVIDIA, *RTX PRO 6000 Blackwell Workstation Edition*. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/>
+[^3]: NVIDIA Technical Blog, *NVIDIA NVLink and NVIDIA NVSwitch Supercharge Large Language Model Inference*. <https://developer.nvidia.com/blog/nvidia-nvlink-and-nvidia-nvswitch-supercharge-large-language-model-inference/>
 [^4]: PCI-SIG, *PCI Express 5.0 FAQ* (32 GT/s per lane, double PCIe 4.0). <https://pcisig.com/faq?field_category_value%5B%5D=pci_express_5.0>
 [^5]: NVIDIA TensorRT-LLM, *Parallelism in TensorRT LLM* (TP, PP, DP, EP, CP). <https://nvidia.github.io/TensorRT-LLM/features/parallel-strategy.html>
-[^6]: vLLM, *Parallelism and Scaling* (tensor parallel, pipeline parallel, Ray, multiprocessing, GPUDirect RDMA). <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
-[^7]: NVIDIA, *L40S Product Page* (Ada Lovelace, 4th-generation Tensor Cores with FP8 Transformer Engine, 48 GB GDDR6 ECC, 350 W, PCIe Gen4), re-read on 2026-10-09. <https://www.nvidia.com/en-us/data-center/l40s/>
-[^8]: MLCommons, *MLPerf Inference: Datacenter* (per-system throughput and power results, latest round v6.1; no cost per token published), re-read on 2026-10-10. <https://mlcommons.org/benchmarks/inference-datacenter/>
-[^9]: Tenstorrent, *vLLM integration with TT-Metal* (Wormhole architecture, fork tenstorrent/vllm, partial standard vLLM compatibility), 2025. <https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/LLMs/vLLM_integration.md>
+[^6]: vLLM, *Parallelism and Scaling*. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
+[^7]: NVIDIA, *L40S Product Page*, re-read on 2026-10-09. <https://www.nvidia.com/en-us/data-center/l40s/>
+[^8]: MLCommons, *MLPerf Inference: Datacenter*, re-read on 2026-10-10. <https://mlcommons.org/benchmarks/inference-datacenter/>
+[^9]: Tenstorrent, *vLLM integration with TT-Metal*, 2025. <https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/LLMs/vLLM_integration.md>
 [^10]: Tom's Hardware, *Nvidia doubles RTX PRO 6000 Blackwell's MSRP to a staggering $16,000* (96 GB, pre-orders under $8,000 in 2025), August 2026. <https://www.tomshardware.com/pc-components/gpus/nvidia-doubles-rtx-pro-6000-blackwells-msrp-to-a-staggering-usd16-000-96gb-card-started-pre-orders-below-usd8-000-last-year>
 [^11]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US — third-party sellers now demand as much as $9,500* (MSRP $1,999), 14 September 2026. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu> · NVIDIA, *GeForce RTX 5090* (32 GB GDDR7, 512-bit bus, 575 W). <https://www.nvidia.com/fr-fr/geforce/graphics-cards/50-series/rtx-5090/>
-[^12]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027* ("Vera Rubin, now in full production"; Spectrum-6 with pluggable and co-packaged optics; Groq 3 LPX in production), 26 August 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027>
-[^13]: ServeTheHome, *Intel Crescent Island 160GB to 480GB LPDDR5X AI GPU at Hot Chips 2026* (350 W air-cooled PCIe, Xe3p, vLLM / SGLang, bandwidth not disclosed), 24 August 2026. <https://www.servethehome.com/intel-crescent-island-160gb-to-480gb-lpddr5x-ai-gpu-at-hot-chips-2026/>
-[^15]: Tenstorrent, *Blackhole* — product page (p100a $999, p150a / p150b $1,399, "In stock"), captured 2026-10-10. <https://tenstorrent.com/hardware/blackhole>
-[^16]: NVIDIA, *NVIDIA AI Enterprise — End-of-Life Notices* (GPUs retired from Infra 8.0 onward: Tesla V100, RTX 4000 SFF Ada, RTX A4000, Quadro RTX; A100, H100/H200, L40/L40S, and RTX 6000 Ada still supported), re-read on 2026-10-10. <https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html>
-[^17]: vLLM Project, *Release v0.30.0* (opt-in FlashInfer PCIe all-reduce for multi-GPU configurations without NVLink), 22 September 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.30.0>
-[^18]: NVIDIA, *RTX PRO 5000 Blackwell* ("48 GB GDDR7 with ECC / 72 GB GDDR7 with ECC", "1,344 GB/sec", 300 W), accessed 2026-12-07. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/>
-[^19]: NVIDIA, *RTX PRO 5500 Blackwell* ("84 GB GDDR7 with error-correcting code (ECC)", 1,398 GB/s, up to 600 W, rack workstation, pre-order), accessed 2026-12-07. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5500/>
-[^20]: AMD, *Radeon AI PRO R9700* (32 GB GDDR6, "Peak Memory Bandwidth 640 GB/s", "Total Board Power (TBP) 300W"), accessed 2026-12-07. <https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html>
-[^21]: ServeTheHome, *Intel Announces Arc Pro B70 and B65* (32 GB GDDR6 on 256 bits at 19 Gbit/s, i.e. 608 GB/s; 230 W reference card; $949), March 2026; Intel's page refuses automated reading. <https://www.servethehome.com/intel-announces-arc-pro-b70-and-b65-video-cards-big-battlemage-brings-big-memory-for-ai-workstations/>
+[^12]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027*, 26 August 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027>
+[^13]: ServeTheHome, *Intel Crescent Island 160GB to 480GB LPDDR5X AI GPU at Hot Chips 2026*, 24 August 2026. <https://www.servethehome.com/intel-crescent-island-160gb-to-480gb-lpddr5x-ai-gpu-at-hot-chips-2026/>
+[^15]: Tenstorrent, *Blackhole* — product page, captured 2026-10-10. <https://tenstorrent.com/hardware/blackhole>
+[^16]: NVIDIA, *NVIDIA AI Enterprise — End-of-Life Notices*, re-read on 2026-10-10. <https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html>
+[^17]: vLLM Project, *Release v0.30.0*, 22 September 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.30.0>
+[^18]: NVIDIA, *RTX PRO 5000 Blackwell*, accessed 2026-12-07. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/>
+[^19]: NVIDIA, *RTX PRO 5500 Blackwell*, accessed 2026-12-07. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5500/>
+[^20]: AMD, *Radeon AI PRO R9700*, accessed 2026-12-07. <https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html>
+[^21]: ServeTheHome, *Intel Announces Arc Pro B70 and B65*, March 2026; Intel's page refuses automated reading. <https://www.servethehome.com/intel-announces-arc-pro-b70-and-b65-video-cards-big-battlemage-brings-big-memory-for-ai-workstations/>
 [^22]: LDLC, product pages (prices incl. VAT noted on 2026-12-07): ASRock Arc Pro B70 Creator <https://www.ldlc.com/fiche/PB00751010.html> · Gigabyte Radeon AI PRO R9700 AI TOP <https://www.ldlc.com/fiche/PB00711272.html> · MSI RTX 5090 Ventus 3X OC <https://www.ldlc.com/fiche/PB00661910.html> · PNY RTX PRO 5000 48 GB <https://www.ldlc.com/fiche/PB00734913.html> · PNY RTX PRO 5500 84 GB <https://www.ldlc.com/fiche/PB00754753.html> · PNY RTX PRO 6000 OEM <https://www.ldlc.com/fiche/PB00715553.html>
-[^23]: Ollama, *Hardware support* ("Ollama requires the AMD ROCm v7 driver on Linux"; R9700 listed; Intel cards via Vulkan); vLLM, *GPU installation* (ROCm: "Radeon RX 9000 series (gfx1200/1201)"; XPU: "Intel ARC GPU", "basic model inference and serving"); llama.cpp, *SYCL backend* ("primarily designed for Intel GPUs"), accessed 2026-12-07. <https://docs.ollama.com/gpu> · <https://docs.vllm.ai/en/latest/getting_started/installation/gpu/> · <https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/SYCL.md>
+[^23]: Ollama, *Hardware support*; vLLM, *GPU installation*; llama.cpp, *SYCL backend*, accessed 2026-12-07. <https://docs.ollama.com/gpu> · <https://docs.vllm.ai/en/latest/getting_started/installation/gpu/> · <https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/SYCL.md>

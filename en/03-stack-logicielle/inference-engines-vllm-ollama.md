@@ -3,7 +3,7 @@ title: "⚙️ Inference Engines: vLLM, Ollama, and TensorRT-LLM"
 description: Comparison of local deployment engines. When to use GGUF and llama.cpp on Mac, and when to switch to vLLM or TensorRT-LLM in production.
 sidebar:
   order: 1
-last_modified: "2026-12-07"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -35,7 +35,7 @@ The classic mistake is deploying Ollama to serve an SMB application with several
 
 ## 2. vLLM: The production standard
 
-[vLLM](https://github.com/vllm-project/vllm) is the reference open-source Python/C++ engine for high-throughput inference. Built for servers with NVIDIA chips (and AMD ROCm), it is designed to maximize GPU utilization under heavy load.
+[vLLM](https://github.com/vllm-project/vllm) is the reference open-source Python/C++ engine for high-throughput inference. Built for servers with NVIDIA chips (and AMD ROCm), [[00-lexique/vllm|vLLM]] is designed to maximize GPU utilization under heavy load.
 
 ### 🌟 Strengths
 *   **[[00-lexique/pagedattention|PagedAttention]]:** vLLM popularized this technique, which manages KV Cache memory in blocks (like an OS virtual memory). This reduces memory fragmentation from ~60% to under 4% and enables massive request batching (*Continuous Batching*)[^3].
@@ -91,33 +91,11 @@ The constraint is no longer compilation but the release cadence: as of Q4 2026, 
 
 ---
 
-## 🔧 Common vLLM startup troubleshooting
+## 🔧 Before the first vLLM startup
 
-The following issues are common during first vLLM installation. They occur before the server even responds to a request.
+Three points avoid the most common failures. The NVIDIA driver must be compatible with CUDA 13.0, which vLLM has targeted by default since 0.28 and only since 0.33[^16]. An out-of-memory error on load most often comes from a maximum context too large for the VRAM left after the weights: `--max-model-len` reduces the pre-allocated KV Cache (see [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configure vLLM]]). Without `--api-key`, vLLM accepts any key, and the option does not cover all routes: a reverse proxy is mandatory in production (see [[06-mise-en-oeuvre/local-inference-security|Security]]).
 
-| Symptom | Probable cause | Solution |
-| :-- | :-- | :-- |
-| `torch.cuda.is_available()` returns `False` | Mismatch between installed PyTorch version and system CUDA driver | Reinstall PyTorch with the matching CUDA variant: `pip install torch --index-url https://download.pytorch.org/whl/cu130` (vLLM targets CUDA 13.0 by default since 0.28 and exclusively since 0.33[^16]: the driver must be compatible) |
-| OOM on load — KV Cache too large | Maximum context length requested exceeds available VRAM after weight loading | Add `--max-model-len 4096` (or a lower value) to `vllm serve` startup to reduce pre-allocated KV Cache |
-| Two vLLM servers in conflict | Port 8000 already occupied by a previous instance | Add `--port 8001` for the second instance; `lsof -i :8000` / `netstat -tulpn` to identify the process occupying the port |
-| Quickly test the local API | — | Use the OpenAI Python client with `base_url="http://localhost:8000/v1/"` and `api_key="any"` (without `--api-key`, vLLM accepts any value; `--api-key` does not cover all routes: a reverse proxy is mandatory in production, see [[06-mise-en-oeuvre/local-inference-security\|Security]]) |
-
-**Quick test example from Python:**
-
-```python
-from openai import OpenAI
-
-client = OpenAI(base_url="http://localhost:8000/v1/", api_key="any")
-response = client.chat.completions.create(
-    model="meta-llama/Llama-3.1-8B-Instruct",
-    messages=[{"role": "user", "content": "Hello, are you working?"}],
-    max_tokens=64,
-)
-print(response.choices[0].message.content)
-```
-
-> [!warning] vLLM and Tenstorrent accelerators
-> Standard vLLM is **not compatible** with Tenstorrent accelerators (Wormhole N150/N300, Blackhole). To use these chips, you need the `tenstorrent/vllm` fork, compiled with the `tt-metal` (TT-Forge) environment assembled manually — a non-trivial procedure. This fork is not maintained by the main vLLM team. Community source [^10] — consider this before any Tenstorrent hardware purchase if vLLM is a prerequisite for your stack.
+Standard vLLM is **not compatible** with Tenstorrent accelerators (Wormhole N150/N300, Blackhole): you need the `tenstorrent/vllm` fork, which is not maintained by the main vLLM team (community source [^10]) — to consider before buying this hardware if vLLM is a prerequisite of your stack.
 
 ---
 
@@ -141,18 +119,18 @@ For an on-premise agent project deployed at customer sites, engine choice depend
 [^1]: Ollama, GitHub repository `ollama/ollama` (star count) and Docker Hub image `ollama/ollama` (pull count), accessed 2026-10-09. <https://github.com/ollama/ollama> · <https://hub.docker.com/r/ollama/ollama>
 [^2]: U. Kurt, *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization* (arXiv:2601.14277, GGUF formats), January 2026. <https://arxiv.org/abs/2601.14277>
 [^3]: Woosuk Kwon et al., *Efficient Memory Management for Large Language Model Serving with PagedAttention* (SOSP 2023). <https://arxiv.org/abs/2309.06180>
-[^4]: vLLM Project, *Benchmarking* (`vllm bench serve` / `latency` / `throughput`), stable documentation accessed 2026-10-09. <https://docs.vllm.ai/en/stable/benchmarking/>
+[^4]: vLLM Project, *Benchmarking*, stable documentation accessed 2026-10-09. <https://docs.vllm.ai/en/stable/benchmarking/>
 [^5]: vLLM Project Documentation & Spheron Blog, *vLLM Production Deployment 2026: Multi-GPU Tensor Parallel + FP8* (Model Runner V2, Hopper/Blackwell support), May 2026. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/> · <https://www.spheron.network/blog/vllm-production-deployment-2026/>
-[^6]: NVIDIA, *TensorRT-LLM Documentation & Release Notes* (1.0: PyTorch by default; 1.2: TensorRT backend and `trtllm-build` removed; SM120 known issues; Blackwell FP4), September 2026. <https://nvidia.github.io/TensorRT-LLM/> · <https://nvidia.github.io/TensorRT-LLM/release-notes.html> · PyPI `tensorrt-llm` (version history: 1.3.0 stable of 2026-11-20, 1.4.0rcN), accessed 2026-11-20. <https://pypi.org/project/tensorrt-llm/>
+[^6]: NVIDIA, *TensorRT-LLM Documentation & Release Notes*, September 2026. <https://nvidia.github.io/TensorRT-LLM/> · <https://nvidia.github.io/TensorRT-LLM/release-notes.html> · PyPI `tensorrt-llm`, accessed 2026-11-20. <https://pypi.org/project/tensorrt-llm/>
 [^7]: SGLang Project, *SGLang — Fast Serving Framework for LLMs and VLMs* (RadixAttention, structured output). <https://github.com/sgl-project/sglang>
-[^8]: Lianmin Zheng et al., *Efficiently Programming Large Language Models using SGLang* (RadixAttention, prefix cache, TTFT reduction). <https://lmsys.org/blog/2024-01-17-sglang/>
+[^8]: Lianmin Zheng et al., *Efficiently Programming Large Language Models using SGLang*. <https://lmsys.org/blog/2024-01-17-sglang/>
 [^9]: SGLang Contributors, *SGLang vs vLLM — scaling benchmark under high concurrency* (throughput comparison). <https://github.com/sgl-project/sglang/issues/21061>
-[^10]: Tenstorrent, *vLLM integration with TT-Metal* (fork tenstorrent/vllm, tt-metal, standard vLLM incompatibility), 2025. <https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/LLMs/vLLM_integration.md>
-[^11]: vLLM Project, *Automatic Prefix Caching* and *Engine Arguments* (`enable_prefix_caching` on by default, block hashing, `vllm:prefix_cache_hits/queries` metrics), accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/> · <https://docs.vllm.ai/en/stable/configuration/engine_args/>
-[^12]: Ollama, *FAQ — How does Ollama handle concurrent requests?* (`OLLAMA_NUM_PARALLEL`, `OLLAMA_MAX_LOADED_MODELS`, request queue), accessed 2026-10-09. <https://docs.ollama.com/faq>
-[^14]: SGLang Project, *Release v0.5.20* (CUDA 12 dropped, CUDA 13 required; ROCm `gfx1151` image), September 18, 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20>
-[^16]: vLLM Project, *Release v0.28.0* (default PyPI wheel and Docker image on CUDA 13.0, `-cu129` variants), 2026-08-26 · *Release v0.31.0* (`quantization="fp8"` renamed `fp8_per_tensor`, former name redirected), 2026-10-05 · *Release v0.33.0* (CUDA 13.0 only wheels and images), 2026-11-02. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.31.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
-[^17]: NVIDIA, *TensorRT-LLM — Quick Start* (`trtllm-serve`, OpenAI-compatible API), accessed 2026-10-09 · Triton Inference Server, `tensorrtllm_backend` repository (Triton backend for TensorRT-LLM, "PyTorch Backend (LLM API)" mode), accessed 2026-10-09. <https://nvidia.github.io/TensorRT-LLM/> · <https://github.com/triton-inference-server/tensorrtllm_backend>
-[^18]: vLLM Project, *Structured Outputs* (`xgrammar` / `guidance` backends, `auto` selection via `--structured-outputs-config`), accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/structured_outputs/>
-[^19]: NVIDIA, *TensorRT-LLM — Release v1.3.0* (first stable release of the 1.3 line after 30 RCs; usage telemetry enabled by default, `TRTLLM_NO_USAGE_STATS=1` / `DO_NOT_TRACK=1` / `--no-telemetry` to disable it), November 20, 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, `tensorrt-llm` (1.4.0rc0 → 1.4.0rc4, October–November 2026), checked 2026-11-19. <https://pypi.org/project/tensorrt-llm/>
+[^10]: Tenstorrent, *vLLM integration with TT-Metal*, 2025. <https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/LLMs/vLLM_integration.md>
+[^11]: vLLM Project, *Automatic Prefix Caching* and *Engine Arguments*, accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/> · <https://docs.vllm.ai/en/stable/configuration/engine_args/>
+[^12]: Ollama, *FAQ — How does Ollama handle concurrent requests?*, accessed 2026-10-09. <https://docs.ollama.com/faq>
+[^14]: SGLang Project, *Release v0.5.20*, September 18, 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20>
+[^16]: vLLM Project, *Release v0.28.0*, 2026-08-26 · *Release v0.31.0*, 2026-10-05 · *Release v0.33.0* (CUDA 13.0 only wheels and images), 2026-11-02. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.31.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
+[^17]: NVIDIA, *TensorRT-LLM — Quick Start* (`trtllm-serve`, OpenAI-compatible API), accessed 2026-10-09 · Triton Inference Server, `tensorrtllm_backend` repository, accessed 2026-10-09. <https://nvidia.github.io/TensorRT-LLM/> · <https://github.com/triton-inference-server/tensorrtllm_backend>
+[^18]: vLLM Project, *Structured Outputs*, accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/structured_outputs/>
+[^19]: NVIDIA, *TensorRT-LLM — Release v1.3.0*, November 20, 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, `tensorrt-llm`, checked 2026-11-19. <https://pypi.org/project/tensorrt-llm/>
 [^20]: SGLang Project, *Release v1.0.0* (sections "What changes when you upgrade" and "Breaking changes": options deprecated in 0.5 removed, unsupported settings rejected, `--admin-api-key` required for admin routes, `sgl-model-gateway` removed in favor of `sgl-router` 0.1.0), 2026-12-04. <https://github.com/sgl-project/sglang/releases/tag/v1.0.0>

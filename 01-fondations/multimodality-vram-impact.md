@@ -3,7 +3,7 @@ title: "🖼️ Multimodalité : Impact Matériel (VRAM & KV Cache)"
 description: "Ce que changent images, documents scannés et audio pour l'infrastructure : encodeurs visuels, coût en VRAM, lien avec le KV Cache et blueprints concernés."
 sidebar:
   order: 6
-last_modified: "2026-11-21"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -163,8 +163,8 @@ flowchart TD
 
 ## Sources et Références
 
-[^1]: Liu et al., *Visual Instruction Tuning (LLaVA)* (architecture : encodeur CLIP-ViT-L/14 + projecteur MLP + LLM backbone ; le poids de l'encodeur VRAM est calculé à partir de la taille des paramètres publiés). <https://arxiv.org/abs/2304.08485>
-[^2]: Alibaba Cloud, *Qwen2-VL model documentation* (tokens visuels dynamiques selon résolution : 4 à 16 384 par image par défaut, côtés arrondis au multiple de 28 le plus proche, consulté le 2026-11-19) ; P. Wang et al., *Qwen2-VL* (arXiv:2409.12191 : encodeur ViT d'environ 675 M de paramètres). <https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct>
-[^3]: OpenAI, *Whisper model card* (tailles tiny à large-v3, paramètres et empreinte mémoire indicative). <https://github.com/openai/whisper>
-[^4]: vLLM Project, *Production Metrics — KV cache usage* (comportement du KV Cache en batch continu). <https://docs.vllm.ai/en/stable/usage/metrics/>
-[^5]: Mistral AI, *Voxtral Mini 4B Realtime 2602* (transcription temps réel en streaming, délai 80 ms – 2,4 s, 480 ms recommandé ; 13 langues ; BF16, un GPU ≥ 16 Go ; vLLM ; Apache 2.0), Hugging Face, février 2026 ; *Voxtral Mini 4B Realtime Arabic*, 2026-10-08. <https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602> · <https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic>
+[^1]: Liu et al., *Visual Instruction Tuning (LLaVA)*. <https://arxiv.org/abs/2304.08485>
+[^2]: Alibaba Cloud, *Qwen2-VL model documentation* (consulté le 2026-11-19) ; P. Wang et al., *Qwen2-VL* (arXiv:2409.12191). <https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct>
+[^3]: OpenAI, *Whisper model card*. <https://github.com/openai/whisper>
+[^4]: vLLM Project, *Production Metrics — KV cache usage*. <https://docs.vllm.ai/en/stable/usage/metrics/>
+[^5]: Mistral AI, *Voxtral Mini 4B Realtime 2602*, Hugging Face, février 2026 ; *Voxtral Mini 4B Realtime Arabic*, 2026-10-08. <https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602> · <https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic>

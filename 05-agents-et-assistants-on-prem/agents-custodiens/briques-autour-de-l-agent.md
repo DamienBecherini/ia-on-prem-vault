@@ -3,7 +3,7 @@ title: "🧱 Briques autour de l'agent : passerelle, bac à sable, web, garde-fo
 description: "Ce qu'il faut vraiment autour d'un agent qui tourne avec un modèle local : passerelle de modèles, bac à sable, recherche et lecture du web, garde-fous, observabilité. Ce que le guide recommande, et les projets à ne plus choisir."
 sidebar:
   order: 8
-last_modified: "2026-12-12"
+last_modified: "2026-12-13"
 freshness: volatile
 prerequisites:
   - "05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code"
@@ -116,34 +116,34 @@ L'installation et les tableaux de bord sont dans [[06-mise-en-oeuvre/monitoring-
 ## 📚 Sources
 
 [^1]: Ollama Docs, *Anthropic compatibility* (« Connect Anthropic clients and tools such as Claude Code to Ollama. Ollama supports a subset of the Anthropic Messages API ») et *OpenAI compatibility*, consulté le 2026-12-07. <https://docs.ollama.com/api/anthropic-compatibility> · <https://docs.ollama.com/api/openai-compatibility>
-[^2]: mostlygeek, *llama-swap* (README : « On-demand model switching for many local AI servers » ; MIT ; v280 du 2026-12-07 ; aucun avis publié), consulté le 2026-12-07. <https://github.com/mostlygeek/llama-swap>
-[^3]: maximhq, *Bifrost* (README : « enterprise deployments unlock advanced capabilities including adaptive load balancing, clustering, guardrails, MCP gateway » ; avis GHSA-86gf-xh3g-rvxq critique et GHSA-2qp8-4xgm-fw6g haut du 2026-09-23, GHSA-w98g-5w9p-p3rc haut du 2026-07-21), consulté le 2026-12-07. <https://github.com/maximhq/bifrost/security/advisories>
+[^2]: mostlygeek, *llama-swap*, consulté le 2026-12-07. <https://github.com/mostlygeek/llama-swap>
+[^3]: maximhq, *Bifrost* (GHSA-86gf-xh3g-rvxq, GHSA-2qp8-4xgm-fw6g, GHSA-w98g-5w9p-p3rc), consulté le 2026-12-07. <https://github.com/maximhq/bifrost/security/advisories>
 [^4]: thushan, *Olla* (Apache-2.0, v0.2.0 du 2026-11-24), consulté le 2026-12-07. <https://github.com/thushan/olla>
-[^5]: Agent Router, README (« Envoy AI Gateway is now Agent Router, an Agentic AI Foundation project »), consulté le 2026-12-07. <https://github.com/theagentrouter/agent-router>
+[^5]: Agent Router, README, consulté le 2026-12-07. <https://github.com/theagentrouter/agent-router>
 [^6]: Institut canadien de sécurité de l'intelligence artificielle (ISDE), *Technical Guidelines for AI Agent Containment*, modifié le 2026-11-30, consulté le 2026-12-07. <https://ised-isde.canada.ca/site/ised/en/technical-guidelines-ai-agent-containment>
 [^7]: Podman, *--network* (« none: Create a network namespace for the container but do not configure network interfaces for it, thus the container has no network connectivity »), consulté le 2026-12-07. <https://github.com/containers/podman/blob/main/docs/source/markdown/options/network.md>
-[^8]: gVisor, README (« runs in userspace » ; « not a VM ») et *Networking* (`--network=none`), consulté le 2026-12-07. <https://github.com/google/gvisor> · <https://gvisor.dev/docs/user_guide/networking/>
-[^9]: superradcompany, *microsandbox* (README : « Microsandbox is still beta software » ; *Networking* : « Sandboxes can reach the public internet by default » ; v0.8.4 du 2026-11-30), consulté le 2026-12-07. <https://github.com/superradcompany/microsandbox>
-[^10]: E2B, *runtime* (« The runtime needs Linux with KVM ») et *Embed* (toute la pile « on a single machine » ; « Nothing leaves the node »), consulté le 2026-12-07. <https://github.com/e2b-dev/runtime>
-[^11]: Docker Docs, *Docker Sandboxes* (« The sbx CLI and local sandbox compute are free to use, including for commercial work »), *FAQ* (« Why do I need to sign in? ») et *Default security posture* (« All outbound TCP traffic […] is blocked unless an explicit rule allows the destination ») ; licence « Proprietary » (dépôt docker/sbx-releases), consulté le 2026-12-07. <https://docs.docker.com/ai/sandboxes/> · <https://github.com/docker/sbx-releases>
+[^8]: gVisor, README (« runs in userspace ») et *Networking* (`--network=none`), consulté le 2026-12-07. <https://github.com/google/gvisor> · <https://gvisor.dev/docs/user_guide/networking/>
+[^9]: superradcompany, *microsandbox* (README : « Microsandbox is still beta software »), consulté le 2026-12-07. <https://github.com/superradcompany/microsandbox>
+[^10]: E2B, *runtime* et *Embed*, consulté le 2026-12-07. <https://github.com/e2b-dev/runtime>
+[^11]: Docker Docs, *Docker Sandboxes*, *FAQ* et *Default security posture* ; licence « Proprietary » (dépôt docker/sbx-releases), consulté le 2026-12-07. <https://docs.docker.com/ai/sandboxes/> · <https://github.com/docker/sbx-releases>
 [^12]: containers, *bubblewrap*, README, consulté le 2026-12-07. <https://github.com/containers/bubblewrap>
-[^13]: SearXNG, `searx/settings.yml` (`formats: - html` ; `secret_key: "ultrasecretkey"`), *Limiter* (« The limiter requires a Valkey database »), *How to update* (« each commit to the master branch is a release ») et avis du dépôt, consultés le 2026-12-12. <https://github.com/searxng/searxng/blob/master/searx/settings.yml> · <https://docs.searxng.org/admin/searx.limiter.html> · <https://docs.searxng.org/admin/update-searxng.html>
-[^14]: unclecode, *Crawl4AI*, avis de sécurité (36 publiés en 2026, dont 5 critiques ; dernier lot corrigé en 0.9.6 le 2026-11-20) et README (recherche `/search`, `/serp`, `/answer` dans le cloud), consulté le 2026-12-07. <https://github.com/unclecode/crawl4ai/security/advisories>
+[^13]: SearXNG, `searx/settings.yml`, *Limiter*, *How to update* et avis du dépôt, consultés le 2026-12-12. <https://github.com/searxng/searxng/blob/master/searx/settings.yml> · <https://docs.searxng.org/admin/searx.limiter.html> · <https://docs.searxng.org/admin/update-searxng.html>
+[^14]: unclecode, *Crawl4AI*, avis de sécurité et README, consulté le 2026-12-07. <https://github.com/unclecode/crawl4ai/security/advisories>
 [^15]: Jina AI, *Reader*, README (image `ghcr.io/jina-ai/reader:oss`), consulté le 2026-12-07. <https://github.com/jina-ai/reader>
 [^16]: Microsoft, *Playwright MCP*, README, consulté le 2026-12-07. <https://github.com/microsoft/playwright-mcp>
-[^17]: Firecrawl, *SELF_HOST.md* (« The default API is unauthenticated ») et *Self-hosting* (« Use Firecrawl Cloud » pour Agent, Browser, interact) ; avis GHSA-7843-ffpq-5f9p (critique, 2026-07-29, corrigé en 2.11.31), consulté le 2026-12-07. <https://github.com/firecrawl/firecrawl/blob/main/SELF_HOST.md> · <https://docs.firecrawl.dev/contributing/self-host>
-[^18]: Browser Use, README (modèle `bu-4.0` et navigateur du cloud par défaut ; `ANONYMIZED_TELEMETRY=false`), consulté le 2026-12-07. <https://github.com/browser-use/browser-use>
+[^17]: Firecrawl, *SELF_HOST.md* (« The default API is unauthenticated ») et *Self-hosting* ; avis GHSA-7843-ffpq-5f9p (critique, 2026-07-29, corrigé en 2.11.31), consulté le 2026-12-07. <https://github.com/firecrawl/firecrawl/blob/main/SELF_HOST.md> · <https://docs.firecrawl.dev/contributing/self-host>
+[^18]: Browser Use, README, consulté le 2026-12-07. <https://github.com/browser-use/browser-use>
 [^19]: Meta, *Llama Prompt Guard 2*, fiche du modèle 86M, consulté le 2026-12-07. <https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Prompt-Guard-2/86M/MODEL_CARD.md>
 [^20]: Meta, *Llama Guard 4*, fiche du modèle, consulté le 2026-12-07. <https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard4/12B/MODEL_CARD.md>
 [^21]: IBM, *granite-guardian-4.1-8b* (fiche du modèle, Apache-2.0) et Ollama, *granite4.1-guardian*, consulté le 2026-12-07. <https://huggingface.co/ibm-granite/granite-guardian-4.1-8b> · <https://ollama.com/library/granite4.1-guardian>
-[^22]: Qwen, *Qwen3Guard-Gen-8B* (fiche du modèle : « Qwen3Guard-Gen supports 119 languages and dialects » ; `vllm>=0.9.0`), consulté le 2026-12-07. <https://huggingface.co/Qwen/Qwen3Guard-Gen-8B>
-[^23]: NVIDIA, *NeMo Guardrails*, README (« Set `NEMO_GUARDRAILS_NO_USAGE_STATS=1` to opt out. This does not disable configured model or guardrail service calls »), consulté le 2026-12-07. <https://github.com/NVIDIA/NeMo-Guardrails>
-[^24]: PipeLab, *Pipelock*, README (« data can still leave through an approved service ») ; six avis publiés en 2026, consulté le 2026-12-07. <https://github.com/pipelab-org/pipelock>
-[^25]: Langfuse, *Telemetry* (« Up to 30 email domains from the local `users` table with user counts » ; `TELEMETRY_ENABLED=false`) et *Langfuse joins ClickHouse* (2026-01-16), consulté le 2026-12-07. <https://langfuse.com/self-hosting/telemetry> · <https://langfuse.com/blog/joining-clickhouse>
-[^26]: Arize AI, *Phoenix*, README (section Telemetry, `PHOENIX_TELEMETRY_ENABLED=false` ; Elastic License 2.0), consulté le 2026-12-07. <https://github.com/Arize-ai/phoenix>
-[^27]: Comet, *Opik : Anonymous usage statistics* (« enabled by default » ; `OPIK_USAGE_REPORT_ENABLED`), consulté le 2026-12-07. <https://www.comet.com/docs/opik/self-host/configure/anonymous_usage_statistics>
-[^28]: TensorZero, dépôt GitHub (archivé ; dernière version 2026.6.0 du 2026-06-04), consulté le 2026-12-07. <https://github.com/tensorzero/tensorzero>
+[^22]: Qwen, *Qwen3Guard-Gen-8B* (fiche du modèle : « Qwen3Guard-Gen supports 119 languages and dialects »), consulté le 2026-12-07. <https://huggingface.co/Qwen/Qwen3Guard-Gen-8B>
+[^23]: NVIDIA, *NeMo Guardrails*, README, consulté le 2026-12-07. <https://github.com/NVIDIA/NeMo-Guardrails>
+[^24]: PipeLab, *Pipelock*, README ; six avis publiés en 2026, consulté le 2026-12-07. <https://github.com/pipelab-org/pipelock>
+[^25]: Langfuse, *Telemetry* et *Langfuse joins ClickHouse* (2026-01-16), consulté le 2026-12-07. <https://langfuse.com/self-hosting/telemetry> · <https://langfuse.com/blog/joining-clickhouse>
+[^26]: Arize AI, *Phoenix*, README, consulté le 2026-12-07. <https://github.com/Arize-ai/phoenix>
+[^27]: Comet, *Opik : Anonymous usage statistics*, consulté le 2026-12-07. <https://www.comet.com/docs/opik/self-host/configure/anonymous_usage_statistics>
+[^28]: TensorZero, dépôt GitHub, consulté le 2026-12-07. <https://github.com/tensorzero/tensorzero>
 [^29]: Mintlify, *Mintlify acquires Helicone* (2026-03-03 : « Helicone will continue operating in maintenance mode »), consulté le 2026-12-07. <https://mintlify.com/blog/mintlify-acquires-helicone>
 [^30]: Palo Alto Networks, *Palo Alto Networks to Acquire Portkey* (2026-04-30) ; Portkey, dernière version v1.15.2 du 2026-01-12, consulté le 2026-12-07. <https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-portkey-to-secure-the-rise-of-ai-agents> · <https://github.com/Portkey-AI/gateway/releases>
 [^31]: Daytona, README (« As of June 2026, Daytona's core development has moved to a private codebase. This repository will receive no further updates, fixes, or releases. »), consulté le 2026-12-07. <https://github.com/daytonaio/daytona>
-[^32]: Protect AI, *LLM Guard*, README (« This project and its associated models on Hugging Face are no longer under active development or maintained »), dernier commit le 2026-07-08, consulté le 2026-12-07. <https://github.com/protectai/llm-guard>
+[^32]: Protect AI, *LLM Guard*, README, dernier commit le 2026-07-08, consulté le 2026-12-07. <https://github.com/protectai/llm-guard>

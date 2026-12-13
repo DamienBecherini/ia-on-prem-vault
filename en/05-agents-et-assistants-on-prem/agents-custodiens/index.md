@@ -5,7 +5,7 @@ description: >
   and wait for human validation before acting.
 sidebar:
   order: 1
-last_modified: "2026-12-12"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -80,8 +80,8 @@ The other coding agents (Cline, Pi, Qwen Code, Mistral Vibe, Kilo Code, mini-swe
 ## 📚 Sources and References
 
 [^1]: OWASP GenAI Security Project, *OWASP GenAI LLM Top 10 — 2026 Edition* (published 2026-08-03) and 2026-09-01 announcement ("Excessive Agency, now number three"). <https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/> · <https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/>
-[^2]: CNIL and Conseil de l'IA et du Numérique, *IA agentique et données personnelles : note exploratoire* (increased decision-making autonomy, diluted responsibilities, cyber risks extended to every connected service), 2026-07-20. <https://www.cnil.fr/fr/ia-agentique-cnil-cianum-note>
-[^3]: MITRE, *CVE-2026-102697* (Ollama 0.14.0 → < 0.31.2: shell control operators appended to an approved command in agent mode, CVSS 3.1 7.8 / 4.0 8.5), published 2026-09-29. <https://cveawg.mitre.org/api/cve/CVE-2026-102697>
-[^5]: CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822 LiteLLM), catalog dated 2026-10-08; LiteLLM, *Version Support Policy* (four minor lines maintained since 2026-06-29), 2026-06-20. <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json> · <https://docs.litellm.ai/blog/version-support>
-[^6]: OpenHands, README (MIT; "Option 1: Without a Sandbox"), accessed 2026-12-12; OpenHands, *Introducing Agent Canvas* (2026-06-16) and *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://github.com/OpenHands/OpenHands> · <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
+[^2]: CNIL and Conseil de l'IA et du Numérique, *IA agentique et données personnelles : note exploratoire*, 2026-07-20. <https://www.cnil.fr/fr/ia-agentique-cnil-cianum-note>
+[^3]: MITRE, *CVE-2026-102697*, published 2026-09-29. <https://cveawg.mitre.org/api/cve/CVE-2026-102697>
+[^5]: CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822), catalog dated 2026-10-08; LiteLLM, *Version Support Policy*, 2026-06-20. <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json> · <https://docs.litellm.ai/blog/version-support>
+[^6]: OpenHands, README, accessed 2026-12-12; OpenHands, *Introducing Agent Canvas* (2026-06-16) and *Use any coding agent in OpenHands with ACP* (2026-06-18). <https://github.com/OpenHands/OpenHands> · <https://www.openhands.dev/blog/introducing-agent-canvas> · <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
 [^8]: GitHub repositories `anomalyco/opencode` (MIT), `aaif-goose/goose` (Apache-2.0) and `openai/codex` (Apache-2.0) and each project's documentation, retrieved on 2026-12-07; quotes in each page. <https://github.com/anomalyco/opencode> · <https://github.com/aaif-goose/goose> · <https://github.com/openai/codex>

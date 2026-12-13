@@ -3,7 +3,7 @@ title: "🗺️ Choosing your local model"
 description: Practical guide to navigating the open-weights LLM landscape — families, sizes, specializations, and on-premise scenario mapping.
 sidebar:
   order: 4
-last_modified: "2026-12-11"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -56,20 +56,9 @@ The more users, the smaller the model must be to leave VRAM for concurrent [[00-
 
 The market has stabilized around a few dominant families. Here is how to read them.
 
-### Llama 3.x (Meta)
+### Llama and Muse Glimmer (Meta)
 
-The generalist reference of previous generations. Llama 3.1/3.3 models are available in 8B, 70B, and 405B. Well documented, supported by all engines (Ollama, vLLM, TensorRT-LLM), with a permissive commercial license.
-
-- **Llama 3.3 70B**: long the best quality/size ratio for SME use cases; in Q4 2026, it remains a safe and very well-supported choice, but it is outperformed at equal size by 27–30B generalists (Qwen3.8-27B, Muse Glimmer 30B). Strong instruction following, reasoning, and multilingual (including French).
-- **Llama 3.1 8B**: good for constrained workstations or simple tasks. Visible limits on complex reasoning tasks.
-- **Llama 3.1 405B**: requires a multi-GPU cluster (Scenario D). Performance close to frontier models on general tasks.
-
-### Llama 4 (Meta) — Scenario D only
-
-Natively multimodal (text + image), MoE architecture, released in April 2025[^2]. There is still no Llama 4 usable on a desktop machine, and Meta has not released any Llama since: its open line is now called **Muse Glimmer 30B** (Apache 2.0, text + image, ~24 GB in 4-bit)[^8].
-
-- **Llama 4 Scout (109B total / 17B active, 16 experts)**: 10M token context. Fits on a single H100 with int4 quantization. Relevant only for Scenario D (datacenter).
-- **Llama 4 Maverick (400B total / 17B active, 128 experts)**: 1M token context. Requires a full DGX host in FP8 or BF16. Performance comparable to frontier models on STEM benchmarks.
+Meta has not released any Llama since Llama 4 (April 2025, natively multimodal MoE)[^2]: its open line is now called **Muse Glimmer 30B** (Apache 2.0, text + image, ~24 GB in 4-bit)[^8]. There is still no Llama 4 usable on a desktop machine: **Scout** (109B total / 17B active, 16 experts, 10M token context) fits on a single H100 with int4 quantization, **Maverick** (400B total / 17B active, 128 experts, 1M token context) requires a full DGX host in FP8 or BF16; both belong to Scenario D. Llama 3.1 / 3.3 (8B, 70B, 405B), the generalist reference of previous generations, remain supported by all engines (Ollama, vLLM, TensorRT-LLM); Llama 3.3 70B remains a safe choice, but it is outperformed at equal size by 27–30B generalists (Qwen3.8-27B, Muse Glimmer 30B), and the 405B belongs to Scenario D.
 
 ### Qwen3.8 / Qwen3 (Alibaba)
 
@@ -91,7 +80,7 @@ The most versatile family in the open-weights landscape, with excellent multilin
 ### Mistral / Mixtral (Mistral AI)
 
 - **Mistral Small 4 (119B)** and **Mistral Medium 3.5 (128B)**: the current open line, with official NVFP4 checkpoints for Small 4[^11]. Mistral 7B and Mixtral 8x7B remain usable but date from 2023-2024.
-- **Mistral Large 4** (~1T MoE, 52B active, multimodal, 1M context): presented on 6 October 2026 in API preview, weights published on 29 October 2026 on Hugging Face (`mistralai/Mistral-Large-4-1T-A52B`) under the *Mistral Ecosystem Open-Weight license*, a modified MIT. Use, modification, fine-tuning and commercial use are free, but a company that resells it as Model-as-a-Service must obtain a separate commercial license from Mistral. Datacenter size[^12]: vLLM has served it since v0.34.0 (16 November 2026). The FP8 checkpoint weighs ~1.06 TB and the official NVFP4 one ~610 GB, designed for Blackwell and with no regression according to Mistral. The vLLM recipe has validated it in NVFP4 on 8× B200 or 4× GB300, and in FP8 on 8× B300 or on two 8× H200 nodes (TP16): a single H200 node is not enough. On AMD MI350X, its experts are requantized to MXFP4 at load time: it then fits on 4 GPUs, i.e. two replicas per 8-GPU node. Context is validated up to 256k, not up to the announced 1M[^22].
+- **Mistral Large 4** (~1T MoE, 52B active, multimodal, 1M context): presented on 6 October 2026 in API preview, weights published on 29 October 2026 on Hugging Face (`mistralai/Mistral-Large-4-1T-A52B`) under the *Mistral Ecosystem Open-Weight license*, a modified MIT. Use, modification, fine-tuning and commercial use are free, but a company that resells it as Model-as-a-Service must obtain a separate commercial license from Mistral. Datacenter size[^12]: vLLM has served it since v0.34.0 (16 November 2026). The vLLM recipe has validated it in official NVFP4 (~610 GB, no regression according to Mistral) on 8× B200 or 4× GB300, and in FP8 (~1.06 TB) on 8× B300 or on two 8× H200 nodes (TP16): a single H200 node is not enough. On AMD MI350X, its experts are requantized to MXFP4 at load time: it then fits on 4 GPUs, i.e. two replicas per 8-GPU node. Context is validated up to 256k, not up to the announced 1M[^22].
 
 ### Bienenelfe, formerly Kolibri (Aleph Alpha)
 
@@ -107,11 +96,9 @@ The most versatile family in the open-weights landscape, with excellent multilin
 - **Nemotron 3.5 Bolt 74B-A9B 24GB** (15 October 2026, OpenMDW 1.1 license, commercial use allowed): a hybrid Mamba-2/Transformer MoE with 74B parameters, 9B of them active, with vision and 256K context. NVIDIA compressed it from Nemotron 3.5 Super VL and ships it with 2-bit experts (IQ2_XXS) trained by distillation (QAD). The "24GB" refers to the memory footprint targeted on RTX/DGX Spark, not a 24 GB card: the GGUF weighs 22 GB plus 1.7 GB of vision encoder. NVIDIA's llama.cpp recipes call for 28 GB (64K context, q8_0 KV cache, a GPU with 32 GB or more, or a 64 GB RTX/DGX Spark) or 32 GB (256K context, a GPU with 48 GB or more, or a 128 GB Spark)[^21].
 - Appeal for a single workstation: on RTX Spark, with its drafter, NVIDIA measures it at 84 tokens/s, versus 28 for Qwen3.8-27B in Q4 but 97 for Qwen3.6-35B-A3B and 101 for Gemma 4 26B-A4B. NVIDIA rates it ahead of these two MoEs on many agent benchmarks (vendor figures). Limits as of Q4 2026: no Apple Silicon support in Ollama, and vLLM only through a nightly image. Validate it on your golden dataset before preferring it to a 27–30B in Q4[^21].
 
-### Phi-4 / Phi-3 (Microsoft)
+### Phi-4 (Microsoft)
 
-Compact models (3.8B–14B) with high reasoning quality for their size. Interesting for desktop use with little VRAM.
-
-- **Phi-4 14B**: performance close to some 70B models on reasoning and code tasks, for ~9 GB of weights in Q4_K_M (9.1 GB on Ollama), plus the context cache[^23].
+- **Phi-4 14B**: compact model for a desktop machine with little VRAM, ~9 GB of weights in Q4_K_M (9.1 GB on Ollama), plus the context cache[^23].
 
 ---
 
@@ -195,51 +182,47 @@ Before downloading a model:
 
 ## See also
 
-- [[06-mise-en-oeuvre/evaluate-local-model|🧪 Evaluating a local model]] — test protocol, KPIs, golden dataset
 - [[03-stack-logicielle/local-fine-tuning|🎯 Local fine-tuning]] — adapt a model to a tone, a format or a task, and when RAG is enough
-- [[01-fondations/quantization-4bit-8bit|🗜️ Quantization]] — calculate VRAM footprint
-- [[03-stack-logicielle/inference-engines-vllm-ollama|⚙️ Inference engines]] — choose the right engine by use case
-- [[00-lexique/moe|MoE]] — understand Mixture of Experts architectures
 - [[00-lexique/benchmark-llm|LLM benchmark]]
 
 ---
 
 ## 📚 Sources and references
 
-[^1]: U. Kurt, *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct* (Q4_K_M size reduction ≈ 69%, i.e. ≈ 0.6 byte/parameter + KV Cache headroom), arXiv:2601.14277, January 2026. <https://arxiv.org/abs/2601.14277>
-[^2]: Meta AI, *The Llama 4 herd: natively multimodal AI innovation* (Scout 109B/17B active, Maverick 400B/17B active, MoE architecture), April 2025. <https://ai.meta.com/blog/llama-4-multimodal-intelligence/>
-[^3]: DeepSeek AI, *DeepSeek-V3* (671B, 37B active, native FP8 weights). <https://huggingface.co/deepseek-ai/DeepSeek-V3>; unsloth, *DeepSeek-V3-GGUF* (Q4_K_M: 9 files, ≈ 404 GB — all experts resident in VRAM), January 2025. <https://huggingface.co/unsloth/DeepSeek-V3-GGUF>
-[^4]: Arena, *Text Leaderboard* (multi-turn human preference ranking; snapshot of 2026-10-08: no open-weights model in the top 15, kimi-k3-max at rank 16). <https://arena.ai/leaderboard/text>
+[^1]: U. Kurt, *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct*, arXiv:2601.14277, January 2026. <https://arxiv.org/abs/2601.14277>
+[^2]: Meta AI, *The Llama 4 herd: natively multimodal AI innovation*, April 2025. <https://ai.meta.com/blog/llama-4-multimodal-intelligence/>
+[^3]: DeepSeek AI, *DeepSeek-V3* (671B, 37B active, native FP8 weights). <https://huggingface.co/deepseek-ai/DeepSeek-V3>; unsloth, *DeepSeek-V3-GGUF*, January 2025. <https://huggingface.co/unsloth/DeepSeek-V3-GGUF>
+[^4]: Arena, *Text Leaderboard* (2026-10-08). <https://arena.ai/leaderboard/text>
 [^5]: Hugging Face, *Open LLM Leaderboard — archive*. <https://huggingface.co/docs/leaderboards/en/open_llm_leaderboard/archive>; Artificial Analysis, *Intelligence Index v4.3* (2026-09-07). <https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3>
 [^6]: Scale AI, *SWE-Bench Pro V2* (642 tasks, 11 repositories, 2026-09-22). <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2>; Vals AI, *SWE-bench Verified* (runs stopped on 2026-09-01, top > 96%). <https://www.vals.ai/benchmarks/swebench>
-[^7]: Qwen, *Qwen3.8-27B* (dense, Apache 2.0, 262k context; BF16 ≈ 56 GB, Q4 via Ollama ≈ 18 GB — i.e. ~2 bytes/parameter in BF16 and ~0.6 in Q4), August 2026. <https://huggingface.co/Qwen/Qwen3.8-27B>
-[^8]: Meta, *Muse Glimmer 30B* (Apache 2.0, text + image, SWE-bench Verified 76.0), August 2026. <https://huggingface.co/meta-models/Muse-Glimmer-30B>
-[^9]: IBM, *Granite 4.2 30B* (Apache 2.0, OpenAI-format tool calling), 2026-08-25. <https://huggingface.co/ibm-granite/granite-4.2-30b>
-[^10]: DeepSeek AI, *DeepSeek-V4.1-Flash* (MIT, 552B + 196B of Engram conditional memory, 8–16B active, FP4 KV cache 890 bytes/token; checkpoint of 510,286,023,000 bytes, FP4 experts, the rest in FP8), September 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash>; vLLM, *DeepSeek-V4.1-Flash — serving recipe* (TP4 on H200, TP2 on B200/B300 with Engram tables in host RAM; minimum 614 GB with headroom), accessed 2026-11-25. <https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash.md>; vLLM, *DeepSeek-V4-Pro — serving recipe* (mixed FP4/FP8 checkpoint ≈ 865 GB, ≈ 893 GB for the 0813 version; recommended deployments on 8× H200 or 8× B300; does not fit on a 4-GPU GB200 NVL4 tray), accessed 2026-11-25. <https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4-Pro.md>; DeepSeek AI, *DeepSeek-V4-Flash-0731* (MIT, ~304B, 1M tokens), 2026-07-31. <https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731>
-[^11]: Mistral AI, Hugging Face repositories (Mistral-Small-4-119B-2603 and its NVFP4 variant, Mistral-Medium-3.5-128B), captured 2026-10-09. <https://huggingface.co/mistralai>
-[^12]: Mistral AI, *Mistral Large 4* (API preview), 2026-10-06. <https://mistral.ai/news/mistral-large-4> · Mistral AI, announcement of the weights release (Hugging Face `mistralai/Mistral-Large-4-1T-A52B`, Mistral Ecosystem Open-Weight license: modified MIT, separate commercial license for Model-as-a-Service offerings), 2026-10-29. <https://mistral.ai/news/mistral-large-4-oss/> · <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE>
-[^13]: NVIDIA, *Nemotron-3.5-Lightning-30B-A3B* (BF16 / NVFP4 ≈ 22 GB / GGUF, OpenMDW 1.1 license, 256k context on an 80 GB GPU), August 2026. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16>
+[^7]: Qwen, *Qwen3.8-27B*, August 2026. <https://huggingface.co/Qwen/Qwen3.8-27B>
+[^8]: Meta, *Muse Glimmer 30B*, August 2026. <https://huggingface.co/meta-models/Muse-Glimmer-30B>
+[^9]: IBM, *Granite 4.2 30B*, 2026-08-25. <https://huggingface.co/ibm-granite/granite-4.2-30b>
+[^10]: DeepSeek AI, *DeepSeek-V4.1-Flash*, September 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash>; vLLM, *DeepSeek-V4.1-Flash — serving recipe*, accessed 2026-11-25. <https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash.md>; vLLM, *DeepSeek-V4-Pro — serving recipe*, accessed 2026-11-25. <https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4-Pro.md>; DeepSeek AI, *DeepSeek-V4-Flash-0731* (MIT, ~304B, 1M tokens), 2026-07-31. <https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731>
+[^11]: Mistral AI, Hugging Face repositories, captured 2026-10-09. <https://huggingface.co/mistralai>
+[^12]: Mistral AI, *Mistral Large 4* (API preview), 2026-10-06. <https://mistral.ai/news/mistral-large-4> · Mistral AI, announcement of the weights release, 2026-10-29. <https://mistral.ai/news/mistral-large-4-oss/> · <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE>
+[^13]: NVIDIA, *Nemotron-3.5-Lightning-30B-A3B*, August 2026. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16>
 [^14]: Z.ai, *GLM-5.3-Flash* (320B MoE, 18B active, MIT), 2026-08-26. <https://huggingface.co/zai-org/GLM-5.3-Flash>; Z.ai, *GLM-5.3* (`glm-5.3` license). <https://huggingface.co/zai-org/GLM-5.3>
-[^15]: Moonshot AI, *Kimi K3* (native MXFP4; Kimi K3 License: separate agreement above $20M of MaaS revenue over 12 months). <https://huggingface.co/moonshotai/Kimi-K3>
-[^16]: Google, *Gemma 4 31B IT* (Apache 2.0; E2B / E4B / 26B-A4B / 31B family), April 2026. <https://huggingface.co/google/gemma-4-31b-it>
-[^17]: Artificial Analysis, *Intelligence Index — model ranking* (Claude Opus 5.5 58, Claude Fable 5.1 53, GPT-6 Astra 53, MiMo-V2.6-Pro 46, GLM-5.3 45, Kimi K3 44; index v4.3 or revision 4.3.x), captured 2026-10-10. <https://artificialanalysis.ai/leaderboards/models>; Artificial Analysis, *Claude Opus 5.5* (58, "the highest score we have measured by several points"), 2026-09-22. <https://artificialanalysis.ai/articles/claude-opus-5-5>
-[^18]: Ollama, *Library — kimi-k3* (only tag `kimi-k3:cloud`, 2.81T parameters: hosted inference) and *glm-5.3* (`:cloud` tag), accessed 2026-10-10. <https://ollama.com/library/kimi-k3> · <https://ollama.com/library/glm-5.3>
-[^19]: Aleph Alpha, *Bienenelfe 1.1* (75B MoE, 3.44B active, Apache 2.0, German and English, native context 262,144 tokens, up to 1,048,576; memory footprint ≈ 77.6 GB; minimum 2× H100 SXM5, 2× H200, 1× B200 or 1× B300; vLLM plugin `aleph-alpha-inference` or official GGUF files for llama.cpp), 2026-11-23, read on 2026-12-07. <https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1> ; *Bienenelfe* (first version: 78B, 3.46B active, 2026-10-03; published under the name Kolibri-1, whose address now redirects here). <https://huggingface.co/Aleph-Alpha/Bienenelfe-1> ; Aleph Alpha, announcement post of 2026-10-03 (the old "kolibri-has-landed" address redirects). <https://aleph-alpha.com/en/blog/bienenelfe-has-landed-a-sovereign-open-weight-model/>
-[^20]: Xiaomi, *MiMo-V2.6-Pro-MOPD* and *MiMo-V2.6-Flash-MOPD* (1.02T / 42B-active and 309B / 15B-active MoEs, 1M context, omni, MIT license; the publisher's vLLM recipes at TP 8 for Pro and TP 4 for Flash, SGLang recipe for Pro on two nodes; MOPD update of 2026-09-27 against repeated tool calls), Hugging Face. <https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD> · <https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD>
-[^21]: NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF* (74B / 9B active, IQ2_XXS experts via QAD, 256K context, OpenMDW 1.1; GGUF 22 GB + mmproj 1.73 GB; llama.cpp recipes at 28 GB for a 64 GB RTX/DGX Spark or a 32 GB+ GPU and at 32 GB for a 128 GB Spark or a 48 GB+ GPU), published 2026-10-15, accessed 2026-11-20; NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB* (safetensors checkpoint, vLLM via a `vllm/vllm-openai:nightly` image); NVIDIA Research, *NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB* (AIPerf SPEED-Bench-Coding on a 128 GB RTX Spark: 83.99 tok/s versus 96.63 for Qwen3.6 35B-A3B, 100.56 for Gemma 4 26B-A4B and 28.26 for Qwen3.8 27B, all in UD-Q4_K_M), 2026-10-15; Ollama, *nemotron-3.5-bolt* (25 GB, Apple Silicon / Metal not supported for 74B-A9B), accessed 2026-11-20. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF> · <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB> · <https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/> · <https://ollama.com/library/nemotron-3.5-bolt>
-[^22]: vLLM Project, *Release v0.34.0* (Mistral Large 4: 1T / 52B active, FP8 and NVFP4, NVIDIA Blackwell/Hopper and AMD MI350, #64534), 2026-11-16. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B* (NVFP4 ≈ 610 GB validated on GB300 and 8× B200; FP8 ≈ 1.06 TB validated on GB300, 8× B300 and 2 × 8 H200 in TP16 or PP2 × TP8; MI350X: MXFP4 experts at load time, two TP4 replicas per 8-GPU node, NVFP4 not supported on ROCm; context validated up to 256k), accessed 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B> · Mistral AI, *Mistral-Large-4-1T-A52B-NVFP4* (“No accuracy regressions” versus FP8, targets B200 / B300 / GB200 / GB300). <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4>
-[^23]: Ollama, *phi4* (default tag `phi4:14b`, quantized in Q4_K_M: 9.1 GB, 16K-token context), accessed 2026-12-05. <https://ollama.com/library/phi4>
+[^15]: Moonshot AI, *Kimi K3*. <https://huggingface.co/moonshotai/Kimi-K3>
+[^16]: Google, *Gemma 4 31B IT*, April 2026. <https://huggingface.co/google/gemma-4-31b-it>
+[^17]: Artificial Analysis, *Intelligence Index — model ranking*, captured 2026-10-10. <https://artificialanalysis.ai/leaderboards/models>; Artificial Analysis, *Claude Opus 5.5*, 2026-09-22. <https://artificialanalysis.ai/articles/claude-opus-5-5>
+[^18]: Ollama, *Library — kimi-k3* and *glm-5.3* (`:cloud` tag), accessed 2026-10-10. <https://ollama.com/library/kimi-k3> · <https://ollama.com/library/glm-5.3>
+[^19]: Aleph Alpha, *Bienenelfe 1.1*, 2026-11-23, read on 2026-12-07. <https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1> ; *Bienenelfe* (2026-10-03). <https://huggingface.co/Aleph-Alpha/Bienenelfe-1> ; Aleph Alpha, announcement post of 2026-10-03. <https://aleph-alpha.com/en/blog/bienenelfe-has-landed-a-sovereign-open-weight-model/>
+[^20]: Xiaomi, *MiMo-V2.6-Pro-MOPD* and *MiMo-V2.6-Flash-MOPD* (2026-09-27), Hugging Face. <https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD> · <https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD>
+[^21]: NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF*, published 2026-10-15, accessed 2026-11-20; NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB*; NVIDIA Research, *NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB*, 2026-10-15; Ollama, *nemotron-3.5-bolt*, accessed 2026-11-20. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF> · <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB> · <https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/> · <https://ollama.com/library/nemotron-3.5-bolt>
+[^22]: vLLM Project, *Release v0.34.0*, 2026-11-16. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B*, accessed 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B> · Mistral AI, *Mistral-Large-4-1T-A52B-NVFP4*. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4>
+[^23]: Ollama, *phi4*, accessed 2026-12-05. <https://ollama.com/library/phi4>
 [^24]: Ollama, *qwen3.5* (`9b-q4_K_M` 6.6 GB; `122b` 81 GB), accessed 2026-12-07. <https://ollama.com/library/qwen3.5/tags>
-[^25]: Prism ML, *Ternary-Bonsai-2.5-27B-GGUF* (Apache 2.0, 2026-11-24; "1.76 bits per weight and 5.93 GB"; PTQ1_0 5.99 GB reserved for PrismML's llama.cpp; "Q2_0 runs on stock llama.cpp from release b11556 onward"), accessed 2026-12-07. <https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF>
-[^26]: OpenBMB, *MiniCPM5-15B-A2.5B* (Apache 2.0, 2026-11-18, 15B with 2.5B active, context 524,288; GGUF Q4_K_M 9.12 GB, llama.cpp b12847 or newer), accessed 2026-12-07. <https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B> · <https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF>
-[^27]: Thinking Machines Lab, *Inkling-2-Mini* (Apache 2.0; "26.4B, 3.4B active"; "single checkpoint of about 20GB, in mixed NVFP4 and MXFP8 precisions"; "32GB or more of VRAM recommended"); ggml-org, *Inkling-2-Mini-GGUF* (Q8_0 27.8 GB); Ollama, *inkling-2-mini* (19 GB), accessed 2026-12-07. <https://huggingface.co/thinkingmachines/Inkling-2-Mini> · <https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF> · <https://ollama.com/library/inkling-2-mini/tags>
-[^28]: Qwen, *Qwen4-35B-A3B* (Apache 2.0, 2026-12-03; "35B with 3B activated, plus 20B n-gram embedding and 2B MTP"; context "1,048,576 natively"; official FP8 60.2 GB); ggml-org, *Qwen4-35B-A3B-GGUF* (Q4_K_M 32.9 GB); Ollama, *qwen4* (37 GB), accessed 2026-12-07. <https://huggingface.co/Qwen/Qwen4-35B-A3B> · <https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF> · <https://ollama.com/library/qwen4/tags>
+[^25]: Prism ML, *Ternary-Bonsai-2.5-27B-GGUF*, accessed 2026-12-07. <https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF>
+[^26]: OpenBMB, *MiniCPM5-15B-A2.5B*, accessed 2026-12-07. <https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B> · <https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF>
+[^27]: Thinking Machines Lab, *Inkling-2-Mini*; ggml-org, *Inkling-2-Mini-GGUF* (Q8_0 27.8 GB); Ollama, *inkling-2-mini* (19 GB), accessed 2026-12-07. <https://huggingface.co/thinkingmachines/Inkling-2-Mini> · <https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF> · <https://ollama.com/library/inkling-2-mini/tags>
+[^28]: Qwen, *Qwen4-35B-A3B* (2026-12-03); ggml-org, *Qwen4-35B-A3B-GGUF* (Q4_K_M 32.9 GB); Ollama, *qwen4* (37 GB), accessed 2026-12-07. <https://huggingface.co/Qwen/Qwen4-35B-A3B> · <https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF> · <https://ollama.com/library/qwen4/tags>
 [^29]: Ollama, *gpt-oss* (`120b` 65 GB), accessed 2026-12-07. <https://ollama.com/library/gpt-oss/tags>
-[^30]: Ollama, *gemma4* (`e4b-it-q4_K_M` 6.6 GB; `12b-it-q4_K_M` 8.0 GB; `31b-it-qat` 19 GB), accessed 2026-12-07. <https://ollama.com/library/gemma4/tags>
-[^31]: Ollama, *qwen3.8* (`27b-q4_K_M` 18 GB; `27b-q8_0` 30 GB; `27b-mtp-q4_K_M` with MTP heads), accessed 2026-12-07. <https://ollama.com/library/qwen3.8/tags>
-[^32]: Unsloth, *Qwen4-35B-A3B: How to Run Locally* ("Qwen4 stores the n-gram embedding table (engram) on SSD"; RAM + VRAM or unified memory requirements: 3-bit 17-19 GB, 4-bit 21-25 GB, 8-bit 41 GB; "Start with 4-bit UD-IQ4_XS on a Mac with 24 GB of unified memory or a 24 GB GPU"; `UD-Q4_K_XL`, llama.cpp, without MTP draft: RTX 5090 174.9 / 168.6 tokens/s on code / prose, 128 GB Mac M5 Max 91.2; publisher's measurements), updated 2026-12-08, accessed 2026-12-11. <https://unsloth.ai/docs/models/qwen4> · Unsloth, *Qwen4-35B-A3B-GGUF* (each 1- to 4-bit quantization in two files, including the 11.52 GB n-gram table; `UD-Q4_K_M`: 23.66 + 11.52 GB), accessed 2026-12-11. <https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF>
-[^33]: Niko1221, *Strata* (MIT; first release in September 2026; engine that keeps the most requested experts on the card and the others in RAM; NVIDIA, AMD and Intel Arc cards, Apple Silicon chips), user report of 2026-12-06 published in the repository (Radeon RX 7900 XTX 24 GB, 32 GB of RAM, Windows 11, `UD-Q4_K_XL`, context of 262,144 tokens: generation 116.3 / 112.2 tokens/s with MTP, reading a 61,000-token prompt at 3,766 tokens/s after tuning the reserved memory; a single machine, not reproduced by the guide), accessed 2026-12-11. <https://github.com/Niko1221/Strata/blob/main/docs/bench-results/2026-12-06-community-rx-7900-xtx-32gb-ram-qwen4-ud-q4-k-xl/README.md>
+[^30]: Ollama, *gemma4*, accessed 2026-12-07. <https://ollama.com/library/gemma4/tags>
+[^31]: Ollama, *qwen3.8*, accessed 2026-12-07. <https://ollama.com/library/qwen3.8/tags>
+[^32]: Unsloth, *Qwen4-35B-A3B: How to Run Locally*, updated 2026-12-08, accessed 2026-12-11. <https://unsloth.ai/docs/models/qwen4> · Unsloth, *Qwen4-35B-A3B-GGUF*, accessed 2026-12-11. <https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF>
+[^33]: Niko1221, *Strata*, user report of 2026-12-06 published in the repository, accessed 2026-12-11. <https://github.com/Niko1221/Strata/blob/main/docs/bench-results/2026-12-06-community-rx-7900-xtx-32gb-ram-qwen4-ud-q4-k-xl/README.md>
 [^34]: LDLC, product pages (incl. VAT prices captured 2026-12-07): ASRock Arc Pro B70 Creator <https://www.ldlc.com/fiche/PB00751010.html> · MSI RTX 5090 Ventus 3X OC <https://www.ldlc.com/fiche/PB00661910.html> · PNY RTX PRO 5000 48 GB <https://www.ldlc.com/fiche/PB00734913.html> · PNY RTX PRO 5500 84 GB <https://www.ldlc.com/fiche/PB00754753.html> · PNY RTX PRO 6000 OEM <https://www.ldlc.com/fiche/PB00715553.html>
-[^35]: Framework, *Framework Desktop DIY Edition (AMD Ryzen AI Max 300)* (Max+ 395 64 GB €2,209, 128 GB €3,889, VAT included; storage, fan and power cable extra; "Out of stock"), accessed 2026-12-11. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
-[^36]: Apple, *Buy Mac Studio* — Apple Store France (M5 Max 18-core CPU, 40-core GPU, 512 GB SSD: 48 GB €3,659, 64 GB €4,099, 128 GB €5,859 incl. VAT; delivery announced 15 to 22 January for 64 GB, 5 to 12 February for 128 GB), accessed 2026-12-11. <https://www.apple.com/fr/shop/buy-mac/mac-studio>
-[^37]: OVHcloud, public price catalog (API, `ovhSubsidiary=FR`, EUR excluding tax; `h100-380` €2.80/h), accessed 2026-12-07. <https://api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR>
+[^35]: Framework, *Framework Desktop DIY Edition (AMD Ryzen AI Max 300)* ("Out of stock"), accessed 2026-12-11. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
+[^36]: Apple, *Buy Mac Studio* — Apple Store France, accessed 2026-12-11. <https://www.apple.com/fr/shop/buy-mac/mac-studio>
+[^37]: OVHcloud, public price catalog, accessed 2026-12-07. <https://api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR>

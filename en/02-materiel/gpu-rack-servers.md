@@ -3,7 +3,7 @@ title: "🏭 GPU rack servers"
 description: Guide to choosing 1U/2U/4U servers and HGX nodes for on-premise LLM inference — between workstation and datacenter.
 sidebar:
   order: 3
-last_modified: "2026-12-11"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -87,14 +87,14 @@ For a **datacenter**: start with the target model (405B? 70B dense? MoE?) and wo
 ## 📚 Sources
 
 [^1]: NVIDIA, *TensorRT-LLM* and datacenter GPU documentation. <https://nvidia.github.io/TensorRT-LLM/>
-[^2]: vLLM, *Parallelism and Scaling* (tensor parallel, pipeline parallel, multi-GPU requirements). <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
-[^3]: AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era* (Helios "now in production", 72 MI455X + 18 EPYC Venice, OEMs Bull / HPE / Lenovo / Supermicro; note 8: RTX PRO 6000-based server at OEM list price of $265,928.24 as of 2026-07-16), 23 July 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
-[^5]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027* ("Vera Rubin, now in full production", racks at CoreWeave, Google Cloud, Microsoft Azure, OCI, Nebius), 26 August 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027>
-[^6]: NVIDIA, *RTX PRO 6000 Blackwell Workstation Edition* (96 GB GDDR7 ECC, 1,792 GB/s, PCIe Gen 5, 600 W, no NVLink connector). <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/> · NVIDIA, *GeForce RTX 5090* (32 GB GDDR7, 512-bit bus, 575 W). <https://www.nvidia.com/fr-fr/geforce/graphics-cards/50-series/rtx-5090/>
-[^7]: Cerebras, *Introducing Cerebras CS-4* (three WSE-3 Turbo, "up to 30 times faster inference than GPU systems", targets neoclouds and hyperscalers, no public price), 18 August 2026. <https://www.cerebras.ai/blog/introducing-cerebras-cs-4>
-[^9]: NVIDIA, *NVIDIA AI Enterprise — End-of-Life Notices* (GPUs retired from Infra 8.0 onward: Tesla V100, RTX 4000 SFF Ada, RTX A4000, Quadro RTX; A100, H100/H200, L40/L40S, and RTX 6000 Ada still supported), re-read on 2026-10-10. <https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html>
+[^2]: vLLM, *Parallelism and Scaling*. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
+[^3]: AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era*, 23 July 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
+[^5]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027*, 26 August 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027>
+[^6]: NVIDIA, *RTX PRO 6000 Blackwell Workstation Edition*. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/> · NVIDIA, *GeForce RTX 5090* (32 GB GDDR7, 512-bit bus, 575 W). <https://www.nvidia.com/fr-fr/geforce/graphics-cards/50-series/rtx-5090/>
+[^7]: Cerebras, *Introducing Cerebras CS-4*, 18 August 2026. <https://www.cerebras.ai/blog/introducing-cerebras-cs-4>
+[^9]: NVIDIA, *NVIDIA AI Enterprise — End-of-Life Notices*, re-read on 2026-10-10. <https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html>
 [^10]: Tom's Hardware, *AMD denies report of MI455X delays as Nvidia VR200 systems are rumored to arrive early — company says Helios systems on target for 2H 2026*, September 2026. <https://www.tomshardware.com/tech-industry/artificial-intelligence/amd-denies-report-of-mi455x-delays-as-nvidia-vr200-systems-are-rumored-to-arrive-early-company-says-helios-systems-on-target-for-2h-2026>
-[^12]: PyPI, *tensorrt-llm* (1.3.0 stable of 2026-11-20 after release candidates rc0 → rc29; 1.4.0 in release candidates since 2026-10-13), captured 2026-11-20. <https://pypi.org/project/tensorrt-llm/> · vLLM Project, *Release v0.28.0* (CUDA 13 by default), August 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · SGLang Project, *Release v0.5.20* (CUDA 13 required), 18 September 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20>
-[^13]: ANSSI, *Recommandations de sécurité pour un système d'IA générative* (ANSSI-PA-102; R16 "Dédier les composants GPU au système d'IA": no pooling with other business applications, sharing only between models of the same sensitivity level, dedicated hypervisors or at the very least IOMMU-type hardware filtering), 29 April 2024. <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
-[^14]: NVIDIA, *MIG User Guide* ("separate and isolated paths through the entire memory system", QoS and fault isolation, vGPU on MIG instances; supported GPUs: 7 instances on A100, H100, H200, B200, B300, 4 on RTX PRO 6000 Blackwell; L40S, RTX 6000 Ada, and RTX 5090 absent), updated 2026-11-04, accessed 2026-11-22. <https://docs.nvidia.com/datacenter/tesla/mig-user-guide/introduction.html> · <https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-gpus.html>
-[^15]: Proxmox, *PCI Passthrough* (IOMMU / VT-d compatible CPU and motherboard, dedicated IOMMU group per device, ACS), modified 2026-01-14. <https://pve.proxmox.com/wiki/PCI_Passthrough>
+[^12]: PyPI, *tensorrt-llm*, captured 2026-11-20. <https://pypi.org/project/tensorrt-llm/> · vLLM Project, *Release v0.28.0* (CUDA 13 by default), August 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · SGLang Project, *Release v0.5.20* (CUDA 13 required), 18 September 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20>
+[^13]: ANSSI, *Recommandations de sécurité pour un système d'IA générative*, 29 April 2024. <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
+[^14]: NVIDIA, *MIG User Guide*, updated 2026-11-04, accessed 2026-11-22. <https://docs.nvidia.com/datacenter/tesla/mig-user-guide/introduction.html> · <https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-gpus.html>
+[^15]: Proxmox, *PCI Passthrough*, modified 2026-01-14. <https://pve.proxmox.com/wiki/PCI_Passthrough>

@@ -3,7 +3,7 @@ title: 🗜️ Quantization (4-bit & 8-bit)
 description: Understand the mathematical physics of model compression (GGUF, AWQ, MXFP4) and the Perplexity vs VRAM trade-off.
 sidebar:
   order: 4
-last_modified: "2026-12-07"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -126,7 +126,7 @@ For sovereign on-premise local agent deployments:
 
 ## 📚 Sources and References
 
-[^1]: NVIDIA Technical Blog, *Mastering LLM Techniques: Inference Optimization* (quantization, precision/memory trade-off), November 2023. <https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/>
+[^1]: NVIDIA Technical Blog, *Mastering LLM Techniques: Inference Optimization*, November 2023. <https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/>
 [^2]: NVIDIA Technical Blog, *Mastering LLM Techniques: Inference Optimization* (outliers, activation quantization), November 2023. <https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/>
 [^3]: ggml-org, *llama.cpp* (GGUF engine, K-quant formats), 2026. <https://github.com/ggml-org/llama.cpp>
 [^4]: U. Kurt, *Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct* (arXiv:2601.14277), January 2026. <https://arxiv.org/abs/2601.14277>
@@ -136,11 +136,11 @@ For sovereign on-premise local agent deployments:
 [^8]: S. Egiazarian et al., *Bridging the Gap Between Promise and Performance for Microscaling FP4 Quantization* (MR-GPTQ, ICLR 2026), arXiv:2509.23202. <https://arxiv.org/abs/2509.23202>
 [^9]: NVIDIA Technical Blog, *Optimizing Inference for Long Context and Large Batch Sizes with NVFP4 KV Cache* (NVFP4 format), December 2025. <https://developer.nvidia.com/blog/optimizing-inference-for-long-context-and-large-batch-sizes-with-nvfp4-kv-cache/>
 [^10]: ggml-org, *llama.cpp perplexity scoreboard* (WikiText-2, Llama 3 8B, formats K-quant), 2026. <https://github.com/ggml-org/llama.cpp/blob/master/tools/perplexity/README.md>
-[^11]: T. Dettmers, L. Zettlemoyer, *The case for 4-bit precision: k-bit Inference Scaling Laws* (arXiv:2212.09720; "4-bit precision is almost universally optimal for total model bits and zero-shot accuracy", more than 35,000 experiments), 2023. <https://arxiv.org/abs/2212.09720>; Meta, *Muse Glimmer 30B* (tiers BF16 64 GB / K-Quant-Dynamic 32 GB, −0.2% / K-Quant 24 GB, −1.0% on average over 15 benchmarks), August 2026. <https://huggingface.co/meta-models/Muse-Glimmer-30B>
-[^12]: Moonshot AI, *Kimi K3* ("MXFP4 weights / MXFP8 activations (quantization-aware training)"), July 2026. <https://huggingface.co/moonshotai/Kimi-K3>; NVIDIA, *NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4* (≈ 21.6 GB of safetensors, "the NVFP4 release is the recommended path" for deployment), August 2026. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4>; OpenAI, *gpt-oss-120b* ("post-trained with MXFP4 quantization of the MoE weights", Apache 2.0), August 2025. <https://huggingface.co/openai/gpt-oss-120b>; Mistral AI, Hugging Face repositories (Mistral-Small-4-119B-2603 and its NVFP4 variant), checked 2026-10-09. <https://huggingface.co/mistralai>
-[^13]: DeepSeek AI, *DeepSeek-V4.1-Flash* ("FP4 main KV caching", E2M1 + one E4M3 scale per 16 channels, 890 bytes per token, MIT), 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash>; vLLM Project, *Release v0.31.0* (FlashMLA + compressed NVFP4 KV cache by default on SM100 for DeepSeek-V4.1-Flash), 5 October 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
-[^14]: AMD, *AMD Instinct MI350X GPU* — product brochure (CDNA 4: hardware support for FP6 and FP4 OCP MX formats, in addition to FP16 / FP8; the MI300X, CDNA 3, stops at FP8), consulted 2026-10-10. <https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi350x-gpu-brochure.pdf>
-[^15]: SGLang Project, *Release v0.5.16* (NVFP4 GEMM via FlashInfer only), 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.16> · NVIDIA, *TensorRT-LLM — Releases* (1.3.0 rc26/rc27: NVFP4 W4A16 MoE not supported on SM120), captured 2026-10-09. <https://github.com/NVIDIA/TensorRT-LLM/releases>
-[^16]: NVIDIA Research, *NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB* (FC1/FC2 experts in IQ2_XXS at 2.0625 bits per element via quantization-aware distillation, Mamba layers in NVFP4, embeddings and attention in Q8_0; "better than similarly sized models that are trained from scratch and quantized to 4 bit"), 2026-10-15. <https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/>
-[^17]: Mistral AI, *Mistral-Large-4-1T-A52B-NVFP4* (MoE experts in NVFP4, linear layers in FP8, "No accuracy regressions" compared with FP8, targets B200 / B300 / GB200 / GB300), October 2026. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B* (NVFP4 ≈ 610 GB, FP8 ≈ 1.06 TB; on MI350: FP8 experts requantized to MXFP4 at load time or AMD Quark MXFP4 checkpoint ≈ 578 GB; NVFP4 not supported on ROCm), consulted 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B>
-[^18]: Hugging Face, *text-generation-inference* (README: "text-generation-inference is now in maintenance mode", pointing to vLLM and SGLang; repository archived, last push on 2026-03-21, latest release v3.3.7 of 2025-12-19), consulted on 2026-12-07. <https://github.com/huggingface/text-generation-inference>
+[^11]: T. Dettmers, L. Zettlemoyer, *The case for 4-bit precision: k-bit Inference Scaling Laws* (arXiv:2212.09720), 2023. <https://arxiv.org/abs/2212.09720>; Meta, *Muse Glimmer 30B*, August 2026. <https://huggingface.co/meta-models/Muse-Glimmer-30B>
+[^12]: Moonshot AI, *Kimi K3*, July 2026. <https://huggingface.co/moonshotai/Kimi-K3>; NVIDIA, *NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4*, August 2026. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4>; OpenAI, *gpt-oss-120b*, August 2025. <https://huggingface.co/openai/gpt-oss-120b>; Mistral AI, Hugging Face repositories, checked 2026-10-09. <https://huggingface.co/mistralai>
+[^13]: DeepSeek AI, *DeepSeek-V4.1-Flash*, 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash>; vLLM Project, *Release v0.31.0*, 5 October 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
+[^14]: AMD, *AMD Instinct MI350X GPU* — product brochure, consulted 2026-10-10. <https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi350x-gpu-brochure.pdf>
+[^15]: SGLang Project, *Release v0.5.16* (NVFP4 GEMM via FlashInfer only), 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.16> · NVIDIA, *TensorRT-LLM — Releases*, captured 2026-10-09. <https://github.com/NVIDIA/TensorRT-LLM/releases>
+[^16]: NVIDIA Research, *NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB*, 2026-10-15. <https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/>
+[^17]: Mistral AI, *Mistral-Large-4-1T-A52B-NVFP4*, October 2026. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B*, consulted 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B>
+[^18]: Hugging Face, *text-generation-inference*, consulted on 2026-12-07. <https://github.com/huggingface/text-generation-inference>

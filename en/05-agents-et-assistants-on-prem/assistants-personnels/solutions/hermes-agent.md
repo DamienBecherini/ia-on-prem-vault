@@ -47,13 +47,13 @@ prerequisites:
 ## 📚 Sources
 
 [^1]: CERT-FR, *Vulnérabilités et risques des produits d'automatisation par IA agentique sur les postes de travail* (CERTFR-2026-ACT-016), 2026-04-13. <https://cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-016/>
-[^2]: Hermes Agent Docs, *Local models* (“It downloads and manages the inference engine (llama.cpp)”; “Nothing leaves your computer: no account, no API key, and no network access after a model is downloaded”), accessed 2026-12-13. <https://hermesagent.com/docs/user-guide/local-models>
-[^3]: Hermes Agent Docs, *Security*, `approvals.mode` (`smart` by default), `cron_mode` and `unattended_mode` (`deny`), user lists (“all users are denied”) and private message pairing, accessed 2026-12-13. <https://hermesagent.com/docs/user-guide/security>
+[^2]: Hermes Agent Docs, *Local models*, accessed 2026-12-13. <https://hermesagent.com/docs/user-guide/local-models>
+[^3]: Hermes Agent Docs, *Security*, `approvals.mode` (`smart` by default), `cron_mode` and `unattended_mode` (`deny`), user lists and private message pairing, accessed 2026-12-13. <https://hermesagent.com/docs/user-guide/security>
 [^4]: Hermes Agent Docs, *Memory* (`MEMORY.md`, `USER.md`), accessed 2026-12-13. <https://hermesagent.com/docs/user-guide/features/memory>
-[^5]: NousResearch, `SECURITY.md` (“The default runs commands directly on the host”; § 2.2: “The only security boundary against an adversarial LLM is the operating system”; “Hermes Agent does not operate a bug bounty program”), accessed 2026-12-13. <https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md>
-[^6]: Hermes Agent Docs, *Configuration*, `terminal.docker_network` (“default true”), accessed 2026-12-12. <https://hermesagent.com/docs/user-guide/configuration>
-[^7]: NousResearch, *Release v1.0.0* (“New installs start Hermes at login”), 2026-12-08. <https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0>
+[^5]: NousResearch, `SECURITY.md`, accessed 2026-12-13. <https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md>
+[^6]: Hermes Agent Docs, *Configuration*, `terminal.docker_network`, accessed 2026-12-12. <https://hermesagent.com/docs/user-guide/configuration>
+[^7]: NousResearch, *Release v1.0.0*, 2026-12-08. <https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0>
 [^8]: NousResearch, advisories GHSA-8hwc-9vw4-p6q9 (high, `/goal gate add`), GHSA-p22p-9ph6-gmrh (high) and GHSA-rfch-f32v-386j (medium), accessed 2026-12-12. <https://github.com/NousResearch/hermes-agent/security/advisories>
-[^9]: Hermes Agent Docs, *Quickstart* (“at least 64,000 tokens of context”), accessed 2026-12-12. <https://hermesagent.com/docs/getting-started/quickstart>
-[^10]: NousResearch, `cli-config.yaml.example` (“Shared metrics are disabled by default”), accessed 2026-12-12. <https://github.com/NousResearch/hermes-agent/blob/main/cli-config.yaml.example>
-[^11]: Hermes Agent Docs, *Updating* (“this setting does not control the Desktop application's updater”), accessed 2026-12-12. <https://hermesagent.com/docs/getting-started/updating>
+[^9]: Hermes Agent Docs, *Quickstart*, accessed 2026-12-12. <https://hermesagent.com/docs/getting-started/quickstart>
+[^10]: NousResearch, `cli-config.yaml.example`, accessed 2026-12-12. <https://github.com/NousResearch/hermes-agent/blob/main/cli-config.yaml.example>
+[^11]: Hermes Agent Docs, *Updating*, accessed 2026-12-12. <https://hermesagent.com/docs/getting-started/updating>

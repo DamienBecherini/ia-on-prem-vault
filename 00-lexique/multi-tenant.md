@@ -10,7 +10,7 @@ tags:
   - sécurité
 sidebar:
   order: 39
-last_modified: "2026-11-20"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 ---
@@ -27,18 +27,7 @@ L'isolation ne peut pas reposer uniquement sur la couche applicative — un filt
 
 ## 💡 Patterns de mitigation
 
-### Row-Level Security (RLS) avec pgvector
-
-PostgreSQL RLS applique un filtre `tenant_id` **au niveau moteur** lors de chaque recherche de similarité vectorielle. Même si l'application omet le filtre, la politique RLS bloque l'accès aux lignes d'un autre tenant[^2].
-
-### Partitionnement par payload avec Qdrant
-
-Qdrant permet de scoper les recherches vectorielles via des filtres sur le *payload* (clés d'accès spécifiques au tenant), sans multiplier les collections — une collection partagée, des partitions logiques par tenant[^3].
-
-| Pattern | Moteur | Avantage |
-| :-- | :-- | :-- |
-| RLS + pgvector | PostgreSQL | Isolation au niveau SQL, auditabilité native |
-| Payload partitioning | Qdrant | Scalabilité vectorielle, filtrage natif par tenant |
+Deux patterns font appliquer le filtre par le moteur, même si l'application l'oublie : la **Row-Level Security** de PostgreSQL avec pgvector[^2], et le **partitionnement par payload** de Qdrant, dans une collection partagée[^3]. Mécanisme, avantages et limites : [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]], section multi-locataire.
 
 ## ⚠️ Pièges fréquents
 
@@ -49,8 +38,7 @@ Qdrant permet de scoper les recherches vectorielles via des filtres sur le *payl
 
 ## 📚 Pour comprendre en profondeur
 
-1. [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]] — section multi-locataire
-2. [[06-mise-en-oeuvre/local-inference-security|🔒 Sécurité de l'inférence locale]] — LLM08 OWASP
+1. [[06-mise-en-oeuvre/local-inference-security|🔒 Sécurité de l'inférence locale]] — LLM08 OWASP
 
 ## 🔗 Voir aussi
 
@@ -62,4 +50,4 @@ Qdrant permet de scoper les recherches vectorielles via des filtres sur le *payl
 [^1]: OWASP GenAI Security Project, *LLM Top 10 for LLM Applications (2025)*. <https://genai.owasp.org/llm-top-10/>
 [^2]: Crunchy Data, *Row Level Security for Tenants in Postgres*. <https://www.crunchydata.com/blog/row-level-security-for-tenants-in-postgres>
 [^3]: Qdrant, *Multitenancy*. <https://qdrant.tech/documentation/manage-data/multitenancy/>
-[^4]: vLLM, advisories *GHSA-rhcx-5729-88vg* (DoS inter-tenants via `prompt_logprobs`, corrigé 0.31.0) et *GHSA-gx7p-2j49-hfq4* (DoS non authentifié via `mm_processor_kwargs`, corrigé 0.31.0), 6–9 octobre 2026 · *GHSA-q9v9-qpjp-fc24* (arrêt du moteur sous `--skip-tokenizer-init`, corrigé 0.33.0), 2 novembre 2026 · *GHSA-xgh8-qwjh-q853* (contournement du verrou des chat templates via `/v1/systemone`, corrigé 0.34.0), 18 novembre 2026. <https://github.com/vllm-project/vllm/security/advisories/GHSA-rhcx-5729-88vg> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-gx7p-2j49-hfq4> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-q9v9-qpjp-fc24> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-xgh8-qwjh-q853>
+[^4]: vLLM, advisories *GHSA-rhcx-5729-88vg* et *GHSA-gx7p-2j49-hfq4*, 6–9 octobre 2026 · *GHSA-q9v9-qpjp-fc24*, 2 novembre 2026 · *GHSA-xgh8-qwjh-q853*, 18 novembre 2026. <https://github.com/vllm-project/vllm/security/advisories/GHSA-rhcx-5729-88vg> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-gx7p-2j49-hfq4> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-q9v9-qpjp-fc24> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-xgh8-qwjh-q853>

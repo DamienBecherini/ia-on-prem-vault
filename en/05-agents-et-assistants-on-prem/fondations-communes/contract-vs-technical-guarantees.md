@@ -3,7 +3,7 @@ title: "⚖️ Contract, Qualification, Technical Safeguards: What a Guarantee I
 description: "What a contract, a SecNumCloud qualification, a hardware enclave and a machine of your own really prevent, threat by threat, when a company entrusts sensitive data to a host and an AI."
 sidebar:
   order: 4
-last_modified: "2026-12-05"
+last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 prerequisites:
   - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
@@ -80,21 +80,7 @@ In the ANSSI catalog updated on 3 December 2026, fifteen providers have at least
 
 No line of the catalog names a graphics card or a language model: ask the host for the text of its qualification decision and check that the service you are interested in is in it.
 
-> [!warning] Prices and rates — validity
-> Rates captured in **2026-12**. Cloud offer prices change frequently.
-> Check the official pricing pages before building a business case.
-
-Cloud Temple publishes a full price list, which gives an order of magnitude, excluding tax[^4]:
-
-| Cloud Temple offer | Public price | Commitment |
-| :-- | :-- | :-- |
-| Language model as a service | €1.80 per million input tokens, €8.00 output | None |
-| Dedicated server, 2 × NVIDIA L40S 48 GB | €3,147.60 per month | 12 months |
-| Dedicated server, 2 × NVIDIA H100 80 GB | €6,141.60 per month | 24 months |
-
-Cloud Temple presents its model service as hosted on its qualified infrastructure; the service itself does not appear by name in the ANSSI catalog[^2][^4].
-
-The detailed list, offer by offer, is in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|AI offers with enhanced confidentiality]].
+The offers one by one, with what each decision covers, the public prices (including Cloud Temple's price list) and the verification date, are in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|AI Offers with Enhanced Confidentiality]].
 
 ---
 
@@ -166,18 +152,9 @@ ANSSI published its position on confidential computing on 17 October 2025: it is
 
 ---
 
-## 🔗 See also
-
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the three deployment tiers and the audit grid
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Confidential inference]] — the model in an enclave, European and other providers
-- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Local agent, remote model]] — the intermediate solutions
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 AI offers with enhanced confidentiality]] — who sells what, with the date of verification
-- [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
-
-[^1]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud) — référentiel d'exigences* (cloud computing service providers, requirements standard), version 3.2 of 8 March 2022 (chapters 3.2, 3.3.2, 7.1, 9.7, 10.1, 12.6, 18.2, 19.1, 19.2 and 19.6), read on 2026-12-04. <https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf>
-[^2]: ANSSI, *Catalogue des produits et services certifiés, qualifiés et agréés* (catalog of certified, qualified and approved products and services), December 2026 edition, updated 2026-12-03 (qualified cloud computing services). <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
+[^1]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud) — référentiel d'exigences* (cloud computing service providers, requirements standard), version 3.2 of 8 March 2022, read on 2026-12-04. <https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf>
+[^2]: ANSSI, *Catalogue des produits et services certifiés, qualifiés et agréés* (catalog of certified, qualified and approved products and services), December 2026 edition, updated 2026-12-03. <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
 [^3]: ANSSI, qualification decision no. 2057/ANSSI/SDE/NP of 17 December 2025, *Cloud de confiance S3NS* (valid for three years, « protection vis-à-vis du droit extra-européen » — our translation: "protection against non-European law"). <https://messervices.cyber.gouv.fr/visas/2025_2057_np.pdf>
-[^4]: Cloud Temple, *Our public rates* (prices excluding tax), recorded on 2026-12-04. <https://www.cloud-temple.com/en/our-public-rates/>
 [^5]: United States, 18 U.S.C. § 2713, added by the *CLOUD Act* (Pub. L. 115-141, 23 March 2018). <https://www.govinfo.gov/link/uscode/18/2713>
 [^6]: Sénat (French Senate), commission of inquiry into the actual costs and procedures of public procurement, hearing of Messrs. Anton Carniaux and Pierre Lagarde (Microsoft France), minutes of 10 June 2025. <https://senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html>
 [^7]: Microsoft, *Enterprise Disclosures to Law Enforcement*, July-December 2025. <https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Microsoft-Enterprise-Demands-H2-2025.pdf>
@@ -186,5 +163,5 @@ ANSSI published its position on confidential computing on 17 October 2025: it is
 [^10]: CNIL, *Règlement européen sur la protection des données* (European data protection regulation), chapter IV (Articles 28, 32, 33 and 34). <https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre4>
 [^11]: Ordre des avocats du Barreau de Paris, *Stratégie numérique de l'Ordre des avocats du Barreau de Paris — « Vers un barreau souverain »* (digital strategy of the Paris Bar), report of 7 May 2026 presented to the Conseil de l'Ordre on 19 May 2026 (pages 6 and 8), read on 2026-12-04. <https://www.avocatparis.org/sites/bdp/files/2026-05/Rapport%20Vers%20un%20barreau%20souverain_Strat%C3%A9gie%20num%C3%A9rique%20du%20Barreau%20de%20Paris_2026.pdf>
 [^12]: Draft order approving the certification standard for health data hosts (version 2), notification 2023/0682/FR to the European Commission: storage in the European Economic Area, informing the customer of « une éventuelle sujétion à une réglementation extra-communautaire » (our translation: "a possible subjection to non-EU regulation"), and the choice « de ne pas s'aligner, à date, sur les exigences en termes d'immunité extra-territoriale » (our translation: "not to align, to date, with the requirements in terms of extra-territorial immunity") of SecNumCloud 3.2; read on 2026-12-04. <https://technical-regulation-information-system.ec.europa.eu/it/notification/25159/text/D/FR>
-[^13]: Agence du numérique en santé, *Référentiel de certification Hébergeur de données de santé (HDS) — Exigences* (health data host certification standard — requirements), working document of version 2.1 ("post concertation"), which shows the differences from version 2.0 approved by the order of 26 April 2024: requirements 28 (storage in the European Economic Area), 23-2 (which takes over requirement 30 of version 2.0: list of non-European regulations, measures taken, residual risks) and 31 (public information); read on 2026-12-04. <https://esante.gouv.fr/produits-services/cybersecurite/hds>
+[^13]: Agence du numérique en santé, *Référentiel de certification Hébergeur de données de santé (HDS) — Exigences* (health data host certification standard — requirements), working document of version 2.1, which shows the differences from version 2.0 approved by the order of 26 April 2024: requirements 28, 23-2 and 31 (public information); read on 2026-12-04. <https://esante.gouv.fr/produits-services/cybersecurite/hds>
 [^14]: ANSSI, *Technical Position Paper on Confidential Computing*, version 1.0, published on 17 October 2025, read on 2026-12-05. <https://messervices.cyber.gouv.fr/guides/en-technical-position-paper-confidential-computing>

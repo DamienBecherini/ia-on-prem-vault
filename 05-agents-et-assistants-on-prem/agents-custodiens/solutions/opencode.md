@@ -48,15 +48,15 @@ prerequisites:
 
 ## 📚 Sources
 
-[^1]: OpenCode, page d'accueil (« Built in the open by Anomaly ») et dépôt `anomalyco/opencode` (licence MIT), consultés le 2026-12-13. <https://opencode.ai/> · <https://github.com/anomalyco/opencode>
-[^2]: OpenCode Docs, *Providers* (Ollama : « without an account connection » ; ports 11434, 1234 et 8000 ; fournisseur personnalisé), consulté le 2026-12-12. <https://opencode.ai/docs/providers/>
-[^3]: OpenCode Docs, *Permissions* (politique de base : `{ "action": "*", "resource": "*", "effect": "allow" }` ; « The default policy allows external_directory » ; « last matching rule wins »), consulté le 2026-12-13. <https://opencode.ai/docs/permissions/>
-[^4]: OpenCode Docs, *Agents* (`plan` : « Explores and plans without editing normal project files »), consulté le 2026-12-13. <https://opencode.ai/docs/agents/>
-[^5]: OpenCode Docs, *CLI* (« Use opencode run to submit a prompt without opening the interactive interface »), consulté le 2026-12-13. <https://opencode.ai/docs/cli/>
-[^6]: OpenCode Docs, *Enterprise* (« The background service listens on 127.0.0.1 and requires a password it generates on first start » ; section « Remote access » : `experimental.server.pair` « Next release » ; « Block opentunnel.xyz and *.opentunnel.xyz »), consulté le 2026-12-13. <https://opencode.ai/docs/enterprise/>
+[^1]: OpenCode, page d'accueil et dépôt `anomalyco/opencode` (licence MIT), consultés le 2026-12-13. <https://opencode.ai/> · <https://github.com/anomalyco/opencode>
+[^2]: OpenCode Docs, *Providers*, consulté le 2026-12-12. <https://opencode.ai/docs/providers/>
+[^3]: OpenCode Docs, *Permissions*, consulté le 2026-12-13. <https://opencode.ai/docs/permissions/>
+[^4]: OpenCode Docs, *Agents*, consulté le 2026-12-13. <https://opencode.ai/docs/agents/>
+[^5]: OpenCode Docs, *CLI*, consulté le 2026-12-13. <https://opencode.ai/docs/cli/>
+[^6]: OpenCode Docs, *Enterprise*, consulté le 2026-12-13. <https://opencode.ai/docs/enterprise/>
 [^7]: anomalyco, avis GHSA-6rrh-crf8-pfvx (haute, 2026-12-12), GHSA-632h-h47v-g4x4, GHSA-c83v-7274-4vgp (critique) et GHSA-vxw4-wv6m-9hhh, consultés le 2026-12-12. <https://github.com/anomalyco/opencode/security/advisories>
-[^8]: OpenCode Docs, *Models* (« falls back to the newest available supported model » ; avec le réglage, les modèles gratuits « disappear from the catalog and defaults »), consulté le 2026-12-12. <https://opencode.ai/docs/models/>
-[^9]: OpenCode Docs, *Zen*, section sur la confidentialité (« During its free period, collected data may be used to improve the model »), consulté le 2026-12-12. <https://opencode.ai/docs/zen/>
-[^10]: OpenCode Docs, *Troubleshooting* (« OpenCode can send its logs and traces to an OpenTelemetry collector »), consulté le 2026-12-13. <https://opencode.ai/docs/troubleshooting/>
-[^11]: OpenCode Docs, *Config* (« When omitted, update defaults to "notify" »), consulté le 2026-12-12. <https://opencode.ai/docs/config/>
+[^8]: OpenCode Docs, *Models*, consulté le 2026-12-12. <https://opencode.ai/docs/models/>
+[^9]: OpenCode Docs, *Zen*, section sur la confidentialité, consulté le 2026-12-12. <https://opencode.ai/docs/zen/>
+[^10]: OpenCode Docs, *Troubleshooting*, consulté le 2026-12-13. <https://opencode.ai/docs/troubleshooting/>
+[^11]: OpenCode Docs, *Config*, consulté le 2026-12-12. <https://opencode.ai/docs/config/>
 [^12]: anomalyco, commit 9e68770 « chore: retire session sharing backend (#55716) », 2026-10-15. <https://github.com/anomalyco/opencode/commit/9e6877007419dd10b841d6ab600af69dcbba1019>

@@ -48,15 +48,15 @@ prerequisites:
 
 ## 📚 Sources
 
-[^1]: OpenCode, home page (“Built in the open by Anomaly”) and `anomalyco/opencode` repository (MIT license), accessed 2026-12-13. <https://opencode.ai/> · <https://github.com/anomalyco/opencode>
-[^2]: OpenCode Docs, *Providers* (Ollama: “without an account connection”; ports 11434, 1234 and 8000; custom provider), accessed 2026-12-12. <https://opencode.ai/docs/providers/>
-[^3]: OpenCode Docs, *Permissions* (base policy: `{ "action": "*", "resource": "*", "effect": "allow" }`; “The default policy allows external_directory”; “last matching rule wins”), accessed 2026-12-13. <https://opencode.ai/docs/permissions/>
-[^4]: OpenCode Docs, *Agents* (`plan`: “Explores and plans without editing normal project files”), accessed 2026-12-13. <https://opencode.ai/docs/agents/>
-[^5]: OpenCode Docs, *CLI* (“Use opencode run to submit a prompt without opening the interactive interface”), accessed 2026-12-13. <https://opencode.ai/docs/cli/>
-[^6]: OpenCode Docs, *Enterprise* (“The background service listens on 127.0.0.1 and requires a password it generates on first start”; “Remote access” section: `experimental.server.pair` “Next release”; “Block opentunnel.xyz and *.opentunnel.xyz”), accessed 2026-12-13. <https://opencode.ai/docs/enterprise/>
+[^1]: OpenCode, home page and `anomalyco/opencode` repository (MIT license), accessed 2026-12-13. <https://opencode.ai/> · <https://github.com/anomalyco/opencode>
+[^2]: OpenCode Docs, *Providers*, accessed 2026-12-12. <https://opencode.ai/docs/providers/>
+[^3]: OpenCode Docs, *Permissions*, accessed 2026-12-13. <https://opencode.ai/docs/permissions/>
+[^4]: OpenCode Docs, *Agents*, accessed 2026-12-13. <https://opencode.ai/docs/agents/>
+[^5]: OpenCode Docs, *CLI*, accessed 2026-12-13. <https://opencode.ai/docs/cli/>
+[^6]: OpenCode Docs, *Enterprise*, accessed 2026-12-13. <https://opencode.ai/docs/enterprise/>
 [^7]: anomalyco, advisory GHSA-6rrh-crf8-pfvx (high, 2026-12-12), GHSA-632h-h47v-g4x4, GHSA-c83v-7274-4vgp (critical) and GHSA-vxw4-wv6m-9hhh, accessed 2026-12-12. <https://github.com/anomalyco/opencode/security/advisories>
-[^8]: OpenCode Docs, *Models* (“falls back to the newest available supported model”; with the setting, the free models “disappear from the catalog and defaults”), accessed 2026-12-12. <https://opencode.ai/docs/models/>
-[^9]: OpenCode Docs, *Zen*, privacy section (“During its free period, collected data may be used to improve the model”), accessed 2026-12-12. <https://opencode.ai/docs/zen/>
-[^10]: OpenCode Docs, *Troubleshooting* (“OpenCode can send its logs and traces to an OpenTelemetry collector”), accessed 2026-12-13. <https://opencode.ai/docs/troubleshooting/>
-[^11]: OpenCode Docs, *Config* (“When omitted, update defaults to "notify"”), accessed 2026-12-12. <https://opencode.ai/docs/config/>
+[^8]: OpenCode Docs, *Models*, accessed 2026-12-12. <https://opencode.ai/docs/models/>
+[^9]: OpenCode Docs, *Zen*, privacy section, accessed 2026-12-12. <https://opencode.ai/docs/zen/>
+[^10]: OpenCode Docs, *Troubleshooting*, accessed 2026-12-13. <https://opencode.ai/docs/troubleshooting/>
+[^11]: OpenCode Docs, *Config*, accessed 2026-12-12. <https://opencode.ai/docs/config/>
 [^12]: anomalyco, commit 9e68770 “chore: retire session sharing backend (#55716)”, 2026-10-15. <https://github.com/anomalyco/opencode/commit/9e6877007419dd10b841d6ab600af69dcbba1019>

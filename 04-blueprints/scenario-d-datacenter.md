@@ -3,7 +3,7 @@ title: "🏭 Scénario D : Datacenter (RoCE & Multi-GPU)"
 description: Le blueprint de l'Enterprise IA. Nœuds HGX 8-GPU, réseau RoCE/InfiniBand et Tensor Parallelism pour une production à très haute concurrence.
 sidebar:
   order: 4
-last_modified: "2026-12-06"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -67,27 +67,7 @@ Si vous déployez des puces NVIDIA Blackwell (B200), le logiciel utilisera nativ
 
 Le scénario D est le seul blueprint qui justifie un monitoring outillé en production : métriques vLLM, stack Prometheus + Grafana, dashboards et alertes sont dans [[06-mise-en-oeuvre/monitoring-inference-stack|📊 Monitoring de la stack d'inférence]]. Compléments propres à ce blueprint :
 
-**GPU et VRAM (par nœud) :**
-
-```bash
-# Surveillance en temps réel de tous les GPU
-watch -n 1 nvidia-smi
-
-# Format CSV pour export Prometheus
-nvidia-smi --query-gpu=timestamp,name,utilization.gpu,utilization.memory,\
-memory.used,memory.free,temperature.gpu,power.draw \
---format=csv -l 5
-```
-
-**Réseau (RoCE/InfiniBand) :**
-
-```bash
-# Compteurs RDMA (erreurs, retransmissions)
-rdma statistic show
-
-# Perte de paquets sur interface RoCE
-ethtool -S <interface> | grep -E "rx_discards|tx_discards"
-```
+**Réseau (RoCE/InfiniBand) :** suivez les compteurs RDMA (erreurs, retransmissions : `rdma statistic show`) et les paquets rejetés sur l'interface RoCE (`ethtool -S`).
 
 > [!warning] Surveiller la congestion RoCE
 > Une augmentation des retransmissions RDMA est le premier signal d'une mauvaise configuration PFC/ECN. À surveiller activement — une dégradation réseau non détectée peut diviser par dix le débit du cluster sans erreur visible applicative.
@@ -139,16 +119,7 @@ Le Blueprint D est le seul scénario pour lequel un PRA formel est justifié éc
 
 ### Sauvegarde quotidienne minimale
 
-```bash
-# Snapshot Qdrant (toutes les collections)
-curl -X POST http://localhost:6333/snapshots
-
-# Export Postgres (historiques, métadonnées agents)
-pg_dump -Fc ia_on_prem_db > /backup/$(date +%F)_pg.dump
-
-# Copie hors-site (exemple rsync vers NAS secondaire)
-rsync -az /backup/ nas-secondary:/ia-on-prem-backup/
-```
+Un snapshot Qdrant de toutes les collections, un export PostgreSQL (historiques, métadonnées des agents) et une copie hors site.
 
 > [!note] Le temps de rechargement des poids conditionne votre RTO
 > Voir la section **Storage Wall** ci-dessus : un modèle 405B en BF16 sur SSD PCIe 3.0 prend ~4,5 minutes à recharger. Dimensionner votre RTO en tenant compte de ce délai incompressible.
@@ -157,14 +128,14 @@ rsync -az /backup/ nas-secondary:/ia-on-prem-backup/
 
 ## 📚 Sources et Références
 
-[^1]: NVIDIA Technical Blog, *NVIDIA NVLink and NVIDIA NVSwitch Supercharge Large Language Model Inference* (Architecture HGX, Blackwell NVLink 1.8 TB/s), 2024-2026. <https://developer.nvidia.com/blog/nvidia-nvlink-and-nvidia-nvswitch-supercharge-large-language-model-inference/>
+[^1]: NVIDIA Technical Blog, *NVIDIA NVLink and NVIDIA NVSwitch Supercharge Large Language Model Inference*, 2024-2026. <https://developer.nvidia.com/blog/nvidia-nvlink-and-nvidia-nvswitch-supercharge-large-language-model-inference/>
 [^2]: NVIDIA, *RDMA over Converged Ethernet - RoCE | Cumulus Linux* (Importance critique du PFC/ECN pour éviter l'effondrement des performances LLM), 2026. <https://docs.nvidia.com/networking-ethernet-software/cumulus-linux/Layer-1-and-Switch-Ports/Quality-of-Service/RDMA-over-Converged-Ethernet-RoCE/>
 [^3]: NVIDIA Technical Blog, *Optimizing Inference for Long Context and Large Batch Sizes with NVFP4 KV Cache* (Blackwell, TensorRT-LLM natif), Décembre 2025. <https://developer.nvidia.com/blog/optimizing-inference-for-long-context-and-large-batch-sizes-with-nvfp4-kv-cache/>
-[^4]: NVIDIA, *GPUDirect Storage Overview* (transfert direct NVMe→VRAM, sans copie CPU, Magnum IO). <https://developer.nvidia.com/gpudirect-storage>
-[^5]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027* (Blackwell Ultra B300 / GB300 expédiés ; Vera Rubin « en pleine production », alloué d'abord aux grands clouds), 26 août 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027> · AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era* (MI350X disponible, rack Helios / MI455X « en production », premiers racks 2H 2026), 23 juillet 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
-[^6]: AMD, *AAI 2026* — note 8 (serveur 8× RTX PRO 6000 au prix public OEM de 265 928 $ au 2026-07-16 ; serveur MI350P estimé 327 238 \$), 23 juillet 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era> · NVIDIA HGX H200 et DGX B300 : pas de prix catalogue public, estimations tierces 300–420 k\$ (H200) et ≈ 400 k\$ US (B300), sur devis.
-[^7]: NVIDIA, *TensorRT-LLM — Release v1.3.0* (première version stable de la ligne 1.3 après 30 RC ; télémétrie d'usage activée par défaut, désactivable par `TRTLLM_NO_USAGE_STATS=1`), 20 novembre 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, *tensorrt-llm* (1.4.0rc0 → 1.4.0rc4, octobre–novembre 2026), relevé le 2026-11-19. <https://pypi.org/project/tensorrt-llm/> · NVIDIA, *TensorRT-LLM Release Notes* (backend TensorRT retiré en 1.2, PyTorch par défaut, `trtllm-serve`). <https://nvidia.github.io/TensorRT-LLM/release-notes.html> · vLLM Project, *Release v0.34.0* (plancher de sécurité au T4 2026 : corrige l'avis GHSA-xgh8-qwjh-q853 et reprend les correctifs de la 0.33.0), 16 novembre 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0>
-[^8]: Ray Project, *Release ray-2.59.0* (Ray Serve LLM GA : routage KV-aware, désagrégation prefill/decode, vLLM figé en 0.27.0), 2 octobre 2026 · *Release ray-2.61.0* (« Upgrade vLLM to 0.34.0 » ; authentification par jeton activée sur tous les clusters), 5 décembre 2026. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0>
-[^9]: DeepSeek AI, *DeepSeek-V4.1-Flash* (checkpoint de 510 286 023 000 octets : experts routés en FP4, reste en FP8 ; MIT), septembre 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash> · vLLM, *DeepSeek-V4.1-Flash — serving recipe* (≈ 511 Go sur disque, minimum 614 Go avec marge ; TP4 sur H200 avec tables Engram en RAM hôte), consulté le 2026-11-25. <https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash.md> · Moonshot AI, *Kimi K3* (poids MXFP4 natifs, ≈ 1,4–1,56 To), juillet 2026. <https://huggingface.co/moonshotai/Kimi-K3>
-[^11]: vLLM Project, *Release v0.31.0* (`vllm preload` : démon qui conserve les poids post-quantifiés en mémoire GPU entre redémarrages du moteur, #56680, #58552), 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
-[^12]: vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B* (vLLM ≥ 0.34.0 ; NVFP4 ≈ 610 Go validé sur GB300 et 8× B200 ; FP8 ≈ 1,06 To validé sur GB300, 8× B300 et 2 × 8 H200 en TP16 ou PP2 × TP8, « FP8 needs ~128 GiB of weights per GPU on 8 GPUs » ; MI350X : experts MXFP4 au chargement, deux répliques TP4 par nœud de 8 GPU, NVFP4, DCP / PCP et NIXL P/D non pris en charge sur ROCm), consulté le 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B> · vLLM Project, *Release v0.34.0* (#64534), 2026-11-16. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0>
+[^4]: NVIDIA, *GPUDirect Storage Overview*. <https://developer.nvidia.com/gpudirect-storage>
+[^5]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027*, 26 août 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027> · AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era* (MI350X disponible, rack Helios / MI455X « en production », premiers racks 2H 2026), 23 juillet 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
+[^6]: AMD, *AAI 2026* — note 8, 23 juillet 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era> · NVIDIA HGX H200 et DGX B300 : pas de prix catalogue public, estimations tierces 300–420 k\$ (H200) et ≈ 400 k\$ US (B300), sur devis.
+[^7]: NVIDIA, *TensorRT-LLM — Release v1.3.0*, 20 novembre 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, *tensorrt-llm*, relevé le 2026-11-19. <https://pypi.org/project/tensorrt-llm/> · NVIDIA, *TensorRT-LLM Release Notes*. <https://nvidia.github.io/TensorRT-LLM/release-notes.html> · vLLM Project, *Release v0.34.0* (GHSA-xgh8-qwjh-q853), 16 novembre 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0>
+[^8]: Ray Project, *Release ray-2.59.0*, 2 octobre 2026 · *Release ray-2.61.0*, 5 décembre 2026. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0>
+[^9]: DeepSeek AI, *DeepSeek-V4.1-Flash*, septembre 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash> · vLLM, *DeepSeek-V4.1-Flash — serving recipe*, consulté le 2026-11-25. <https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash.md> · Moonshot AI, *Kimi K3* (poids MXFP4 natifs, ≈ 1,4–1,56 To), juillet 2026. <https://huggingface.co/moonshotai/Kimi-K3>
+[^11]: vLLM Project, *Release v0.31.0*, 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
+[^12]: vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B*, consulté le 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B> · vLLM Project, *Release v0.34.0* (#64534), 2026-11-16. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0>

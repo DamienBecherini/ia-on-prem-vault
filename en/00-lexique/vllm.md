@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 63
-last_modified: "2026-11-20"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
@@ -21,7 +21,7 @@ Open-source inference engine (Python/C++) designed to serve [[00-lexique/llm|LLM
 
 [vLLM](https://github.com/vllm-project/vllm) has become the on-premise reference for **multi-user** inference on servers with NVIDIA (CUDA) or AMD (ROCm) GPUs. Unlike workstation-oriented tools, vLLM targets **production**: OpenAI-compatible API, continuous batching, tensor parallelism, and FP8 (`fp8_per_tensor` shortcut since 0.31) / AWQ / GPTQ quantization for recent architectures[^5].
 
-Its signature mechanism is the **paged** KV Cache management popularized by [[00-lexique/pagedattention|PagedAttention]]: the cache is split into reusable, hashed blocks (prefix caching enabled by default), reducing memory fragmentation and enabling many simultaneous requests without saturating [[00-lexique/vram|VRAM]][^2][^3]. The legacy implementation was removed in v0.25 (July 2026) in favor of the V1 engine's attention backends, which keep this memory model[^6].
+Its signature mechanism is the **paged** KV Cache management popularized by [[00-lexique/pagedattention|PagedAttention]]: the cache is split into reusable, hashed blocks (prefix caching enabled by default), reducing memory fragmentation and enabling many simultaneous requests without saturating [[00-lexique/vram|VRAM]][^2][^3].
 
 ## 💡 Why it matters for on-prem AI
 
@@ -36,7 +36,7 @@ Its signature mechanism is the **paged** KV Cache management popularized by [[00
 - Forgetting VRAM sizing: model + concurrent KV Cache must fit in available GPU memory.
 - Believing vLLM does not reuse prefixes: Automatic Prefix Caching is **enabled by default**[^3]; on **agentic** workloads with highly shared prefixes, still evaluate [[00-lexique/sglang|SGLang]] in parallel (RadixAttention, finer-grained sharing).
 - Exposing the server with `--api-key` alone: it does not cover all routes — a reverse proxy is mandatory (see [[06-mise-en-oeuvre/local-inference-security|Local inference security]]).
-- Staying on a version earlier than 0.34.0 (16 November 2026): several remote code executions and denials of service were fixed between 0.28 and 0.33, followed by the chat template lock bypass via `/v1/systemone` in 0.34; the wheels have targeted CUDA 13.0 by default since 0.28 (August 2026), and exclusively since 0.33, and 0.34 removes Model Runner V1 (`VLLM_USE_V2_MODEL_RUNNER=0` makes startup fail) and only publishes ROCm 10.0 builds: read the "Before you upgrade" section of the release notes before migrating[^5].
+- Staying on a version earlier than 0.34.0 (16 November 2026): several remote code executions and denials of service were fixed between 0.28 and 0.34 (details: [[06-mise-en-oeuvre/local-inference-security|Local inference security]]); the wheels only target CUDA 13.0 since 0.33, and 0.34 removes Model Runner V1 (`VLLM_USE_V2_MODEL_RUNNER=0` makes startup fail) and only publishes ROCm 10.0 builds: read the "Before you upgrade" section of the release notes before migrating[^5].
 
 ## 📚 To go deeper
 
@@ -54,6 +54,5 @@ Its signature mechanism is the **paged** KV Cache management popularized by [[00
 
 [^1]: vLLM Project, official repository. <https://github.com/vllm-project/vllm>
 [^2]: Kwon et al., *Efficient Memory Management for Large Language Model Serving with PagedAttention* (SOSP 2023). <https://arxiv.org/abs/2309.06180>
-[^3]: vLLM Project, *Automatic Prefix Caching* (`enable_prefix_caching` enabled by default, block hashing), accessed 2026-10-10. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/>
-[^5]: vLLM Project, *Release v0.31.0* (per-request `mm_processor_kwargs` rejected unless `--trust-request-mm-kwargs`; online quantization shortcut `fp8` renamed `fp8_per_tensor`), 5 October 2026 · *Release v0.28.0* (default PyPI wheel and Docker image on CUDA 13.0), 26 August 2026 · *Release v0.33.0* (CUDA 13.0 only wheels and images; fixes the advisories of 2 November 2026), 2 November 2026 · *Release v0.34.0* ("Before you upgrade": Model Runner V1 removed, ROCm 10.0 builds only), 16 November 2026 · advisory *GHSA-xgh8-qwjh-q853* (`/v1/systemone` bypasses `--trust-request-chat-template`, Moderate, versions 0.32.0rc0 → 0.33.0, fixed in 0.34.0), 18 November 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3> · <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-xgh8-qwjh-q853>
-[^6]: vLLM Project, *Release v0.25.0* ("PagedAttention has been removed — the legacy attention implementation is deleted now that V1/MRv2 backends are the standard path"), 11 July 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.25.0>
+[^3]: vLLM Project, *Automatic Prefix Caching*, accessed 2026-10-10. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/>
+[^5]: vLLM Project, *Release v0.31.0*, 5 October 2026 · *Release v0.28.0*, 26 August 2026 · *Release v0.33.0*, 2 November 2026 · *Release v0.34.0* ("Before you upgrade": Model Runner V1 removed, ROCm 10.0 builds only), 16 November 2026 · advisory *GHSA-xgh8-qwjh-q853*, 18 November 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3> · <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-xgh8-qwjh-q853>

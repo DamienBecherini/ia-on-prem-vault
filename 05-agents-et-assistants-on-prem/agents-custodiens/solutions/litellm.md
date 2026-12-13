@@ -49,9 +49,9 @@ prerequisites:
 ## 📚 Sources
 
 [^1]: BerriAI, *litellm*, `LICENSE`, consulté le 2026-12-12. <https://github.com/BerriAI/litellm>
-[^2]: BerriAI, *litellm*, README (« a single, unified interface to call 100+ LLM providers » ; « virtual keys, spend tracking, guardrails, load balancing, and an admin dashboard »), consulté le 2026-12-13. <https://github.com/BerriAI/litellm>
-[^3]: LiteLLM, *Version support* (« LiteLLM will only actively support the four most recent stable minor lines »), 2026-06-20. <https://docs.litellm.ai/blog/version-support>
-[^4]: BerriAI, avis GHSA-w4c7-34wj-hqm8 (critique, CVSS 10.0, 2026-10-27, licence Enterprise) et GHSA-2rwg-2wh4-7c4f (haute, 2026-11-12, modèles `azure/`). <https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8> · <https://github.com/BerriAI/litellm/security/advisories/GHSA-2rwg-2wh4-7c4f>
+[^2]: BerriAI, *litellm*, README, consulté le 2026-12-13. <https://github.com/BerriAI/litellm>
+[^3]: LiteLLM, *Version support*, 2026-06-20. <https://docs.litellm.ai/blog/version-support>
+[^4]: BerriAI, avis GHSA-w4c7-34wj-hqm8 (2026-10-27) et GHSA-2rwg-2wh4-7c4f (haute, 2026-11-12, modèles `azure/`). <https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8> · <https://github.com/BerriAI/litellm/security/advisories/GHSA-2rwg-2wh4-7c4f>
 [^5]: BerriAI, avis GHSA-w5h5-479w-p5hx (haute, CVE-2026-93355), 2026-11-24. <https://github.com/BerriAI/litellm/security/advisories/GHSA-w5h5-479w-p5hx>
 [^6]: CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-40217, CVE-2026-42208, CVE-2026-42271, CVE-2026-59822), catalogue du 2026-12-11. <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json>
 [^7]: BerriAI, *Issue #24518*, 2026-03-24. <https://github.com/BerriAI/litellm/issues/24518>

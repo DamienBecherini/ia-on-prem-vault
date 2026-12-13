@@ -3,7 +3,7 @@ title: "🧩 RAG & Agents: The knowledge architecture"
 description: "How to give a local LLM private memory and autonomy: from standard RAG to agentic workflows (SmolAgents, LangGraph) and the Memory Tree approach."
 sidebar:
   order: 3
-last_modified: "2026-12-11"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -53,7 +53,7 @@ The flow becomes dynamic:
 2. The agent reasons: *"Do I need to search the HR database or the source code?"*
 3. The agent calls the search tool, reads a summary, and **decides itself** whether the information is sufficient or whether it needs a finer search before writing the final answer[^4].
 
-Tools are increasingly exposed via the **Model Context Protocol** (MCP). The 28 July 2026 revision makes the protocol **stateless** (no more `Mcp-Session-Id` or `initialize` handshake; version and capabilities travel in `_meta` with every request), mandates `server/discover`, replaces server-initiated requests with *Multi Round-Trip Requests*, and **deprecates Roots, Sampling, Logging and OAuth dynamic client registration** (removal window of at least twelve months). An on-prem MCP server written in 2025 keeps working, but stop building on these primitives[^13].
+Tools are increasingly exposed via the **Model Context Protocol** (MCP). The 28 July 2026 revision makes the protocol **stateless** and **deprecates Roots, Sampling, Logging and OAuth dynamic client registration** (removal window of at least twelve months). An on-prem MCP server written in 2025 keeps working, but stop building on these primitives[^13].
 
 Alongside MCP, the **A2A** (*Agent2Agent*) protocol addresses a different need: letting agents talk to each other, whatever their vendor. Its documentation sums it up this way: A2A connects the agents to each other, MCP connects each agent to its tools. The project is hosted by the Linux Foundation, under the Apache 2.0 license, and its latest version is 1.0.1 (May 2026). [[00-lexique/litellm|LiteLLM]] can already call agents through this protocol. For an SME hosting one or two agents, MCP is enough; A2A becomes useful when agents from several vendors have to hand tasks to each other[^27].
 
@@ -68,9 +68,7 @@ Two precautions at the end of 2026. Microsoft warns that GraphRAG indexing can b
 
 Rather than using a heavy vector database, an alternative architecture relies on **hierarchical Markdown folders** and a local metadata store (SQLite). The idea is to give the agent a *summarized* view of available knowledge, and load detail only when needed. This pattern, which this vault calls [[00-lexique/memory-tree|Memory Tree]], was popularized by the early versions of OpenHuman, which no longer implements it[^6]: you must therefore implement it yourself or with another tool.
 
-*   **Hierarchy:** The agent never loads a full document into memory. It uses the LLM to read the "title" and a "one-line summary" of the file tree.
-*   **Selective injection:** If it judges a file relevant, the agent calls a function to "unfold" that specific tree node and read its exact content.
-*   **Architectural advantage:** Context stays tiny (a few hundred tokens for summaries), keeping [[00-lexique/ttft|TTFT]] (time to first token) under one second and preserving hardware resources, even with a heavy dense model.
+The agent never loads a full document: it reads the title and a one-line summary of each file, then "unfolds" the node it judges relevant to read its exact content. Context stays tiny (a few hundred tokens for summaries), which preserves [[00-lexique/ttft|TTFT]] and hardware resources, even with a heavy dense model.
 
 > [!tip] Go further
 > See the comparison [[05-agents-et-assistants-on-prem/assistants-personnels/index|On-Premise Personal Assistants]] for alternatives and their degree of sovereignty.
@@ -91,19 +89,6 @@ Vector database choice depends on data volume, required sovereignty level, and a
 
 State of play in Q4 2026: Qdrant, at a minimum **1.19.2** (5 October 2026), which fixes filtered searches returning zero results and torn writes that could corrupt storage, and warns at startup if no API key is configured; 1.20 (22 October 2026) enforces internal authentication between nodes by default as soon as an API key is configured and rejects vector names that escape the segment directory; **pgvector 0.8.3 to 0.8.7 fix HNSW index corruption on vacuum and IVFFlat buffer overflows — update any instance ≤ 0.8.2**[^14]. `sqlite-vss` is no longer developed; its author points to `sqlite-vec`[^12].
 
-> [!tip] Quick start with Qdrant locally
-> ```bash
-> # Run Qdrant in Docker (persistent data in ./qdrant_storage)
-> docker run -p 6333:6333 -p 6334:6334 \
->   -v ./qdrant_storage:/qdrant/storage \
->   qdrant/qdrant
->
-> # Create a collection via the REST API
-> curl -X PUT http://localhost:6333/collections/ma-base \
->   -H 'Content-Type: application/json' \
->   -d '{"vectors": {"size": 1024, "distance": "Cosine"}}'
-> ```
-
 ## 5. Multi-tenant RAG: embedding isolation
 
 In **[[00-lexique/multi-tenant|multi-tenant]]** deployments — a shared inference server for multiple organizations or teams — RAG introduces a critical security risk: documents from one tenant leaking into another tenant's search results.
@@ -112,21 +97,7 @@ OWASP formally classified this risk in its Top 10 LLM under **LLM08:2025 Vector 
 
 ### Pattern 1 — Row-Level Security with pgvector
 
-If your infrastructure already relies on **PostgreSQL**, the `pgvector` extension lets you store embeddings in the same database. Isolation relies on the engine's native **Row-Level Security (RLS)** mechanism[^8]:
-
-```sql
--- Enable RLS on the embeddings table
-ALTER TABLE documents ENABLE ROW LEVEL SECURITY;
-
--- Policy: each tenant sees only its own rows
-CREATE POLICY tenant_isolation ON documents
-  USING (tenant_id = current_setting('app.current_tenant')::uuid);
-
--- At runtime: set the tenant before each search
-SET app.current_tenant = '{{tenant_uuid}}';
-SELECT content, embedding <=> query_embedding AS distance
-FROM documents ORDER BY distance LIMIT 5;
-```
+If your infrastructure already relies on **PostgreSQL**, the `pgvector` extension lets you store embeddings in the same database. Isolation relies on the engine's native **Row-Level Security (RLS)** mechanism[^8]: it is enabled on the embeddings table, with a policy that lets each tenant see only its own rows (`tenant_id = current_setting('app.current_tenant')`), and the application sets the tenant before each search.
 
 **Advantage:** the PostgreSQL engine applies the tenant filter at the lowest level — a malformed application-level query cannot bypass the policy. Isolation is **mathematically guaranteed by the database**, not by application logic.
 
@@ -134,28 +105,7 @@ FROM documents ORDER BY distance LIMIT 5;
 
 ### Pattern 2 — Payload-based partitioning with Qdrant
 
-Qdrant natively recommends a single-collection architecture using **Payload-based Partitioning**[^9]. Each embedding is indexed with a `tenant_id` payload (payload index declared with `is_tenant=True` so that a given tenant's data is stored contiguously), and the search (`query_points`, which replaces the former `client.search`) is scoped to a tenant through a filter:
-
-```python
-from qdrant_client import QdrantClient
-from qdrant_client.models import Filter, FieldCondition, MatchValue
-
-client = QdrantClient(url="http://localhost:6333")
-
-# tenant_id payload index created beforehand with is_tenant=True (Qdrant ≥ 1.11)
-# Scoped search: only vectors from the current tenant are compared
-results = client.query_points(
-    collection_name="documents",
-    query=query_embedding,
-    query_filter=Filter(
-        must=[FieldCondition(
-            key="tenant_id",
-            match=MatchValue(value=current_tenant_id)
-        )]
-    ),
-    limit=5
-)
-```
+Qdrant natively recommends a single-collection architecture using **Payload-based Partitioning**[^9]. Each embedding is indexed with a `tenant_id` payload (payload index declared with `is_tenant=True`, Qdrant ≥ 1.11, so that a given tenant's data is stored contiguously), and the search (`query_points`, which replaces the former `client.search`) is scoped to a tenant through a filter: only its vectors are compared.
 
 **Advantage:** a single collection, no multiplication of collections per tenant (which would collapse the cluster at scale). The payload filter is applied before vector similarity computation.
 
@@ -164,7 +114,7 @@ results = client.query_points(
 
 ---
 
-## 6. FinOps: CPU/GPU routing and RAG pre-filtering
+## 6. FinOps: CPU/GPU routing
 
 GPU inference is expensive. A well-designed architecture reserves the GPU for the one task where it is irreplaceable — **text generation** — and delegates auxiliary tasks to the CPU.
 
@@ -178,26 +128,9 @@ GPU inference is expensive. A well-designed architecture reserves the GPU for th
 | Re-ranking, scoring | Lightweight CrossEncoder, for example `bge-reranker-v2-m3` (see section 1) | **CPU** |
 | Document parsing and OCR | Docling + classic OCR (Tesseract, EasyOCR)[^19]; OCR VLM (LightOnOCR-3) for difficult scans[^20] | **CPU** (Docling) / GPU (OCR VLM, preferably in batch outside service hours) |
 
-`faster-whisper` (SYSTRAN's Whisper implementation on the CTranslate2 engine) can transcribe short audio in real time directly on CPU, without using a single byte of VRAM[^10]. Embedding models like EmbeddingGemma 2 (270M–740M) are small enough to run efficiently in asynchronous batches on CPU.
-
 **Benefit:** 100% of GPU VRAM remains available for generation. On a 2× L40S server (96 GB), this routing frees the VRAM that Whisper and the embedding model would have occupied (several GB), which translates directly into available KV Cache, and therefore into concurrent users — the actual gain depends on your workload and must be measured (see [[06-mise-en-oeuvre/evaluate-local-model|Evaluate a local model]]).
 
-### RAG pre-filtering: the most powerful FinOps lever
-
-The classic mistake is sending the LLM the entirety of documents retrieved by the vector database. Cloud APIs bill per token; local models saturate their context window.
-
-The principle: **the Python microservice runs semantic search, not the LLM.** The LLM receives only the top K results, truncated to a few hundred tokens each:
-
-```python
-# Python selects the Top-K before calling the LLM
-top_chunks = vector_db.search(query_embedding, limit=3)
-
-# The LLM receives only relevant context — never the entire database
-context = "\n\n".join([chunk.text for chunk in top_chunks])
-response = llm.generate(prompt=f"Context:\n{context}\n\nQuestion: {user_query}")
-```
-
-On a document-copilot use case, going from 20 results (common practice) to 3 filtered results reduces tokens sent to the LLM by a factor of 5 to 10, with no perceptible quality degradation if semantic search is well calibrated.
+Second lever, pre-filtering: it is the search service that chooses the few blocks to send to the LLM, not the LLM receiving everything the database returns (see the KV Cache wall and reranking, section 1).
 
 > [!tip] See also
 > For FinOps strategy on the hardware side (L40S vs A100, TCO per token), see [[04-blueprints/tco-comparison|💰 What it costs]] and [[02-materiel/stations-multi-gpu|🧩 Multi-GPU Workstations]].
@@ -218,22 +151,9 @@ flowchart TD
     G --> H["Main LLM (27–70B)\n— answer generation"]
 ```
 
-**Recommended local embedding models:**
+**Recommended local embedding models:** EmbeddingGemma 2 (Google, October 2026, Apache 2.0; 8k context, 768 dimensions truncatable to 512/256/128), in text-only (`embeddinggemma-2:270m`, ~378 MB) or multimodal (740M, text + image, ~1.3 GB) version[^11]. `nomic-embed-text` and `mxbai-embed-large` remain valid for existing indexes: never mix two embedding models in the same collection.
 
-```bash
-# Via Ollama (EmbeddingGemma 2, Google, October 2026, Apache 2.0 — 8k context, 768 dimensions truncatable to 512/256/128)
-ollama pull embeddinggemma-2:270m   # text only, ~378 MB
-ollama pull embeddinggemma-2        # 740M multimodal (text + image), ~1.3 GB
-# nomic-embed-text and mxbai-embed-large remain valid for existing indexes
-# (never mix two embedding models in the same collection)
-
-# Quick test — /api/embed endpoint ("input" field, string or array for batching);
-# the former /api/embeddings ("prompt" field) is no longer documented
-curl http://localhost:11434/api/embed \
-  -d '{"model": "embeddinggemma-2:270m", "input": "Memory bandwidth limits inference."}'
-```
-
-The endpoint Ollama documents is `/api/embed`; the former `/api/embeddings` (`prompt` field) is no longer documented[^17].
+The endpoint Ollama documents is `/api/embed` (`input` field, string or array); the former `/api/embeddings` (`prompt` field) is no longer documented[^17].
 
 ---
 
@@ -244,39 +164,38 @@ To build a sovereign enterprise software stack in Q4 2026:
 1.  **Dedicate a small model to routing:** Do not use your large synthesis model (27–70B) to choose which tool to call. Use an ultra-fast model (e.g. Granite 4.2 8B, Apache 2.0, or Qwen3.8 in non-thinking mode) configured for [[00-lexique/appel-outils|tool calling]][^16]. It will call the database.
 2.  **Keep large models for synthesis:** Once the small agent has retrieved the right text blocks, send everything to the heavy model (the "brain") to write the final answer.
 3.  **Avoid cloud dependencies:** If you use LangChain or LlamaIndex, audit telemetry. In pure on-premise setups, minimal frameworks like [[00-lexique/smolagents|SmolAgents]] (Apache 2.0; release pace slowed since mid-2026 — latest version 1.26.0 in May 2026 —, to be checked before a new project[^15]) ensure your prompts will not leak to an external API during orchestration[^4].
-4.  **Isolate embeddings per tenant from day one.** A [[00-lexique/multi-tenant|multi-tenant]] RAG without isolation (pgvector RLS or Qdrant payload) is a guaranteed security flaw. Adding this isolation after the fact on a production database is costly.
-5.  **Route auxiliary tasks to CPU.** Embeddings and Whisper transcription consume no VRAM when using `faster-whisper` and EmbeddingGemma 2 (270M) on CPU. Freed VRAM multiplies concurrent inference capacity.
+4.  **Isolate embeddings per tenant from day one** (section 5): adding this isolation after the fact on a production database is costly.
 
 ---
 
 ## 📚 Sources and References
 
-[^1]: P. Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* (arXiv:2005.11401; original definition of RAG), 2020. <https://arxiv.org/abs/2005.11401>
+[^1]: P. Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* (arXiv:2005.11401), 2020. <https://arxiv.org/abs/2005.11401>
 [^2]: NVIDIA Technical Blog, *Mastering LLM Techniques: Inference Optimization* (Impact of long context on KV Cache), November 2023. <https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/>
-[^3]: LangChain, *LangGraph* (repository and documentation: agent graph orchestration, self-correcting RAG; releases 1.2.x), accessed 2026-10-10. <https://github.com/langchain-ai/langgraph>
-[^4]: Hugging Face, *Agentic RAG with SmolAgents* (RAG orchestration via Hugging Face light framework), 2025. <https://huggingface.co/docs/smolagents/main/examples/rag>
-[^5]: Neo4j Developer Blog, *What is agentic RAG? A developer's guide* (GraphRAG, ReAct, multi-agent RAG patterns), May 2026. <https://neo4j.com/blog/agentic-ai/what-is-agentic-rag/>
-[^6]: OpenHuman, *How memory works* ("The current memory has no memory tree … or Obsidian vault"; TinyHumans Hosted / CortexDB engines), docs read on 2026-10-09. The Memory Tree *pattern* remains applicable in a 100% on-premise implementation independent of the project. <https://tinyhumans.gitbook.io/openhuman/features/memory>
-[^7]: OWASP GenAI Security Project, *LLM08:2025 Vector and Embedding Weaknesses*. <https://genai.owasp.org/llm-top-10/>; OWASP GenAI Security Project, *OWASP Top 10 for LLM Applications 2026* (LLM09:2026 Vector and Embedding Weaknesses), 2026-08-03. <https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/>
+[^3]: LangChain, *LangGraph*, accessed 2026-10-10. <https://github.com/langchain-ai/langgraph>
+[^4]: Hugging Face, *Agentic RAG with SmolAgents*, 2025. <https://huggingface.co/docs/smolagents/main/examples/rag>
+[^5]: Neo4j Developer Blog, *What is agentic RAG? A developer's guide*, May 2026. <https://neo4j.com/blog/agentic-ai/what-is-agentic-rag/>
+[^6]: OpenHuman, *How memory works*, docs read on 2026-10-09. The Memory Tree *pattern* remains applicable in a 100% on-premise implementation independent of the project. <https://tinyhumans.gitbook.io/openhuman/features/memory>
+[^7]: OWASP GenAI Security Project, *LLM08:2025 Vector and Embedding Weaknesses*. <https://genai.owasp.org/llm-top-10/>; OWASP GenAI Security Project, *OWASP Top 10 for LLM Applications 2026*, 2026-08-03. <https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/>
 [^8]: Crunchy Data, *Row-Level Security for tenants in Postgres / pgvector*. <https://www.crunchydata.com/blog/row-level-security-for-tenants-in-postgres>
-[^9]: Qdrant, *Multitenancy* (payload partitioning, `is_tenant` payload index, tiered multitenancy v1.16+). <https://qdrant.tech/documentation/manage-data/multitenancy/>
+[^9]: Qdrant, *Multitenancy*. <https://qdrant.tech/documentation/manage-data/multitenancy/>
 [^10]: SYSTRAN, *faster-whisper — High-throughput Whisper inference on CPU and GPU (CTranslate2)*. <https://github.com/SYSTRAN/faster-whisper>
-[^11]: Google, *EmbeddingGemma 2* (740M including 270M text, 768 MRL dimensions → 128, 8k context, text + image + audio + video + code, Apache 2.0), 2026-10-06. <https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/>; Ollama, *embeddinggemma-2* (tags `270m` 378 MB, `latest` 1.3 GB), accessed 2026-10-10. <https://ollama.com/library/embeddinggemma-2>; NVIDIA, *Nemotron-3-Embed-8B-BF16* (4096 dimensions, 32k tokens, RTEB 78.46 NDCG@10, OpenMDW 1.1; 1B BF16 / 1B NVFP4 variants), 2026-07-16. <https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16>
-[^12]: A. Garcia, *sqlite-vss* (README: "sqlite-vss is not in active development", effort moved to sqlite-vec), accessed 2026-10-10. <https://github.com/asg017/sqlite-vss>
-[^13]: Model Context Protocol, *Key Changes — 2026-07-28* (removal of `Mcp-Session-Id` and the `initialize` handshake, `server/discover`, Multi Round-Trip Requests, deprecation of Roots / Sampling / Logging and Dynamic Client Registration, deprecation window of at least twelve months). <https://modelcontextprotocol.io/specification/2026-07-28/changelog>
-[^14]: Qdrant, *Releases* (v1.19.0, 5 August 2026: TurboQuant 4-bit as primary storage, `cold` / `cached` / `pinned` tiers; v1.19.2 on 5 October 2026: filtered searches returning zero results #10903, Gridstore torn writes #10837, no-API-key warning #10852). <https://github.com/qdrant/qdrant/releases> · <https://github.com/qdrant/qdrant/releases/tag/v1.19.2> · Qdrant, *Release v1.20.0* (`turbo8` / `turbo16` types, BM25 on the full-text index, `audit.output`, `enforce_internal_auth` by default with an API key, rejection of vector names outside the segment), 22 October 2026. <https://github.com/qdrant/qdrant/releases/tag/v1.20.0>; Milvus, *Releases* (v3.0.0 GA on 2026-07-29, External Collection Parquet / Lance / Iceberg). <https://github.com/milvus-io/milvus/releases>; Milvus, *GHSA-v48h-wg8v-4qxq* (critical, CVSS 9.8: unauthenticated management endpoints on port 9091, persistent configuration changes up to disabling authentication; versions 2.6.16 to 2.6.24 and 3.0.0 to 3.0.2; fix `common.security.adminAuthEnabled` in 3.0.3 and `common.security.managementMetricsOnly` in 2.6.25, both `false` by default: upgrading alone does not protect) and *GHSA-wmff-wfqp-j3gr* (high, CVSS 7.5: unauthenticated reading of configuration secrets; fixed by default in 3.0.3 and 2.6.25; rotate credentials if the port was exposed), 2026-11-24. <https://github.com/milvus-io/milvus/security/advisories/GHSA-v48h-wg8v-4qxq> · <https://github.com/milvus-io/milvus/security/advisories/GHSA-wmff-wfqp-j3gr>; pgvector, *CHANGELOG* (0.8.3 of 2026-06-17: "Fixed possible index corruption with HNSW vacuuming"; 0.8.6 and 0.8.7 of 2026-10-01: "Fixed buffer overflow with IVFFlat index build"). <https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md>
-[^15]: Hugging Face, *smolagents — Releases* (latest version v1.26.0 of 2026-05-29; maintenance commits only since), accessed 2026-10-10. <https://github.com/huggingface/smolagents/releases>
-[^16]: IBM, *Granite 4.2 8B* (Apache 2.0, OpenAI-format tool calling, thinking / low-effort modes), 2026-08-25. <https://huggingface.co/ibm-granite/granite-4.2-8b>; Qwen, *Qwen3.8-27B* (thinking mode can be enabled or disabled), August 2026. <https://huggingface.co/Qwen/Qwen3.8-27B>
-[^17]: Ollama, *API — Generate embeddings* (`POST /api/embed`, `input` field string or array, `truncate` / `dimensions` options; no `/api/embeddings` endpoint documented), accessed 2026-10-10. <https://docs.ollama.com/api/embed>
-[^18]: Mistral AI, *Voxtral Mini 4B Realtime 2602* (real-time streaming transcription, 13 languages, BF16, one GPU ≥ 16 GB; Apache 2.0), Hugging Face, February 2026. <https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602>
+[^11]: Google, *EmbeddingGemma 2*, 2026-10-06. <https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/>; Ollama, *embeddinggemma-2* (tags `270m` 378 MB, `latest` 1.3 GB), accessed 2026-10-10. <https://ollama.com/library/embeddinggemma-2>; NVIDIA, *Nemotron-3-Embed-8B-BF16*, 2026-07-16. <https://huggingface.co/nvidia/Nemotron-3-Embed-8B-BF16>
+[^12]: A. Garcia, *sqlite-vss*, accessed 2026-10-10. <https://github.com/asg017/sqlite-vss>
+[^13]: Model Context Protocol, *Key Changes — 2026-07-28*. <https://modelcontextprotocol.io/specification/2026-07-28/changelog>
+[^14]: Qdrant, *Releases* (5 August 2026). <https://github.com/qdrant/qdrant/releases> · <https://github.com/qdrant/qdrant/releases/tag/v1.19.2> · Qdrant, *Release v1.20.0*, 22 October 2026. <https://github.com/qdrant/qdrant/releases/tag/v1.20.0>; Milvus, *Releases* (2026-07-29). <https://github.com/milvus-io/milvus/releases>; Milvus, *GHSA-v48h-wg8v-4qxq* and *GHSA-wmff-wfqp-j3gr*, 2026-11-24. <https://github.com/milvus-io/milvus/security/advisories/GHSA-v48h-wg8v-4qxq> · <https://github.com/milvus-io/milvus/security/advisories/GHSA-wmff-wfqp-j3gr>; pgvector, *CHANGELOG* (2026-06-17). <https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md>
+[^15]: Hugging Face, *smolagents — Releases*, accessed 2026-10-10. <https://github.com/huggingface/smolagents/releases>
+[^16]: IBM, *Granite 4.2 8B*, 2026-08-25. <https://huggingface.co/ibm-granite/granite-4.2-8b>; Qwen, *Qwen3.8-27B* (thinking mode can be enabled or disabled), August 2026. <https://huggingface.co/Qwen/Qwen3.8-27B>
+[^17]: Ollama, *API — Generate embeddings*, accessed 2026-10-10. <https://docs.ollama.com/api/embed>
+[^18]: Mistral AI, *Voxtral Mini 4B Realtime 2602*, Hugging Face, February 2026. <https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602>
 [^19]: docling-project, *Docling* (README: MIT-licensed code, "Local execution capabilities for sensitive data and air-gapped environments", OCR of scanned PDFs, vision-language models including GraniteDocling, project hosted by LF AI & Data) and *Installation* (CPU-only installation, OCR engines EasyOCR, Tesseract, RapidOCR, OcrMac and Nemotron OCR), accessed 2026-11-20. <https://github.com/docling-project/docling> · <https://docling-project.github.io/docling/getting_started/installation/>
-[^20]: LightOn, *LightOnOCR-3: High-Performance OCR and Layout Extraction in One Model* (fr-bench-pdf2md: 74.1 for the 4B, 70.5 for the 0.8B; throughput measured on an H100 with vLLM 0.30.0) and *LightOnOCR-3-0.8B* model card (0.8B / 1B / 4B variants, Apache 2.0, vLLM serving), 2026-10-08; docling-project, *Releases* (v2.146.0 of 2026-11-03: "Add LightOnOCR-3 presets"); IBM, *Granite Docling V2 2B* (successor to SmolDocling and Granite-Docling 258M, DocLang output exportable to Markdown, HTML or JSON via docling-core, much stronger outside English and on handwriting, Transformers / vLLM / MLX, Apache 2.0; 96.5 versus 87.6 for LightOnOCR-3 4B on the publisher's nine benchmarks), accessed 2026-12-01; IBM, *Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion* (2B and 500M models, Apache 2.0, Docling), Hugging Face, 2026-11-30. <https://huggingface.co/blog/lightonai/lightonocr-3> · <https://huggingface.co/lightonai/LightOnOCR-3-0.8B> · <https://github.com/docling-project/docling/releases> · <https://huggingface.co/ibm-granite/granite-docling-v2-2b> · <https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models>
-[^21]: Sentence Transformers, *Retrieve & Re-Rank* ("A re-ranker based on a Cross-Encoder can substantially improve the final results for the user"; "a set of e.g. 100 possible candidates which are then re-ranked by the Cross-Encoder"), accessed 2026-12-08. <https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html>
-[^22]: Hugging Face, model cards and metadata retrieved on 2026-12-08: `BAAI/bge-reranker-v2-m3` (Apache 2.0, 568 million parameters), `Qwen/Qwen3-Reranker-0.6B`, `-4B` and `-8B` (Apache 2.0; "Supported Languages: 100+ Languages"), `jinaai/jina-reranker-v3` (CC BY-NC 4.0). <https://huggingface.co/BAAI/bge-reranker-v2-m3> · <https://huggingface.co/Qwen/Qwen3-Reranker-0.6B> · <https://huggingface.co/jinaai/jina-reranker-v3>
-[^23]: QwenLM, *Qwen3-Embedding*, README, "Reranker" table ("All scores are our runs based on the top-100 candidates retrieved by dense embedding model Qwen3-Embedding-0.6B"), accessed 2026-12-08. <https://github.com/QwenLM/Qwen3-Embedding/blob/main/README.md>
-[^24]: ggml-org, *llama.cpp — llama-server README* (`--rerank, --reranking`; routes `/reranking`, `/rerank`, `/v1/rerank`; "Requires a reranker model (such as bge-reranker-v2-m3)") · vLLM Project, *Scoring models*, v0.34.0 ("Cohere Rerank API (`/rerank`, `/v1/rerank`, `/v2/rerank`)"; `--runner pooling`; the original `Qwen/Qwen3-Reranker-0.6B` requires the `--hf-overrides` option given on that page) · Hugging Face, *Text Embeddings Inference*, README (`/rerank` route, `cpu-1.10` image, v1.10.1 of 2026-12-02), accessed 2026-12-08. <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md> · <https://docs.vllm.ai/en/stable/models/pooling_models/scoring/> · <https://github.com/huggingface/text-embeddings-inference>
-[^25]: Ollama, issue 3368 "Reranking models" (opened 2024-03-27, still open on 2026-12-08); no occurrence of "rerank" in `docs/api.md` on the same date. <https://github.com/ollama/ollama/issues/3368>
-[^26]: Open WebUI, *Environment Variable Configuration* (`RAG_RERANKING_MODEL`, `RAG_RERANKING_ENGINE`; "an Ollama model tag cannot be loaded"), accessed 2026-12-08. <https://docs.openwebui.com/reference/env-configuration>
-[^27]: A2A Project, *A2A and MCP* ("A2A connects the agents to each other; MCP connects each agent to its own tools") and `a2aproject/A2A` repository (Apache 2.0, "an open source project under the Linux Foundation, contributed by Google", v1.0.1 of 2026-05-28) · LiteLLM, *Agent Gateway (A2A Protocol)* ("LiteLLM follows the A2A (Agent-to-Agent) Protocol for invoking agents"), accessed 2026-12-08. <https://a2a-protocol.org/latest/topics/a2a-and-mcp/> · <https://github.com/a2aproject/A2A> · <https://docs.litellm.ai/docs/a2a>
-[^28]: Microsoft, *GraphRAG*, README ("GraphRAG indexing can be an expensive operation, please read all of the documentation to understand the process and costs involved, and start small"; "This project is largely in maintenance mode, and won't be accepting new PRs or implementing new features"), MIT license, accessed 2026-12-08. <https://github.com/microsoft/graphrag>
-[^29]: HKUDS, *LightRAG*, README (MIT license; "a lightweight knowledge-graph RAG framework and an efficient alternative to Microsoft GraphRAG"; "This drastically reduces the number of LLM calls required during both the indexing and querying phases"; "`lightrag-server` binds to all interfaces (`HOST=0.0.0.0`) and ships with authentication off"), v1.5.8 of 2026-11-23, accessed 2026-12-08. <https://github.com/HKUDS/LightRAG> · Z. Guo et al., *LightRAG: Simple and Fast Retrieval-Augmented Generation*, arXiv:2410.05779. <https://arxiv.org/abs/2410.05779>
+[^20]: LightOn, *LightOnOCR-3: High-Performance OCR and Layout Extraction in One Model* and *LightOnOCR-3-0.8B* model card, 2026-10-08; docling-project, *Releases* (2026-11-03); IBM, *Granite Docling V2 2B*, accessed 2026-12-01; IBM, *Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion* (2B and 500M models, Apache 2.0, Docling), Hugging Face, 2026-11-30. <https://huggingface.co/blog/lightonai/lightonocr-3> · <https://huggingface.co/lightonai/LightOnOCR-3-0.8B> · <https://github.com/docling-project/docling/releases> · <https://huggingface.co/ibm-granite/granite-docling-v2-2b> · <https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models>
+[^21]: Sentence Transformers, *Retrieve & Re-Rank*, accessed 2026-12-08. <https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html>
+[^22]: Hugging Face, model cards and metadata retrieved on 2026-12-08: `BAAI/bge-reranker-v2-m3` (Apache 2.0, 568 million parameters), `Qwen/Qwen3-Reranker-0.6B`, `-4B` and `-8B`, `jinaai/jina-reranker-v3` (CC BY-NC 4.0). <https://huggingface.co/BAAI/bge-reranker-v2-m3> · <https://huggingface.co/Qwen/Qwen3-Reranker-0.6B> · <https://huggingface.co/jinaai/jina-reranker-v3>
+[^23]: QwenLM, *Qwen3-Embedding*, README, "Reranker" table, accessed 2026-12-08. <https://github.com/QwenLM/Qwen3-Embedding/blob/main/README.md>
+[^24]: ggml-org, *llama.cpp — llama-server README* · vLLM Project, *Scoring models*, v0.34.0 · Hugging Face, *Text Embeddings Inference*, README, accessed 2026-12-08. <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md> · <https://docs.vllm.ai/en/stable/models/pooling_models/scoring/> · <https://github.com/huggingface/text-embeddings-inference>
+[^25]: Ollama, issue 3368 "Reranking models" (2024-03-27); no occurrence of "rerank" in `docs/api.md` on the same date. <https://github.com/ollama/ollama/issues/3368>
+[^26]: Open WebUI, *Environment Variable Configuration*, accessed 2026-12-08. <https://docs.openwebui.com/reference/env-configuration>
+[^27]: A2A Project, *A2A and MCP* and `a2aproject/A2A` repository (2026-05-28) · LiteLLM, *Agent Gateway (A2A Protocol)*, accessed 2026-12-08. <https://a2a-protocol.org/latest/topics/a2a-and-mcp/> · <https://github.com/a2aproject/A2A> · <https://docs.litellm.ai/docs/a2a>
+[^28]: Microsoft, *GraphRAG*, README ("This project is largely in maintenance mode, and won't be accepting new PRs or implementing new features"), MIT license, accessed 2026-12-08. <https://github.com/microsoft/graphrag>
+[^29]: HKUDS, *LightRAG*, README, v1.5.8 of 2026-11-23, accessed 2026-12-08. <https://github.com/HKUDS/LightRAG> · Z. Guo et al., *LightRAG: Simple and Fast Retrieval-Augmented Generation*, arXiv:2410.05779. <https://arxiv.org/abs/2410.05779>

@@ -3,7 +3,7 @@ title: "🏗️ Target architecture recommendation"
 description: Realistic path from a first trial to a sovereign custodian stack based on an open coding agent (OpenCode, Goose, Codex CLI) or OpenHands, Ollama/vLLM, LiteLLM, and SearXNG.
 sidebar:
   order: 6
-last_modified: "2026-12-12"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -79,9 +79,9 @@ Key point: the agent that **acts** on files needs more reasoning than the assist
 
 ## 📚 Sources and References
 
-[^2]: OpenHands, *Introducing Agent Canvas* (self-hosted control center, scheduled or event-driven automations, LLM profiles, local/Docker/VM/Kubernetes backends, MIT license), 2026-06-16. <https://www.openhands.dev/blog/introducing-agent-canvas>
-[^3]: OpenHands, *Use any coding agent in OpenHands with ACP* (Agent Client Protocol: Claude Code, Codex, Gemini CLI; `ACPAgent` in the SDK), 2026-06-18. <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
-[^4]: BerriAI, *GHSA-7hp6-4w63-5g45* (`internal_user` → `proxy_admin` → host execution escalation, CVSS 9.9, fixed in 1.100.4 / 1.101.3 / 1.102.2 / 1.103.1), 2026-09-30; CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822), catalog dated 2026-10-08. <https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45> · <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json>
-[^5]: LiteLLM, *Version Support Policy* (since 2026-06-29, only the four most recent stable minor lines receive fixes), 2026-06-20. <https://docs.litellm.ai/blog/version-support>
-[^6]: OpenHands Docs, *Local LLMs* (Ollama, vLLM, SGLang, LM Studio; Qwen3.6-35B-A3B recommended, ≥ 24 GB of VRAM when quantized, 32k context), updated 2026-05-21. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
-[^8]: Qwen, *Qwen2.5-Coder-32B-Instruct* (family from 0.5 to 32B, 14B and 32B under Apache 2.0, technical report arXiv:2409.12186 of September 2024); QwenLM, *Qwen3-Coder* (README: 30B-A3B, Next and 480B-A35B, no dense 14B or 32B variant), accessed 2026-11-19; Mistral AI, *Introducing Devstral 2 and Mistral Vibe CLI* (Devstral Small 2: 24B, Apache 2.0; Devstral 2: 123B, modified MIT), 2025-12-09. <https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct> · <https://github.com/QwenLM/Qwen3-Coder> · <https://mistral.ai/news/devstral-2-vibe-cli>
+[^2]: OpenHands, *Introducing Agent Canvas*, 2026-06-16. <https://www.openhands.dev/blog/introducing-agent-canvas>
+[^3]: OpenHands, *Use any coding agent in OpenHands with ACP*, 2026-06-18. <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
+[^4]: BerriAI, *GHSA-7hp6-4w63-5g45*, 2026-09-30; CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822), catalog dated 2026-10-08. <https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45> · <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json>
+[^5]: LiteLLM, *Version Support Policy*, 2026-06-20. <https://docs.litellm.ai/blog/version-support>
+[^6]: OpenHands Docs, *Local LLMs*, updated 2026-05-21. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
+[^8]: Qwen, *Qwen2.5-Coder-32B-Instruct* (arXiv:2409.12186; September 2024); QwenLM, *Qwen3-Coder*, accessed 2026-11-19; Mistral AI, *Introducing Devstral 2 and Mistral Vibe CLI*, 2025-12-09. <https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct> · <https://github.com/QwenLM/Qwen3-Coder> · <https://mistral.ai/news/devstral-2-vibe-cli>
