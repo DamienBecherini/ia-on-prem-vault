@@ -3,7 +3,7 @@ title: "🧰 Coding agents: comparison"
 description: "Which open coding agents work with a local model without an account, what each one sends off the machine by default, what it does without asking, and those that were dropped from the selection."
 sidebar:
   order: 7
-last_modified: "2026-12-07"
+last_modified: "2026-12-12"
 freshness: volatile
 prerequisites:
   - "05-agents-et-assistants-on-prem/agents-custodiens/vision-agent-custodian"
@@ -33,7 +33,7 @@ The others get a single line in the table. None of the tools on this page was tr
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode\|OpenCode]] | MIT | Yes, Ollama, LM Studio and vLLM detected automatically[^1] | Update check; no usage statistics documented[^1] | Everything: files, commands, access outside the project; only reading `.env` files is asked[^1] |
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose\|Goose]] | Apache-2.0 | Yes, Ollama, LM Studio, Docker Model Runner, built-in engine[^2] | Usage statistics only with consent, asked on first launch[^2] | Everything: autonomous mode is the default[^2] |
 | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli\|Codex CLI]] | Apache-2.0 | Yes, `--oss` for Ollama and LM Studio[^3] | Usage statistics to OpenAI; web search through an OpenAI index[^3] | Writes in the working folder, in a sandbox without network; asks before leaving it[^3] |
-| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] | MIT | Local models documented (Ollama, vLLM, SGLang, LM Studio); see its page | See its page (interface statistics) | Executes in a Docker container; heavier platform than a command-line tool |
+| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] | MIT | Yes, Ollama, LM Studio, vLLM, SGLang (sources in its page) | An install signal; other statistics with consent | Everything: confirmation off, and no sandbox if installed through npm; in a container with Docker |
 
 OpenCode, Goose and Codex CLI require no account with the vendor when used with a local model. All can be used without an interface: `opencode run`, `goose run`, `codex exec`, Agent Canvas automations.
 
@@ -54,7 +54,7 @@ OpenCode, Goose and Codex CLI require no account with the vendor when used with 
 
 Only one agent, Codex CLI, protects the machine by default. The others execute commands without asking until they are configured, and almost all of them had a security advisory in 2026 that led to command execution. The practical rule applies to all of them:
 
-- configure permissions before first use (each page gives the minimal setting);
+- configure permissions before first use (each page says what to configure);
 - cut whatever leaves the machine (usage statistics, web search, updates);
 - for an unattended task, run the agent in a disposable container or virtual machine, without secrets, with network egress limited to the model server;
 - keep the human decision at merge time (see [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|Workflow]] and [[06-mise-en-oeuvre/local-inference-security|Local inference security]]).

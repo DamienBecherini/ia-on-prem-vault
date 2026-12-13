@@ -1,9 +1,9 @@
 ---
 title: "Hermes Agent"
-description: "Open personal assistant from Nous Research (MIT), reachable through messaging apps, with a built-in local engine that needs no account; asks before dangerous commands, but runs them on the host machine by default."
+description: "Open personal assistant from Nous Research (MIT), reachable through messaging apps, with a built-in local engine and no account; asks before dangerous commands, but runs them on the host machine by default."
 sidebar:
   order: 8
-last_modified: "2026-12-07"
+last_modified: "2026-12-12"
 freshness: volatile
 prerequisites:
   - "05-agents-et-assistants-on-prem/assistants-personnels/index"
@@ -11,86 +11,46 @@ prerequisites:
 ---
 
 > [!tip] In brief
-> Hermes Agent is an assistant you write to from your messaging app or your terminal, that remembers you and acts on the computer. It can download and run an AI on your machine by itself, with no account or key. It filters dangerous commands before running them, but that filter is entrusted to an AI, and commands run by default directly on your computer. Its documentation says so itself: only isolation by the operating system truly protects you.
+> Hermes Agent is an assistant you write to from your messaging app or your terminal, that remembers you and acts on the computer. It can download and run an AI by itself on your machine, without an account or a key. It filters dangerous commands before running them, but this filter is entrusted to an AI, and commands run by default directly on your computer. Its documentation says so itself: only isolation by the system really protects.
 
-> [!warning] Same family as OpenClaw
-> Bulletin CERTFR-2026-ACT-016 targets « les assistants personnels autonomes tels qu'OpenClaw » (autonomous personal assistants such as OpenClaw); its recommendations apply to Hermes Agent: isolated environment, no sensitive data, human validation of system commands[^1].
+> [!warning] Verdict: ✅ sovereign once isolated
+> Pick it for an assistant that acts: it is the most cautious one in the selection, provided you run it in a container or a virtual machine, in version 0.23.4 at least. Bulletin CERTFR-2026-ACT-016 targets “autonomous personal assistants such as OpenClaw”; its recommendations apply to it too: isolated environment, no sensitive data, human validation of system commands[^1].
+>
+> **Local model**: built-in llama.cpp engine, no account or network once the model is downloaded[^2], or your server ([[00-lexique/ollama|Ollama]], LM Studio, [[00-lexique/vllm|vLLM]], SGLang), with at least 64,000 tokens of [[00-lexique/context-window|context]][^3].
 
-## 🔍 Quick overview
+## 📤 What leaves the machine by default
 
-Hermes Agent is a persistent personal assistant from Nous Research, under the MIT license[^2]. It runs on the command line, as a desktop app, and behind a messaging gateway (Telegram, Discord, Slack…). It can install and manage a llama.cpp engine and a model suited to the machine by itself: "Nothing leaves your computer: no account, no API key, and no network access after a model is downloaded"[^3]. It also accepts any OpenAI-compatible server ([[00-lexique/vllm|vLLM]], SGLang, [[00-lexique/ollama|Ollama]]) and LM Studio, with a model of at least 64,000 tokens of context[^4].
+- **Your requests, with the quick start.** “Free, start now” uses a model hosted by Nous Research: choose the local engine or your server[^3].
+- **The update check**: `updates.check: false`. This setting does not apply to the desktop application, which has its own update system[^4].
+- **Your exchanges**, if you go through an online messaging app.
 
-> [!warning] Sovereignty verdict
-> **✅ Sovereign once isolated**: local engine without an account, local memory, shared metrics off by default. But commands run on the host by default, and the approval filter is a model: run it in a container or a virtual machine (see "Minimal setup" below).
+Usage statistics are off, and ask for a second consent before anything is sent[^5]. The memory stays in local files.
 
-## 💡 Why this project interests us
+## ⚠️ What it does without asking
 
-It is the second most followed open personal assistant (about 269,000 GitHub stars), and the only one in the selection to embed its own local engine, with no server to install alongside[^2][^3]. Its default settings are more cautious than OpenClaw's: dangerous commands filtered, messaging users refused until you have authorized them[^5].
+- **Run on your machine the commands that a model judges low-risk.** This model refuses those it finds dangerous, and only consults you when in doubt. To configure: `approvals.mode: manual`[^6].
+- **Act outside the container, even with Docker.** `terminal.backend: docker` isolates the commands and files, and `terminal.docker_network: false` cuts their network[^7]; but MCP servers and extensions stay on the machine, and its security policy adds the code execution tool to them[^8]. As soon as it reads content you do not control (web, e-mails, shared channels), run the whole of Hermes in its Docker image, as this policy asks.
+- **Launch with the session**, on installations made since 1.0.0 (December 2026): refuse it at installation, or in Settings → System → Startup[^9].
 
-## ✅ Strengths
+One protection is in place from the start, which must not be removed: without a list of authorized users, nobody can write to it. Only put named people in it (`GATEWAY_ALLOWED_USERS`)[^6].
 
-- MIT license, frequent releases (v0.23.6 of 2026-12-02)[^2].
-- Built-in local engine, no account or key[^3].
-- Local memory: `MEMORY.md` notes and `USER.md` profile in `~/.hermes/memories/`, sessions in a local SQLite database; external memory providers (Honcho, Mem0) are added only through a plugin[^6].
-- Approval of dangerous commands by default, refused outright in scheduled tasks and in sessions with nobody to answer[^5].
-- Messaging gateway closed by default: without an allowlist, "all users are denied"; pairing by code for private messages[^5].
-- Six command execution environments, including Docker with reduced privileges (`--cap-drop ALL`, `no-new-privileges`)[^5].
+## 🛡️ Security advisories
 
-## ⚠️ Limits and risks
-
-- **Commands on the host by default.** The default execution environment is `local`: "The default runs commands directly on the host"[^7].
-- **The filter is a model.** In `smart` mode (the default), an auxiliary model judges the risk: it alone approves what it deems low-risk, refuses what it judges dangerous, and asks the human only when in doubt[^5].
-- **The agent does not isolate itself.** The project's security policy says: "The only security boundary against an adversarial LLM is the operating system"; the command execution environment does not isolate the code execution tool, MCP subprocesses or plugins. The supported stance for uncontrolled content (web, incoming email, shared channels) is to run the whole process in a container[^7].
-- **Three security advisories in 2026**, two of them high severity: a user admitted on the messaging gateway could run commands on the host through `/goal gate add` (fixed in 0.21.1); an environment file could impose arbitrary variables (fixed in 0.23.2)[^8].
-- **Hosted quick start.** The "Free, start now" mode uses a model hosted by Nous Research: explicitly choose the local engine or your own server[^4].
-- No bug bounty program[^7].
-
-## 🔒 Sovereignty and privacy
-
-- **Data:** sent to the configured model provider; none if the local engine is used[^3].
-- **Model:** built-in local engine, or OpenAI-compatible server[^3][^4].
-- **Memory:** local Markdown files and SQLite[^6].
-- **Telemetry:** shared metrics off by default, and nothing is sent without a second consent; the update check, however, is on by default (`updates.check`)[^9][^10].
-- **100% offline mode:** yes with the local engine and the update check turned off.
-- **Verdict:** ✅ sovereign once isolated in a container or a virtual machine.
-
-## 🛠️ Minimal setup
-
-In `~/.hermes/config.yaml`[^5][^10][^11]:
-
-```yaml
-terminal:
-  backend: "docker"      # commands in a hardened container, not on the host
-  docker_network: false  # container with no network (open by default)
-approvals:
-  mode: manual           # a human approves every dangerous command
-updates:
-  check: false
-```
-
-For an assistant reachable from outside (messaging, email, web), run the whole of Hermes in its Docker image, as its security policy recommends, and allow only named users (`TELEGRAM_ALLOWED_USERS`, `GATEWAY_ALLOWED_USERS`)[^5][^7].
-
-## 📊 Project maturity
-
-A very active project (MIT, about 269,000 stars), published by Nous Research, which also sells optional access to hosted models and tools (Nous Portal)[^2][^4]. Few security advisories published given its reach, but one of them, in December 2026, opened command execution to any admitted user[^8].
+No published advisory without a fix as of 12 December 2026. Three in 2026, two of them of high severity, fixed in 0.23.4 at the latest; one let any user admitted on the messaging app run commands on the machine[^10].
 
 ## 🔗 See also
 
-- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/openclaw|OpenClaw]] — same family, more widespread, more permissive by default
-- [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Personal assistants: comparison]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]]
-- [[00-lexique/prompt-injection|Prompt injection]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Local inference security]]
+[[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]] · [[00-lexique/prompt-injection|Prompt injection]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Local inference security]]
 
 ## 📚 Sources
 
-[^1]: CERT-FR, *Vulnérabilités et risques des produits d'automatisation par IA agentique sur les postes de travail* (Vulnerabilities and risks of agentic AI automation products on workstations; CERTFR-2026-ACT-016), 2026-04-13. <https://cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-016/>
-[^2]: NousResearch, *hermes-agent* (GitHub repository: MIT license, about 269,000 stars, release v0.23.6 of 2026-12-02), accessed 2026-12-07. <https://github.com/NousResearch/hermes-agent>
-[^3]: Hermes Agent Docs, *Local models* (llama.cpp engine downloaded and managed; "Nothing leaves your computer: no account, no API key, and no network access after a model is downloaded"), accessed 2026-12-07. <https://hermesagent.com/docs/user-guide/local-models>
-[^4]: Hermes Agent Docs, *Quickstart* (custom endpoint: vLLM, SGLang, Ollama; LM Studio; "at least 64,000 tokens of context"; "Free, start now" mode on the hosted model `nous/welcome`; Nous Portal optional), accessed 2026-12-07. <https://hermesagent.com/docs/getting-started/quickstart>
-[^5]: Hermes Agent Docs, *Security* (`approvals.mode`: `smart` by default, `manual`, `off`; `cron_mode`, `single_query_mode` and `unattended_mode` set to `deny`; execution environments and Docker hardening; "If no allowlists are configured and `GATEWAY_ALLOW_ALL_USERS` is not set, all users are denied"), accessed 2026-12-07. <https://hermesagent.com/docs/user-guide/security>
-[^6]: Hermes Agent Docs, *Memory* (`MEMORY.md`, `USER.md` in `~/.hermes/memories/`; sessions in `~/.hermes/state.db`) and *Memory providers* (external providers through a plugin, one at a time), accessed 2026-12-07. <https://hermesagent.com/docs/user-guide/features/memory>
-[^7]: NousResearch, *SECURITY.md* ("The only security boundary against an adversarial LLM is the operating system"; "The default runs commands directly on the host"; isolation of the whole process through the Hermes Docker image; no bug bounty), accessed 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md>
-[^8]: NousResearch, security advisories GHSA-8hwc-9vw4-p6q9 (high, 2026-12-02, CVE-2026-144411, `/goal gate add`, fixed in 0.21.1), GHSA-p22p-9ph6-gmrh (high, 2026-11-19, CVE-2026-130164, fixed in 0.23.2) and GHSA-rfch-f32v-386j (medium, 2026-12-07, fixed in 0.23.4), accessed 2026-12-07. <https://github.com/NousResearch/hermes-agent/security/advisories>
-[^9]: NousResearch, *cli-config.yaml.example* ("Shared metrics are disabled by default"; sent only with `send: true`), accessed 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/cli-config.yaml.example>
-[^10]: Hermes Agent Docs, *Updating* (`hermes config set updates.check false`; "The default is `true`"), accessed 2026-12-07. <https://hermesagent.com/docs/getting-started/updating>
-[^11]: Hermes Agent Docs, *Configuration* (`terminal.docker_network`, "default `true`"; `false` starts the container with `--network=none`), accessed 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/configuration.md>
+[^1]: CERT-FR, *Vulnérabilités et risques des produits d'automatisation par IA agentique sur les postes de travail* (CERTFR-2026-ACT-016), 2026-04-13. <https://cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-016/>
+[^2]: Hermes Agent Docs, *Local models* (“Nothing leaves your computer: no account, no API key, and no network access after a model is downloaded”), accessed 2026-12-12. <https://hermesagent.com/docs/user-guide/local-models>
+[^3]: Hermes Agent Docs, *Quickstart* (“at least 64,000 tokens of context”), accessed 2026-12-12. <https://hermesagent.com/docs/getting-started/quickstart>
+[^4]: Hermes Agent Docs, *Updating* (“this setting does not control the Desktop application's updater”), accessed 2026-12-12. <https://hermesagent.com/docs/getting-started/updating>
+[^5]: NousResearch, `cli-config.yaml.example` (“Shared metrics are disabled by default”), accessed 2026-12-12. <https://github.com/NousResearch/hermes-agent/blob/main/cli-config.yaml.example>
+[^6]: Hermes Agent Docs, *Security*, `approvals.mode` (`smart` by default) and user lists (“all users are denied”), accessed 2026-12-12. <https://hermesagent.com/docs/user-guide/security>
+[^7]: Hermes Agent Docs, *Configuration*, `terminal.docker_network` (“default true”), accessed 2026-12-12. <https://hermesagent.com/docs/user-guide/configuration>
+[^8]: NousResearch, `SECURITY.md`, § 2.2 (“The only security boundary against an adversarial LLM is the operating system”), accessed 2026-12-12. <https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md>
+[^9]: NousResearch, *Release v1.0.0* (“New installs start Hermes at login”), 2026-12-08. <https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0>
+[^10]: NousResearch, advisories GHSA-8hwc-9vw4-p6q9 (high, `/goal gate add`), GHSA-p22p-9ph6-gmrh (high) and GHSA-rfch-f32v-386j (medium), accessed 2026-12-12. <https://github.com/NousResearch/hermes-agent/security/advisories>

@@ -5,7 +5,7 @@ description: >
   voice and meetings, evaluated on what leaves the machine by default and what they do without asking.
 sidebar:
   order: 1
-last_modified: "2026-12-07"
+last_modified: "2026-12-12"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -32,7 +32,7 @@ The guide details only the tools it recommends: **living project**, **open code*
 
 | Tool | License | For whom | What leaves by default |
 | :-- | :-- | :-- | :-- |
-| [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui\|Open WebUI]] | Open WebUI License (BSD-3 with branding clause) | Team, web portal | Nothing with the official Docker image (statistics off by default); to be turned off yourself with a pip install |
+| [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui\|Open WebUI]] | Open WebUI License (BSD-3 with branding clause) | Team, web portal | Update check and downloads from Hugging Face (`OFFLINE_MODE=true` turns them off); statistics off in the official Docker image, to be turned off yourself with a pip install |
 | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/anythingllm\|AnythingLLM]] | MIT | Team or workstation, documents and workspaces | Anonymous statistics on, to be turned off (`DISABLE_TELEMETRY=true`); web search through You.com by default |
 | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai\|Jan]] | Apache-2.0 | Workstation | Nothing without consent: statistics offered at first launch |
 
@@ -85,18 +85,9 @@ No page for now; these building blocks run entirely locally.
 
 ---
 
-## 📋 Shared evaluation criteria
+## 📋 How to read a page
 
-Each solution page in this section evaluates the project against the same 6 criteria:
-
-1. **Data location** — do your files stay on your machine?
-2. **Model routing** — does inference run locally (Ollama, llama.cpp) or through a cloud API?
-3. **Persistent memory** — does the assistant remember your context between sessions? Where does it store it?
-4. **Telemetry** — does the software send metrics, logs or prompts to its servers?
-5. **Offline mode** — does it work without an Internet connection?
-6. **Sovereignty verdict** — ✅ natively sovereign / ⚠️ configurable / ❌ incompatible with strict on-prem
-
-The full grid and the audit protocol are detailed in [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]].
+Each page answers the same questions: when to choose the tool and from which version, which local model it works with, what leaves the machine by default, what it does without asking, and its security advisories. To evaluate a tool that has no page, the full 6-criteria grid and the audit protocol are in [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]].
 
 > [!tip] Quick read
 > If you want to start without accidental cloud use, begin with Jan (Apple Silicon, Windows or Linux; Intel Macs no longer load local models since v0.8.5)[^4]. If you want a team interface, look at Open WebUI — accepting its branding-clause license beyond 50 users and a stream of security fixes to follow closely[^5]. For an assistant that acts, Hermes Agent is the most cautious by default; OpenClaw is the most widespread, to be reserved for an isolated machine.
