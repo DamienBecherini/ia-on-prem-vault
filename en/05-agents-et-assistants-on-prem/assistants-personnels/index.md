@@ -5,7 +5,7 @@ description: >
   voice and meetings, evaluated on what leaves the machine by default and what they do without asking.
 sidebar:
   order: 1
-last_modified: "2026-12-12"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -87,7 +87,7 @@ No page for now; these building blocks run entirely locally.
 
 ## 📋 How to read a page
 
-Each page answers the same questions: when to choose the tool and from which version, which local model it works with, what leaves the machine by default, what it does without asking, and its security advisories. To evaluate a tool that has no page, the full 6-criteria grid and the audit protocol are in [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]].
+Each page starts with a verdict: when to choose the tool, and from which version. Then come its strengths, its limits and risks (what it does without asking, the setting that fixes each pitfall, its security advisories), then what it does with your data: where it stays, with which local model, and what leaves the machine by default. To evaluate a tool that has no page, the full 6-criteria grid and the audit protocol are in [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]].
 
 > [!tip] Quick read
 > If you want to start without accidental cloud use, begin with Jan (Apple Silicon, Windows or Linux; Intel Macs no longer load local models since v0.8.5)[^4]. If you want a team interface, look at Open WebUI — accepting its branding-clause license beyond 50 users and a stream of security fixes to follow closely[^5]. For an assistant that acts, Hermes Agent is the most cautious by default; OpenClaw is the most widespread, to be reserved for an isolated machine.
