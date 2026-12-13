@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Un agent custodien doit être autonome dans l'analyse, mais conservateur dans l'action. Le workflow ci-dessous garde cette séparation nette.

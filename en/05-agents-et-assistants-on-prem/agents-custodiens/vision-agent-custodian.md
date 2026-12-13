@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 A **[[00-lexique/agent-custodian|custodian agent]]** is an [[00-lexique/autonomous-agent|autonomous agent]] tasked with maintaining a digital asset: Markdown vault, technical documentation, Git repository, source backlog, link index, or knowledge base.

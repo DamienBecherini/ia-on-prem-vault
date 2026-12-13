@@ -11,8 +11,7 @@ niveau: intermediate
 last_modified: "2026-12-13"
 last_verified: "2026-06-06"
 verified_by: "Sonnet 4.6"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 ## Short definition

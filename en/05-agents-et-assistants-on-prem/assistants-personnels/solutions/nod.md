@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-11-29"
 verified_by: "Opus 5.5"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 prerequisites:
   - "05-agents-et-assistants-on-prem/assistants-personnels/index"
   - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"

@@ -10,8 +10,7 @@ prerequisites:
   - "01-fondations/quantization-4bit-8bit"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 > [!tip] In brief

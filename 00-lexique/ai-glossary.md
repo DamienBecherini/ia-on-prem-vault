@@ -4,8 +4,7 @@ description: "Glossaire central de l'IA on-premise : notions clés, parcours de 
 last_modified: "2026-12-07"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Ce glossaire centralise les notions clés de l'IA on-premise.  

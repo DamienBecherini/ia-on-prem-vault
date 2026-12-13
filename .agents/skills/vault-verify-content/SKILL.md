@@ -114,7 +114,7 @@ last_verified: YYYY-MM-DD              # today's date
 verified_by: <editorial.defaultAgent>    # from site.config.json
 ```
 
-Do not set `verified_hitl` — that field is set after explicit human sign-off, using `editorial.hitl` from `site.config.json` (record the approval in the PR or plan, not necessarily a run log).
+Do not set `verified_hitl` — that field is set after explicit human sign-off, as `verified_hitl: true` (unquoted, no `verified_hitl_url`; name and link come from `editorial.hitl` in `site.config.json`). Record the approval in the PR or plan, not necessarily a run log.
 
 If the page does not yet have these fields, add them after the existing frontmatter keys.
 

@@ -8,8 +8,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Not all local AI applications do the same thing. Before choosing a tool, it helps to understand which **architectural category** it belongs to — and what that category implies for hardware, complexity, and sovereignty.

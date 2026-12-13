@@ -6,9 +6,8 @@ sidebar:
 prices_valid_as_of: "2026-10"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
-verified_hitl: "Damien BECHERINI"
+verified_hitl: true
 last_modified: "2026-12-13"
-verified_hitl_url: "https://damien.becherini.fr"
 ---
 
 > [!tip] In brief
