@@ -3,82 +3,60 @@ title: "OpenHands"
 description: Software development agent platform (Agent Canvas, SDK, Docker sandbox), powerful but heavier to operate than a simple CLI.
 sidebar:
   order: 3
-last_modified: "2026-12-07"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
 verified_hitl_url: "https://damien.becherini.fr"
+prerequisites:
+  - "05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code"
+  - "05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop"
 ---
 
-## 🔍 Quick overview
+> [!tip] In brief
+> OpenHands is an open platform for handing development tasks to agents, from a web page or on a schedule. It installs on your side and can work with an AI installed on your machines. But its simplest installation gives the agent access to all your files, and it acts without asking: you have to choose the container installation. It also needs more upkeep than a simple command-line tool.
 
-OpenHands is a software development agent platform (MIT): Python SDK, Docker sandbox and, since June 2026, **Agent Canvas**, a self-hosted control center that launches sessions and scheduled or event-driven automations (Slack, GitHub, Linear) on local, Docker, VM, or Kubernetes backends. Agent Canvas drives the OpenHands agent or, via the Agent Client Protocol (ACP), third-party agents such as Claude Code, Codex, or Gemini CLI[^1][^5][^6]. The agent explores, modifies, executes, and iterates in a controlled environment[^2]. The original CLI is no longer actively maintained: its documentation points to Agent Canvas[^12].
-
-## 💡 Why this project interests us
-
-OpenHands is relevant when the custodian agent must go beyond simple file editing: test execution, isolated environment, long tasks, web interface, sandbox, and more structured orchestration.
-
-Since June 2026, it is also an orchestration layer: via ACP, the same Agent Canvas can start with a vendor agent (Claude Code, Codex) and then switch to the OpenHands agent connected to a local model without changing interface — an MVP → sovereign target path without a rewrite[^6].
+> [!warning] Verdict: ⚠️ configurable
+> Pick it when a command-line agent is no longer enough; to maintain pages or a single repository, it is too much. Install it with Docker, in version 1.26.0 at least.
 
 ## ✅ Strengths
 
-- Docker sandbox to isolate execution[^3].
-- Local/self-hosted model support via LM Studio (proprietary, freemium), Ollama, vLLM, or SGLang; in Q2 2026 the docs recommend Qwen3.6-35B-A3B with at least 24 GB of VRAM when quantized and a 32k-token context[^4][^8].
-- More complete architecture than a CLI.
-- Can serve as a base for a more ambitious custodian agent.
+- **More than an agent: a control station.** A web interface (Agent Canvas) launches sessions and tasks scheduled or triggered by GitHub, Slack or Linear, on the machine, in Docker containers, virtual machines or a Kubernetes cluster[^1].
+- **A single screen for several agents.** Through a common protocol, ACP, it also drives Claude Code, Codex or Gemini CLI: you can start with an online agent and move to a local model without changing the interface[^2].
+- **A Docker sandbox**, with one container per conversation if you ask for it[^3].
+- **Open**: MIT license[^1].
 
-## ⚠️ Limitations and risks
+## ⚠️ Limits and risks
 
-- Heavier setup: Docker, volumes, images, LLM configuration.
-- Local models must be powerful for agentic tasks[^4].
-- Larger attack surface than a command-line agent: before v1.25.0 (6 October 2026), the local stack listened on all interfaces and exposed its session key in the home page, readable from the local network; since then, launchers bind to `127.0.0.1` by default and the Docker image no longer ships a key without explicit opt-in. Require ≥ 1.25.0 (preferably ≥ 1.26.0, see telemetry) and only publish the interface behind an authenticated proxy[^10].
-- Can be oversized for simple vault audits.
-- The agent executes the code it generates: ANSSI recommends prohibiting the automatic execution of AI-generated code in the development environment and its automatic commit to repositories (R30 of the ANSSI-PA-102 guide). Keep the Docker sandbox separate from developer workstations and secrets, and do not let the agent commit to a code repository without human review[^11].
+- **Heavy to set up**: Docker, volumes, images and model configuration, to be maintained.
+- **You need a powerful local model.** The documentation recommends Qwen3.6-35B-A3B, with at least 24 GB of video memory in quantized form and 32,000 tokens of context[^4].
+- **With the npm installation, it reads and modifies all your files.** It launches the agent directly on the machine, without a sandbox. To configure: the Docker installation, mounting only the project folder; `OH_CONVERSATION_RUNTIME=docker` gives each conversation its own container[^3].
+- **It acts without asking.** Confirmation mode is off at the start: turn it on in the verification settings[^5].
+- **It runs the code it writes.** ANSSI recommends prohibiting the automatic execution of AI-generated code in the development environment, and its automatic commit: keep OpenHands away from developer workstations and secrets, and review before any commit[^6].
+- **It opens itself to the network, if you publish it.** The interface only listens on the local machine since 1.25.0; before that, its session key could be read from the network[^7]. For a team: the `--public` mode, which requires a key, behind an authenticated proxy[^8].
+- **Security advisories.** No published advisory without a fix as of 12 December 2026. Only one in 2026, of high severity (command injection, March), fixed[^9]. The defects fixed in 1.25.0 and 1.26.0 were not the subject of an advisory: also follow the release notes.
 
 ## 🔒 Sovereignty and privacy
 
-- **Data:** local if instance and model are local.
-- **Model:** local possible via Ollama/vLLM/LM Studio; cloud possible per provider.
-- **Memory:** depends on session and Docker workspace.
-- **Telemetry:** the interface embeds PostHog; before v1.26.0 (8 October 2026), even with `VITE_DO_NOT_TRACK=1` or the browser's Do Not Track, it still contacted `z.openhands.dev`: use ≥ 1.26.0, enable Do Not Track and block this domain on egress; in Agent Canvas, select only local/Docker/internal VM backends, never "OpenHands Cloud"[^5][^9].
-- **100% offline mode:** possible but requires preloaded images/models.
-- **Verdict:** ⚠️ configurable — sovereign if self-host + local LLM, heavy to harden.
-
-## 🔗 Possible integration in this vault
-
-OpenHands becomes interesting if the agent must:
-
-- run builds/tests;
-- work in a reproducible sandbox;
-- execute complex tools;
-- strongly isolate the workspace.
-
-Since June 2026, Agent Canvas lets you define an automation (scheduled, or triggered by GitHub/Slack/Linear) that launches the agent on an internal Docker or VM backend, with a dedicated LLM profile pointing to Ollama or vLLM: this is the controlled runner of step 2 of the [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|trajectory]], with no home-made script[^5].
-
-For simple Markdown maintenance, a command-line agent ([[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]]) is lighter; Aider, which filled that role, has had no commit since May 2026[^7]. The OpenHands CLI is not a fallback: its documentation says it is no longer actively maintained and points to Agent Canvas, which installs via npm, npx, or Docker[^12].
-
-## 📊 Project maturity
-
-Very active project (MIT, about 95,000 stars and several releases per week in Q4 2026), large community, many components; Agent Canvas, released in June 2026, is no longer labeled "beta" in the README. High maturity, but also high operational complexity[^1].
+- **Data**: it stays with you if the instance and the model are local. Your sessions go to the vendor if you choose “OpenHands Cloud” among the execution machines: keep only internal machines (local, Docker, virtual machine)[^1].
+- **Model**: local through LM Studio, [[00-lexique/ollama|Ollama]], [[00-lexique/vllm|vLLM]] or SGLang[^4]; an online provider remains possible.
+- **Telemetry**: an install signal is sent at first launch, before any consent; the other statistics (PostHog) wait for your consent[^10]. To configure: `VITE_DO_NOT_TRACK=1`, which only really turns everything off since 1.26.0[^11]; to be safe, also block `z.openhands.dev` outbound.
+- **Offline**: possible, with the images and models downloaded in advance.
 
 ## 🔗 See also
 
-- [[00-lexique/agent-custodian|Custodian agent]] · [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|HITL Workflow]]
-- [[00-lexique/appel-outils|Tool calling]] · [[00-lexique/vllm|vLLM]] · [[00-lexique/litellm|LiteLLM]]
-- [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|🧰 Coding agents: comparison]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode|OpenCode]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose|Goose]] · [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli|Codex CLI]]
-- [[06-mise-en-oeuvre/local-inference-security|🔐 Inference security]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]]
+[[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]] · [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|Target architecture]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Local inference security]]
 
 ## 📚 Sources
 
-[^1]: OpenHands GitHub README (repository presented as "Agent Canvas", with no "beta" mention, MIT, v1.50.0 of 2026-12-07), accessed 2026-12-07. <https://github.com/OpenHands/OpenHands>
-[^2]: OpenHands Docs, *Local setup*. <https://docs.openhands.dev/openhands/usage/run-openhands/local-setup>
-[^3]: OpenHands Docs, *Docker Sandbox*. <https://docs.openhands.dev/sdk/guides/agent-server/docker-sandbox>
-[^4]: OpenHands Docs, *Local LLMs* (LM Studio, Ollama, vLLM, SGLang; Qwen3.6-35B-A3B recommended, ≥ 24 GB of VRAM when quantized, 32k context), updated 2026-05-21. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
-[^5]: OpenHands, *Introducing Agent Canvas* (scheduled and event-driven Slack/GitHub/Linear workflows, LLM profiles, local/Docker/VM/Kubernetes/OpenHands Cloud backends, MIT license), 2026-06-16. <https://www.openhands.dev/blog/introducing-agent-canvas>
-[^6]: OpenHands, *Use any coding agent in OpenHands with ACP* (Agent Client Protocol: Claude Code, Codex, Gemini CLI, or any compatible agent; `ACPAgent` in the SDK), 2026-06-18. <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
-[^7]: Aider-AI, *aider* (GitHub repository: last commit on 2026-05-22, latest release v0.86.0 of 2025-08-09), accessed 2026-10-10. <https://github.com/Aider-AI/aider>
-[^8]: LM Studio, *Introducing LM Studio Bionic* (proprietary application, local models via the LM Studio runtime, paid "Secure Cloud" offering), 2026-07-16. <https://lmstudio.ai/blog/introducing-lm-studio-bionic>
-[^9]: OpenHands, *Release v1.26.0* (PR #18086: PostHog is no longer initialized under Do Not Track; before, `VITE_DO_NOT_TRACK=1` or the browser DNT did not prevent calls to `z.openhands.dev`), 2026-10-08. <https://github.com/OpenHands/OpenHands/releases/tag/v1.26.0> · <https://github.com/OpenHands/OpenHands/pull/18086>
-[^10]: OpenHands, *Release v1.25.0* (PR #17007 "keep local session keys off externally reachable listeners"; issue #16879: listening on all interfaces, session key in an unauthenticated `index.html`), 2026-10-06. <https://github.com/OpenHands/OpenHands/releases/tag/v1.25.0> · <https://github.com/OpenHands/OpenHands/pull/17007>
-[^11]: ANSSI, *Recommandations de sécurité pour un système d'IA générative* (ANSSI-PA-102, section 5.5, R30 "Contrôler systématiquement le code source généré par IA": prohibit the automatic execution of generated code in the development environment and its automatic commit to repositories), 2024-04-29. <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
-[^12]: OpenHands Docs, *CLI: Quick Start* (warning at the top of the page: "The OpenHands CLI is no longer actively maintained"; page kept for existing users, points to Agent Canvas via npm, npx, or Docker) and *OpenHands-CLI* repository (last release 1.16.0 of 2026-05-08, last push on 2026-10-22), accessed 2026-12-07. <https://docs.openhands.dev/openhands/usage/cli/quick-start> · <https://github.com/OpenHands/OpenHands-CLI>
+[^1]: OpenHands, *Introducing Agent Canvas* (“from a local setup to Docker containers, remote VMs, Kubernetes clusters”; “OpenHands is MIT licensed”), 2026-06-16, accessed 2026-12-13. <https://www.openhands.dev/blog/introducing-agent-canvas>
+[^2]: OpenHands, *Use any coding agent in OpenHands with ACP* (“Claude Code, Codex, or the Gemini CLI”), 2026-06-18. <https://www.openhands.dev/blog/use-any-coding-agent-in-openhands-with-acp>
+[^3]: OpenHands, README, “Option 1: Without a Sandbox” (“the agent will have full access to your filesystem!”), options 2 and 3, accessed 2026-12-12. <https://github.com/OpenHands/OpenHands>
+[^4]: OpenHands Docs, *Local LLMs* (“A recent GPU with at least 24GB of VRAM for quantized variants”), accessed 2026-12-12. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
+[^5]: OpenHands, `src/services/settings.ts` (`confirmation_mode: false`), accessed 2026-12-12. <https://github.com/OpenHands/OpenHands/blob/main/src/services/settings.ts>
+[^6]: ANSSI, *Recommandations de sécurité pour un système d'IA générative* (ANSSI-PA-102, R30), 2024-04-29. <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
+[^7]: OpenHands, *Release v1.25.0*, PR #17007 (“keep local session keys off externally reachable listeners”), 2026-10-06. <https://github.com/OpenHands/OpenHands/pull/17007>
+[^8]: OpenHands, `docs/SELF_HOSTING.md` (`LOCAL_BACKEND_API_KEY`, `--public`), accessed 2026-12-12. <https://github.com/OpenHands/OpenHands/blob/main/docs/SELF_HOSTING.md>
+[^9]: OpenHands, advisory GHSA-7h8w-hj9j-8rjw (2026-03-23), accessed 2026-12-12. <https://github.com/OpenHands/OpenHands/security/advisories>
+[^10]: OpenHands, `src/services/telemetry.ts` (“Install event (canvas_install): Sent immediately on first use, regardless of consent”), accessed 2026-12-12. <https://github.com/OpenHands/OpenHands/blob/main/src/services/telemetry.ts>
+[^11]: OpenHands, *Release v1.26.0*, PR #18086 (before, the interface contacted `z.openhands.dev` despite this setting), 2026-10-08. <https://github.com/OpenHands/OpenHands/pull/18086>

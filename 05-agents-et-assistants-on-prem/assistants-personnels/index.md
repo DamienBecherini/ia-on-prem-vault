@@ -5,7 +5,7 @@ description: >
   et actions, voix et réunions, évalués sur ce qui sort de la machine par défaut et ce qu'ils font sans demander.
 sidebar:
   order: 1
-last_modified: "2026-12-07"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -32,7 +32,7 @@ Le guide ne détaille que les outils qu'il recommande : **projet vivant**, **cod
 
 | Outil | Licence | Pour qui | Ce qui sort par défaut |
 | :-- | :-- | :-- | :-- |
-| [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui\|Open WebUI]] | Open WebUI License (BSD-3 avec clause de marque) | Équipe, portail web | Rien avec l'image Docker officielle (statistiques coupées par défaut) ; à couper soi-même en installation pip |
+| [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui\|Open WebUI]] | Open WebUI License (BSD-3 avec clause de marque) | Équipe, portail web | Vérification des mises à jour et téléchargements depuis Hugging Face (`OFFLINE_MODE=true` les coupe) ; statistiques coupées dans l'image Docker officielle, à couper soi-même en installation pip |
 | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/anythingllm\|AnythingLLM]] | MIT | Équipe ou poste, documents et espaces de travail | Statistiques anonymes actives, à couper (`DISABLE_TELEMETRY=true`) ; recherche web par You.com par défaut |
 | [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai\|Jan]] | Apache-2.0 | Poste de travail | Rien sans accord : statistiques proposées au premier lancement |
 
@@ -85,18 +85,9 @@ Aucune fiche pour l'instant ; ces briques fonctionnent entièrement en local.
 
 ---
 
-## 📋 Critères d'évaluation communs
+## 📋 Comment lire une fiche
 
-Chaque fiche solution de cette section évalue le projet selon les mêmes 6 critères :
-
-1. **Localisation des données** — vos fichiers restent-ils sur votre machine ?
-2. **Routage du modèle** — l'inférence se fait-elle localement (Ollama, llama.cpp) ou via une API cloud ?
-3. **Mémoire persistante** — l'assistant mémorise-t-il votre contexte entre les sessions ? Où stocke-t-il cela ?
-4. **Télémétrie** — le logiciel envoie-t-il des métriques, logs ou prompts à ses serveurs ?
-5. **Mode offline** — fonctionne-t-il sans connexion Internet ?
-6. **Verdict souveraineté** — ✅ souverain natif / ⚠️ configurable / ❌ incompatible on-prem strict
-
-La grille complète et le protocole d'audit sont détaillés dans [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]].
+Chaque fiche donne d'abord un verdict : dans quel cas choisir l'outil, et à partir de quelle version. Viennent ensuite ses points forts, ses limites et risques (ce qu'il fait sans demander, le réglage qui corrige chaque piège, ses avis de sécurité), puis ce qu'il fait de vos données : où elles restent, avec quel modèle local, et ce qui sort de la machine par défaut. Pour évaluer un outil qui n'a pas de fiche, la grille complète en 6 critères et le protocole d'audit sont dans [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]].
 
 > [!tip] Lecture rapide
 > Si vous voulez démarrer sans risque de cloud involontaire, commencez par Jan (Apple Silicon, Windows ou Linux ; les Mac Intel ne chargent plus de modèles locaux depuis la v0.8.5)[^4]. Si vous voulez une interface d'équipe, regardez Open WebUI — en acceptant sa licence à clause de marque au-delà de 50 utilisateurs et un train de correctifs de sécurité à suivre de près[^5]. Pour un assistant qui agit, Hermes Agent est le plus prudent par défaut ; OpenClaw le plus répandu, à réserver à une machine isolée.

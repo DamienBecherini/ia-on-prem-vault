@@ -13,7 +13,22 @@
 - Never invent sources. Performance claims must be cited with relevant context or written as cautious order-of-magnitude statements.
 - Use Obsidian wikilinks for internal references and footnotes for external sources. Inside a Markdown table, write the alias separator as `\|` (`[[path\|label]]`): a bare `|` ends the cell and breaks the link (`npm test` fails on it).
 - Write the address of a source once, between angle brackets: `<https://example.org/page>`, never `[https://example.org/page](https://example.org/page)`. Obsidian and the site show the same link for both, and the short form halves the weight of the address (the notes are a fifth of the guide). Markdown pages only: in an `.mdx` file (`index.mdx`), `<…>` is read as a tag, so keep `[text](url)` there.
+- A footnote carries the source of what its sentence says today. When a newer release or announcement replaces the fact, its source replaces the older one in the note: no list of successive versions (measured on 2026-12-11: 87 notes cite three sources or more and weigh 56 KB). Applies to notes written or touched from now on, not as a rewriting campaign.
+- The parenthesis of a footnote is the proof, not a summary: the exact words of the source or the precise place (section, release, pull request, article of law), with its date. It does not say again what the sentence already says.
 - If the user explicitly asks not to use project skills or workflows, respect that request while keeping factuality and source constraints.
+
+## Tool sheets (`solutions/`): what the reader needs to judge the tool
+
+A sheet gives the reader what they need to judge the tool, about 6 to 8 KB: strengths, limits and risks, sovereignty and privacy are kept; stars, current version, release pace, installation steps and configuration blocks stay in the tool's own documentation (template decided on 2026-12-13, after a shorter one dropped the strengths; the Goose sheet is the model). In this order:
+
+1. `> [!tip] En bref` (three-storey rule below).
+2. `> [!warning] Verdict : …`: when to choose the tool, and on what conditions (minimum version included), in two or three sentences.
+3. `## ✅ Points forts`: what the tool does well for an on-premise reader, one bold lead per bullet.
+4. `## ⚠️ Limites et risques`: one bullet per limit or trap, including what the tool does without asking, with the name of the setting that closes it (« À régler : … »). No configuration block: the reader's own AI writes it from the name of the setting, and the syntax ages. Last bullet: `**Avis de sécurité.**`, what is still open and the minimum version; the fixed ones in one sentence, their identifiers in the note.
+5. `## 🔒 Souveraineté et confidentialité`: bullets **Données**, **Modèle** (which local servers), **Télémétrie** (or **Journaux**), then **Mises à jour**, **Recherche web**, **Mémoire** when they apply, and **Hors ligne**. Everything that leaves the machine by default goes here, with its setting.
+6. `## 🔗 Voir aussi` on one line, without the pages already in `prerequisites`.
+
+A rule that holds for every tool of a comparison is written once, in the comparison page.
 
 ## Lisibilité : lecture à trois étages
 

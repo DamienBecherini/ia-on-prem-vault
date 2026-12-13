@@ -5,7 +5,7 @@ description: >
   Comparison table, hardware requirements, and relationship between the two tracks.
 sidebar:
   order: 3
-last_modified: "2026-12-07"
+last_modified: "2026-12-12"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -147,9 +147,9 @@ This guide covers architecture theory. To move to practice, here are the recomme
 
 | Tool | Starting point |
 | :-- | :-- |
-| **Open coding agent** | [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code\|Coding agents comparison]] — OpenCode, Goose or Codex CLI on a local model, with the minimal setup from each page (permissions, default outbound traffic) |
+| **Open coding agent** | [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code\|Coding agents comparison]] — OpenCode, Goose or Codex CLI on a local model; each page says what to configure (permissions, default outbound traffic) |
 | **OpenHands Agent Canvas** | [Agent Canvas (README, Docker)](https://github.com/OpenHands/OpenHands) — self-hosted control center for conversations and automations of coding agents (OpenHands, or Claude Code / Codex / Gemini CLI via ACP); the SDK and the agent live in `software-agent-sdk`[^1] |
-| **LiteLLM + Ollama** | [LiteLLM proxy quickstart](https://docs.litellm.ai/docs/proxy/quick_start) — unified routing to a local model; **require version ≥ 1.106.12 / 1.108.13 / 1.109.3 / 1.110.2 depending on your line, 1.111.0 if authentication goes through JWT or SSO** (security advisory: see the [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM page]]) |
+| **LiteLLM + Ollama** | [LiteLLM proxy quickstart](https://docs.litellm.ai/docs/proxy/quick_start) — unified routing to a local model; **require version ≥ 1.112.2, or ≥ 1.108.25 on the 1.108 line without JWT or SSO authentication** (security advisory: see the [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM page]]) |
 | **SmolAgents** | [SmolAgents cookbook](https://huggingface.co/docs/smolagents/tutorials/building_good_agents) — minimal agent framework, HuggingFace (reduced activity since May 2026)[^6] |
 | **LangGraph** | [LangGraph "local agent" tutorial](https://langchain-ai.github.io/langgraph/tutorials/introduction/) — agent orchestration with state graphs |
 

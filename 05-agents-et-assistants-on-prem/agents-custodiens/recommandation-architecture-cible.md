@@ -3,7 +3,7 @@ title: "🏗️ Recommandation d'architecture cible"
 description: Trajectoire réaliste pour passer d'un premier essai à une stack custodienne souveraine basée sur un agent de code ouvert (OpenCode, Goose, Codex CLI) ou OpenHands, Ollama/vLLM, LiteLLM et SearXNG.
 sidebar:
   order: 6
-last_modified: "2026-12-07"
+last_modified: "2026-12-12"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -43,7 +43,7 @@ Stack recommandée :
 | Agent code | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode\|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose\|Goose]] ou [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli\|Codex CLI]] (voir le [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code\|comparatif]]) | Modifie fichiers et travaille avec Git |
 | Modèle local | Ollama ou vLLM + modèle agentique 27–30B (Qwen3.8-27B, Muse Glimmer 30B) ou coder spécialisé | Inférence on-prem, avec niveau de raisonnement suffisant |
 | Gateway | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM]] ([[00-lexique/litellm\|lexique]]) — **mise à jour mensuelle obligatoire** (failles exploitées en 2026, support d'un mois par ligne mineure)[^4][^5] | API OpenAI-compatible, routage, logs |
-| Recherche | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng\|SearXNG]] | Recherche web auto-hébergée |
+| Recherche | SearXNG ([[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent\|réglages]]) | Recherche web auto-hébergée |
 | Runner et sandbox | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] / Agent Canvas[^2][^3] | Agent Docker, automatisations planifiées, pilotage d'agents tiers via ACP |
 
 > [!warning] Piège fréquent

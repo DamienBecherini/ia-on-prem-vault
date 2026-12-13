@@ -3,7 +3,7 @@ title: "🏗️ Target architecture recommendation"
 description: Realistic path from a first trial to a sovereign custodian stack based on an open coding agent (OpenCode, Goose, Codex CLI) or OpenHands, Ollama/vLLM, LiteLLM, and SearXNG.
 sidebar:
   order: 6
-last_modified: "2026-12-07"
+last_modified: "2026-12-12"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
@@ -43,7 +43,7 @@ Recommended stack:
 | Code agent | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode\|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose\|Goose]] or [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli\|Codex CLI]] (see the [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code\|comparison]]) | Modifies files and works with Git |
 | Local model | Ollama or vLLM + 27–30B agentic model (Qwen3.8-27B, Muse Glimmer 30B) or specialized coder | On-prem inference with sufficient reasoning |
 | Gateway | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM]] ([[00-lexique/litellm\|lexicon]]) — **monthly update mandatory** (vulnerabilities exploited in 2026, one month of support per minor line)[^4][^5] | OpenAI-compatible API, routing, logs |
-| Search | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng\|SearXNG]] | Self-hosted web search |
+| Search | SearXNG ([[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent\|settings]]) | Self-hosted web search |
 | Runner and sandbox | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] / Agent Canvas[^2][^3] | Docker agent, scheduled automations, orchestration of third-party agents via ACP |
 
 > [!warning] Common trap

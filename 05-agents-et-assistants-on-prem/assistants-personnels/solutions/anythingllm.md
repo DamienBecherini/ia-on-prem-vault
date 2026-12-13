@@ -1,77 +1,60 @@
 ---
 title: "AnythingLLM"
-description: Application local-first pour RAG, agents, documents et workflows, avec support Ollama et télémétrie désactivable.
+description: Application ouverte (MIT) pour interroger ses documents avec un modèle local, en équipe ou sur un poste ; statistiques et recherche web en ligne sont actives par défaut, et aucun mot de passe ne protège une installation neuve.
 sidebar:
   order: 3
-last_modified: "2026-12-07"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: "Damien BECHERINI"
 verified_hitl_url: "https://damien.becherini.fr"
+prerequisites:
+  - "05-agents-et-assistants-on-prem/assistants-personnels/index"
+  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
 ---
 
-## 🔍 Vue d'ensemble rapide
+> [!tip] En bref
+> AnythingLLM est une application gratuite et ouverte pour poser des questions à ses propres documents, seul ou en équipe, avec une IA installée chez soi. Tout est dans un seul logiciel : pas d'assemblage à faire. Mais une installation neuve n'a pas de mot de passe, envoie des statistiques à l'éditeur et fait ses recherches web par un service en ligne : trois réglages à changer avant d'y mettre des documents.
 
-AnythingLLM est une application "all-in-one" pour construire un ChatGPT privé autour de vos documents : ingestion, workspaces, agents, vector database, utilisateurs et providers locaux ou cloud[^1].
-
-La version self-hosted est conçue comme **local-first** : Mintplex Labs n'héberge pas vos documents, historiques, embeddings ou paramètres si vous opérez votre propre instance[^2].
-
-## 💡 Pourquoi ce projet nous intéresse
-
-AnythingLLM est intéressant quand le besoin dépasse le simple chat local : RAG documentaire, workspaces séparés, équipe, agents et pipelines intégrés. C'est un candidat naturel pour une PME qui veut une application prête à l'emploi, sans assembler manuellement UI + vector DB + ingestion + auth.
+> [!warning] Verdict : ⚠️ configurable
+> À choisir quand le besoin est d'abord documentaire : des espaces de travail séparés par équipe ou par client, sans monter soi-même l'interface, la base vectorielle et l'import des fichiers. Version 1.11.2 au moins pour l'application de bureau ; mieux vaut la dernière.
 
 ## ✅ Points forts
 
-- **All-in-one** : documents, workspaces, agents, multi-utilisateur, vector DB et pipelines[^1].
-- **Support Ollama** : LLM et embeddings peuvent passer par Ollama en Docker[^3] ; depuis la v1.19.0 (octobre 2026), l'image Docker peut aussi embarquer un moteur local intégré (Lemonade, sur llama.cpp, accéléré en CUDA, Vulkan ou CPU), désactivé par défaut et activable via `ENABLE_BUILT_IN_LLM=true`, ce qui évite d'exploiter un serveur Ollama séparé[^6].
-- **Stockage on-prem** : en self-host, les données résident sur l'infrastructure opérée par l'utilisateur[^2].
-- **Air-gap possible** : si LLM, embeddings et vector database sont locaux[^2].
-- **Télémétrie documentée** : PostHog optionnel, désactivable via `DISABLE_TELEMETRY=true`[^1].
+- **Tout en un.** Documents, espaces de travail, agents, plusieurs utilisateurs, base vectorielle et import des fichiers, sans rien d'autre à installer[^1].
+- **Un modèle local sans serveur à part.** [[00-lexique/ollama|Ollama]] sert le modèle et les [[00-lexique/embedding|embeddings]][^2] ; l'image Docker peut aussi faire tourner elle-même le modèle, avec un moteur intégré bâti sur llama.cpp, éteint par défaut (`ENABLE_BUILT_IN_LLM=true`)[^3].
+- **Vos données restent chez vous.** En auto-hébergement, l'éditeur n'héberge ni ne voit vos documents, vos conversations, vos réglages ou vos embeddings[^4].
+- **Ouvert** : licence MIT. L'abonnement Pro n'existe que pour l'application de bureau, et l'éditeur s'engage à garder gratuit ce qui l'est[^5].
 
 ## ⚠️ Limites et risques
 
-- **Télémétrie opt-out** : elle existe ; il faut la désactiver explicitement dans un contexte strict[^1].
-- **Providers externes possibles** : OpenAI, Anthropic, Pinecone ou autres peuvent casser la souveraineté si configurés[^2].
-- **Outbound connections utiles** : modèles, CDN, GitHub ou services externes selon configuration[^1] ; depuis septembre 2026, la recherche web (chat et agents) utilise You.com par défaut, sans clé API, sauf fournisseur déjà configuré ou recherche désactivée par l'administrateur : désactivez ou remplacez ce fournisseur (SearXNG local) avant tout usage en contexte strict[^5].
-- **Complexité applicative** : plus simple qu'un assemblage maison, mais plus large qu'une UI Ollama minimaliste.
-- **Avis de sécurité** : 23 avis publiés en 2026 (le dernier le 21 septembre), dont un critique et cinq de sévérité haute. Le critique touche l'application Desktop jusqu'à la v1.11.1 : une réponse de modèle piégée y exécute du code sur le poste, sans autre geste que de discuter (corrigé en 1.11.2). Gardez l'application et l'image Docker à jour[^7].
+- **Aucun mot de passe au départ.** Sans lui, le serveur accepte toutes les requêtes[^6], et la commande Docker de la documentation ouvre le port 3001 à tout le réseau[^2]. À régler avant d'importer un document : `-p 127.0.0.1:3001:3001`, puis un mot de passe ou le mode multi-utilisateur.
+- **Un seul mot de passe donne tout.** En mode mono-utilisateur, quiconque l'a peut changer les réglages et lire toutes les conversations : pour une équipe, passer en mode multi-utilisateur[^7].
+- **Plus de choses à administrer qu'une simple interface** pour Ollama : c'est le prix du tout-en-un.
+- **Avis de sécurité.** 23 avis en 2026, dont un critique : dans l'application de bureau, une réponse piégée du modèle pouvait exécuter du code sur le poste (corrigé en 1.11.2)[^8]. **Un avis de gravité haute n'a pas de correctif déclaré** au 12 décembre 2026 : le serveur accepte les requêtes venues de n'importe quel site, et son code le fait toujours[^9]. Une page web piégée, ouverte dans votre navigateur, pourrait donc interroger votre instance ; l'éditeur juge l'attaque praticable avec Firefox, pas avec Chrome ni Edge. Raison de plus pour mettre un mot de passe : les requêtes sans jeton de connexion sont alors refusées[^6].
 
 ## 🔒 Souveraineté et confidentialité
 
-- **Données :** locales en self-host ; pas d'accès Mintplex aux documents et historiques de l'instance[^2].
-- **Modèle :** local avec Ollama/LocalAI ; cloud si provider externe configuré[^3].
-- **Mémoire :** workspaces, documents et embeddings dans le stockage de l'instance.
-- **Télémétrie :** optionnelle, anonyme, désactivable par UI ou `DISABLE_TELEMETRY=true`[^1].
-- **Mode 100% offline :** oui si providers locaux et dépendances préchargées[^2].
-- **Verdict :** ⚠️ configurable — très solide en self-host durci, pas souverain si branché à des providers cloud.
-
-Voir la grille complète : [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]].
-
-## 🔗 Intégration possible dans ce vault
-
-AnythingLLM est pertinent pour :
-
-- un portail documentaire PME ;
-- des espaces séparés par équipe ou client ;
-- des workflows RAG où l'administrateur veut éviter de composer lui-même Open WebUI + vector DB + ingestion.
-
-## 📊 Maturité du projet
-
-Projet mature et très suivi côté GitHub (environ 69 000 étoiles, v1.20.0 au 2026-11-17). La licence est MIT pour l'édition self-hosted (Docker/serveur) ; depuis la v1.15.0 (juin 2026), l'application Desktop propose un abonnement payant **AnythingLLM Pro** qui lève les limites quotidiennes des fonctions « Magic » (dictée, actions sur texte surligné, autocomplétion à l'échelle du système) et retire les filigranes des documents générés — Mintplex s'engage à ce que « ce qui est gratuit aujourd'hui le reste », et Pro n'existe que sur Desktop v1.15.0+, pas côté Docker[^4]. La version self-hosted reste suffisamment documentée pour un pilote on-prem.
+- **Données** : documents, conversations et embeddings restent dans l'instance. Ils partent si vous choisissez un fournisseur en ligne pour le modèle, les embeddings ou la base vectorielle[^4].
+- **Modèle** : local avec Ollama ou le moteur intégré ; en ligne si un fournisseur externe est choisi.
+- **Télémétrie** : des statistiques d'usage anonymes, actives par défaut. À régler : `DISABLE_TELEMETRY=true`, ou dans les réglages[^1].
+- **Recherche web** : envoyée à You.com sans que vous ayez rien à configurer. À régler : la désactiver, ou choisir votre propre instance SearXNG[^10].
+- **Autres connexions** : des téléchargements de modèles (`cdn.anythingllm.com`) et de fichiers de configuration (GitHub), même avec les statistiques coupées[^1].
+- **Hors ligne** : oui, avec le modèle, les embeddings et la base vectorielle en local ; l'éditeur décrit un fonctionnement sans aucun accès au réseau[^4].
 
 ## 🔗 Voir aussi
 
-- [[00-lexique/rag|RAG]] · [[00-lexique/vectordb|Base vectorielle]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]]
-- [[00-lexique/ollama|Ollama]] · [[06-mise-en-oeuvre/getting-started-with-ollama|🚀 Démarrer avec Ollama]]
-- [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan.ai]]
-- [[04-blueprints/scenario-b-sme-appliance|Scénario B]] · [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté]]
+[[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]] · [[04-blueprints/scenario-b-sme-appliance|Scénario B]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité de l'inférence locale]]
 
 ## 📚 Sources
 
-[^1]: AnythingLLM README — fonctionnalités, providers, télémétrie et `DISABLE_TELEMETRY`. <https://github.com/Mintplex-Labs/anything-llm/blob/master/README.md>
-[^2]: AnythingLLM Self-Hosted Terms — local-first, air-gap, stockage on-prem. <https://github.com/Mintplex-Labs/anything-llm/blob/master/TERMS_SELF_HOSTED.md>
-[^3]: AnythingLLM Docker guide — Ollama comme LLM et embedding provider. <https://github.com/Mintplex-Labs/anything-llm/blob/master/docker/HOW_TO_USE_DOCKER.md>
-[^4]: Mintplex Labs — *Release v1.15.0* (2026-06-25, « Pro removes the daily limits », « Pro is purely additive »), *AnythingLLM Pro overview* (« only available on AnythingLLM Desktop v1.15.0 and later », « Whatever is free today stays free — forever ») et *LICENSE* (MIT), consultés le 2026-10-10. <https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.15.0> · <https://docs.anythingllm.com/pro/overview> · <https://github.com/Mintplex-Labs/anything-llm/blob/master/LICENSE>
-[^5]: Mintplex Labs, *AnythingLLM and You.com bring real-time web search to everyone* (« Web search is on from your first chat, with no API key and nothing to setup » ; You.com par défaut sauf fournisseur déjà configuré, repli DuckDuckGo), septembre 2026, lu le 2026-10-10. <https://anythingllm.com/blog/you-com-search>
-[^6]: Mintplex Labs — *Release v1.19.0* (2026-10-26, « Built-in LLM for Docker », « The built-in LLM is off by default », `-e ENABLE_BUILT_IN_LLM=true`). <https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.19.0>
-[^7]: Mintplex Labs, *Security advisories* (23 avis publiés en 2026 au 2026-12-07 : 1 critical, 5 high, 11 medium, 6 low, du 2026-01-02 au 2026-09-21 ; critique : GHSA-rrmw-2j6x-4mf2 / CVE-2026-32626, « Streaming Phase XSS to RCE via LLM Response Injection », CVSS 9.6, Desktop ≤ 1.11.1, corrigé en 1.11.2, 2026-03-13) et *Releases* (v1.20.0 du 2026-11-17), décompte API GitHub du 2026-12-07. <https://github.com/Mintplex-Labs/anything-llm/security/advisories> · <https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-rrmw-2j6x-4mf2> · <https://github.com/Mintplex-Labs/anything-llm/releases>
+[^1]: Mintplex Labs, README (« built-in agents, multi-user support, vector databases, and document pipelines » ; sections sur la télémétrie et « Other outbound connections »), consulté le 2026-12-13. <https://github.com/Mintplex-Labs/anything-llm/blob/master/README.md>
+[^2]: Mintplex Labs, *How to use Dockerized AnythingLLM* (Ollama pour le modèle et les embeddings ; `-p 3001:3001`), consulté le 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/blob/master/docker/HOW_TO_USE_DOCKER.md>
+[^3]: Mintplex Labs, *Release v1.19.0* (moteur Lemonade sur llama.cpp dans le conteneur ; « The built-in LLM is off by default »), 2026-10-26. <https://github.com/Mintplex-Labs/anything-llm/releases/tag/v1.19.0>
+[^4]: Mintplex Labs, *Self-Hosted Terms* (« Mintplex Labs Inc. does not host, store, or have access to any documents, chat histories, workspace settings, or embeddings » ; « Air-Gap Capability »), consulté le 2026-12-13. <https://github.com/Mintplex-Labs/anything-llm/blob/master/TERMS_SELF_HOSTED.md>
+[^5]: Mintplex Labs, *AnythingLLM Pro overview* (« only available on AnythingLLM Desktop v1.15.0 and later » ; « Whatever is free today stays free — forever ») et `LICENSE` (MIT), consultés le 2026-12-13. <https://docs.anythingllm.com/pro/overview> · <https://github.com/Mintplex-Labs/anything-llm/blob/master/LICENSE>
+[^6]: Mintplex Labs, `server/utils/middleware/validatedRequest.js` (« if the user simply did not set an Auth token or JWT Secret »), consulté le 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/blob/master/server/utils/middleware/validatedRequest.js>
+[^7]: AnythingLLM Docs, *Security & Access* (« Anyone with the password to the instance, if set, will be able to use the instance, change any configuration or settings, and view all chats »), consulté le 2026-12-12. <https://docs.anythingllm.com/features/security-and-access>
+[^8]: Mintplex Labs, avis de sécurité, dont GHSA-rrmw-2j6x-4mf2 (critique, 2026-03-13), décompte du 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/security/advisories>
+[^9]: Mintplex Labs, avis GHSA-24qj-pw4h-3jmm (2026-03-12) et `server/index.js` (`cors({ origin: true })`), consultés le 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-24qj-pw4h-3jmm> · <https://github.com/Mintplex-Labs/anything-llm/blob/master/server/index.js>
+[^10]: Mintplex Labs, *AnythingLLM and You.com bring real-time web search to everyone* (« Web search is on from your first chat »), consulté le 2026-12-12. <https://anythingllm.com/blog/you-com-search>

@@ -3,7 +3,7 @@ title: "🧱 Briques autour de l'agent : passerelle, bac à sable, web, garde-fo
 description: "Ce qu'il faut vraiment autour d'un agent qui tourne avec un modèle local : passerelle de modèles, bac à sable, recherche et lecture du web, garde-fous, observabilité. Ce que le guide recommande, et les projets à ne plus choisir."
 sidebar:
   order: 8
-last_modified: "2026-12-07"
+last_modified: "2026-12-12"
 freshness: volatile
 prerequisites:
   - "05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code"
@@ -20,7 +20,7 @@ prerequisites:
 | Brique | Nécessaire ? | Choix du guide |
 | :-- | :-- | :-- |
 | Bac à sable | **Oui**, dès que l'agent lance des commandes | Conteneur rootless sans réseau pour commencer ; machine virtuelle pour un agent qui touche à des données sensibles |
-| Recherche et lecture du web | Si l'agent vérifie des sources | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng\|SearXNG]] pour chercher ; Crawl4AI ou Jina Reader pour lire |
+| Recherche et lecture du web | Si l'agent vérifie des sources | SearXNG pour chercher ; Crawl4AI ou Jina Reader pour lire |
 | Passerelle de modèles | Non, pour un agent seul | Ollama suffit ; llama-swap pour plusieurs modèles sur un GPU ; [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM]] pour mélanger local et cloud |
 | Garde-fous | Non, jamais à la place du reste | Un modèle de garde en couche de détection, en plus des règles de [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent\|🛡️ Sécuriser un agent qui agit]] |
 | Observabilité | Non, les journaux du run suffisent au début | Langfuse, Phoenix ou Opik, **télémétrie coupée** |
@@ -63,7 +63,7 @@ Chercher ne suffit pas : l'agent doit ensuite lire la page. Le principe et le ri
 
 | Outil | Rôle | Licence | À savoir |
 | :-- | :-- | :-- | :-- |
-| [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng\|SearXNG]] | Recherche | AGPL-3.0 | Aucun avis de sécurité publié ; livré avec le seul format `html` (ajouter `json` pour un agent) et une clé secrète par défaut à remplacer (`SEARXNG_SECRET`)[^13] |
+| **SearXNG** | Recherche (métamoteur) | AGPL-3.0 | Sans compte ni clé d'API, mais les requêtes partent quand même vers les moteurs interrogés, depuis votre instance : inutilisable sur un réseau coupé. À garder derrière un contrôle d'accès. Livré avec le seul format `html` (ajouter `json` pour un agent) et une clé secrète par défaut à remplacer (`SEARXNG_SECRET`) ; son limiteur contre les robots demande une base Valkey. Pas de versions numérotées : mettre à jour régulièrement. Aucun avis de sécurité publié[^13] |
 | **Crawl4AI** | Lecture (page → Markdown), extraction par modèle | Apache-2.0 | Ollama possible ; **36 avis de sécurité en 2026**, dont 5 critiques, tous sur son serveur Docker (exécution de code, SSRF) : version 0.9.6 au minimum, jamais exposé, dans le bac à sable de l'agent ; sa recherche web n'existe que dans le cloud[^14] |
 | **Jina Reader** | Lecture (page → Markdown) | Apache-2.0 | Une image Docker (`ghcr.io/jina-ai/reader:oss`), sans modèle ; aucune version publiée ni avis ; sa recherche passe par des services tiers[^15] |
 | Playwright MCP | Navigateur piloté par l'agent | Apache-2.0 | Pour les pages qui demandent des clics ; « Playwright MCP is **not** a security boundary », et `--allowed-origins` « does not serve as a security boundary and does not affect redirects » : à enfermer dans le bac à sable[^16] |
@@ -127,7 +127,7 @@ L'installation et les tableaux de bord sont dans [[06-mise-en-oeuvre/monitoring-
 [^10]: E2B, *runtime* (« The runtime needs Linux with KVM ») et *Embed* (toute la pile « on a single machine » ; « Nothing leaves the node »), consulté le 2026-12-07. <https://github.com/e2b-dev/runtime>
 [^11]: Docker Docs, *Docker Sandboxes* (« The sbx CLI and local sandbox compute are free to use, including for commercial work »), *FAQ* (« Why do I need to sign in? ») et *Default security posture* (« All outbound TCP traffic […] is blocked unless an explicit rule allows the destination ») ; licence « Proprietary » (dépôt docker/sbx-releases), consulté le 2026-12-07. <https://docs.docker.com/ai/sandboxes/> · <https://github.com/docker/sbx-releases>
 [^12]: containers, *bubblewrap*, README, consulté le 2026-12-07. <https://github.com/containers/bubblewrap>
-[^13]: SearXNG, `searx/settings.yml` (`formats: - html` ; `secret_key: "ultrasecretkey"`) ; aucun avis publié sur le dépôt, consulté le 2026-12-07. <https://github.com/searxng/searxng/blob/master/searx/settings.yml>
+[^13]: SearXNG, `searx/settings.yml` (`formats: - html` ; `secret_key: "ultrasecretkey"`), *Limiter* (« The limiter requires a Valkey database »), *How to update* (« each commit to the master branch is a release ») et avis du dépôt, consultés le 2026-12-12. <https://github.com/searxng/searxng/blob/master/searx/settings.yml> · <https://docs.searxng.org/admin/searx.limiter.html> · <https://docs.searxng.org/admin/update-searxng.html>
 [^14]: unclecode, *Crawl4AI*, avis de sécurité (36 publiés en 2026, dont 5 critiques ; dernier lot corrigé en 0.9.6 le 2026-11-20) et README (recherche `/search`, `/serp`, `/answer` dans le cloud), consulté le 2026-12-07. <https://github.com/unclecode/crawl4ai/security/advisories>
 [^15]: Jina AI, *Reader*, README (image `ghcr.io/jina-ai/reader:oss`), consulté le 2026-12-07. <https://github.com/jina-ai/reader>
 [^16]: Microsoft, *Playwright MCP*, README, consulté le 2026-12-07. <https://github.com/microsoft/playwright-mcp>

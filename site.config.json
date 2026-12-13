@@ -55,7 +55,9 @@
       "/05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj/": "/05-agents-et-assistants-on-prem/assistants-personnels/",
       "/05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman/": "/05-agents-et-assistants-on-prem/assistants-personnels/",
       "/en/05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj/": "/en/05-agents-et-assistants-on-prem/assistants-personnels/",
-      "/en/05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman/": "/en/05-agents-et-assistants-on-prem/assistants-personnels/"
+      "/en/05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman/": "/en/05-agents-et-assistants-on-prem/assistants-personnels/",
+      "/05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng/": "/05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent/",
+      "/en/05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent/"
     }
   },
   "seo": {
