@@ -17,15 +17,15 @@
 - The parenthesis of a footnote is the proof, not a summary: the exact words of the source or the precise place (section, release, pull request, article of law), with its date. It does not say again what the sentence already says.
 - If the user explicitly asks not to use project skills or workflows, respect that request while keeping factuality and source constraints.
 
-## Tool sheets (`solutions/`): what the tool's documentation does not say
+## Tool sheets (`solutions/`): what the reader needs to judge the tool
 
-A sheet is a verdict and the traps, about 6 KB, not a presentation of the tool. Features, installation, general strengths, stars, current version and release pace stay in the tool's own documentation (template decided on 2026-12-12; the Goose sheet is the model). In this order:
+A sheet gives the reader what they need to judge the tool, about 6 to 8 KB: strengths, limits and risks, sovereignty and privacy are kept; stars, current version, release pace, installation steps and configuration blocks stay in the tool's own documentation (template decided on 2026-12-13, after a shorter one dropped the strengths; the Goose sheet is the model). In this order:
 
 1. `> [!tip] En bref` (three-storey rule below).
-2. `> [!warning] Verdict : …`: when to choose the tool, on what conditions (minimum version included), and what it needs to work with a local model.
-3. `## 📤 Ce qui sort de la machine par défaut`.
-4. `## ⚠️ Ce qu'il fait sans demander` (or `## ⚠️ Pièges` for a tool that does not act by itself): one bullet per trap, with the name of the setting to change next to it. No configuration block: the reader's own AI writes it from the name of the setting, and the syntax ages.
-5. `## 🛡️ Avis de sécurité`: what is still open and the minimum version; the fixed ones in one sentence, their identifiers in the note.
+2. `> [!warning] Verdict : …`: when to choose the tool, and on what conditions (minimum version included), in two or three sentences.
+3. `## ✅ Points forts`: what the tool does well for an on-premise reader, one bold lead per bullet.
+4. `## ⚠️ Limites et risques`: one bullet per limit or trap, including what the tool does without asking, with the name of the setting that closes it (« À régler : … »). No configuration block: the reader's own AI writes it from the name of the setting, and the syntax ages. Last bullet: `**Avis de sécurité.**`, what is still open and the minimum version; the fixed ones in one sentence, their identifiers in the note.
+5. `## 🔒 Souveraineté et confidentialité`: bullets **Données**, **Modèle** (which local servers), **Télémétrie** (or **Journaux**), then **Mises à jour**, **Recherche web**, **Mémoire** when they apply, and **Hors ligne**. Everything that leaves the machine by default goes here, with its setting.
 6. `## 🔗 Voir aussi` on one line, without the pages already in `prerequisites`.
 
 A rule that holds for every tool of a comparison is written once, in the comparison page.
