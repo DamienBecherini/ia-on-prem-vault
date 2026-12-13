@@ -3,7 +3,7 @@ title: "Open WebUI"
 description: Portail web à installer chez soi pour partager des modèles locaux entre plusieurs utilisateurs ; les administrateurs y lisent toutes les conversations par défaut, et les correctifs de sécurité sont à suivre de près.
 sidebar:
   order: 2
-last_modified: "2026-12-12"
+last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: "Damien BECHERINI"
@@ -18,38 +18,46 @@ prerequisites:
 
 > [!warning] Verdict : ⚠️ configurable
 > À choisir pour une équipe qui veut un portail commun devant un serveur de modèles, si quelqu'un suit les mises à jour. Version 0.14.0 au moins. La licence n'est pas ouverte au sens de l'OSI : au-delà de 50 utilisateurs sur 30 jours, il est interdit de retirer la marque Open WebUI sans licence entreprise[^1].
->
-> **Modèle local** : [[00-lexique/ollama|Ollama]], [[00-lexique/vllm|vLLM]] ou tout serveur compatible OpenAI[^2]. Open WebUI ne fait pas tourner le modèle : le serveur se dimensionne à part.
 
-## 📤 Ce qui sort de la machine par défaut
+## ✅ Points forts
 
-- **La vérification des mises à jour et le téléchargement de modèles annexes** (Hugging Face). À régler : `OFFLINE_MODE=true`, après avoir téléchargé le modèle d'[[00-lexique/embedding|embedding]][^3].
-- **Des statistiques, hors de l'image Docker officielle.** L'image les coupe ; une installation par pip ou une image reconstruite, non : fixer `SCARF_NO_ANALYTICS=true`, `DO_NOT_TRACK=true` et `ANONYMIZED_TELEMETRY=false`[^4].
-- **Les conversations, dès qu'un fournisseur en ligne est connecté** : elles suivent le modèle choisi, et `OFFLINE_MODE` ne l'empêche pas[^3].
+- **Le portail « ChatGPT interne » le plus courant.** Comptes, historique, documents, recherche dans vos documents ([[00-lexique/rag|RAG]]) et sur le web, plusieurs modèles, extensions et appel d'outils[^2].
+- **Indépendant du moteur** : [[00-lexique/ollama|Ollama]], [[00-lexique/vllm|vLLM]] ou toute API compatible OpenAI, locale ou en ligne[^3].
+- **Simple à installer chez soi** : une image Docker, avec Ollama ou l'accélération CUDA incluse si besoin, ou `pip install open-webui`[^3].
+- **Des fonctions d'équipe** : dossiers partagés avec des droits par utilisateur ou par groupe, bases de connaissances externes, synchronisation des groupes LDAP, sous-agents (versions 0.10 et 0.11, été 2026)[^4][^5].
+- **Observable** : traces, métriques et journaux exportables vers vos propres outils par OpenTelemetry[^6].
 
-## ⚠️ Pièges
+## ⚠️ Limites et risques
 
-- **Les administrateurs lisent les conversations de tous.** À régler : `ENABLE_ADMIN_CHAT_ACCESS=false`. Cela ne les cache que dans l'interface : qui a accès à la base les lit toujours, et les utilisateurs doivent le savoir[^3].
-- **Il écoute sur tout le réseau.** À régler : publier le port sur `127.0.0.1` seulement, derrière un proxy HTTPS, et remplacer `CORS_ALLOW_ORIGIN`, qui accepte tous les sites par défaut, par votre adresse[^3][^5].
-- **Les outils et fonctions ajoutés exécutent du code sur le serveur**, avec les droits d'Open WebUI, et peuvent installer des paquets Python. À régler : réserver leur création aux personnes de confiance, et `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=false`[^3][^5].
-- **Une mise à jour peut changer la base de données**, comme la 0.14.0 : sauvegarder avant, et mettre à jour toutes les instances en même temps[^6].
-- **Chaque utilisateur ne peut plus brancher son propre modèle.** Les « Direct Connections » ont disparu en 0.13.4 ; l'application de bureau Tether les remplace, avec une licence Enterprise exigée en organisation[^7].
+- **Pas un moteur d'inférence.** Open WebUI ne fait pas tourner le modèle : le serveur se dimensionne à part.
+- **Les administrateurs lisent les conversations de tous.** À régler : `ENABLE_ADMIN_CHAT_ACCESS=false`. Cela ne les cache que dans l'interface : qui a accès à la base les lit toujours, et les utilisateurs doivent le savoir[^6].
+- **Il écoute sur tout le réseau.** À régler : publier le port sur `127.0.0.1` seulement, derrière un proxy HTTPS, et remplacer `CORS_ALLOW_ORIGIN`, qui accepte tous les sites par défaut, par votre adresse[^6][^7].
+- **Les outils et fonctions ajoutés exécutent du code sur le serveur**, avec les droits d'Open WebUI, et peuvent installer des paquets Python. À régler : réserver leur création aux personnes de confiance, et `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=false`[^6][^7].
+- **Une mise à jour peut changer la base de données**, comme la 0.14.0 : sauvegarder avant, et mettre à jour toutes les instances en même temps[^8].
+- **Chaque utilisateur ne peut plus brancher son propre modèle.** Les « Direct Connections » ont disparu en 0.13.4 ; l'application de bureau Tether les remplace, avec une licence Enterprise exigée en organisation[^9].
+- **Avis de sécurité.** 160 avis en 2026, dont un critique et 66 de gravité haute, tous corrigés au 12 décembre ; on y trouve des prises de contrôle de compte par OAuth, des requêtes vers les services internes (SSRF) et des outils lancés au nom d'un autre utilisateur[^10]. La liste a du retard sur les correctifs : la 0.14.0 (7 décembre) corrige des failles que l'éditeur ne décrira qu'une fois leurs numéros attribués, et il recommande de l'installer au plus vite[^8]. Ne jamais figer une version, et appliquer le guide de durcissement officiel[^7].
 
-## 🛡️ Avis de sécurité
+## 🔒 Souveraineté et confidentialité
 
-160 avis en 2026, dont un critique et 66 de gravité haute, tous corrigés au 12 décembre[^8]. Mais la liste a du retard sur les correctifs : la 0.14.0 (7 décembre) corrige des failles que l'éditeur ne décrira qu'une fois leurs numéros attribués, et il recommande de l'installer au plus vite[^6]. Ne jamais figer une version, et appliquer le guide de durcissement officiel[^5].
+- **Données** : historique, documents et index de recherche restent dans l'instance, où les administrateurs y ont accès (voir plus haut).
+- **Modèle** : local par Ollama (`OLLAMA_BASE_URL`) ou vLLM. Dès qu'un fournisseur en ligne est connecté, les conversations le suivent, et `OFFLINE_MODE` ne l'empêche pas[^6].
+- **Télémétrie** : coupée dans l'image Docker officielle. Avec pip ou une image reconstruite, fixer `SCARF_NO_ANALYTICS=true`, `DO_NOT_TRACK=true` et `ANONYMIZED_TELEMETRY=false`[^11].
+- **Hors ligne** : oui, une fois les images, les modèles et le modèle d'[[00-lexique/embedding|embedding]] téléchargés. `OFFLINE_MODE=true` coupe alors la vérification des mises à jour et les téléchargements depuis Hugging Face[^6].
 
 ## 🔗 Voir aussi
 
-[[04-blueprints/scenario-b-sme-appliance|Scénario B : appliance PME]] · [[04-blueprints/scenario-d-datacenter|Scénario D]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité de l'inférence locale]]
+[[05-agents-et-assistants-on-prem/assistants-personnels/solutions/anythingllm|AnythingLLM]] · [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/jan-ai|Jan]] · [[04-blueprints/scenario-b-sme-appliance|Scénario B : appliance PME]] · [[04-blueprints/scenario-d-datacenter|Scénario D]] · [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]] · [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité de l'inférence locale]]
 
 ## 📚 Sources
 
 [^1]: Open WebUI Docs, *License* (clause de marque depuis la v0.6.6), consulté le 2026-12-12. <https://docs.openwebui.com/license/>
-[^2]: Open WebUI, README, consulté le 2026-12-12. <https://github.com/open-webui/open-webui>
-[^3]: Open WebUI Docs, *Environment variable configuration*, entrées `OFFLINE_MODE` (« External model APIs, OAuth and web search keep working »), `ENABLE_ADMIN_CHAT_ACCESS` (« It hides chats in the product only »), `CORS_ALLOW_ORIGIN` et `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS`, consulté le 2026-12-12. <https://docs.openwebui.com/reference/env-configuration/>
-[^4]: Open WebUI, `Dockerfile`, consulté le 2026-12-12. <https://github.com/open-webui/open-webui/blob/main/Dockerfile>
-[^5]: Open WebUI Docs, *Hardening* (« Open WebUI listens on every network interface (0.0.0.0) by default » ; « Tools and Functions run arbitrary Python code on your server »), consulté le 2026-12-12. <https://docs.openwebui.com/getting-started/advanced-topics/hardening>
-[^6]: Open WebUI, *Release v0.14.0*, « Security Advisory » et « Database Migrations », 2026-12-07. <https://github.com/open-webui/open-webui/releases/tag/v0.14.0>
-[^7]: Open WebUI, *Open WebUI v0.13.4: AI that does the work, not just answers*, 2026-11-19. <https://openwebui.com/blog/v0-13-4-ai-that-does-the-work-not-just-answers>
-[^8]: Open WebUI, avis de sécurité, dont GHSA-2r4p-jpmg-48f4 (critique, corrigé en 0.9.0), décompte du 2026-12-12. <https://github.com/open-webui/open-webui/security/advisories>
+[^2]: Open WebUI Docs, accueil (« plugins and tool calling to system models, context management, RAG, web search »), consulté le 2026-12-13. <https://docs.openwebui.com/>
+[^3]: Open WebUI, README (« Connect local models through Ollama, use OpenAI-compatible APIs for local and cloud models » ; images `:ollama` et `:cuda` ; `pip install open-webui`), consulté le 2026-12-13. <https://github.com/open-webui/open-webui>
+[^4]: Open WebUI, *Release v0.10.0* (« Share folders with your team » ; « External knowledge bases »), 2026-06-29. <https://github.com/open-webui/open-webui/releases/tag/v0.10.0>
+[^5]: Open WebUI, *Release v0.11.0* (« Sub-agents » ; « LDAP group synchronization »), 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
+[^6]: Open WebUI Docs, *Environment variable configuration*, entrées `ENABLE_OTEL`, `ENABLE_ADMIN_CHAT_ACCESS` (« It hides chats in the product only »), `CORS_ALLOW_ORIGIN`, `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS`, `OLLAMA_BASE_URL` et `OFFLINE_MODE` (« External model APIs, OAuth and web search keep working »), consulté le 2026-12-13. <https://docs.openwebui.com/reference/env-configuration/>
+[^7]: Open WebUI Docs, *Hardening* (« Open WebUI listens on every network interface (0.0.0.0) by default » ; « Tools and Functions run arbitrary Python code on your server »), consulté le 2026-12-12. <https://docs.openwebui.com/getting-started/advanced-topics/hardening>
+[^8]: Open WebUI, *Release v0.14.0*, « Security Advisory » et « Database Migrations », 2026-12-07. <https://github.com/open-webui/open-webui/releases/tag/v0.14.0>
+[^9]: Open WebUI, *Open WebUI v0.13.4: AI that does the work, not just answers*, 2026-11-19. <https://openwebui.com/blog/v0-13-4-ai-that-does-the-work-not-just-answers>
+[^10]: Open WebUI, avis de sécurité, dont GHSA-2r4p-jpmg-48f4 (critique, corrigé en 0.9.0), décompte du 2026-12-12. <https://github.com/open-webui/open-webui/security/advisories>
+[^11]: Open WebUI, `Dockerfile`, consulté le 2026-12-12. <https://github.com/open-webui/open-webui/blob/main/Dockerfile>
