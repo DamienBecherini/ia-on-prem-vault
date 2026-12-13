@@ -40,8 +40,15 @@ version_floors = { script = "scripts/audit-version-floors.mjs", file = ".agents/
 # The watchlist rows the corrections make drift are requoted or removed, committed with them (1.9.0)
 watchlist_quotes = { script = "scripts/audit-watchlist-quotes.mjs", folder = ".agents/vault-maintenance/watchlist" }
 
-# [budget] max_context_tokens: not set, the model's window decides (the guide is about 430 k tokens; a 1M
-# window reads it whole). A ceiling below the guide's size would make the cross-check read it chapter by chapter.
+# [budget] max_context_tokens: not set, the model's window decides (the guide was about 575 k tokens on Claude Code
+# in December 2026; a 1M window reads it whole). A ceiling below the guide's size would make the cross-check read it
+# chapter by chapter.
+# The size of the whole guide (1.10.0), estimated from its French pages: doctor, compact and the size check say what
+# is to remove, and an addition run that leaves the guide over the limit names the heaviest pages of its chapters.
+# A warning, never a refusal.
+[budget]
+guide_tokens = 500_000                             # the limit, decided by the editor on 2026-12-11
+guide_tokens_aim = 400_000                         # the size aimed for
 
 # Chapters: the pages the agent works on together (exploration of the web, check of the translations,
 # reading by chapter). A page goes to the first chapter that takes it; the pages none takes follow the
