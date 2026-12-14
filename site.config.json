@@ -57,7 +57,21 @@
       "/en/05-agents-et-assistants-on-prem/assistants-personnels/solutions/khoj/": "/en/05-agents-et-assistants-on-prem/assistants-personnels/",
       "/en/05-agents-et-assistants-on-prem/assistants-personnels/solutions/openhuman/": "/en/05-agents-et-assistants-on-prem/assistants-personnels/",
       "/05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng/": "/05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent/",
-      "/en/05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent/"
+      "/en/05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent/",
+      "/07-confidentialite/index/": "/07-confidentialite/",
+      "/en/07-confidentialite/index/": "/en/07-confidentialite/",
+      "/05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations/": "/07-confidentialite/what-happens-to-your-conversations/",
+      "/en/05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations/": "/en/07-confidentialite/what-happens-to-your-conversations/",
+      "/05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy/": "/07-confidentialite/sovereignty-and-privacy/",
+      "/en/05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy/": "/en/07-confidentialite/sovereignty-and-privacy/",
+      "/05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees/": "/07-confidentialite/contract-vs-technical-guarantees/",
+      "/en/05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees/": "/en/07-confidentialite/contract-vs-technical-guarantees/",
+      "/05-agents-et-assistants-on-prem/fondations-communes/confidential-inference/": "/07-confidentialite/confidential-inference/",
+      "/en/05-agents-et-assistants-on-prem/fondations-communes/confidential-inference/": "/en/07-confidentialite/confidential-inference/",
+      "/05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model/": "/07-confidentialite/local-agent-remote-model/",
+      "/en/05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model/": "/en/07-confidentialite/local-agent-remote-model/",
+      "/05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers/": "/07-confidentialite/confidential-ai-offers/",
+      "/en/05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers/": "/en/07-confidentialite/confidential-ai-offers/"
     }
   },
   "seo": {
@@ -164,6 +178,12 @@
       "translations": { "en": "06 - Implementation" },
       "collapsed": true,
       "items": [{ "autogenerate": { "directory": "06-mise-en-oeuvre" } }]
+    },
+    {
+      "label": "07 - Confidentialité",
+      "translations": { "en": "07 - Confidentiality" },
+      "collapsed": true,
+      "items": [{ "autogenerate": { "directory": "07-confidentialite" } }]
     }
   ]
 }

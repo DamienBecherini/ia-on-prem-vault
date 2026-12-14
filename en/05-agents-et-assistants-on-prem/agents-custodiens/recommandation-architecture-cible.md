@@ -74,7 +74,7 @@ Key point: the agent that **acts** on files needs more reasoning than the assist
 ## See also
 
 - [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|Human-in-the-loop workflow]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]]
+- [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]
 
 ## 📚 Sources and References
 

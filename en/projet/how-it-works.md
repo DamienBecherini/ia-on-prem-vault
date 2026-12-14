@@ -79,7 +79,7 @@ Reported errors follow the same path: they are checked against primary sources, 
 
 ## A cloud AI for a guide on self-hosting?
 
-Yes, and it is better to say so. The agent calls Claude models through the Anthropic API, a cloud service. It only processes the content of this guide, which is meant to be public, and no confidential data, so the question of [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|sovereignty]] does not arise as it would for medical or legal files. This choice is not advice for your sensitive data, which this guide helps you keep on your own premises.
+Yes, and it is better to say so. The agent calls Claude models through the Anthropic API, a cloud service. It only processes the content of this guide, which is meant to be public, and no confidential data, so the question of [[07-confidentialite/sovereignty-and-privacy|sovereignty]] does not arise as it would for medical or legal files. This choice is not advice for your sensitive data, which this guide helps you keep on your own premises.
 
 ## What the upkeep costs
 

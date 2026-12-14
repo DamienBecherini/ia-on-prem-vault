@@ -53,7 +53,7 @@ Before evaluating any tool in this section, one question must be asked:
 
 The interface can be local, the marketing page can say "privacy-first", and yet the model may run on the vendor's servers. This trap is common — and often not documented on the first page.
 
-The [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|sovereignty evaluation grid]] provides a 6-criterion protocol to audit any tool in under 15 minutes.
+The [[07-confidentialite/sovereignty-and-privacy|sovereignty evaluation grid]] provides a 6-criterion protocol to audit any tool in under 15 minutes.
 
 ---
 

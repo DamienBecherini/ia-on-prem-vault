@@ -1,7 +1,7 @@
 ---
 title: "📚 Le guide"
 description: "Présentation du guide Zero to Hero sur l'IA auto-hébergée : à qui il s'adresse, ce qu'il couvre, comment ses informations sont sourcées et sous quelle licence il est publié."
-last_modified: "2026-12-08"
+last_modified: "2026-12-14"
 ---
 
 > [!tip] En bref
@@ -22,6 +22,7 @@ last_modified: "2026-12-08"
 | Blueprints | Quatre scénarios, du poste de développeur au datacenter | [[04-blueprints/tco-comparison\|Comparaison des coûts]] |
 | Agents et assistants | Les IA qui exploitent vos données ou agissent pour vous | [[05-agents-et-assistants-on-prem/index\|Vue d'ensemble]] |
 | Mise en œuvre | Installer, tester, surveiller, sécuriser | [[06-mise-en-oeuvre/getting-started-with-ollama\|Démarrer avec Ollama]] |
+| Confidentialité | Où vont vos données en ligne, ce que vaut une garantie, ce qui se vend | [[07-confidentialite/index\|Vue d'ensemble]] |
 
 Le guide compte plus de 120 pages par langue, dont une grande partie de fiches de lexique. Il se lit comme un jardin numérique, en suivant les liens. L'[[00-index|index]] propose un parcours pour les débutants et un tableau pour choisir un scénario.
 

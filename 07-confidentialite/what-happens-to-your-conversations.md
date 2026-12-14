@@ -2,10 +2,10 @@
 title: "👁️ Ce que deviennent vos conversations avec une IA en ligne"
 description: "Conservation, entraînement, relecture humaine, publicité, décisions de justice : ce que les assistants d'IA grand public font de vos conversations en décembre 2026, ce que la recherche a mesuré sur le profilage et l'influence à l'achat, et ce qu'un modèle local change."
 sidebar:
-  order: 7
+  order: 2
 last_modified: "2026-12-13"
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
+  - "07-confidentialite/sovereignty-and-privacy"
   - "00-lexique/on-premise"
 ---
 
@@ -32,7 +32,7 @@ Trois conséquences pratiques :
 
 - **Supprimer n'est ni immédiat ni toujours complet.** Le délai courant est de 30 jours, et ce qui a été relu ou signalé suit une autre règle.
 - **Le réglage par défaut décide pour vous** tant que vous n'avez pas ouvert le menu de confidentialité.
-- **Ces règles sont celles des offres grand public.** Un accès par API ou une offre d'entreprise relèvent d'autres conditions : voir [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]] et [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]].
+- **Ces règles sont celles des offres grand public.** Un accès par API ou une offre d'entreprise relèvent d'autres conditions : voir [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]] et [[07-confidentialite/local-agent-remote-model|Agent chez soi, modèle par API]].
 
 ---
 
@@ -44,7 +44,7 @@ Ce que le service garde, un tribunal peut en disposer, et il peut aussi lui inte
 - **Remettre des conversations à la partie adverse.** Dans la même affaire, une ordonnance du 7 novembre 2025, confirmée le 5 janvier 2026, impose à OpenAI de fournir aux plaignants un échantillon de 20 millions de conversations d'utilisateurs ordinaires, débarrassées des éléments d'identification[^7].
 - **Pas de secret professionnel.** En février 2026, un juge fédéral de New York a jugé que les échanges écrits d'un prévenu avec Claude n'étaient protégés ni par le secret des relations entre un avocat et son client, ni par la protection des documents préparés pour un procès. Les quelque trente documents en cause avaient été saisis à son domicile[^8]. La décision relève du droit américain et d'un usage personnel d'une offre grand public ; elle ne dit rien d'un outil déployé par un cabinet sous contrat. Le dirigeant d'OpenAI l'avait dit lui-même en juillet 2025 : une conversation avec ChatGPT n'a pas la protection juridique d'un échange avec un médecin ou un avocat, et l'entreprise serait tenue de la produire en justice[^28].
 
-Ces affaires concernent la justice du pays du fournisseur. Les ordres d'un État étranger adressés à un hébergeur sont traités dans [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]].
+Ces affaires concernent la justice du pays du fournisseur. Les ordres d'un État étranger adressés à un hébergeur sont traités dans [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]].
 
 ---
 
@@ -127,13 +127,13 @@ Aucun des fournisseurs lus ne dit vendre les conversations. Les cas documentés 
 | Alimentent-ils un profil publicitaire ? | Selon le service | Non : il n'y a ni annonceur ni compte |
 | Un juge peut-il les obtenir d'un tiers ? | Oui, auprès du fournisseur | Non : la demande doit vous être adressée |
 
-Entre les deux, une API sous accord de non-conservation retire la plupart de ces risques sans acheter de matériel : voir [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]].
+Entre les deux, une API sous accord de non-conservation retire la plupart de ces risques sans acheter de matériel : voir [[07-confidentialite/local-agent-remote-model|Agent chez soi, modèle par API]].
 
 Ce qu'un modèle local ne change pas :
 
 - **Ce qui est chez vous peut être saisi.** Dans l'affaire jugée à New York, les documents ont été pris au domicile du prévenu[^8]. Un modèle local évite qu'un tiers détienne vos échanges, pas qu'on vienne les chercher chez vous.
 - **Un logiciel installé sur votre poste voit ce que vous voyez.** Une extension autorisée à lire toutes les pages lit aussi celle d'une interface locale ouverte dans le navigateur.
-- **Les outils branchés sur le modèle ont leurs propres sorties.** Une recherche web envoie votre question à un tiers. La grille de [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]] sert à les contrôler.
+- **Les outils branchés sur le modèle ont leurs propres sorties.** Une recherche web envoie votre question à un tiers. La grille de [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]] sert à les contrôler.
 - **Le niveau du modèle n'est pas garanti.** Un modèle qui tient sur votre machine n'a pas forcément le niveau du meilleur assistant en ligne, surtout pour les tâches longues qui enchaînent des outils. Testez-le sur vos propres cas : voir [[06-mise-en-oeuvre/evaluate-local-model|Évaluer un modèle local]] et [[03-stack-logicielle/choose-your-model|Choisir son modèle local]].
 - **Le modèle garde les biais de son entraînement.** L'héberger chez vous ne les corrige pas. En revanche, un modèle ouvert est un fichier : une fois téléchargé, il fonctionne sans connexion et n'envoie rien à la société qui l'a entraîné, quel que soit son pays.
 
@@ -149,9 +149,9 @@ Ce qu'un modèle local ne change pas :
 
 ## 🔗 Voir aussi
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — la grille d'audit en 6 critères
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie, menace par menace
-- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Agent chez soi, modèle par API]] — les solutions intermédiaires
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — la grille d'audit en 6 critères
+- [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie, menace par menace
+- [[07-confidentialite/local-agent-remote-model|🧭 Agent chez soi, modèle par API]] — les solutions intermédiaires
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 - [[00-lexique/on-premise|On-Premise (IA)]]
 

@@ -6,14 +6,14 @@ sidebar:
 last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
+  - "07-confidentialite/sovereignty-and-privacy"
   - "00-lexique/zero-data-retention"
 ---
 
 > [!tip] In brief
 > When a host says your data is protected, it can mean four very different things: it promises not to read it, no foreign state can force it to hand it over, a body checks how it works, or it is materially unable to read it. Only the last one really prevents anything. The other three make abuse rarer, riskier and more costly for the host, without making it impossible. This page helps choose the level that matches what you have to lose.
 
-The page [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]] sorts deployments into three tiers. This one answers the question that comes right after: what is the guarantee of each tier worth, and against whom?
+The page [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]] sorts deployments into three tiers. This one answers the question that comes right after: what is the guarantee of each tier worth, and against whom?
 
 ---
 
@@ -80,7 +80,7 @@ In the ANSSI catalog updated on 3 December 2026, fifteen providers have at least
 
 No line of the catalog names a graphics card or a language model: ask the host for the text of its qualification decision and check that the service you are interested in is in it.
 
-The offers one by one, with what each decision covers, the public prices (including Cloud Temple's price list) and the verification date, are in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|AI Offers with Enhanced Confidentiality]].
+The offers one by one, with what each decision covers, the public prices (including Cloud Temple's price list) and the verification date, are in [[07-confidentialite/confidential-ai-offers|AI Offers with Enhanced Confidentiality]].
 
 ---
 
@@ -131,13 +131,13 @@ In other words, faced with deliberate exploitation by the host or one of its adm
 | Deliberate exploitation by the host | Deters | Deters | **Strongly reduces**: blocks reading by software; not enough against targeted attacks (physical access, firmware) | **Prevents**: there is no host |
 | Retention or reuse by the AI service | To be written into the contract | Not covered outside the perimeter | Reduces during processing | **Controlled**: local model and logs |
 
-ANSSI published its position on confidential computing on 17 October 2025: it is not secure enough against a hostile administrator carrying out targeted, active attacks, and on its own it does not satisfy the requirements of chapter 19.6[^14]. The enclave and the qualification therefore complement each other; neither replaces the other. The limits of the hardware enclave are detailed in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]].
+ANSSI published its position on confidential computing on 17 October 2025: it is not secure enough against a hostile administrator carrying out targeted, active attacks, and on its own it does not satisfy the requirements of chapter 19.6[^14]. The enclave and the qualification therefore complement each other; neither replaces the other. The limits of the hardware enclave are detailed in [[07-confidentialite/confidential-inference|Confidential inference]].
 
 ---
 
 ## 🏢 What a qualification is for, for a private company
 
-- **Access certain markets.** The legal obligation targets the State, its operators and certain public interest groupings (see [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]]). A private company comes to it through its customers: public buyer, prime contractor, healthcare sector.
+- **Access certain markets.** The legal obligation targets the State, its operators and certain public interest groupings (see [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]). A private company comes to it through its customers: public buyer, prime contractor, healthcare sector.
 - **Rule out the risk of a foreign order.** This is the only one of the four contributions that an ordinary contract cannot give.
 - **Demonstrate due diligence.** In case of an incident, having chosen an audited host carries weight with a customer or the CNIL. It does not transfer responsibility: the Paris Bar recalls that « l'avocat demeure responsable des données, y compris lorsqu'elles sont traitées par des prestataires tiers » (our translation: "the lawyer remains responsible for the data, including when it is processed by third-party providers"), and that encryption does not obstruct the legal disclosure obligations that weigh on a provider[^11].
 - **Do not confuse with HDS.** The certification of health data hosts requires storage in the European Economic Area and transparency about the non-European laws to which the host is subject. It does not require escaping them: an HDS-certified host may be subject to the Cloud Act, provided it declares it[^12]. This declaration is public: the host must display it on a page of its website, and only an activity qualified SecNumCloud 3.2 may state there that there is no risk of access imposed by the law of a third country[^13].
@@ -148,7 +148,7 @@ ANSSI published its position on confidential computing on 17 October 2025: it is
 
 - A qualification is a good answer to three common risks: the foreign order, negligence, cascading subcontracting. It is not an answer to a host that wants to harm you.
 - Ask the question per piece of data, not per tool: what happens if this document is read by a third party without your knowing? If the answer is "nothing serious", a contractual commitment is enough. If it is "we lose the contract", you need a technical guarantee.
-- Technical guarantees exist without buying a compute server: see [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Local agent, remote model]].
+- Technical guarantees exist without buying a compute server: see [[07-confidentialite/local-agent-remote-model|Local agent, remote model]].
 
 ---
 

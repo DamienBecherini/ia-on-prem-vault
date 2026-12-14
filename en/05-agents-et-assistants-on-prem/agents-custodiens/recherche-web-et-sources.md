@@ -67,7 +67,7 @@ SearXNG is a free meta-search engine that aggregates results from many services 
 ## See also
 
 - [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]]: SearXNG settings, tools to read the pages found
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]]
+- [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]
 
 ## 📚 Sources and References
 

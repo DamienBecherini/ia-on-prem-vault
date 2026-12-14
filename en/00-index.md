@@ -1,7 +1,7 @@
 ---
 title: 🚀 Zero to Hero Index
 description: "Entry point of the Zero to Hero on-premise AI course: why run AI locally, and a table of contents of the vault by chapter, from foundations to implementation."
-last_modified: "2026-12-11"
+last_modified: "2026-12-14"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -19,10 +19,10 @@ Welcome to the Local AI "Zero to Hero" guide. This vault is designed as a digita
 You may already use ChatGPT or Claude daily. Why bother hosting a model yourself?
 
 **1. Data sovereignty**
-Every prompt sent to a cloud service is processed on third-party servers, often outside the European Union. In medical practices, legal departments, public administration, or industrial companies, some data cannot legally leave your premises — GDPR, professional secrecy, classification. [[00-lexique/on-premise|On-premise AI]] is the only technical answer to that constraint. For a 6-criteria audit grid and the GDPR/AI Act framework, see [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]].
+Every prompt sent to a cloud service is processed on third-party servers, often outside the European Union. In medical practices, legal departments, public administration, or industrial companies, some data cannot legally leave your premises — GDPR, professional secrecy, classification. [[00-lexique/on-premise|On-premise AI]] is the only technical answer to that constraint. For a 6-criteria audit grid and the GDPR/AI Act framework, see [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]].
 
 **2. Your conversations are yours alone**
-An online assistant keeps what you write to it, sometimes for years, and may use it to train its models. Some services also use it to choose the ads you see, and research shows that an assistant told to sell can steer a purchase without the user noticing. A model that runs at your place has no advertiser, no profile to fill in and no log outside your disk. The details, with sources: [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]].
+An online assistant keeps what you write to it, sometimes for years, and may use it to train its models. Some services also use it to choose the ads you see, and research shows that an assistant told to sell can steer a purchase without the user noticing. A model that runs at your place has no advertiser, no profile to fill in and no log outside your disk. The details, with sources: [[07-confidentialite/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]].
 
 **3. Predictable cost at scale**
 Cloud APIs bill per request. At low volume, that's negligible. At high volume, it all depends on the API you compare against: at November 2026 prices, an SME appliance pays for itself in 9 to 19 months against high-end and frontier models, but never against APIs billed at under $1 per million tokens (see [[04-blueprints/tco-comparison|💰 What it costs]]).
@@ -72,10 +72,8 @@ On-premises, you choose the model, customize it, run without an Internet connect
 ### 📁 05 - On-Premise Agents & Assistants
 *The application layer: AI that knows you, and AI that acts for you.*
 - [[05-agents-et-assistants-on-prem/index|🤖 Overview: two tracks, one sovereignty question]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — 6-criteria audit grid, GDPR/AI Act
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Possible architectures]] — assistant, custodian, hybrid
-- [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]] — retention, profiling, advertising, court rulings
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 AI offers with enhanced confidentiality]] — who sells what: SecNumCloud-qualified infrastructure, enclave verified by the customer
+- [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]] — isolate, cut the network, limit credentials
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Personal assistants (AI that learns from your data)]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 Custodian agents (AI that maintains your vault)]]
 - [[00-lexique/agent-custodian|Custodian agent]] · [[00-lexique/human-in-the-loop|Human-in-the-loop]] · [[00-lexique/memory-tree|Memory Tree]]
@@ -89,6 +87,16 @@ On-premises, you choose the model, customize it, run without an Internet connect
 - [[06-mise-en-oeuvre/configure-vllm-multi-gpu|⚙️ Configuring multi-GPU vLLM]] — tensor parallelism, Ray, production
 - [[06-mise-en-oeuvre/monitoring-inference-stack|📊 Prometheus + Grafana monitoring]] — GPU metrics, KV Cache, alerts
 - [[06-mise-en-oeuvre/migrate-ollama-to-vllm|🔄 Migrating from Ollama to vLLM]] — cutover without downtime, API compatibility
+
+### 📁 07 - Confidentiality
+*Where your data goes, and who can read it.*
+- [[07-confidentialite/index|🔐 Overview: where your data goes]]
+- [[07-confidentialite/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]] — retention, profiling, advertising, court rulings
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — 6-criteria audit grid, GDPR/AI Act
+- [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth, threat by threat
+- [[07-confidentialite/confidential-inference|🛡️ Confidential inference]] — the model in an enclave the customer verifies
+- [[07-confidentialite/local-agent-remote-model|🧭 Local agent, remote model]] — intermediate solutions without a compute machine
+- [[07-confidentialite/confidential-ai-offers|📇 AI offers with enhanced confidentiality]] — who sells what: SecNumCloud-qualified infrastructure, enclave verified by the customer
 
 ---
 

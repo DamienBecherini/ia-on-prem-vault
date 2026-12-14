@@ -79,7 +79,7 @@ Les erreurs signalées suivent le même chemin : elles sont vérifiées sur des 
 
 ## Une IA dans le cloud pour un guide sur l'auto-hébergement ?
 
-Oui, et il vaut mieux le dire. L'agent appelle les modèles Claude par l'API d'Anthropic, un service cloud. Il ne traite que le contenu de ce guide, destiné à être public, et aucune donnée confidentielle : la question de la [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|souveraineté]] ne se pose donc pas comme pour des dossiers médicaux ou juridiques. Ce choix n'est pas un conseil pour vos données sensibles, que ce guide vous aide justement à garder chez vous.
+Oui, et il vaut mieux le dire. L'agent appelle les modèles Claude par l'API d'Anthropic, un service cloud. Il ne traite que le contenu de ce guide, destiné à être public, et aucune donnée confidentielle : la question de la [[07-confidentialite/sovereignty-and-privacy|souveraineté]] ne se pose donc pas comme pour des dossiers médicaux ou juridiques. Ce choix n'est pas un conseil pour vos données sensibles, que ce guide vous aide justement à garder chez vous.
 
 ## Ce que coûte l'entretien
 

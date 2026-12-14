@@ -428,4 +428,4 @@ La traçabilité des interactions est une exigence de sécurité et de responsab
 - [Firecracker MicroVM](https://firecracker-microvm.github.io/) — isolation légère pour exécution de code non fiable
 - [Podman Rootless Containers](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md)
 - [[05-agents-et-assistants-on-prem/agents-custodiens/vision-agent-custodian|🔭 Vision : Agent Custodien]] — section sur l'injection de prompt indirecte
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — grille RGPD/AI Act
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — grille RGPD/AI Act

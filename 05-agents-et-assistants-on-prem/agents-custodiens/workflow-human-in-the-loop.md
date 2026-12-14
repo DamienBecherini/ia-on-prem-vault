@@ -67,5 +67,5 @@ Pour un run avec livraison git, la **PR** (description + diff) est la trace prin
 
 - [[05-agents-et-assistants-on-prem/agents-custodiens/github-branches-pr-notifications|Branches, PRs & Notifications]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/recherche-web-et-sources|Recherche Web & Sources]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]
+- [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]]
 - [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Sécuriser un agent qui agit]]

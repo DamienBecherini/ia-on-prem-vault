@@ -6,14 +6,14 @@ sidebar:
 last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
+  - "07-confidentialite/sovereignty-and-privacy"
   - "00-lexique/zero-data-retention"
 ---
 
 > [!tip] En bref
 > Quand un hébergeur dit que vos données sont protégées, il peut vouloir dire quatre choses très différentes : il promet de ne pas les lire, aucun État étranger ne peut le forcer à les donner, un organisme vérifie sa façon de travailler, ou il lui est matériellement impossible de les lire. Seule la dernière empêche vraiment. Les trois autres rendent l'abus plus rare, plus risqué et plus coûteux pour lui, sans le rendre impossible. Cette page aide à choisir le niveau qui correspond à ce que vous avez à perdre.
 
-La page [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]] range les déploiements en trois niveaux. Celle-ci répond à la question qui vient juste après : que vaut la garantie de chaque niveau, et contre qui ?
+La page [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]] range les déploiements en trois niveaux. Celle-ci répond à la question qui vient juste après : que vaut la garantie de chaque niveau, et contre qui ?
 
 ---
 
@@ -78,7 +78,7 @@ Au catalogue de l'ANSSI mis à jour le 3 décembre 2026, quinze prestataires ont
 
 Aucune ligne du catalogue ne nomme une carte graphique ou un modèle de langage : demandez à l'hébergeur le texte de sa décision de qualification et vérifiez que le service qui vous intéresse y est.
 
-Les offres une par une, avec ce que chaque décision couvre, les prix publics (dont la grille de Cloud Temple) et la date de vérification, sont dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|Offres d'IA à confidentialité renforcée]].
+Les offres une par une, avec ce que chaque décision couvre, les prix publics (dont la grille de Cloud Temple) et la date de vérification, sont dans [[07-confidentialite/confidential-ai-offers|Offres d'IA à confidentialité renforcée]].
 
 ---
 
@@ -129,13 +129,13 @@ Autrement dit, face à une exploitation délibérée par l'hébergeur ou par l'u
 | Exploitation délibérée par l'hébergeur | Dissuade | Dissuade | **Réduit fortement** : bloque la lecture par logiciel ; ne suffit pas face à des attaques ciblées (accès physique, micrologiciel) | **Empêche** : il n'y a pas d'hébergeur |
 | Conservation ou réutilisation par le service d'IA | À écrire dans le contrat | Non couvert hors périmètre | Réduit pendant le traitement | **Maîtrisé** : modèle et journaux locaux |
 
-L'ANSSI a publié sa position sur le calcul confidentiel le 17 octobre 2025 : il n'est pas assez sûr face à un administrateur hostile qui mènerait des attaques ciblées et actives, et il ne suffit pas, à lui seul, à satisfaire les exigences du chapitre 19.6[^14]. L'enclave et la qualification se complètent donc ; aucune ne remplace l'autre. Les limites de l'enclave matérielle sont détaillées dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]].
+L'ANSSI a publié sa position sur le calcul confidentiel le 17 octobre 2025 : il n'est pas assez sûr face à un administrateur hostile qui mènerait des attaques ciblées et actives, et il ne suffit pas, à lui seul, à satisfaire les exigences du chapitre 19.6[^14]. L'enclave et la qualification se complètent donc ; aucune ne remplace l'autre. Les limites de l'enclave matérielle sont détaillées dans [[07-confidentialite/confidential-inference|Inférence confidentielle]].
 
 ---
 
 ## 🏢 À quoi sert une qualification pour une société privée
 
-- **Accéder à certains marchés.** L'obligation légale vise l'État, ses opérateurs et certains groupements d'intérêt public (voir [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]). Une entreprise privée y vient par ses clients : acheteur public, donneur d'ordre, secteur de la santé.
+- **Accéder à certains marchés.** L'obligation légale vise l'État, ses opérateurs et certains groupements d'intérêt public (voir [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]]). Une entreprise privée y vient par ses clients : acheteur public, donneur d'ordre, secteur de la santé.
 - **Écarter le risque d'un ordre étranger.** C'est le seul des quatre apports qu'un contrat ordinaire ne peut pas donner.
 - **Démontrer sa diligence.** En cas d'incident, avoir choisi un hébergeur audité pèse face à un client ou à la CNIL. Cela ne transfère pas la responsabilité : le Barreau de Paris rappelle que « l'avocat demeure responsable des données, y compris lorsqu'elles sont traitées par des prestataires tiers », et que le chiffrement ne fait pas obstacle aux obligations légales de communication qui pèsent sur un prestataire[^11].
 - **Ne pas confondre avec HDS.** La certification des hébergeurs de données de santé impose le stockage dans l'Espace économique européen et la transparence sur les lois non européennes auxquelles l'hébergeur est soumis. Elle n'impose pas d'y échapper : un hébergeur certifié HDS peut relever du Cloud Act, à condition de le déclarer[^12]. Cette déclaration est publique : l'hébergeur doit l'afficher sur une page de son site, et seule une activité qualifiée SecNumCloud 3.2 peut y écrire qu'il n'existe aucun risque d'accès imposé par la loi d'un pays tiers[^13].
@@ -146,7 +146,7 @@ L'ANSSI a publié sa position sur le calcul confidentiel le 17 octobre 2025 : il
 
 - Une qualification est une bonne réponse à trois risques courants : l'ordre étranger, la négligence, la sous-traitance en cascade. Ce n'est pas une réponse à un hébergeur qui voudrait vous nuire.
 - Posez la question par donnée, pas par outil : qu'arrive-t-il si ce document est lu par un tiers sans que vous le sachiez ? Si la réponse est « rien de grave », un engagement contractuel suffit. Si elle est « nous perdons le marché », il faut une garantie technique.
-- Les garanties techniques existent sans acheter un serveur de calcul : voir [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]].
+- Les garanties techniques existent sans acheter un serveur de calcul : voir [[07-confidentialite/local-agent-remote-model|Agent chez soi, modèle par API]].
 
 ---
 

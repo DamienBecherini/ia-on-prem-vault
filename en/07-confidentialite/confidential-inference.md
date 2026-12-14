@@ -7,7 +7,7 @@ last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees"
+  - "07-confidentialite/contract-vs-technical-guarantees"
   - "00-lexique/confidential-computing"
 ---
 
@@ -73,24 +73,24 @@ As of 4 December 2026, a single European service combines an enclave for the pro
 | API | Paths in OpenAI format (`/v1/chat/completions`) and Anthropic format (`/v1/messages`)[^3] |
 | Plans | Trial of 5 million tokens; pay-as-you-go with no commitment; Business plan from €250 per month[^4] |
 
-Hosts and prices per million tokens: [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|offers table]].
+Hosts and prices per million tokens: [[07-confidentialite/confidential-ai-offers|offers table]].
 
 Two reservations. The attestation is verified when the proxy and the servers start, not on every request[^2]. And both hosts keep physical access to the machines, which brings us back to the limits described below.
 
 ### The other European players
 
-- **Prem AI (Switzerland)** offers an enclave API with client-side verification; locations, models and prices are in the [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|offers table]]. The same platform also sells a "Zero Data Retention" mode without an enclave: choose the confidential mode explicitly[^5].
-- **European hosts** (OVHcloud, Scaleway, IONOS, Infomaniak, STACKIT) sell model APIs with a no-retention commitment, and some also sell confidential virtual machines to assemble yourself. None sells, at this date, a model API attested on the client side. Their commitments remain contractual: see [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
+- **Prem AI (Switzerland)** offers an enclave API with client-side verification; locations, models and prices are in the [[07-confidentialite/confidential-ai-offers|offers table]]. The same platform also sells a "Zero Data Retention" mode without an enclave: choose the confidential mode explicitly[^5].
+- **European hosts** (OVHcloud, Scaleway, IONOS, Infomaniak, STACKIT) sell model APIs with a no-retention commitment, and some also sell confidential virtual machines to assemble yourself. None sells, at this date, a model API attested on the client side. Their commitments remain contractual: see [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
 
 ---
 
 ## 🌐 Non-European providers
 
-**Tinfoil** (United States) verifies the attestation on every connection through its libraries, with an OpenAI-format API and tool calling[^6]. **NEAR AI Cloud** and **Phala Cloud** serve open models in an enclave. At NEAR AI, a proprietary model called through the service's gateway is not itself in an enclave[^7]; at Phala, standard libraries verify nothing by themselves, you need the verifier or proxy provided[^8]. Locations, prices and verification dates: [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|offers table]].
+**Tinfoil** (United States) verifies the attestation on every connection through its libraries, with an OpenAI-format API and tool calling[^6]. **NEAR AI Cloud** and **Phala Cloud** serve open models in an enclave. At NEAR AI, a proprietary model called through the service's gateway is not itself in an enclave[^7]; at Phala, standard libraries verify nothing by themselves, you need the verifier or proxy provided[^8]. Locations, prices and verification dates: [[07-confidentialite/confidential-ai-offers|offers table]].
 
 An enclave limits what the provider can read, not the law that applies to it. A US provider remains subject to the Cloud Act: it cannot hand over the content of your requests if it cannot read it, but it can hand over metadata and billing data.
 
-The major AI services do not offer this guarantee today: neither Claude, nor OpenAI's models, nor Mistral's are offered to everyone in an enclave the customer can verify. Two developments are worth following, detailed in the [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|offers table]]: OpenAI has been testing a "Private Inference" with a small group of customers since 25 November 2026[^12], and Cohere documents an encrypted mode of its Model Vault service, verified by a proxy installed at the customer's site, in the United States only at this date[^13]. Choosing the best model on the market therefore still means accepting a contractual guarantee.
+The major AI services do not offer this guarantee today: neither Claude, nor OpenAI's models, nor Mistral's are offered to everyone in an enclave the customer can verify. Two developments are worth following, detailed in the [[07-confidentialite/confidential-ai-offers|offers table]]: OpenAI has been testing a "Private Inference" with a small group of customers since 25 November 2026[^12], and Cohere documents an encrypted mode of its Model Vault service, verified by a proxy installed at the customer's site, in the United States only at this date[^13]. Choosing the best model on the market therefore still means accepting a contractual guarantee.
 
 ---
 
@@ -130,15 +130,15 @@ What to take from this:
 - An open model is enough for the task: measure it on your own documents before committing (see [[06-mise-en-oeuvre/evaluate-local-model|Evaluate a local model]]).
 - You accept trusting processor manufacturers rather than the host's staff.
 
-For the complete assembly, with the agent on your machine or on a rented server: [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Local agent, remote model]].
+For the complete assembly, with the agent on your machine or on a rented server: [[07-confidentialite/local-agent-remote-model|Local agent, remote model]].
 
 ---
 
 ## 🔗 See also
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 AI offers with enhanced confidentiality]] — who sells what, with the date of verification
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the three deployment tiers
+- [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth
+- [[07-confidentialite/confidential-ai-offers|📇 AI offers with enhanced confidentiality]] — who sells what, with the date of verification
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the three deployment tiers
 - [[00-lexique/confidential-computing|Confidential computing]]
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 

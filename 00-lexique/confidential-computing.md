@@ -33,7 +33,7 @@ Sans le troisième élément, les deux premiers ne prouvent rien à celui qui en
 
 C'est la seule garantie **technique** disponible quand le calcul se fait sur la machine d'un autre. Un contrat, une clause [[00-lexique/zero-data-retention|ZDR]] ou une qualification engagent l'hébergeur à ne pas lire ; une enclave vérifiée l'en empêche par construction. Elle ouvre une voie entre l'API cloud ordinaire et le serveur [[00-lexique/on-premise|on-premise]] : louer de la puissance de calcul sans confier ses données en clair.
 
-Appliqué à un modèle de langage, on parle d'**inférence confidentielle** : voir [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]] pour les fournisseurs et les prix.
+Appliqué à un modèle de langage, on parle d'**inférence confidentielle** : voir [[07-confidentialite/confidential-inference|Inférence confidentielle]] pour les fournisseurs et les prix.
 
 ## ⚠️ Pièges fréquents
 
@@ -45,9 +45,9 @@ Appliqué à un modèle de langage, on parle d'**inférence confidentielle** : v
 
 ## 📚 Pour aller plus loin
 
-1. [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]] *(ce que vaut chaque type de garantie)*
-2. [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]] *(fournisseurs, prix, limites connues)*
-3. [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]] *(comment l'assembler)*
+1. [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]] *(ce que vaut chaque type de garantie)*
+2. [[07-confidentialite/confidential-inference|Inférence confidentielle]] *(fournisseurs, prix, limites connues)*
+3. [[07-confidentialite/local-agent-remote-model|Agent chez soi, modèle par API]] *(comment l'assembler)*
 
 ## 🔗 Voir aussi
 

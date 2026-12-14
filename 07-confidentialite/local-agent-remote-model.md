@@ -7,14 +7,14 @@ last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
-  - "05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees"
+  - "07-confidentialite/sovereignty-and-privacy"
+  - "07-confidentialite/contract-vs-technical-guarantees"
 ---
 
 > [!tip] En bref
 > Faire tourner un bon modèle chez soi demande une machine coûteuse. Il existe un montage intermédiaire : l'agent, les documents et la mémoire restent sur une petite machine à vous, et seul le modèle est loué, appelé par une API. La protection dépend alors de l'API choisie : une promesse de ne rien garder, ou une enclave que vous pouvez vérifier. Si vous ne voulez gérer aucun matériel, l'agent part lui aussi chez un hébergeur, et la question de confiance se pose une seconde fois.
 
-Cette page prolonge les trois niveaux de [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]. Elle détaille ce qui existe entre « tout chez soi » et « tout dans le cloud ».
+Cette page prolonge les trois niveaux de [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]]. Elle détaille ce qui existe entre « tout chez soi » et « tout dans le cloud ».
 
 ---
 
@@ -59,9 +59,9 @@ Il ne faut pas s'y tromper : tout ce que l'agent lit pour travailler finit par p
 | :-- | :-- | :-- | :-- |
 | **API sans conservation** d'un grand éditeur (clause [[00-lexique/zero-data-retention\|ZDR]]) | Contractuelle, sous droit américain | Les meilleurs du marché | Celles dont la lecture par un tiers serait gênante, pas grave |
 | **API européenne sans conservation par défaut** | Contractuelle, sous droit européen ou suisse | Modèles ouverts | Les mêmes, quand l'ordre d'un État étranger est le risque à écarter |
-| **API en enclave** ([[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference\|inférence confidentielle]]) | Technique, vérifiable | Modèles ouverts, choix étroit | Celles dont la lecture par un tiers serait grave |
+| **API en enclave** ([[07-confidentialite/confidential-inference\|inférence confidentielle]]) | Technique, vérifiable | Modèles ouverts, choix étroit | Celles dont la lecture par un tiers serait grave |
 
-Ce que vaut chaque type de garantie est détaillé dans [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]].
+Ce que vaut chaque type de garantie est détaillé dans [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]].
 
 ---
 
@@ -101,7 +101,7 @@ Avant de vous engager, interrogez le modèle visé (`GET /v1/models/<identifiant
 Aucun supplément n'est publié pour la non-conservation elle-même, ni chez Anthropic ni chez AWS. Ce qui se paie, c'est le lieu de traitement : 10 % de plus dans les deux cas[^3][^6].
 
 > [!warning] La limite commune aux deux voies
-> Anthropic et AWS sont des sociétés américaines. La non-conservation est un engagement que vous ne pouvez pas contrôler, et le droit américain s'applique à ce qui transite. Voir [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]].
+> Anthropic et AWS sont des sociétés américaines. La non-conservation est un engagement que vous ne pouvez pas contrôler, et le droit américain s'applique à ce qui transite. Voir [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]].
 
 ---
 
@@ -120,7 +120,7 @@ Plusieurs hébergeurs européens servent des modèles ouverts et annoncent ne ri
 
 Ce sont des déclarations de pages publiques. Avant de signer, lisez les conditions contractuelles et l'accord de sous-traitance, et vérifiez que le modèle proposé tient votre tâche (voir [[06-mise-en-oeuvre/evaluate-local-model|Évaluer un modèle local]]).
 
-Pour une garantie technique plutôt que déclarative, voir [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]].
+Pour une garantie technique plutôt que déclarative, voir [[07-confidentialite/confidential-inference|Inférence confidentielle]].
 
 ---
 
@@ -130,7 +130,7 @@ Quelle que soit l'API, trois réglages limitent ce qui sort de chez vous.
 
 - **Trier par sensibilité.** Tous les documents n'ont pas la même valeur. Un agent peut être configuré pour ne jamais ouvrir certains dossiers, ou pour traiter les plus sensibles avec un petit modèle local et le reste avec l'API.
 - **Masquer avant d'envoyer.** Un filtre placé entre l'agent et l'API remplace les noms, adresses et numéros par des marqueurs, puis les rétablit dans la réponse. Presidio, un outil libre sous licence MIT, fait ce travail. Son avertissement vaut pour tous les outils du genre : la détection étant automatique, rien ne garantit qu'elle trouve toutes les informations sensibles[^11]. Le masquage réduit l'exposition, il ne remplace pas le choix de l'API.
-- **Fermer les autres sorties.** Un agent ne parle pas qu'au modèle. Désactivez la télémétrie, gardez les journaux en local, et n'autorisez en sortie que l'adresse de l'API choisie. Un outil de recherche web, par exemple, envoie vos questions à un tiers de plus. La grille de [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]] sert à contrôler ces points.
+- **Fermer les autres sorties.** Un agent ne parle pas qu'au modèle. Désactivez la télémétrie, gardez les journaux en local, et n'autorisez en sortie que l'adresse de l'API choisie. Un outil de recherche web, par exemple, envoie vos questions à un tiers de plus. La grille de [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]] sert à contrôler ces points.
 
 ---
 
@@ -150,7 +150,7 @@ Sans machine à vous, l'agent, les documents et la mémoire partent chez un héb
 
 - **A** est le plus simple et le moins cher. Il convient aux données dont la lecture par un tiers ne serait pas grave.
 - **B** écarte l'ordre d'un État étranger et la négligence. Il ne retire pas à l'hébergeur la possibilité de lire. Vérifiez que le service de modèles figure dans le périmètre qualifié.
-- **C** étend la garantie technique à toute la chaîne. Les deux enclaves ont les limites décrites dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]].
+- **C** étend la garantie technique à toute la chaîne. Les deux enclaves ont les limites décrites dans [[07-confidentialite/confidential-inference|Inférence confidentielle]].
 - **D** revient à louer une machine de calcul protégée et à y installer soi-même le modèle. C'est le montage le plus cher et le plus technique : il demande les compétences de la situation 1, sans le matériel.
 - **E** reste la référence : le seul montage où personne d'autre que vous n'a la main sur la machine.
 
@@ -173,9 +173,9 @@ Une même organisation combine souvent deux montages : le courant par une API, l
 
 ## 🔗 Voir aussi
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — les trois niveaux de déploiement et la grille d'audit
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Inférence confidentielle]] — fournisseurs, prix, limites
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — les trois niveaux de déploiement et la grille d'audit
+- [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie
+- [[07-confidentialite/confidential-inference|🛡️ Inférence confidentielle]] — fournisseurs, prix, limites
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Architectures Possibles]] — taxonomie des agents et dimensionnement
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 

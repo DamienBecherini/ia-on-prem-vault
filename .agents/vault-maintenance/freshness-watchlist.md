@@ -15,7 +15,7 @@ A page can declare its class with a `freshness: volatile | evolving | stable` fr
 | Class | Cadence | Default folders / pages | Typical claims |
 | :-- | :-- | :-- | :-- |
 | `volatile` | 90 days | `04-blueprints/tco-comparison.md`, `03-stack-logicielle/choose-your-model.md`, `03-stack-logicielle/inference-engines-vllm-ollama.md`, `02-materiel/*`, `04-blueprints/scenario-*.md`, `05-*/solutions/*.md` | prices, product availability, latest model names, version numbers, benchmark tables |
-| `evolving` | 180 days | `03-stack-logicielle/*` (others), `06-mise-en-oeuvre/*`, `05-*` (others), `00-lexique/*` tool entries (vllm, ollama, sglang, exo, ray, litellm…) | CLI flags, feature support matrices, framework recommendations, security guidance, regulation milestones |
+| `evolving` | 180 days | `03-stack-logicielle/*` (others), `06-mise-en-oeuvre/*`, `05-*` (others), `07-confidentialite/*`, `00-lexique/*` tool entries (vllm, ollama, sglang, exo, ray, litellm…) | CLI flags, feature support matrices, framework recommendations, security guidance, regulation milestones |
 | `stable` | 365 days | `01-fondations/*`, `00-lexique/*` concept entries | physics, formulas, definitions, algorithm papers |
 
 ---
@@ -62,6 +62,7 @@ The table is split per chapter under `watchlist/` because the 2026-10-09 run see
 | `watchlist/04-blueprints.md` | 118 |
 | `watchlist/05-agents-et-assistants-on-prem.md` | 176 |
 | `watchlist/06-mise-en-oeuvre.md` | 133 |
+| `watchlist/07-confidentialite.md` | created 2026-12-14 with 107 rows moved from the 05 file |
 
 Rows normalised on 2026-10-09 (PR `fix/refresh-2026-10-critical`): every row has exactly 9 cells, a backticked **Page**, and a valid **Status**; the claims corrected by that PR are marked `current` with a `corrigé PR critical 2026-10-09 : ancien → nouveau` note (598 rows after 13 additions). Rule: a literal `|` inside a cell is always escaped as `\|`; when checking with `node -e "…"`, write the protecting regex as `/\\\\\|/g` under bash (double-quote processing) but `/\\\|/g` under PowerShell, otherwise every `\|` is counted as a separator and the escaped rows are reported as malformed.
 

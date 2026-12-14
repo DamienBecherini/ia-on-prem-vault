@@ -33,7 +33,7 @@ Without the third element, the first two prove nothing to the party sending the 
 
 It is the only **technical** guarantee available when the computation runs on someone else's machine. A contract, a [[00-lexique/zero-data-retention|ZDR]] clause or a qualification commits the host not to read; a verified enclave prevents it by construction. It opens a path between the ordinary cloud API and the [[00-lexique/on-premise|on-premise]] server: renting computing power without handing over your data in the clear.
 
-Applied to a language model, this is called **confidential inference**: see [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]] for providers and prices.
+Applied to a language model, this is called **confidential inference**: see [[07-confidentialite/confidential-inference|Confidential inference]] for providers and prices.
 
 ## ⚠️ Common pitfalls
 
@@ -45,9 +45,9 @@ Applied to a language model, this is called **confidential inference**: see [[05
 
 ## 📚 Going further
 
-1. [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]] *(what each type of guarantee is worth)*
-2. [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]] *(providers, prices, known limits)*
-3. [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Local agent, remote model]] *(how to put it together)*
+1. [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]] *(what each type of guarantee is worth)*
+2. [[07-confidentialite/confidential-inference|Confidential inference]] *(providers, prices, known limits)*
+3. [[07-confidentialite/local-agent-remote-model|Local agent, remote model]] *(how to put it together)*
 
 ## 🔗 See also
 

@@ -2,7 +2,7 @@
 title: "🛡️ Securing an agent that acts"
 description: "Why command approval does not protect an agent that acts well enough, what the CERT-FR, six Anglo-Saxon agencies, the Canadian AI Safety Institute and OWASP say about it, and the six rules to apply: isolate, cut the network, limit credentials, approve what matters, treat extensions as code, log out of reach."
 sidebar:
-  order: 9
+  order: 3
 last_modified: "2026-12-13"
 freshness: volatile
 prerequisites:

@@ -9,7 +9,7 @@ verified_by: "Opus 5.5"
 verified_hitl: true
 prerequisites:
   - "05-agents-et-assistants-on-prem/assistants-personnels/index"
-  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
+  - "07-confidentialite/sovereignty-and-privacy"
 ---
 
 > [!tip] En bref

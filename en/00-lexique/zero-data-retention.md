@@ -48,15 +48,15 @@ ZDR addresses data **persistence** at the provider, not **transit**. Data still 
 
 ## 💡 Why it matters
 
-For teams that cannot yet migrate to [[00-lexique/on-premise|on-premise]] but must process sensitive data via API, a ZDR clause is an audit prerequisite — not a guarantee of full sovereignty. See [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]] for the full evaluation grid.
+For teams that cannot yet migrate to [[00-lexique/on-premise|on-premise]] but must process sensitive data via API, a ZDR clause is an audit prerequisite — not a guarantee of full sovereignty. See [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]] for the full evaluation grid.
 
-As of 4 December 2026, Anthropic's list of *Covered Models* also includes Claude Fable 5.2 and Mythos 5.2[^5]. How to obtain a ZDR clause, and the route through Amazon Bedrock, are described in [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Local agent, remote model]]. A ZDR clause remains a commitment the customer cannot verify: for a technical guarantee, see [[00-lexique/confidential-computing|Confidential computing]].
+As of 4 December 2026, Anthropic's list of *Covered Models* also includes Claude Fable 5.2 and Mythos 5.2[^5]. How to obtain a ZDR clause, and the route through Amazon Bedrock, are described in [[07-confidentialite/local-agent-remote-model|Local agent, remote model]]. A ZDR clause remains a commitment the customer cannot verify: for a technical guarantee, see [[00-lexique/confidential-computing|Confidential computing]].
 
 ## 🔗 See also
 
 - [[00-lexique/on-premise|On-Premise (AI)]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]]
+- [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]
+- [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]]
 - [[00-lexique/confidential-computing|Confidential computing]]
 - [[00-lexique/ai-glossary|📖 AI Glossary]]
 

@@ -74,7 +74,7 @@ Le point clé : l'agent qui **agit** sur les fichiers a besoin de plus de raison
 ## Voir aussi
 
 - [[05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop|Workflow Human-in-the-loop]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]
+- [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]]
 
 ## 📚 Sources
 

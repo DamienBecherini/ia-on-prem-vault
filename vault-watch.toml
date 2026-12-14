@@ -91,3 +91,7 @@ paths = ["05-agents-et-assistants-on-prem/"]
 [[chapter]]
 name = "Mise en œuvre"
 paths = ["06-mise-en-oeuvre/"]
+
+[[chapter]]
+name = "Confidentialité"
+paths = ["07-confidentialite/"]

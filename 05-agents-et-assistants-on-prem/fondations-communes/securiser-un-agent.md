@@ -2,7 +2,7 @@
 title: "🛡️ Sécuriser un agent qui agit"
 description: "Pourquoi l'approbation des commandes ne protège pas assez un agent qui agit, ce qu'en disent le CERT-FR, six agences anglo-saxonnes, l'institut canadien de sûreté de l'IA et l'OWASP, et les six règles à appliquer : isoler, couper le réseau, limiter les identifiants, approuver ce qui compte, traiter les extensions comme du code, journaliser hors de portée."
 sidebar:
-  order: 9
+  order: 3
 last_modified: "2026-12-13"
 freshness: volatile
 prerequisites:

@@ -4,7 +4,7 @@ description: >
   Taxonomie des patterns applicatifs IA locale : assistant pur, agent custodien, hybride.
   Tableau comparatif, exigences matérielles et relation entre les deux pistes.
 sidebar:
-  order: 3
+  order: 2
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
@@ -159,7 +159,7 @@ Ce guide couvre la théorie des architectures. Pour passer à la pratique, voici
 
 ## 🔗 Voir aussi
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — la grille d'évaluation des outils
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — la grille d'évaluation des outils
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Assistants Personnels On-Premise]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 Agents Custodiens On-Premise]]
 - [[00-lexique/autonomous-agent|Agent autonome]] · [[00-lexique/rag|RAG]]
