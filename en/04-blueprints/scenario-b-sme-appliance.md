@@ -3,7 +3,7 @@ title: "🏢 Scenario B: SME Appliance (Unified Memory)"
 description: The ideal blueprint for SMEs. How to serve a team of 10 to 50 people with a 70B model using a Mac Studio or AMD APU.
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -21,7 +21,7 @@ The goal is to have a single chip (SoC) where the CPU and GPU draw from the same
 Three choices are available:
 
 *   **Apple option (The silent standard):** A Mac Studio M5 Max (up to 128 GB, 614 GB/s, from €2,999 incl. VAT) or M5 Ultra (up to 512 GB, 1.2 TB/s, from €6,599 incl. VAT)[^1][^3].
-*   **x86 PC option (Docker sovereignty):** A workstation based on the AMD Ryzen AI Max PRO 400 APU ("Gorgon Halo") with 192 GB RAM — on pre-order at Framework for $6,799 with delivery in November 2026; the previous 128 GB generation (Ryzen AI Max+ 395) is listed at €3,889 incl. VAT but out of stock as of 2026-10-09[^4].
+*   **x86 PC option (Docker sovereignty):** A workstation based on the AMD Ryzen AI Max PRO 400 APU ("Gorgon Halo") with 192 GB RAM — on pre-order at Framework: from €7,659 incl. VAT on the French store as of 2026-12-14, batch 3 shipping in December ($6,799 when pre-orders opened, end of September); the previous 128 GB generation (Ryzen AI Max+ 395) is listed at €3,889 incl. VAT but out of stock as of 2026-10-09[^4].
 *   **NVIDIA option (CUDA without friction):** A DGX Spark 128 GB (≈ $6,950 as of 2026-10-02) or its 64 GB variant — same 273 GB/s bus as Gorgon Halo, native CUDA and FP4; pricing and availability in [[02-materiel/apu-and-unified-memory|APU & Mémoire Unifiée]].
 
 > [!note] Beyond 128 GB
@@ -102,7 +102,7 @@ To overcome this fixed capacity constraint while staying on affordable desktop h
 [^1]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra*, 2026-08-25. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/>
 [^2]: ServeTheHome & ignasivt (GitHub), *Strix Halo / Gorgon Halo 192GB Unified Memory Benchmarks*, May 2026. <https://www.servethehome.com/amd-reveals-ryzen-ai-max-pro-400-series-192gb-ram-for-ai-systems/> · <https://github.com/ignasivt/strix-halo-guide>
 [^3]: Apple, *Mac Studio* — Apple Store France, captured 2026-10-09; M5 Max 40-core GPU, 512 GB SSD: 48 GB €3,659, 64 GB €4,099, 128 GB €5,859 incl. VAT, captured 2026-12-11. <https://www.apple.com/fr/shop/buy-mac/mac-studio>
-[^4]: Framework, *The 192GB Framework Desktop is open for pre-order*, 30 September 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order> · Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (128 GB €3,889 incl. VAT, out of stock), captured 2026-10-09. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
+[^4]: Framework, *The 192GB Framework Desktop is open for pre-order*, 30 September 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order> · Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (128 GB €3,889 incl. VAT, out of stock), captured 2026-10-09. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300> · Framework, *Framework Desktop DIY Edition — AMD Ryzen AI Max PRO 400 Series* (192 GB: from €7,659 incl. VAT, batch 3, shipping in December), captured 2026-12-14. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax400/configuration/new>
 [^6]: Qwen, *Qwen3.8-27B*, August 2026. <https://huggingface.co/Qwen/Qwen3.8-27B> · Ollama, *qwen3.8*. <https://ollama.com/library/qwen3.8> · ignasivt, *Strix Halo Guide*, re-read on 2026-10-10. <https://github.com/ignasivt/strix-halo-guide>
 [^9]: Ollama, *Release v0.40.0* (MLX used by default on Apple Silicon), October 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.0> · ggml-org, *llama.cpp — Release b11521*, 9 October 2026. <https://github.com/ggml-org/llama.cpp/releases/tag/b11521>
 [^10]: SGLang Project, *Release v0.5.20*, 18 September 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20> · ignasivt, *Strix Halo Guide*, re-read on 2026-10-09. <https://github.com/ignasivt/strix-halo-guide>
