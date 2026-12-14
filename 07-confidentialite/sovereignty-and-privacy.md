@@ -5,7 +5,7 @@ description: >
   concrète, contexte réglementaire RGPD/AI Act et checklist pratique.
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -110,11 +110,12 @@ Depuis le 2 août 2026, l'article 50 du Règlement (UE) 2024/1689 (EU AI Act) im
 
 #### Données de santé : HDS en France, d'autres règles ailleurs
 
-Quatre points reviennent dès qu'un outil d'IA touche à des données de patients.
+Cinq points reviennent dès qu'un outil d'IA touche à des données de patients.
 
 - **HDS est une obligation du droit français.** L'article L. 1111-8 du code de la santé publique impose un certificat à toute entité qui héberge des données de santé personnelles recueillies lors d'activités de prévention, de diagnostic, de soins ou de suivi social et médico-social, pour le compte du patient ou de ceux qui le prennent en charge[^22].
 - **Chiffrer ne dispense pas.** L'Agence du numérique en santé (ANS) répond que « le chiffrement n'a pas d'impact sur l'obligation de certification »[^23]. Un hébergeur qui ne reçoit que des données chiffrées doit quand même être certifié.
 - **« Traiter sans conserver » n'est pas une dispense écrite.** Le décret ne prévoit qu'une exclusion : se voir confier des données « pour une courte période » pour « un traitement de saisie, de mise en forme, de matérialisation ou de dématérialisation ». L'ANS précise qu'elle couvre uniquement ces activités[^24]. Ni le décret ni la FAQ de l'ANS ne disent si l'appel à un modèle d'IA qui ne garde rien (clause [[00-lexique/zero-data-retention|ZDR]], pour *Zero Data Retention*) entre dans cette exclusion. Tant qu'un juriste ou l'ANS n'a pas répondu pour votre cas, le choix prudent est un service certifié HDS ou une machine à vous.
+- **La HAS et la CNIL le rappellent pour l'IA dans les soins.** Leur guide commun, publié le 27 novembre 2026 pour les professionnels et les organisations de santé, redit que le tiers qui héberge les données de santé traitées par un système d'IA, « par exemple, informatique en nuage », doit être certifié HDS. Il demande aussi une « vigilance particulière » quand un sous-traitant, même indirect, est soumis à un droit extra-européen : demandez au fournisseur la liste de ses sous-traitants et leur lieu d'établissement[^31].
 - **Les autres pays ont leurs propres règles.** En Allemagne, le § 393 du code social (SGB V) impose aux prestataires de soins, aux caisses d'assurance maladie et dépendance et à leurs sous-traitants trois conditions pour traiter des données de santé dans le cloud : un traitement en Allemagne, dans l'Union européenne ou dans un pays reconnu adéquat par la Commission européenne ; un établissement en Allemagne ; une attestation C5 de type 2, ou d'un niveau comparable[^25] ; C5 est le catalogue de critères de sécurité du cloud de l'office fédéral allemand de la sécurité informatique (BSI)[^26]. S'y ajoute le secret professionnel : le § 203 du code pénal allemand impose au médecin, à l'avocat ou au conseiller fiscal qui confie un secret à un prestataire de veiller à ce que celui-ci y soit tenu[^27].
 
 ---
@@ -234,3 +235,4 @@ Entre ces trois niveaux, il existe des montages intermédiaires, et les garantie
 [^28]: Ordre des avocats du Barreau de Paris, *Stratégie numérique de l'Ordre des avocats du Barreau de Paris — « Vers un barreau souverain »*, rapport du 7 mai 2026 présenté au Conseil de l'Ordre le 19 mai 2026, lu le 2026-12-04. <https://www.avocatparis.org/sites/bdp/files/2026-05/Rapport%20Vers%20un%20barreau%20souverain_Strat%C3%A9gie%20num%C3%A9rique%20du%20Barreau%20de%20Paris_2026.pdf>
 [^29]: Règlement (UE) 2026/1744 du 8 juillet 2026, article 1er, point 5, JO L du 2026-07-24, lu sur EUR-Lex le 2026-12-07. <https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1744>
 [^30]: Commission européenne, *AI Literacy - Questions & Answers*, mise à jour du 2026-11-26, lue le 2026-12-07. <https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers>
+[^31]: HAS et CNIL, *IA en contexte de soins : accompagner le bon usage*, adopté le 18 novembre 2026, publié le 27 novembre 2026, p. 23 et 30. <https://www.cnil.fr/sites/default/files/2026-11/guide_ia_en_contexte_de_soin.pdf>
