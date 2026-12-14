@@ -94,7 +94,7 @@ Architecture avancée (expérimentale) qui isole des nœuds dédiés au **Prefil
 Les connecteurs disponibles au T4 2026 sont `NixlConnector`, `LMCacheConnectorV1`, `MooncakeConnector`, `OffloadingConnector` (déport CPU) et `MultiConnector` ; la fonctionnalité est documentée comme « expérimentale et susceptible de changer »[^5].
 
 > [!note] Stabilité
-> La désagrégation Prefill/Decode est disponible mais encore en évolution active en 2026. À tester en staging avant tout déploiement production. Côté sécurité, utilisez vLLM ≥ 0.34.0 avec un connecteur KV (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]).
+> La désagrégation Prefill/Decode est disponible mais encore en évolution active en 2026. À tester en staging avant tout déploiement production. Côté sécurité, utilisez vLLM ≥ 0.35.0 avec un connecteur KV (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]).
 
 ---
 
