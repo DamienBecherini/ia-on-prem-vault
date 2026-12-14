@@ -3,15 +3,15 @@ title: "💰 What it costs: local AI or online API"
 description: "What a local AI costs (purchase, electricity, upkeep) compared with an online API paid per use, and after how many months the machine pays for itself, for the guide's four scenarios."
 sidebar:
   order: 5
-prices_valid_as_of: "2026-10"
+prices_valid_as_of: "2026-12"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 ---
 
 > [!tip] In brief
-> Cloud AI costs little at startup but a lot at scale. On-premise requires a high initial investment but marginal cost tends toward zero. At November 2026 prices, the break-even point of an SME appliance (Blueprint B) is about 9 months against Claude Fable 5.2, 13 months against GPT-5.5, 19 months against Claude Opus 5.5, and is never reached against the budget tiers billed under $1 per million tokens — including Chinese APIs such as DeepSeek: in 2026, sovereignty, not cost, is the decisive argument for on-premise in an SME.
+> Cloud AI costs little at startup but a lot at scale. On-premise requires a high initial investment but marginal cost tends toward zero. At December 2026 prices, the break-even point of an SME appliance (Blueprint B) is about 9 months against Claude Fable 5.2 or GPT-6.3 Astra, 13 months against GPT-5.5, 19 months against Claude Opus 5.5, and is never reached against the budget tiers billed under $1 per million tokens — including Chinese APIs such as DeepSeek: in 2026, sovereignty, not cost, is the decisive argument for on-premise in an SME.
 
 ---
 
@@ -22,25 +22,27 @@ Before comparing, align the units. LLM usage is measured in **millions of tokens
 **Cloud side:** providers bill per token (input + output separately). Reference rates captured in October 2026, from budget model to frontier model:
 
 > [!warning] Prices — validity
-> Prices captured in **October 2026** (snapshot of 2026-10-09; Claude Fable 5.2 and Mistral Large 4 re-checked on 2026-11-20, GPT-5.6 Sol on 2026-12-05; USD excluding tax; indicative conversion $1 ≈ €0.92). Cloud API prices change frequently: OpenAI doubled GPT-5.5 in April 2026, Google has scheduled a doubling of Gemini Flash prices on 1 January 2027, Groq withdrew the public price of Llama 3.3 70B.
+> Prices captured from **October to December 2026** (snapshot of 2026-10-09; Claude Fable 5.2 and Mistral Large 4 re-checked on 2026-11-20; OpenAI, Groq and Together AI re-checked on 2026-12-14; USD excluding tax; indicative conversion $1 ≈ €0.92). Cloud API prices change frequently: OpenAI doubled GPT-5.5 in April 2026, Google has scheduled a doubling of Gemini Flash prices on 1 January 2027, Groq withdrew the public price of Llama 3.3 70B.
 > Verify official pricing pages before building a business case:
 > [OpenAI](https://developers.openai.com/api/docs/pricing) · [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) · [Mistral](https://mistral.ai/pricing) · [Google Gemini](https://ai.google.dev/gemini-api/docs/pricing) · [Groq](https://console.groq.com/docs/models) · [Together AI](https://www.together.ai/pricing)
 
-| API (prices captured 2026-10-09, USD excluding tax) | Input rate | Output rate | Model |
+| API (prices captured 2026-10-09; OpenAI, Groq and Together AI on 2026-12-14; USD excluding tax) | Input rate | Output rate | Model |
 | :-- | :-- | :-- | :-- |
-| OpenAI GPT-5.5[^1] | $5.00/M tok | $30.00/M tok | Proprietary, frontier |
-| OpenAI GPT-5.6 Sol[^1] | $5.00/M tok | $30.00/M tok | Proprietary, frontier |
-| OpenAI GPT-6 Sol[^1] | $2.00/M tok | $10.00/M tok | Proprietary, mid-range |
+| OpenAI GPT-6.3 Astra[^1] | $8.00/M tok | $40.00/M tok | Proprietary, frontier |
+| OpenAI GPT-5.5[^1] | $5.00/M tok | $30.00/M tok | Proprietary, high-end (GPT-5 generation) |
+| OpenAI GPT-5.6 Sol[^1] | $5.00/M tok | $30.00/M tok | Proprietary, high-end (GPT-5 generation) |
+| OpenAI GPT-6.2 Sol[^1] | $2.00/M tok | $10.00/M tok | Proprietary, mid-range |
 | OpenAI GPT-6 Luna[^1] | $0.10/M tok | $0.50/M tok | Proprietary, budget |
 | Anthropic Claude Fable 5.2 / Mythos 5.2 (since 2026-11-09)[^2] | $8.00/M tok | $40.00/M tok | Proprietary, frontier + (Mythos 5.2 on request, via Anthropic's cyber and life-sciences verification programs) |
 | Anthropic Claude Opus 5.5[^2] | $4.00/M tok | $20.00/M tok | Proprietary, high-end |
 | Anthropic Claude Sonnet 5.5[^2] | $2.00/M tok | $10.00/M tok | Proprietary, mid-range |
 | Anthropic Claude Haiku 5.5 (prompt ≤ 100k)[^2] | $0.10/M tok | $0.50/M tok | Proprietary, budget |
 | Mistral Large 4 (API, price since the weights release on 2026-10-29)[^3] | $0.70/M tok ($0.07 cached) | $2.10/M tok | Open weights (Mistral Ecosystem Open-Weight license, modified MIT) |
-| Groq (openai/gpt-oss-120b)[^4] | $0.15/M tok | $0.60/M tok | Open weights, cloud (Llama 3.3 70B: quote-based pricing since 2026) |
-| Together AI (Llama 3.3 70B)[^5] | $1.04/M tok | $1.04/M tok | Open weights, cloud |
+| Groq (openai/gpt-oss-120b)[^4] | $0.33/M tok | $0.71/M tok | Open weights, cloud (Llama 3.3 70B: quote-based pricing since 2026) |
+| Together AI (Muse Glimmer 30B)[^5] | $0.35/M tok | $1.50/M tok | Open weights (Apache 2.0), cloud — one of the models recommended for the Blueprint B appliance |
+| Together AI (GLM-5.3)[^5] | $1.26/M tok | $3.96/M tok | Open weights (`glm-5.3` license), cloud |
 | DeepSeek V4.1 Flash (DeepSeek API, `deepseek-flash` model, peak hours; captured 2026-10-10)[^11] | $0.30/M tok | $1.20/M tok | Open weights, Chinese cloud — half price off-peak; **data processed in China, outside the EU and the United States** (see [[07-confidentialite/sovereignty-and-privacy\|Sovereignty & Privacy]]) |
-| Open-weights cloud API (70B–300B MoE)[^4][^5] | ~$0.15–1.40/M tok | ~$0.30–4.40/M tok | Together AI / Groq range, October 2026 |
+| Open-weights cloud API (from GLM-5.3-Flash to GLM-5.3)[^4][^5] | ~$0.15–1.26/M tok | ~$0.50–3.96/M tok | Together AI / Groq range, December 2026 (Kimi K3: $3.00 / $15.00) |
 
 **On-premise side:** cost is fixed (hardware amortization) + variable (electricity, maintenance). No per-token billing.
 
@@ -68,14 +70,14 @@ To make the comparison concrete, use a typical SME case:
 | Electricity (150 W × 8 h/day × 30 days × €0.20/kWh, regulated tariff August 2026)[^12] | ~€7/month |
 | **Total monthly cost** | **~€40 – €90/month** |
 
-**Cloud equivalent (5 M input tokens + 2.5 M output tokens per month, October 2026 prices; Fable 5.2 captured 2026-11-20):**
+**Cloud equivalent (5 M input tokens + 2.5 M output tokens per month, October 2026 prices; Fable 5.2 captured 2026-11-20, OpenAI on 2026-12-14):**
 - Haiku 5.5 or GPT-6 Luna ($0.10 / $0.50): 0.5 + 1.25 = **~$1.75/month (~€2)**
-- Sonnet 5.5 or GPT-6 Sol ($2 / $10): 10 + 25 = **$35/month (~€32)**
+- Sonnet 5.5 or GPT-6.2 Sol ($2 / $10): 10 + 25 = **$35/month (~€32)**
 - GPT-5.5 ($5 / $30): 25 + 75 = **$100/month (~€92)**
-- Claude Fable 5.2 ($8 / $40): 40 + 100 = **$140/month (~€129)**
+- Claude Fable 5.2 or GPT-6.3 Astra ($8 / $40): 40 + 100 = **$140/month (~€129)**
 
 > [!note] Break-even point A
-> At low volume (< 5 M tokens/month), cloud is often cheaper than a dedicated workstation — except against the most expensive frontier models (Fable 5.2: ~€129/month versus €40 to €90 on-premise) or if **data sovereignty** is non-negotiable. On-premise is justified from the first token if your data cannot leave your premises.
+> At low volume (< 5 M tokens/month), cloud is often cheaper than a dedicated workstation — except against the most expensive frontier models (Fable 5.2 or GPT-6.3 Astra: ~€129/month versus €40 to €90 on-premise) or if **data sovereignty** is non-negotiable. On-premise is justified from the first token if your data cannot leave your premises.
 
 ---
 
@@ -91,21 +93,21 @@ To make the comparison concrete, use a typical SME case:
 | Maintenance, backup, support | ~€50/month |
 | **Total monthly cost** | **~€155/month** |
 
-**Cloud equivalent (22.5 M input tokens + 11.25 M output tokens per month, prices of 2026-10-09; DeepSeek captured 2026-10-10, Fable 5.2 and Mistral Large 4 on 2026-11-20):**
-| API choice (prices of 2026-10-09, $1 ≈ €0.92) | Cloud cost/month | Break-even |
+**Cloud equivalent (22.5 M input tokens + 11.25 M output tokens per month, prices of 2026-10-09; DeepSeek captured 2026-10-10, Fable 5.2 and Mistral Large 4 on 2026-11-20, OpenAI and Together AI on 2026-12-14):**
+| API choice (capture dates above, $1 ≈ €0.92) | Cloud cost/month | Break-even |
 | :-- | :-- | :-- |
 | Budget: Haiku 5.5, GPT-6 Luna, Mistral Large 4 ($0.10–0.70 / $0.50–2.10)[^1][^2][^3] | ~€7 – 36/month (Haiku 5.5 or GPT-6 Luna: 2.25 + 5.6 = ~$8) | ❌ Never amortized on cost alone |
 | Chinese budget: DeepSeek V4.1 Flash, DeepSeek API ($0.30 / $1.20 at peak hours, half off-peak)[^11] | ~€9 – 19/month (peak hours: 6.75 + 13.5 = ~$20) | ❌ Never amortized on cost alone |
-| Open-weights cloud (Together AI Llama 3.3 70B, $1.04/M)[^5] | ~€32/month | ❌ Never amortized on cost alone |
-| Mid-range: Sonnet 5.5, GPT-6 Sol ($2 / $10)[^1][^2] | ~€145/month (45 + 112.5 = ~$158) | ~51 months (beyond the amortization period) |
+| Open-weights cloud (Together AI Muse Glimmer 30B, $0.35 / $1.50)[^5] | ~€23/month (7.9 + 16.9 = ~$25) | ❌ Never amortized on cost alone |
+| Mid-range: Sonnet 5.5, GPT-6.2 Sol ($2 / $10)[^1][^2] | ~€145/month (45 + 112.5 = ~$158) | ~51 months (beyond the amortization period) |
 | High-end: Opus 5.5 ($4 / $20)[^2] | ~€290/month | ~19 months |
-| Frontier: GPT-5.5, GPT-5.6 Sol ($5 / $30)[^1] | ~€414/month (112.5 + 337.5 = ~$450) | **~13 months** |
-| Frontier +: Claude Fable 5.2 ($8 / $40)[^2] | ~€580/month (180 + 450 = ~$630) | **~9 months** |
+| OpenAI high-end (GPT-5 generation): GPT-5.5, GPT-5.6 Sol ($5 / $30)[^1] | ~€414/month (112.5 + 337.5 = ~$450) | **~13 months** |
+| Frontier: Claude Fable 5.2, GPT-6.3 Astra ($8 / $40)[^1][^2] | ~€580/month (180 + 450 = ~$630) | **~9 months** |
 
 *Break-even = €4,500 of capital / (monthly cloud cost − €57/month of on-premise running cost excluding amortization), formula from the "Calculate your own TCO" section: 4,500 / (580 − 57) ≈ 8.6 months against Fable 5.2; 4,500 / (414 − 57) ≈ 12.6 months against GPT-5.5.*
 
 > [!tip] Sovereignty changes the calculation
-> For an SME subject to GDPR processing client data, "open-weights cloud is cheaper" is not enough — a third-party host remains a recipient under GDPR. Against budget APIs (Haiku 5.5, Mistral Large 4, DeepSeek, open-weights cloud), the on-premise premium is in the range of €120 to €150/month; against frontier models (GPT-5.5, Opus 5.5, Fable 5.2), on-premise is already cheaper. In the first case, that premium can avoid much higher legal fees.
+> For an SME subject to GDPR processing client data, "open-weights cloud is cheaper" is not enough — a third-party host remains a recipient under GDPR. Against budget and open-weights APIs (Haiku 5.5, Mistral Large 4, DeepSeek, Muse Glimmer 30B at Together AI), the on-premise premium is in the range of €120 to €150/month; against high-end and frontier models (GPT-5.5, Opus 5.5, Fable 5.2, GPT-6.3 Astra), on-premise is already cheaper. In the first case, that premium can avoid much higher legal fees.
 
 ---
 
@@ -124,16 +126,17 @@ To make the comparison concrete, use a typical SME case:
 
 **Cloud equivalent for models > 100B:**
 
-Open-weights models in this class (DeepSeek V4, GLM-5.3, Kimi K3) are available via OpenAI-compatible APIs from specialized hosts (Together AI, Groq) at rates often lower than proprietary models — but hosted outside your premises[^5]:
+Open-weights models in this class (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3) are available via OpenAI-compatible APIs from specialized hosts such as Together AI (Groq does not serve them as of 14 December 2026) at rates often lower than proprietary models — but hosted outside your premises[^4][^5]:
 
-| Service (prices of 2026-10-09; Lambda GPU cloud of 2026-11-19; USD excluding tax) | 100B+ rate | Cost for 33.75 M tok/month (2/3 input) |
+| Service (Together AI captured 2026-12-14; Lambda GPU cloud of 2026-11-19; USD excluding tax) | 100B+ rate | Cost for 33.75 M tok/month (2/3 input) |
 | :-- | :-- | :-- |
-| Together AI (DeepSeek V4 Pro)[^5] | $1.32 / $3.96/M tok | ~$74 ≈ €68/month |
+| Together AI (GLM-5.3)[^5] | $1.26 / $3.96/M tok | ~$73 ≈ €67/month |
+| Together AI (Kimi K3)[^5] | $3.00 / $15.00/M tok | ~$236 ≈ €217/month |
 | Together AI (DeepSeek V4.1 Flash)[^5] | $0.30 / $1.20/M tok | ~$20 ≈ €18/month |
 | On-demand GPU cloud (4× A100 80 GB at $3.19/h, per-GPU price of the 8-GPU instance, or 4× H100 instance at $4.69/h, 24/7)[^6] | ~$9,310 – 13,690/month | ~€8,600 – €12,600/month (≈ €2,900 – €4,200 at 8 h/day) |
 
 > [!note] Break-even point C
-> Against 24/7 GPU cloud rental (€8,600 to €12,600/month), the desktop cluster is amortized in one to two months. Against serverless APIs serving the same open-weights models (DeepSeek V4 at Together AI: €18 to €68/month for 33.75 M tokens), it is never amortized on cost alone: its advantage is confidentiality, permanent access, and the absence of quotas.
+> Against 24/7 GPU cloud rental (€8,600 to €12,600/month), the desktop cluster is amortized in one to two months. Against serverless APIs serving the same open-weights models (DeepSeek V4.1 Flash, GLM-5.3 and Kimi K3 at Together AI: €18 to €217/month for 33.75 M tokens), it is not amortized over its 4 years on cost alone: its advantage is confidentiality, permanent access, and the absence of quotas.
 
 *Calculation: €9,300 to €16,700 of capital / (€8,600/month of GPU cloud − €92/month of cluster running cost excluding amortization) ≈ 1.1 to 2.0 months.*
 
@@ -156,12 +159,12 @@ Open-weights models in this class (DeepSeek V4, GLM-5.3, Kimi K3) are available 
 
 | Service | Estimated cost | Comment |
 | :-- | :-- | :-- |
-| Cloud API (500 M tok/month, 2/3 input, prices of 2026-10-09; Fable 5.2 of 2026-11-20)[^1][^2] | ~$120 (Haiku 5.5) to ~$6,700/month (GPT-5.5); ~$9,300 (Fable 5.2) | No custom SLA guarantee; the HGX node only becomes cheaper beyond ~1 G tokens/month against GPT-5.5 (~0.8 G against Fable 5.2) |
+| Cloud API (500 M tok/month, 2/3 input, prices of 2026-10-09; Fable 5.2 of 2026-11-20, OpenAI of 2026-12-14)[^1][^2] | ~$120 (Haiku 5.5) to ~$6,700/month (GPT-5.5); ~$9,300 (Fable 5.2, GPT-6.3 Astra) | No custom SLA guarantee; the HGX node only becomes cheaper beyond ~1 G tokens/month against GPT-5.5 (~0.8 G against Fable 5.2 or GPT-6.3 Astra) |
 | Dedicated GPU cloud (8× A100 80 GB on-demand, $3.19/GPU-h)[^6] | ~$18,600/month (8× H100 at $4.59/GPU-h: ~$26,800) | Strong SLA, but high cost |
 | Reserved GPU cloud (H100, Lambda 1-Click Clusters, 2 weeks to 1 year, 16 GPUs min.)[^6] | ~$32,000 – 36,000/month scaled down to 8 GPUs ($5.54 – 6.16/GPU-h, unchanged as of 2026-11-19) | Commitment; above on-demand pricing at Lambda: request a quote |
 
 > [!note] Break-even point D
-> The HGX node becomes competitive after 22 to 39 months versus on-demand dedicated GPU cloud (Lambda prices captured 2026-11-19)[^6], and only beyond about 1 billion tokens per month against a frontier API. Its real value is not purely economic: **full control** (data, models, SLA, model evolution), **5-year cost control**, and maximum regulatory compliance.
+> The HGX node becomes competitive after 22 to 39 months versus on-demand dedicated GPU cloud (Lambda prices captured 2026-11-19)[^6], and only beyond about 0.8 to 1 billion tokens per month against a high-end or frontier API (GPT-5.5, Fable 5.2, GPT-6.3 Astra). Its real value is not purely economic: **full control** (data, models, SLA, model evolution), **5-year cost control**, and maximum regulatory compliance.
 
 *Calculation: €400,000 / (€17,100/month of 8× A100 on-demand − €6,900/month of ops and infrastructure) ≈ 39 months; €400,000 / (€24,700/month of 8× H100 on-demand − €6,900) ≈ 22 months. API threshold: €13,600 ≈ $14,800/month ÷ $13.3/M weighted (GPT-5.5) ≈ 1.1 G tokens/month.*
 
@@ -185,7 +188,7 @@ Monthly token volume          Sovereignty constraint   → Recommended blueprint
 ─────────────────────────────────────────────────────────────────────────────
 < 5 M tokens/month            Low                      → Cloud API (cost < on-prem)
 < 5 M tokens/month            Strong (GDPR, trade secret) → Blueprint A or B
-5–50 M tokens/month           Moderate                 → Blueprint B if the comparator is a frontier model (GPT-5.5, Opus 5.5, Fable 5.2); otherwise API
+5–50 M tokens/month           Moderate                 → Blueprint B if the comparator is a high-end or frontier model (GPT-5.5, Opus 5.5, Fable 5.2, GPT-6.3 Astra); otherwise API
 5–50 M tokens/month           Strong                   → Blueprint B mandatory
 > 50 M tokens/month           Any                      → Blueprint B or D
 100B+ models                  Any                      → Blueprint C (prototyping) or D (prod)
@@ -194,14 +197,14 @@ Monthly token volume          Sovereignty constraint   → Recommended blueprint
 
 ### 3-year TCO — visual recap
 
-| Blueprint | Cost/month | 3-year total | Equivalent cloud API 3 years (October 2026 prices, Lambda GPU cloud of November 2026, $1 ≈ €0.92) |
+| Blueprint | Cost/month | 3-year total | Equivalent cloud API 3 years (October to December 2026 prices, Lambda GPU cloud of November 2026, $1 ≈ €0.92) |
 | :-- | :-- | :-- | :-- |
-| A (dev lab, 5 M in + 2.5 M out/month) | ~€40 – €90 | ~€1,400 – €3,200 | ~€60 (Haiku 5.5) / ~€1,160 (Sonnet 5.5, GPT-6 Sol) / ~€3,300 (GPT-5.5) / ~€4,600 (Fable 5.2) |
-| B (SME, 34 M tok/month) | ~€155 | ~€5,580 | ~€260 (Haiku 5.5) / ~€670 (DeepSeek V4.1 Flash) / ~€1,160 (Together AI Llama 3.3 70B) / ~€5,200 (Sonnet 5.5) / ~€10,400 (Opus 5.5) / ~€14,900 (GPT-5.5) / ~€20,900 (Fable 5.2) |
-| C (cluster, 34 M tok/month, 100B+ models) | ~€285 – €440 | ~€10,300 – €15,800 | ~€670 (DeepSeek V4.1 Flash) / ~€2,460 (DeepSeek V4 Pro, Together AI) / ~€309,000 (4× A100 on-demand 24/7) |
-| D (datacenter, 500 M tok/month) | ~€13,600 | ~€489,600 | ~€77,000 (Sonnet 5.5) / ~€221,000 (GPT-5.5) / ~€309,000 (Fable 5.2) / ~€617,000 (8× A100 on-demand) / ~€888,000 (8× H100 on-demand) / ~€1.07M (8× H100 at Lambda 1-Click reserved rate, $5.54/GPU-h) |
+| A (dev lab, 5 M in + 2.5 M out/month) | ~€40 – €90 | ~€1,400 – €3,200 | ~€60 (Haiku 5.5) / ~€1,160 (Sonnet 5.5, GPT-6.2 Sol) / ~€3,300 (GPT-5.5) / ~€4,600 (Fable 5.2, GPT-6.3 Astra) |
+| B (SME, 34 M tok/month) | ~€155 | ~€5,580 | ~€260 (Haiku 5.5) / ~€670 (DeepSeek V4.1 Flash) / ~€820 (Muse Glimmer 30B, Together AI) / ~€5,200 (Sonnet 5.5) / ~€10,400 (Opus 5.5) / ~€14,900 (GPT-5.5) / ~€20,900 (Fable 5.2, GPT-6.3 Astra) |
+| C (cluster, 34 M tok/month, 100B+ models) | ~€285 – €440 | ~€10,300 – €15,800 | ~€670 (DeepSeek V4.1 Flash) / ~€2,410 (GLM-5.3, Together AI) / ~€7,800 (Kimi K3, Together AI) / ~€309,000 (4× A100 on-demand 24/7) |
+| D (datacenter, 500 M tok/month) | ~€13,600 | ~€489,600 | ~€77,000 (Sonnet 5.5) / ~€221,000 (GPT-5.5) / ~€309,000 (Fable 5.2, GPT-6.3 Astra) / ~€617,000 (8× A100 on-demand) / ~€888,000 (8× H100 on-demand) / ~€1.07M (8× H100 at Lambda 1-Click reserved rate, $5.54/GPU-h) |
 
-*Calculation: monthly cloud cost from sections A to D × 36 months (DeepSeek captured 2026-10-10, Fable 5.2 on 2026-11-20); GPU cloud: 8× A100 on-demand ≈ $18,630/month at $3.19/GPU-h, 8× H100 on-demand ≈ $26,810/month at $4.59/GPU-h and 8× H100 at the 1-Click reserved rate ≈ $32,350/month at $5.54/GPU-h (Lambda, captured 2026-11-19)[^6].*
+*Calculation: monthly cloud cost from sections A to D × 36 months (DeepSeek captured 2026-10-10, Fable 5.2 on 2026-11-20, OpenAI and Together AI on 2026-12-14); GPU cloud: 8× A100 on-demand ≈ $18,630/month at $3.19/GPU-h, 8× H100 on-demand ≈ $26,810/month at $4.59/GPU-h and 8× H100 at the 1-Click reserved rate ≈ $32,350/month at $5.54/GPU-h (Lambda, captured 2026-11-19)[^6].*
 
 > [!warning] Hidden costs not to forget
 > - **Training and onboarding** of the team on the on-premise stack
@@ -264,11 +267,11 @@ Direct comparison only makes sense for the **same model and same quantization**.
 
 ## 📚 Sources and References
 
-[^1]: OpenAI, *API pricing*, captured 2026-10-09; GPT-5.6 Sol re-checked on 2026-12-05. <https://developers.openai.com/api/docs/pricing>
+[^1]: OpenAI, *API pricing* (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Luna) and the *GPT-5.5* and *GPT-5.6 Sol* model pages, re-checked on 2026-12-14. <https://developers.openai.com/api/docs/pricing> · <https://developers.openai.com/api/docs/models/gpt-5.5> · <https://developers.openai.com/api/docs/models/gpt-5.6-sol>
 [^2]: Anthropic, *Pricing* (2026-10-09); Anthropic, *Claude Fable 5.2 and Mythos 5.2*, 2026-11-09. <https://platform.claude.com/docs/en/about-claude/pricing> · <https://www.anthropic.com/claude-fable-and-mythos-5-2>
 [^3]: Mistral AI, *Pricing*, captured 2026-10-09; Mistral AI, *Mistral Large 3*, accessed 2026-11-20. <https://mistral.ai/pricing> · <https://docs.mistral.ai/models/mistral-large-3-25-12> · Mistral AI, announcement of the Mistral Large 4 weights release, 2026-10-29. <https://mistral.ai/news/mistral-large-4-oss/> · <https://docs.mistral.ai/models/mistral-large-4-0>
-[^4]: Groq, *GroqCloud — Models*, captured 2026-10-09. <https://console.groq.com/docs/models>
-[^5]: Together AI, *Pricing*, captured 2026-10-09. <https://www.together.ai/pricing>
+[^4]: Groq, *GroqCloud — Models*, captured 2026-12-14. <https://console.groq.com/docs/models>
+[^5]: Together AI, *Pricing* and *Deprecations*, captured 2026-12-14. <https://www.together.ai/pricing> · <https://docs.together.ai/docs/deprecations>
 [^6]: Lambda, *GPU Cloud Pricing*, captured 2026-11-19. <https://lambda.com/pricing>
 [^7]: Apple, *Mac Studio* and *Mac mini* — Apple Store France: Mac Studio configurator, captured 2026-12-11; *Mac mini*, captured 2026-10-09. <https://www.apple.com/fr/shop/buy-mac/mac-studio> · <https://www.apple.com/fr/shop/buy-mac/mac-mini>
 [^8]: Framework, *Framework Desktop — AMD Ryzen AI Max+ 395*, captured 2026-12-11. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>

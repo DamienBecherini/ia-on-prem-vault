@@ -3,7 +3,7 @@ title: "🌐 AI Clustering: Connecting GPUs with Exo and Ray"
 description: How to merge memory across multiple machines for local AI. Comparison between Exo (Apple Silicon / homelab) and Ray Serve (datacenter).
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -41,7 +41,7 @@ If the network connection is slow (Wi-Fi or plain 1 Gigabit Ethernet cable), tra
 
 ## 2. Ray & vLLM: The datacenter standard
 
-For enterprise production (like Apple's or OpenAI's infrastructure), consumer networking has no place. The industry standard relies on the distributed orchestrator **Ray** (often coupled with the **vLLM** engine covered earlier). Ray Serve LLM reached general availability with Ray 2.59.0 (October 2, 2026): vLLM and SGLang backends, prefill/decode disaggregation, prefix-aware and KV-cache-occupancy routing, multi-LoRA; Ray 2.61.0 (December 5, 2026) aligns Ray Serve LLM with vLLM 0.34.0, this guide's security floor; 2.59 pinned vLLM 0.27.0, below that floor: use Ray ≥ 2.61.0, and prepare the authentication token it now requires on all clusters[^3][^7].
+For enterprise production (like Apple's or OpenAI's infrastructure), consumer networking has no place. The industry standard relies on the distributed orchestrator **Ray** (often coupled with the **vLLM** engine covered earlier). Ray Serve LLM reached general availability with Ray 2.59.0 (October 2, 2026): vLLM and SGLang backends, prefill/decode disaggregation, prefix-aware and KV-cache-occupancy routing, multi-LoRA; Ray 2.61.0 (December 5, 2026) aligns Ray Serve LLM with vLLM 0.34.0, still below this guide's security floor (vLLM ≥ 0.35.0, see [[06-mise-en-oeuvre/local-inference-security|Local inference security]]), and no Ray version ships 0.35.0 as of December 14, 2026: use Ray ≥ 2.61.0, prepare the authentication token it now requires on all clusters, upgrade vLLM yourself and validate the combination before production[^3][^7].
 
 ### 🌟 How it works
 Ray manages entire server farms. Instead of P2P, it relies on a Master/Worker architecture. The `ray symmetric-run` command, for example, lets you launch and synchronize the vLLM engine across multiple physical servers in a unified way[^3].

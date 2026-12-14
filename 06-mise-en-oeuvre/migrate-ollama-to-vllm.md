@@ -3,7 +3,7 @@ title: "🔄 Migrer d'Ollama vers vLLM"
 description: Quand et comment passer d'Ollama à vLLM sans casser les clients existants — compatibilité API, conversion de modèles, stratégie de bascule et plan de rollback.
 sidebar:
   order: 7
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -110,7 +110,7 @@ Redémarrez Ollama, rebranchez le reverse proxy sur lui, vérifiez `/v1/models`.
 
 ## Avant la bascule
 
-Quatre conditions : vLLM ≥ 0.34.0 avec `trust_remote_code` désactivé, l'authentification par jeton testée côté clients, la [[06-mise-en-oeuvre/monitoring-inference-stack|supervision]] active, et le rollback essayé une fois. La version minimale n'est pas un détail : vLLM a corrigé plusieurs exécutions de code à distance et dénis de service en 2026 ; le durcissement complet est décrit dans [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configurer vLLM multi-GPU]] et [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]].
+Quatre conditions : vLLM ≥ 0.35.0 avec `trust_remote_code` désactivé, l'authentification par jeton testée côté clients, la [[06-mise-en-oeuvre/monitoring-inference-stack|supervision]] active, et le rollback essayé une fois. La version minimale n'est pas un détail : vLLM a corrigé plusieurs exécutions de code à distance et dénis de service en 2026 ; le durcissement complet est décrit dans [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configurer vLLM multi-GPU]] et [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]].
 
 ---
 

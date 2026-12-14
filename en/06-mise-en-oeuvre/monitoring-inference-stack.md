@@ -3,7 +3,7 @@ title: "📊 Monitoring the inference stack"
 description: What to monitor on a vLLM or Ollama stack with Prometheus and Grafana — GPU metrics, KV Cache, throughput, alerts and traces.
 sidebar:
   order: 6
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -44,7 +44,7 @@ Four containers are enough: **Prometheus** collects and keeps the measurements, 
 
 Four sources: vLLM, the GPU exporter, the system exporter and, for Ollama, the reverse proxy placed in front of it.
 
-vLLM's `/metrics` endpoint is not protected by `--api-key`: expose it only to the Prometheus network. Minimum version: vLLM ≥ 0.34.0 (see [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]).
+vLLM's `/metrics` endpoint is not protected by `--api-key`: expose it only to the Prometheus network. Minimum version: vLLM ≥ 0.35.0 (see [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]).
 
 > [!note] Ollama vs vLLM
 > vLLM natively exposes a Prometheus-compatible `/metrics` endpoint[^1]. Ollama exposes no documented Prometheus `/metrics` as of Q4 2026[^10]: instrument at the reverse proxy level (Caddy natively exposes Prometheus metrics on its admin endpoint; Nginx via `nginx-prometheus-exporter`) or use the `eval_count`, `eval_duration` and `prompt_eval_duration` fields (in nanoseconds) of `/api/generate` and `/api/chat` responses: `eval_count` divided by `eval_duration` gives the throughput. `ollama ps` shows the loaded models and the VRAM used, and generation durations can be read in the service logs; there is no `ollama logs` subcommand[^9]. The community exporters cited in earlier versions of this guide are no longer available (repositories deleted as of 2026-10-09).

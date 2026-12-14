@@ -3,7 +3,7 @@ title: "🔄 Migrate from Ollama to vLLM"
 description: When and how to move from Ollama to vLLM without breaking existing clients — API compatibility, model conversion, cutover strategy, and rollback plan.
 sidebar:
   order: 7
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -110,7 +110,7 @@ Restart Ollama, point the reverse proxy back to it, check `/v1/models`. Full rol
 
 ## Before the cutover
 
-Four conditions: vLLM ≥ 0.34.0 with `trust_remote_code` disabled, token authentication tested on the clients, [[06-mise-en-oeuvre/monitoring-inference-stack|monitoring]] active, and the rollback tried once. The minimum version is not a detail: vLLM fixed several remote code executions and denials of service in 2026; full hardening is described in [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configure vLLM multi-GPU]] and [[06-mise-en-oeuvre/local-inference-security|Local inference security]].
+Four conditions: vLLM ≥ 0.35.0 with `trust_remote_code` disabled, token authentication tested on the clients, [[06-mise-en-oeuvre/monitoring-inference-stack|monitoring]] active, and the rollback tried once. The minimum version is not a detail: vLLM fixed several remote code executions and denials of service in 2026; full hardening is described in [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configure vLLM multi-GPU]] and [[06-mise-en-oeuvre/local-inference-security|Local inference security]].
 
 ---
 

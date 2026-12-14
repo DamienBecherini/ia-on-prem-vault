@@ -2,7 +2,7 @@
   "$comment": "Minimum versions the vault recommends (callout 'Planchers de version' in 06-mise-en-oeuvre/local-inference-security.md, or the tool's own page when the callout does not list it, such as Jan). Keyed by the advisory feed id of feeds.json. When the vault gives one minimum per release line, use the lowest. The collector (vault-watch-agent) marks an advisory as covered when the floor is outside its vulnerable range or already fixed on its own line, so it never reaches the agent. Update this file in the same PR as the page. 'answered' lists the advisories the vault answers another way than a floor (a workaround, a setting), with the page that says it: the collector drops them, « Check the sources » lists them; remove one when the vault changes its answer.",
   "updated": "2026-12-14",
   "floors": {
-    "adv-vllm": "0.34.0",
+    "adv-vllm": "0.35.0",
     "adv-litellm": "1.108.25",
     "adv-ollama": "0.34.2",
     "adv-open-webui": "0.14.0",
@@ -20,6 +20,10 @@
     "GHSA-wmff-wfqp-j3gr": {
       "page": "03-stack-logicielle/rag-and-agents.md",
       "why": "Milvus management port 9091, configuration disclosure: same answer as GHSA-v48h-wg8v-4qxq (v3.0.3 with common.security.adminAuthEnabled, or v2.6.25 with common.security.managementMetricsOnly, and a filtered port). The guide gives no Milvus floor."
+    },
+    "GHSA-3pfc-79r8-p8r7": {
+      "page": "00-lexique/ray.md",
+      "why": "Ray Data read_numpy, deserialization of untrusted data (allow_pickle=True): affects Ray < 2.57.0, fixed in 2.57.0. The glossary page describes Ray 2.61.0 (2026-12-05) as the current release, where the authentication token is required on every node and client of any cluster, and how to prepare that upgrade: the version the guide leads to is past the fix. The guide gives no Ray floor (no adv-ray entry in 'floors'). Remove when the guide gives a Ray floor."
     }
   }
 }

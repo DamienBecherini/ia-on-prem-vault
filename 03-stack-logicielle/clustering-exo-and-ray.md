@@ -3,7 +3,7 @@ title: "🌐 Clustering IA : Relier les GPU avec Exo et Ray"
 description: Comment fusionner la mémoire de plusieurs machines pour l'IA locale. Comparatif entre Exo (Apple Silicon / Homelab) et Ray Serve (Datacenter).
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -41,7 +41,7 @@ Si la connexion réseau est lente (Wi-Fi ou simple câble Ethernet 1 Gigabit), l
 
 ## 2. Ray & vLLM : Le standard Datacenter
 
-Pour la production d'entreprise (comme l'infrastructure d'Apple ou d'OpenAI), le réseau grand public n'a pas sa place. Le standard de l'industrie repose sur l'orchestrateur distribué **Ray** (souvent couplé au moteur **vLLM** étudié précédemment). Ray Serve LLM est passé en disponibilité générale avec Ray 2.59.0 (2 octobre 2026) : backends vLLM et SGLang, désagrégation prefill/decode, routage par préfixe et par occupation du KV cache, multi-LoRA ; Ray 2.61.0 (5 décembre 2026) aligne Ray Serve LLM sur vLLM 0.34.0, le plancher de sécurité de ce guide ; la 2.59 épinglait vLLM 0.27.0, sous ce plancher : utilisez Ray ≥ 2.61.0, en préparant le jeton d'authentification qu'elle exige désormais sur tous les clusters[^3][^7].
+Pour la production d'entreprise (comme l'infrastructure d'Apple ou d'OpenAI), le réseau grand public n'a pas sa place. Le standard de l'industrie repose sur l'orchestrateur distribué **Ray** (souvent couplé au moteur **vLLM** étudié précédemment). Ray Serve LLM est passé en disponibilité générale avec Ray 2.59.0 (2 octobre 2026) : backends vLLM et SGLang, désagrégation prefill/decode, routage par préfixe et par occupation du KV cache, multi-LoRA ; Ray 2.61.0 (5 décembre 2026) aligne Ray Serve LLM sur vLLM 0.34.0, encore sous le plancher de sécurité de ce guide (vLLM ≥ 0.35.0, voir [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]), et aucune version de Ray n'embarque la 0.35.0 au 14 décembre 2026 : utilisez Ray ≥ 2.61.0, en préparant le jeton d'authentification qu'elle exige désormais sur tous les clusters, mettez vLLM à jour vous-même et validez la combinaison avant la production[^3][^7].
 
 ### 🌟 Comment ça marche ?
 Ray gère des fermes de serveurs entières. Au lieu du P2P, il repose sur une architecture Maître/Travailleur. La commande `ray symmetric-run` permet par exemple de lancer et synchroniser le moteur vLLM à travers plusieurs serveurs physiques de manière unifiée[^3]. 
