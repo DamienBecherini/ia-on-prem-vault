@@ -94,7 +94,7 @@ Advanced (experimental) architecture that isolates nodes dedicated to **Prefill*
 The connectors available as of Q4 2026 are `NixlConnector`, `LMCacheConnectorV1`, `MooncakeConnector`, `OffloadingConnector` (CPU offload) and `MultiConnector`; the feature is documented as "experimental and subject to change"[^5].
 
 > [!note] Stability
-> Prefill/Decode disaggregation is available but still actively evolving in 2026. Test in staging before any production deployment. On the security side, use vLLM ≥ 0.34.0 with a KV connector (see [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]).
+> Prefill/Decode disaggregation is available but still actively evolving in 2026. Test in staging before any production deployment. On the security side, use vLLM ≥ 0.35.0 with a KV connector (see [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]).
 
 ---
 

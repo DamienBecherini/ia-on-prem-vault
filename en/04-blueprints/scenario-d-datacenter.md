@@ -3,7 +3,7 @@ title: "🏭 Scenario D: Datacenter (RoCE & Multi-GPU)"
 description: The Enterprise AI blueprint. HGX 8-GPU nodes, RoCE/InfiniBand network, and Tensor Parallelism for very high-concurrency production.
 sidebar:
   order: 4
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -29,7 +29,7 @@ Here, the basic unit is no longer the graphics card, but the **Server Node** and
 
 ## ⚙️ Software Stack and Mechanism
 
-This hardware extravagance demands inference engines that can exploit it to the millisecond: **[[00-lexique/vllm|vLLM]]** (≥ 0.34.0 in Q4 2026, security floor, see [[06-mise-en-oeuvre/local-inference-security|Sécurité]]; `vllm serve`) or the official **[[00-lexique/tensorrt-llm|TensorRT-LLM]]** SDK (`trtllm-serve`; in Q4 2026, pin 1.3.0 in production, stable since 20 November 2026, rather than the 1.4 *release candidates*, and disable the telemetry enabled by default since 1.3 with `TRTLLM_NO_USAGE_STATS=1`)[^7]. Multi-node orchestration is handled by **[[00-lexique/ray|Ray]]** (Ray Serve LLM, GA since 2.59 with KV-cache-aware routing; take Ray ≥ 2.61.0, which ships vLLM 0.34.0, and prepare the authentication token it requires on all clusters)[^8].
+This hardware extravagance demands inference engines that can exploit it to the millisecond: **[[00-lexique/vllm|vLLM]]** (≥ 0.35.0 in Q4 2026, security floor, see [[06-mise-en-oeuvre/local-inference-security|Sécurité]]; `vllm serve`) or the official **[[00-lexique/tensorrt-llm|TensorRT-LLM]]** SDK (`trtllm-serve`; in Q4 2026, pin 1.3.0 in production, stable since 20 November 2026, rather than the 1.4 *release candidates*, and disable the telemetry enabled by default since 1.3 with `TRTLLM_NO_USAGE_STATS=1`)[^7]. Multi-node orchestration is handled by **[[00-lexique/ray|Ray]]** (Ray Serve LLM, GA since 2.59 with KV-cache-aware routing; take Ray ≥ 2.61.0 and prepare the authentication token it requires on all clusters; it ships vLLM 0.34.0, below the floor, and no Ray release ships 0.35.0 as of 14 December 2026: update vLLM yourself in the Ray Serve LLM environment and validate the combination before production)[^8].
 
 ### The Magic of Tensor Parallelism
 On the Mac Cluster (Scenario C), we saw *Pipeline Parallelism* (layer-by-layer splitting), which increases latency.
@@ -133,7 +133,7 @@ A Qdrant snapshot of all collections, a PostgreSQL export (histories, agent meta
 [^4]: NVIDIA, *GPUDirect Storage Overview*. <https://developer.nvidia.com/gpudirect-storage>
 [^5]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027*, 26 August 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027> · AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era* (MI350X available, Helios / MI455X rack "in production", first racks 2H 2026), 23 July 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
 [^6]: AMD, *AAI 2026* — note 8, 23 July 2026. <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era> · NVIDIA HGX H200 and DGX B300: no public list price, third-party estimates of $300–420k (H200) and ≈ US$400k (B300), on quote.
-[^7]: NVIDIA, *TensorRT-LLM — Release v1.3.0*, 20 November 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, *tensorrt-llm*, captured 2026-11-19. <https://pypi.org/project/tensorrt-llm/> · NVIDIA, *TensorRT-LLM Release Notes*. <https://nvidia.github.io/TensorRT-LLM/release-notes.html> · vLLM Project, *Release v0.34.0* (GHSA-xgh8-qwjh-q853), 16 November 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0>
+[^7]: NVIDIA, *TensorRT-LLM — Release v1.3.0*, 20 November 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, *tensorrt-llm*, captured 2026-11-19. <https://pypi.org/project/tensorrt-llm/> · NVIDIA, *TensorRT-LLM Release Notes*. <https://nvidia.github.io/TensorRT-LLM/release-notes.html> · vLLM Project, *Release v0.35.0*, 8 December 2026, and advisory *GHSA-6gwm-4grm-wq99* (versions 0.15.0 to 0.34.0). <https://github.com/vllm-project/vllm/releases/tag/v0.35.0> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-6gwm-4grm-wq99>
 [^8]: Ray Project, *Release ray-2.59.0*, 2 October 2026 · *Release ray-2.61.0*, 5 December 2026. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0>
 [^9]: DeepSeek AI, *DeepSeek-V4.1-Flash*, September 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash> · vLLM, *DeepSeek-V4.1-Flash — serving recipe*, accessed 2026-11-25. <https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash.md> · Moonshot AI, *Kimi K3* (native MXFP4 weights, ≈ 1.4–1.56 TB), July 2026. <https://huggingface.co/moonshotai/Kimi-K3>
 [^11]: vLLM Project, *Release v0.31.0*, 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
