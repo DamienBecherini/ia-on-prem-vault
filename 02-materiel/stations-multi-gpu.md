@@ -3,7 +3,7 @@ title: "🧩 Stations Multi-GPU : NVIDIA, PCIe et VRAM"
 description: "Comprendre quand plusieurs GPU discrets aident vraiment l'inférence IA on-premise, et pourquoi l'interconnexion décide souvent plus que le nombre de cartes."
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -48,7 +48,7 @@ Les cartes professionnelles de workstation maximisent la flexibilité : elles en
 
 Sources : fiches techniques de la RTX 6000 Ada [^1] et de la RTX PRO 6000 Blackwell [^2].
 
-Au T3 2026, NVIDIA affiche la RTX PRO 6000 Blackwell à **16 000 $ US** sur sa boutique, soit le double de son prix de précommande de 2025 (moins de 8 000 $) ; la RTX 5090 (32 Go, 1 792 Go/s, 575 W) a disparu du commerce de première main aux États-Unis en septembre 2026 et se négocie 5 000 $ et plus chez les tiers pour un prix public de 1 999 $ [^10][^11]. Ces hausses suivent celle de la mémoire (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]). Tout prix de ce chapitre est donc daté et à relire à chaque devis.
+Au T3 2026, NVIDIA affiche la RTX PRO 6000 Blackwell à **16 000 $ US** sur sa boutique, soit le double de son prix de précommande de 2025 (moins de 8 000 $) ; la RTX 5090 (32 Go, 1 792 Go/s, 575 W) a disparu du commerce de première main aux États-Unis en septembre 2026 ; elle est revenue chez Newegg à la mi-novembre, de 6 199 à 7 349 $ selon les modèles, pour un prix public de 1 999 $ [^10][^11]. Ces hausses suivent celle de la mémoire (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]). Tout prix de ce chapitre est donc daté et à relire à chaque devis.
 
 Ce sont des cartes très intéressantes pour l'on-premise car elles offrent de la **VRAM locale rapide** et un écosystème logiciel mature. Mais dans une station multi-GPU standard, les échanges entre cartes dépendent exclusivement du bus PCIe.
 
@@ -81,9 +81,9 @@ Entre les stations workstation PCIe et les nœuds HGX datacenter, il existe une 
 | GPU | VRAM | Bande passante | FP8 natif | Positionnement |
 | :-- | :-- | :-- | :-- | :-- |
 | **NVIDIA L40S** | 48 Go GDDR6 | 864 Go/s | ✅ Oui (Ada Lovelace) | Inférence SaaS — meilleur coût/token en production |
-| **NVIDIA A100 (80 Go)** | 80 Go HBM2e | 2 000 Go/s | ❌ Non (FP16 max) | Legacy solide, disponible chez hébergeurs souverains FR |
+| **NVIDIA A100 (80 Go)** | 80 Go HBM2e | 2 000 Go/s | ❌ Non (FP16 max) | Legacy solide ; absent des catalogues GPU d'OVHcloud, Scaleway et Outscale au 2026-12-14 [^24] |
 | **NVIDIA A100 (40 Go)** | 40 Go HBM2e | 1 555 Go/s | ❌ Non | Compromis capacité/coût pour modèles 13–34B |
-| RTX 6000 Ada / RTX 5090 | 48 / 32 Go | 960 / 1 792 Go/s | ✅ (Ada Lovelace) / ✅ (Blackwell) | On-prem client air-gapped (matériel fourni par le client) ; RTX 5090 ≥ 5 000 $ et peu disponible au T3 2026 [^11] |
+| RTX 6000 Ada / RTX 5090 | 48 / 32 Go | 960 / 1 792 Go/s | ✅ (Ada Lovelace) / ✅ (Blackwell) | On-prem client air-gapped (matériel fourni par le client) ; RTX 5090 à plus de 6 000 $ aux États-Unis au T4 2026 [^11] |
 
 #### Le NVIDIA L40S — le "joyau caché" de l'inférence au T4 2026
 
@@ -96,9 +96,9 @@ Un serveur bare-metal équipé de deux L40S (96 Go de VRAM totale) constitue la 
 
 #### L'A100 — le cheval de trait historique
 
-L'A100 reste le GPU datacenter le plus disponible chez les hébergeurs souverains français (OVHcloud, Scaleway, Outscale). Son immense bande passante HBM2e compense l'absence de FP8 natif pour les modèles en FP16 ou BF16. Il reste pertinent pour :
+L'A100 a longtemps été le GPU datacenter le plus répandu chez les hébergeurs souverains français. Au 2026-12-14, les catalogues GPU publics d'OVHcloud, de Scaleway et d'Outscale ne le listent plus : tous trois proposent le H100, OVHcloud et Scaleway le L40S [^24]. Son immense bande passante HBM2e compense l'absence de FP8 natif pour les modèles en FP16 ou BF16. Il reste pertinent pour :
 - Les modèles non encore disponibles en FP8 optimisé.
-- Les déploiements chez des hébergeurs certifiés HDS/SecNumCloud où le L40S n'est pas encore proposé.
+- Les serveurs déjà en place, et les hébergeurs qui le louent encore.
 
 NVIDIA n'a retiré aucune de ces cartes du support AI Enterprise (Infra 8.1, mai 2026) ; seuls V100, RTX 4000 SFF Ada, RTX A4000 et les Quadro RTX sont déclassés [^16].
 
@@ -185,7 +185,7 @@ vLLM recommande de combiner tensor parallel et pipeline parallel quand le modèl
 | LLM 70B quantifié, faible bruit, grande RAM | APU / mémoire unifiée | Simple, grande capacité, pas de copie RAM→VRAM |
 | Modèle qui tient en 48–96 Go VRAM | Mono-GPU workstation | Simple, rapide, peu de synchronisation |
 | Plusieurs utilisateurs / plusieurs modèles | Multi-GPU en réplication | Chaque GPU sert une charge indépendante |
-| SaaS souverain, 10–200 users, coût/token optimisé | Serveur L40S ou A100 | FP8 natif, meilleur TCO inférence, disponible chez hébergeurs FR |
+| SaaS souverain, 10–200 users, coût/token optimisé | Serveur L40S | FP8 natif, meilleur TCO inférence, proposé par OVHcloud et Scaleway [^24] |
 | Modèle trop gros pour une carte, même nœud | Multi-GPU avec TP/PP | Possible si le moteur supporte le sharding |
 | Très gros modèles, faible latence, production | Serveur NVLink/NVSwitch | Fabric inter-GPU adapté aux communications fréquentes |
 
@@ -200,7 +200,7 @@ Pour un déploiement souverain on-premise :
 1. **Commencer par le besoin de service, pas par le nombre de GPU.** Un seul utilisateur sur un gros modèle dense n'a pas les mêmes contraintes qu'un serveur multi-utilisateur.
 2. **Privilégier le mono-GPU quand le modèle tient.** Une RTX PRO 6000 Blackwell 96 Go peut être plus simple qu'une station 2 × 48 Go pour un modèle qui tient dans 96 Go [^2].
 3. **Utiliser le multi-GPU PCIe pour le débit.** Plusieurs cartes peuvent servir plusieurs répliques ou plusieurs modèles avec peu de communication entre elles.
-4. **Pour un SaaS souverain ou un service multi-utilisateurs, évaluer le L40S ou l'A100.** Un serveur bare-metal 2× L40S offre le meilleur TCO inférence pour un modèle 70B en production. L'A100 reste le choix par défaut chez les hébergeurs souverains français déjà certifiés HDS.
+4. **Pour un SaaS souverain ou un service multi-utilisateurs, évaluer le L40S.** Un serveur bare-metal 2× L40S offre le meilleur TCO inférence pour un modèle 70B en production. Chez les hébergeurs souverains français, le choix se fait au T4 2026 entre le L40S et le H100 : l'A100 n'est plus à leur catalogue public [^24].
 5. **Réserver le tensor parallel exigeant aux interconnexions rapides.** vLLM et TensorRT-LLM supportent le TP, mais les docs insistent sur l'importance du réseau/interconnect pour éviter que les communications dominent [^5][^6].
 6. **Ne pas confondre station et datacenter.** NVLink/NVSwitch change radicalement le profil, mais il appartient surtout aux plateformes serveur NVIDIA compatibles [^3].
 
@@ -216,7 +216,7 @@ Tenstorrent (fondé par Jim Keller) commercialise les accélérateurs **Wormhole
 
 **Limites réelles en 2026 :**
 
-- **vLLM standard incompatible** : il faut utiliser le fork `tenstorrent/vllm` avec un environnement `tt-metal` compilé manuellement — procédure non triviale, non maintenue par l'équipe vLLM principale. Source communautaire [^9] — voir aussi la note dans [[03-stack-logicielle/inference-engines-vllm-ollama|Moteurs d'Inférence]].
+- **vLLM par un plugin tiers** : Tenstorrent a déclaré obsolète son fork `tenstorrent/vllm` ; la prise en charge passe par le plugin `vllm-tt-plugin`, installé à côté du vLLM standard avec la bibliothèque `ttnn` de `tt-metal`. Ce plugin est maintenu par Tenstorrent, pas par l'équipe vLLM principale [^9] — voir aussi la note dans [[03-stack-logicielle/inference-engines-vllm-ollama|Moteurs d'Inférence]].
 - **Compatibilité modèles partielle** : le compilateur TT-Forge ne supporte pas encore tous les opérateurs des architectures récentes — une compatibilité « 90 % des modèles » est insuffisante pour des déploiements B2B qui doivent garantir le comportement de chaque modèle.
 - **Écosystème logiciel jeune** : pas encore de support officiel HuggingFace, LangChain, ni des outils de monitoring courants (Prometheus metrics, OpenTelemetry).
 
@@ -239,9 +239,9 @@ Intel a détaillé à Hot Chips (2026-08-24) **Crescent Island**, un GPU d'infé
 [^6]: vLLM, *Parallelism and Scaling*. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
 [^7]: NVIDIA, *L40S Product Page*, relue le 2026-10-09. <https://www.nvidia.com/en-us/data-center/l40s/>
 [^8]: MLCommons, *MLPerf Inference: Datacenter*, relu le 2026-10-10. <https://mlcommons.org/benchmarks/inference-datacenter/>
-[^9]: Tenstorrent, *vLLM integration with TT-Metal*, 2025. <https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/LLMs/vLLM_integration.md>
+[^9]: Tenstorrent, *vLLM TT Plugin* (README), consulté le 2026-12-14. <https://github.com/tenstorrent/vllm-tt-plugin> · Tenstorrent, dépôt `tenstorrent/vllm` (avis d'obsolescence en tête du README), consulté le 2026-12-14. <https://github.com/tenstorrent/vllm>
 [^10]: Tom's Hardware, *Nvidia doubles RTX PRO 6000 Blackwell's MSRP to a staggering $16,000* (96 Go, précommandes sous 8 000 $ en 2025), août 2026. <https://www.tomshardware.com/pc-components/gpus/nvidia-doubles-rtx-pro-6000-blackwells-msrp-to-a-staggering-usd16-000-96gb-card-started-pre-orders-below-usd8-000-last-year>
-[^11]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US — third-party sellers now demand as much as $9,500* (MSRP 1 999 $), 14 septembre 2026. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu> · NVIDIA, *GeForce RTX 5090* (32 Go GDDR7, bus 512-bit, 575 W). <https://www.nvidia.com/fr-fr/geforce/graphics-cards/50-series/rtx-5090/>
+[^11]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US — third-party sellers now demand as much as $9,500* (MSRP 1 999 $), 14 septembre 2026. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu> · TweakTown, *NVIDIA RTX 5090 returns to Newegg stock, but prices start at over 3x MSRP*, 15 novembre 2026. <https://www.tweaktown.com/news/114681/nvidia-rtx-5090-returns-to-newegg-stock-but-prices-start-at-over-3x-msrp/index.html> · NVIDIA, *GeForce RTX 5090* (32 Go GDDR7, bus 512-bit, 575 W). <https://www.nvidia.com/fr-fr/geforce/graphics-cards/50-series/rtx-5090/>
 [^12]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027*, 26 août 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027>
 [^13]: ServeTheHome, *Intel Crescent Island 160GB to 480GB LPDDR5X AI GPU at Hot Chips 2026*, 24 août 2026. <https://www.servethehome.com/intel-crescent-island-160gb-to-480gb-lpddr5x-ai-gpu-at-hot-chips-2026/>
 [^15]: Tenstorrent, *Blackhole* — page produit, relevée le 2026-10-10. <https://tenstorrent.com/hardware/blackhole>
@@ -254,3 +254,4 @@ Intel a détaillé à Hot Chips (2026-08-24) **Crescent Island**, un GPU d'infé
 [^21]: ServeTheHome, *Intel Announces Arc Pro B70 and B65*, mars 2026 ; la page d'Intel refuse la lecture automatique. <https://www.servethehome.com/intel-announces-arc-pro-b70-and-b65-video-cards-big-battlemage-brings-big-memory-for-ai-workstations/>
 [^22]: LDLC, fiches produit (prix TTC relevés le 2026-12-07) : ASRock Arc Pro B70 Creator <https://www.ldlc.com/fiche/PB00751010.html> · Gigabyte Radeon AI PRO R9700 AI TOP <https://www.ldlc.com/fiche/PB00711272.html> · MSI RTX 5090 Ventus 3X OC <https://www.ldlc.com/fiche/PB00661910.html> · PNY RTX PRO 5000 48 Go <https://www.ldlc.com/fiche/PB00734913.html> · PNY RTX PRO 5500 84 Go <https://www.ldlc.com/fiche/PB00754753.html> · PNY RTX PRO 6000 OEM <https://www.ldlc.com/fiche/PB00715553.html>
 [^23]: Ollama, *Hardware support* ; vLLM, *GPU installation* ; llama.cpp, *SYCL backend*, consultés le 2026-12-07. <https://docs.ollama.com/gpu> · <https://docs.vllm.ai/en/latest/getting_started/installation/gpu/> · <https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/SYCL.md>
+[^24]: OVHcloud, *Cloud GPU* ; Scaleway, *GPU Instances* (tarifs) ; OUTSCALE, *VM Types*, catalogues consultés le 2026-12-14. <https://www.ovhcloud.com/en/public-cloud/gpu/> · <https://www.scaleway.com/en/pricing/gpu/> · <https://docs.outscale.com/en/userguide/VM-Types.html>

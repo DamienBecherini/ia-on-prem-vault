@@ -94,7 +94,7 @@ La contrainte n'est plus la compilation mais le rythme de publication : au T4 20
 
 Trois points évitent les échecs les plus courants. Le pilote NVIDIA doit être compatible avec CUDA 13.2, que vLLM cible par défaut depuis la 0.35 (décembre 2026) ; vLLM ne publie plus de variante CUDA 12 depuis la 0.33[^16]. Un manque de mémoire au chargement vient le plus souvent d'un contexte maximal trop grand pour la VRAM qui reste après les poids : `--max-model-len` réduit le KV Cache pré-alloué (voir [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configurer vLLM]]). Sans `--api-key`, vLLM accepte n'importe quelle clé, et l'option ne couvre pas toutes les routes : reverse proxy obligatoire en production (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]]).
 
-vLLM standard **n'est pas compatible** avec les accélérateurs Tenstorrent (Wormhole N150/N300, Blackhole) : il faut le fork `tenstorrent/vllm`, qui n'est pas maintenu par l'équipe vLLM principale (source communautaire [^10]) — à considérer avant tout achat de ce matériel si vLLM est un prérequis de votre stack.
+vLLM ne prend pas en charge seul les accélérateurs Tenstorrent (Wormhole N150/N300, Blackhole) : il faut lui ajouter le plugin `vllm-tt-plugin`, maintenu par Tenstorrent et non par l'équipe vLLM principale ; l'ancien fork `tenstorrent/vllm` est déclaré obsolète [^10] — à considérer avant tout achat de ce matériel si vLLM est un prérequis de votre stack.
 
 ---
 
@@ -124,7 +124,7 @@ Pour un projet d'agent on-premise déployé chez des clients, le choix du moteur
 [^7]: SGLang Project, *SGLang — Fast Serving Framework for LLMs and VLMs* (RadixAttention, structured output). <https://github.com/sgl-project/sglang>
 [^8]: Lianmin Zheng et al., *Efficiently Programming Large Language Models using SGLang*. <https://lmsys.org/blog/2024-01-17-sglang/>
 [^9]: SGLang Contributors, *SGLang vs vLLM — scaling benchmark under high concurrency* (throughput comparison). <https://github.com/sgl-project/sglang/issues/21061>
-[^10]: Tenstorrent, *vLLM integration with TT-Metal*, 2025. <https://github.com/tenstorrent/tt-metal/blob/main/tech_reports/LLMs/vLLM_integration.md>
+[^10]: Tenstorrent, *vLLM TT Plugin* (README), consulté le 2026-12-14. <https://github.com/tenstorrent/vllm-tt-plugin> · Tenstorrent, dépôt `tenstorrent/vllm` (avis d'obsolescence en tête du README), consulté le 2026-12-14. <https://github.com/tenstorrent/vllm>
 [^11]: vLLM Project, *Automatic Prefix Caching* et *Engine Arguments*, consultés le 2026-10-09. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/> · <https://docs.vllm.ai/en/stable/configuration/engine_args/>
 [^12]: Ollama, *FAQ — How does Ollama handle concurrent requests?*, consultée le 2026-10-09. <https://docs.ollama.com/faq>
 [^14]: SGLang Project, *Release v0.5.20*, 18 septembre 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20>

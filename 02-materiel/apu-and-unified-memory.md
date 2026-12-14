@@ -3,7 +3,7 @@ title: 🧠 APU & Mémoire Unifiée
 description: "Comparatif des puces Apple Silicon M5 Max / M5 Ultra, des APU AMD Ryzen AI Max PRO 400 et de NVIDIA Grace Blackwell (DGX Spark) pour l'inférence de grands LLM."
 sidebar:
   order: 1
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 prerequisites:
   - "00-lexique/vram"
   - "01-fondations/memory-bandwidth"
@@ -39,7 +39,7 @@ Apple intègre CPU, GPU et NPU sur un même package et loge la mémoire unifiée
 *   **Limites :** macOS (système d'exploitation imposé), mémoire non évolutive (soudée), tarif élevé en configuration 128 Go+ [^4].
 
 ### 2. AMD Ryzen AI Max PRO 400 (« Gorgon Halo »)
-Refresh professionnel de la plateforme **Strix Halo** (Zen 5 + RDNA 3.5) ; au T4 2026 le flagship Max+ PRO 495 est référencé chez AMD et expédié dans le Framework Desktop 192 Go (livraisons à partir de novembre 2026) [^1][^2][^18].
+Refresh professionnel de la plateforme **Strix Halo** (Zen 5 + RDNA 3.5) ; au T4 2026 le flagship Max+ PRO 495 est référencé chez AMD et proposé dans le Framework Desktop 192 Go, en précommande : au 2026-12-14, la boutique française de Framework affiche le lot 3 à partir de 7 659 € TTC, expédition en décembre [^1][^2][^18][^36].
 
 *   **Architecture :** jusqu'à **16 cœurs Zen 5** et GPU intégré (iGPU) **Radeon 8065S** à 40 unités de calcul (CU) sur le modèle phare **Max+ PRO 495**, mémoire LPDDR5X-8533 sur bus **256-bit** : jusqu'à **192 Go** unifiés (128 Go sur la série 300), dont **160 Go** réservables comme VRAM, à **~273 Go/s** (~256 Go/s théoriques sur Strix Halo 128 Go) [^1][^2].
 *   **Forces :** architecture x86 des PC, ouverte (Linux / Windows / Docker natif), rapport capacité/prix encore attractif mais en dégradation rapide : la plateforme de développement **Ryzen AI Halo** 128 Go s'est vendue 3 999 $ US (juillet 2026) et le Framework Desktop 128 Go est affiché 3 889 € TTC et en rupture au 2026-10-09 — la flambée de la LPDDR5X se répercute sur toutes les capacités [^18][^20][^25].
@@ -56,7 +56,7 @@ Le **DGX Spark** est le premier produit NVIDIA combinant un SoC ARM (architectur
 *   **Scale-out ConnectX-7 200 Gbps :** ConnectX-7 est la carte réseau intégrée de NVIDIA ; deux ports QSFP permettent de relier jusqu'à **quatre** DGX Spark en anneau, sans switch externe (512 Go agrégés, modèles jusqu'à ~700B selon NVIDIA). Depuis le 22 octobre 2026, NVIDIA prend aussi officiellement en charge les clusters de **huit** nœuds reliés par un switch (1 To agrégé, de quoi charger GLM 5.3 complet, 753B) [^14][^34].
 *   **Logiciel NVIDIA Sync :** environnement [[00-lexique/cuda|CUDA]] (la plateforme logicielle des GPU NVIDIA) complet pré-installé pour réduire la friction au démarrage.
 
-NVIDIA et Microsoft commercialisent le **RTX Spark**, distinct du DGX Spark : GPU Blackwell RTX jusqu'à 6 144 cœurs, CPU Grace jusqu'à 20 cœurs, jusqu'à **128 Go** de mémoire unifiée, sous **Windows** avec CUDA complet, en portables et, depuis le 2026-11-18, en postes de bureau compacts [^26][^35]. Microsoft précise que le 1 [[00-lexique/tflops|PFLOPS]] FP4 annoncé suppose la sparsité et que le GPU n'adresse qu'une partie des 128 Go, et aucune bande passante mémoire n'est publiée au 2026-10-10 ; sa **Surface RTX Spark Dev Box** (128 Go) coûte 5 999 $, aux États-Unis uniquement [^27].
+NVIDIA et Microsoft commercialisent le **RTX Spark**, distinct du DGX Spark : GPU Blackwell RTX jusqu'à 6 144 cœurs, CPU Grace jusqu'à 20 cœurs, jusqu'à **128 Go** de mémoire unifiée, sous **Windows** avec CUDA complet, en portables et, depuis le 2026-11-18, en postes de bureau compacts [^26][^35]. Microsoft précise que le 1 [[00-lexique/tflops|PFLOPS]] FP4 annoncé suppose la sparsité et que le GPU n'adresse qu'une partie des 128 Go ; sa **Surface RTX Spark Dev Box** (128 Go) coûte 5 999 $, aux États-Unis uniquement [^27]. Le guide de portage de NVIDIA donne pour la mémoire une interface de 256 bits et une bande passante de 300 Go/s [^37].
 
 ---
 
@@ -110,7 +110,7 @@ sudo sysctl iogpu.wired_limit_mb=122880
 | **FP4 natif** | ❌ | ❌ | ❌ | ✅ Blackwell [^15] |
 | **Scale-out** | ✅ [[00-lexique/thunderbolt\|Thunderbolt 5]] [[00-lexique/rdma\|RDMA]] (macOS 26.2+, jusqu'à 4 Mac Studio) [^17] | ✅ Thunderbolt 5 RDMA (macOS 26.2+, jusqu'à 4 Mac Studio) [^17] | ❌ | ✅ ConnectX-7 200 Gbps, jusqu'à 4 nœuds en anneau, 8 avec switch (depuis le 2026-10-22) [^14][^34] |
 | **OS** | macOS | macOS | **Linux / Windows** [^1][^2] | Linux (CUDA) [^14] |
-| **Tarif indicatif** | à partir de 2 499 $ US (base 36 Go) ; config 128 Go : prix sur mesure (CTO) à relever [^17] | à partir de 5 499 $ US (96 Go) ; 512 Go : à partir de 22 299 $ US (M5 Ultra 36c/80c obligatoire) ; 256 Go : prix sur mesure (CTO) à relever [^17][^33] | **~3 900 €** (128 Go, rupture au 2026-10) · **~6 800–7 450 $** (192 Go, précommande, livraison nov. 2026) [^18][^20][^23] | **≈ 6 950 $** (128 Go, au 2026-10-02) · 4 999 $ (64 Go, OEM, dès le 2026-10-23) [^14][^16] |
+| **Tarif indicatif** | à partir de 2 499 $ US (base 36 Go) ; config 128 Go : 5 859 € TTC en France au 2026-12-14 [^17][^38] | à partir de 5 499 $ US (96 Go) ; 512 Go : à partir de 22 299 $ US (M5 Ultra 36c/80c obligatoire) ; 256 Go : 10 999 € TTC en France avec la puce de base (30c/64c), 12 429 € avec la 36c/80c, au 2026-12-14 [^17][^33][^38] | **~3 900 €** (128 Go, rupture au 2026-10) · **à partir de 7 659 € TTC** (192 Go, boutique française au 2026-12-14, lot 3 expédié en décembre ; 6 799 à 7 449 $ à l'ouverture des précommandes) [^18][^20][^23][^36] | **≈ 6 950 $** (128 Go, au 2026-10-02) · 4 999 $ (64 Go, OEM, dès le 2026-10-23) [^14][^16] |
 
 > [!note] Lecture des chiffres
 > Les débits Apple sont des **bornes théoriques memory-bound** (bande passante ÷ poids du modèle), pas des mesures : au 2026-10-09, aucun benchmark MLX du M5 Max / M5 Ultra avec méthodologie publiée n'était disponible, et **llama.cpp/Metal** est généralement un peu plus lent que MLX en decode pur. Les chiffres NVIDIA DGX Spark en inférence ne sont pas publiés officiellement — les claims des sources communautaires ne sont pas repris ici. NVIDIA publie en revanche un tableau de capacité (1 × 128 Go ≈ 200 B paramètres, 2 × ≈ 400 B, 4 × ≈ 700 B) sans débit associé [^14]. La méthode de calcul de la borne memory-bound est détaillée dans [[01-fondations/unified-memory-vs-ram-vs-vram|Mémoire unifiée vs RAM vs VRAM]].
@@ -161,3 +161,6 @@ Pour un déploiement souverain on-premise :
 [^33]: MacRumors, *Mac Studio With M5 Ultra Now Available With 512GB RAM for $22,299*, 28 octobre 2026 · MacGeneration, *Mac Studio M5 Ultra : l'option 512 Go de RAM coûte plus cher qu'un second Mac Studio*, 4 novembre 2026 · Apple Support, *Mac Studio (M5 Max or M5 Ultra) — Tech Specs*. <https://www.macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/> · <https://www.macg.co/mac/2026/11/mac-studio-m5-ultra-loption-512-go-de-ram-coute-plus-cher-quun-second-mac-studio-312149> · <https://support.apple.com/en-us/128107>
 [^34]: NVIDIA Technical Blog, *Running Frontier-Class AI Models Across 8 NVIDIA DGX Spark Nodes*, 22 octobre 2026. <https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/>
 [^35]: NVIDIA Blog, *NVIDIA RTX Spark Compact Desktops Out Now*, 18 novembre 2026. <https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now/>
+[^36]: Framework, *Framework Desktop DIY Edition — AMD Ryzen AI Max PRO 400 Series* (192 Go : à partir de 7 659 € TTC, précommande avec acompte, lot 3, expédition en décembre), boutique française, relevé le 2026-12-14. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax400/configuration/new>
+[^37]: NVIDIA, *NVIDIA Windows on ARM Porting Guide* (RTX Spark, version 0.1.0), page *Overview*, consultée le 2026-12-14. <https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/0.1.0/overview.html>
+[^38]: Apple, *Mac Studio* — Apple Store France, configurateur relevé le 2026-12-14 (prix TTC ; M5 Max GPU 40 cœurs 128 Go : 5 859 € ; M5 Ultra 256 Go : 10 999 € en 30c/64c, 12 429 € en 36c/80c). <https://www.apple.com/fr/shop/buy-mac/mac-studio>

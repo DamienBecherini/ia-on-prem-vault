@@ -3,7 +3,7 @@ title: 🧠 APU & Unified Memory
 description: "Comparison of Apple Silicon M5 Max / M5 Ultra chips, AMD Ryzen AI Max PRO 400 APUs and NVIDIA Grace Blackwell (DGX Spark) for large LLM inference."
 sidebar:
   order: 1
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 prerequisites:
   - "00-lexique/vram"
   - "01-fondations/memory-bandwidth"
@@ -39,7 +39,7 @@ Apple integrates CPU, GPU, and NPU on a single package and houses the unified me
 *   **Limits:** macOS (operating system imposed), non-upgradable soldered memory, high price at 128 GB+ configurations [^4].
 
 ### 2. AMD Ryzen AI Max PRO 400 (“Gorgon Halo”)
-Professional refresh of the **Strix Halo** platform (Zen 5 + RDNA 3.5); as of Q4 2026 the flagship Max+ PRO 495 is listed by AMD and shipping in the 192 GB Framework Desktop (deliveries from November 2026) [^1][^2][^18].
+Professional refresh of the **Strix Halo** platform (Zen 5 + RDNA 3.5); as of Q4 2026 the flagship Max+ PRO 495 is listed by AMD and offered in the 192 GB Framework Desktop, on pre-order: as of 2026-12-14, Framework's French store lists batch 3 from €7,659 incl. VAT, shipping in December [^1][^2][^18][^36].
 
 *   **Architecture:** up to **16 Zen 5 cores** and **Radeon 8065S** integrated GPU (iGPU) with 40 compute units (CUs) on the flagship model **Max+ PRO 495**, LPDDR5X-8533 memory on a **256-bit** bus: up to **192 GB** unified (128 GB on the 300 series), of which **160 GB** reservable as VRAM, at **~273 GB/s** (~256 GB/s theoretical on Strix Halo 128 GB) [^1][^2].
 *   **Strengths:** open x86 PC architecture (native Linux / Windows / Docker), capacity/price ratio still attractive but deteriorating fast: the 128 GB **Ryzen AI Halo** development platform sold for US$3,999 (July 2026) and the 128 GB Framework Desktop is listed at €3,889 incl. VAT and out of stock as of 2026-10-09 — the LPDDR5X price surge is hitting every capacity tier [^18][^20][^25].
@@ -56,7 +56,7 @@ The **DGX Spark** is NVIDIA's first product combining an ARM SoC (a processor ar
 *   **ConnectX-7 200 Gbps scale-out:** ConnectX-7 is NVIDIA's built-in network card; two QSFP ports link up to **four** DGX Spark units in a ring, without an external switch (512 GB aggregated, models up to ~700B according to NVIDIA). Since 22 October 2026, NVIDIA also officially supports clusters of **eight** nodes connected through a switch (1 TB aggregated, enough to load the full GLM 5.3, 753B) [^14][^34].
 *   **NVIDIA Sync software:** full [[00-lexique/cuda|CUDA]] (the software platform of NVIDIA GPUs) environment pre-installed to reduce startup friction.
 
-NVIDIA and Microsoft are marketing the **RTX Spark**, distinct from the DGX Spark: Blackwell RTX GPU with up to 6,144 cores, Grace CPU with up to 20 cores, up to **128 GB** of unified memory, running **Windows** with full CUDA, in laptops and, since 2026-11-18, in compact desktops [^26][^35]. Microsoft specifies that the announced 1 [[00-lexique/tflops|PFLOPS]] FP4 assumes sparsity and that the GPU addresses only part of the 128 GB, and no memory bandwidth is published as of 2026-10-10; its **Surface RTX Spark Dev Box** (128 GB) costs $5,999, in the United States only [^27].
+NVIDIA and Microsoft are marketing the **RTX Spark**, distinct from the DGX Spark: Blackwell RTX GPU with up to 6,144 cores, Grace CPU with up to 20 cores, up to **128 GB** of unified memory, running **Windows** with full CUDA, in laptops and, since 2026-11-18, in compact desktops [^26][^35]. Microsoft specifies that the announced 1 [[00-lexique/tflops|PFLOPS]] FP4 assumes sparsity and that the GPU addresses only part of the 128 GB; its **Surface RTX Spark Dev Box** (128 GB) costs $5,999, in the United States only [^27]. NVIDIA's porting guide gives the memory a 256-bit interface and a bandwidth of 300 GB/s [^37].
 
 ---
 
@@ -110,7 +110,7 @@ sudo sysctl iogpu.wired_limit_mb=122880
 | **Native FP4** | ❌ | ❌ | ❌ | ✅ Blackwell [^15] |
 | **Scale-out** | ✅ [[00-lexique/thunderbolt\|Thunderbolt 5]] [[00-lexique/rdma\|RDMA]] (macOS 26.2+, up to 4 Mac Studios) [^17] | ✅ Thunderbolt 5 RDMA (macOS 26.2+, up to 4 Mac Studios) [^17] | ❌ | ✅ ConnectX-7 200 Gbps, up to 4 nodes in a ring, 8 with a switch (since 2026-10-22) [^14][^34] |
 | **OS** | macOS | macOS | **Linux / Windows** [^1][^2] | Linux (CUDA) [^14] |
-| **Indicative price** | from US$2,499 (36 GB base); 128 GB config: custom-configuration (CTO) price to be checked [^17] | from US$5,499 (96 GB); 512 GB: from US$22,299 (M5 Ultra 36c/80c required); 256 GB: custom-configuration (CTO) price to be checked [^17][^33] | **~€3,900** (128 GB, out of stock as of 2026-10) · **~$6,800–7,450** (192 GB, pre-order, shipping Nov. 2026) [^18][^20][^23] | **≈ $6,950** (128 GB, as of 2026-10-02) · $4,999 (64 GB, OEM, from 2026-10-23) [^14][^16] |
+| **Indicative price** | from US$2,499 (36 GB base); 128 GB config: €5,859 incl. VAT in France as of 2026-12-14 [^17][^38] | from US$5,499 (96 GB); 512 GB: from US$22,299 (M5 Ultra 36c/80c required); 256 GB: €10,999 incl. VAT in France with the base chip (30c/64c), €12,429 with the 36c/80c, as of 2026-12-14 [^17][^33][^38] | **~€3,900** (128 GB, out of stock as of 2026-10) · **from €7,659 incl. VAT** (192 GB, French store as of 2026-12-14, batch 3 shipping in December; $6,799 to $7,449 when pre-orders opened) [^18][^20][^23][^36] | **≈ $6,950** (128 GB, as of 2026-10-02) · $4,999 (64 GB, OEM, from 2026-10-23) [^14][^16] |
 
 > [!note] Reading the numbers
 > Apple throughputs are **theoretical memory-bound ceilings** (bandwidth ÷ model weight), not measurements: as of 2026-10-09, no MLX benchmark of the M5 Max / M5 Ultra with a published methodology was available, and **llama.cpp/Metal** is generally a bit slower than MLX on pure decode. NVIDIA DGX Spark inference figures are not officially published — community source claims are not reproduced here. NVIDIA does, however, publish a capacity table (1 × 128 GB ≈ 200B parameters, 2 × ≈ 400B, 4 × ≈ 700B) with no associated throughput [^14]. The method for computing the memory-bound ceiling is detailed in [[01-fondations/unified-memory-vs-ram-vs-vram|Unified memory vs RAM vs VRAM]].
@@ -161,3 +161,6 @@ For sovereign on-premise deployment:
 [^33]: MacRumors, *Mac Studio With M5 Ultra Now Available With 512GB RAM for $22,299*, 28 October 2026 · MacGeneration, *Mac Studio M5 Ultra : l'option 512 Go de RAM coûte plus cher qu'un second Mac Studio*, 4 November 2026 · Apple Support, *Mac Studio (M5 Max or M5 Ultra) — Tech Specs*. <https://www.macrumors.com/2026/10/28/mac-studio-m5-ultra-512gb-ram/> · <https://www.macg.co/mac/2026/11/mac-studio-m5-ultra-loption-512-go-de-ram-coute-plus-cher-quun-second-mac-studio-312149> · <https://support.apple.com/en-us/128107>
 [^34]: NVIDIA Technical Blog, *Running Frontier-Class AI Models Across 8 NVIDIA DGX Spark Nodes*, 22 October 2026. <https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/>
 [^35]: NVIDIA Blog, *NVIDIA RTX Spark Compact Desktops Out Now*, 18 November 2026. <https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now/>
+[^36]: Framework, *Framework Desktop DIY Edition — AMD Ryzen AI Max PRO 400 Series* (192 GB: from €7,659 incl. VAT, pre-order with deposit, batch 3, shipping in December), French store, captured 2026-12-14. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax400/configuration/new>
+[^37]: NVIDIA, *NVIDIA Windows on ARM Porting Guide* (RTX Spark, version 0.1.0), *Overview* page, accessed 2026-12-14. <https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/0.1.0/overview.html>
+[^38]: Apple, *Mac Studio* — Apple Store France, configurator captured 2026-12-14 (prices incl. VAT; M5 Max 40-core GPU 128 GB: €5,859; M5 Ultra 256 GB: €10,999 in 30c/64c, €12,429 in 36c/80c). <https://www.apple.com/fr/shop/buy-mac/mac-studio>

@@ -3,7 +3,7 @@ title: 🏎️ La Bande Passante Mémoire & Le "Memory Wall"
 description: Analyse mathématique et matérielle du véritable goulot d'étranglement de l'inférence locale.
 sidebar:
   order: 1
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -77,7 +77,7 @@ Un modèle dense de 70B quantifié en 4-bit occupe environ **40 Go** en mémoire
 4.  **Sur une carte Nvidia RTX 5090 (VRAM GDDR7 dédiée - Blackwell) :**
     *   Bande passante réelle : $1\ 792 \text{ Go/s}$
     *   Calcul : $\frac{1792 \text{ Go/s}}{40 \text{ Go}} = \mathbf{44,8 \text{ tokens/s}}$ (borne théorique).
-    *   *Exemple de bande passante seulement : au T3 2026 la RTX 5090 se négocie ≥ 5 000 $ (voir [[02-materiel/stations-multi-gpu|Stations Multi-GPU]]) — la RTX PRO 6000 Blackwell offre la même bande passante (1 792 Go/s) avec 96 Go [^12].*
+    *   *Exemple de bande passante seulement : au T4 2026 la RTX 5090 se vend plus de 6 000 $ aux États-Unis (voir [[02-materiel/stations-multi-gpu|Stations Multi-GPU]]) — la RTX PRO 6000 Blackwell offre la même bande passante (1 792 Go/s) avec 96 Go [^12].*
 
 ---
 
@@ -132,7 +132,7 @@ Deux remarques datées (T4 2026). Intel prépare un GPU d'inférence « capacit�
 [^7]: NVIDIA, *DGX Spark* — page produit, relue le 2026-10-09. <https://www.nvidia.com/en-us/products/workstations/dgx-spark/>
 [^10]: Apple MLX, *Distributed Communication*, consulté le 2026-10-10. <https://ml-explore.github.io/mlx/build/html/usage/distributed.html>
 [^11]: AMD, *AMD Ryzen AI Max+ PRO 495* — fiche produit (192 Go LPDDR5X-8533, bus 256-bit), consultée le 2026-10-09. <https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html> · Framework, *The 192GB Framework Desktop is open for pre-order*, 30 septembre 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order>
-[^12]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US — third-party sellers now demand as much as $9,500* (MSRP 1 999 $), 14 septembre 2026. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu> · NVIDIA, *RTX PRO 6000 Blackwell Workstation Edition* (96 Go GDDR7 ECC, 1 792 Go/s). <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/>
+[^12]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US — third-party sellers now demand as much as $9,500* (MSRP 1 999 $), 14 septembre 2026. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu> · TweakTown, *NVIDIA RTX 5090 returns to Newegg stock, but prices start at over 3x MSRP*, 15 novembre 2026. <https://www.tweaktown.com/news/114681/nvidia-rtx-5090-returns-to-newegg-stock-but-prices-start-at-over-3x-msrp/index.html> · NVIDIA, *RTX PRO 6000 Blackwell Workstation Edition* (96 Go GDDR7 ECC, 1 792 Go/s). <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/>
 [^13]: F. Liang et al., *SSD-LLaMA: SSD-Native Inference for Trillion-Parameter MoE at 1+ Token/s on a Consumer PC*, arXiv:2609.18110, 16 septembre 2026. <https://arxiv.org/abs/2609.18110>
 [^14]: Leviathan, Kalman, Matias (Google), *Fast Inference from Transformers via Speculative Decoding* (« without changing the distribution »), 2022. <https://arxiv.org/abs/2211.17192>
 [^15]: vLLM Docs, *Speculative Decoding* (« to reduce inter-token latency under medium-to-low QPS (queries per second), memory-bound workloads » ; « theoretically lossless up to the precision limits of hardware numerics »), consulté le 2026-12-07. <https://docs.vllm.ai/en/latest/features/speculative_decoding/>
