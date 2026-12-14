@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -27,7 +27,7 @@ Standard de facto pour les datacenters souverains. La seule architecture qui gar
 
 ## ⚠️ Pièges fréquents
 - Complexe à administrer : nécessite réseau IA configuré (RoCE/InfiniBand), stockage partagé, compétences HPC.
-- Laisser un cluster multi-nœuds sans authentification : en Ray 2.59 (2 octobre 2026) et 2.60, l'authentification par jeton n'était active par défaut que sur les clusters locaux, et un cluster distant ou multi-nœuds restait ouvert sauf si `RAY_AUTH_MODE=token` était posé sur chaque nœud[^1]. Depuis Ray 2.61.0 (5 décembre 2026), le même jeton est exigé sur chaque nœud et chaque client de tout cluster (`RAY_AUTH_MODE=disabled` le coupe, à éviter) : générez-le (`ray get-auth-token --generate`) et distribuez-le avant la mise à jour, sinon les nœuds et les clients ne pourront plus se connecter au cluster[^1].
+- Laisser un cluster multi-nœuds sans authentification : en Ray 2.59 (2 octobre 2026) et 2.60, l'authentification par jeton n'était active par défaut que sur les clusters locaux, et un cluster distant ou multi-nœuds restait ouvert sauf si `RAY_AUTH_MODE=token` était posé sur chaque nœud[^1]. Depuis Ray 2.61.0 (5 décembre 2026), le même jeton est exigé sur chaque nœud et chaque client de tout cluster (`RAY_AUTH_MODE=disabled` le coupe, à éviter) : générez-le (`ray get-auth-token --generate`) et distribuez-le avant la mise à jour, sinon les nœuds et les clients ne pourront plus se connecter au cluster. Un fichier `~/.ray/auth_token` créé avant Ray 2.60.1 (23 novembre 2026) garde les droits par défaut (souvent `0644`, lisible par les autres utilisateurs locaux) : restreignez-le avec `chmod 600 ~/.ray/auth_token`[^1].
 - Inutile et surdimensionné pour les scénarios bureau ou PME.
 
 ## 📚 Pour comprendre en profondeur
@@ -42,4 +42,4 @@ Standard de facto pour les datacenters souverains. La seule architecture qui gar
 - [[00-lexique/roce|RoCE]]
 - [[00-lexique/ai-glossary|📖 Glossaire IA]]
 
-[^1]: Ray Project, *Release ray-2.59.0*, 2026-10-02 · Ray Docs, *Token authentication*, consulté le 2026-10-10 · *Release ray-2.61.0*, 2026-12-05. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://docs.ray.io/en/latest/ray-security/token-auth.html> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0>
+[^1]: Ray Project, *Release ray-2.59.0*, 2026-10-02 · Ray Docs, *Token authentication*, consulté le 2026-10-10 · *Release ray-2.60.1*, 2026-11-23 · *Release ray-2.61.0*, 2026-12-05. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://docs.ray.io/en/latest/ray-security/token-auth.html> · <https://github.com/ray-project/ray/releases/tag/ray-2.60.1> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0>

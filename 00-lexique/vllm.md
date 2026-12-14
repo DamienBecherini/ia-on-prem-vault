@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 63
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
@@ -36,7 +36,7 @@ Son mécanisme emblématique est la gestion **paginée** du KV Cache popularisé
 - Oublier le dimensionnement VRAM : le modèle + KV Cache concurrent doivent tenir dans la mémoire GPU disponible.
 - Croire que vLLM ne réutilise pas les préfixes : l'Automatic Prefix Caching est **actif par défaut**[^3] ; sur charges **agentiques** à préfixes très partagés, évaluer tout de même [[00-lexique/sglang|SGLang]] en parallèle (RadixAttention, partage plus fin).
 - Exposer le serveur avec le seul `--api-key` : il ne couvre pas toutes les routes — reverse proxy obligatoire (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]).
-- Rester sur une version antérieure à 0.34.0 (16 novembre 2026) : plusieurs exécutions de code à distance et dénis de service ont été corrigés entre la 0.28 et la 0.34 (détail : [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]) ; les roues ne ciblent plus que CUDA 13.0 depuis la 0.33, et la 0.34 retire le Model Runner V1 (`VLLM_USE_V2_MODEL_RUNNER=0` fait échouer le démarrage) et ne publie plus que des builds ROCm 10.0 : lisez la section « Before you upgrade » des notes de version avant de migrer[^5].
+- Rester sur une version antérieure à 0.34.0 (16 novembre 2026) : plusieurs exécutions de code à distance et dénis de service ont été corrigés entre la 0.28 et la 0.34 (détail : [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]]) ; les roues ne ciblent plus que CUDA 13 depuis la 0.33 (CUDA 13.2 par défaut depuis la 0.35, décembre 2026), la 0.34 retire le Model Runner V1 (`VLLM_USE_V2_MODEL_RUNNER=0` fait échouer le démarrage) et les builds ROCm passent à ROCm 10.1 avec la 0.35 : lisez la section « Before you upgrade » des notes de version avant de migrer[^5].
 
 ## 📚 Pour comprendre en profondeur
 
@@ -55,4 +55,4 @@ Son mécanisme emblématique est la gestion **paginée** du KV Cache popularisé
 [^1]: vLLM Project, dépôt officiel. <https://github.com/vllm-project/vllm>
 [^2]: Kwon et al., *Efficient Memory Management for Large Language Model Serving with PagedAttention* (SOSP 2023). <https://arxiv.org/abs/2309.06180>
 [^3]: vLLM Project, *Automatic Prefix Caching*, consulté le 2026-10-10. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/>
-[^5]: vLLM Project, *Release v0.31.0*, 5 octobre 2026 · *Release v0.28.0*, 26 août 2026 · *Release v0.33.0*, 2 novembre 2026 · *Release v0.34.0* (« Before you upgrade » : Model Runner V1 retiré, builds ROCm 10.0 uniquement), 16 novembre 2026 · advisory *GHSA-xgh8-qwjh-q853*, 18 novembre 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3> · <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-xgh8-qwjh-q853>
+[^5]: vLLM Project, *Release v0.31.0*, 5 octobre 2026 · *Release v0.28.0*, 26 août 2026 · *Release v0.33.0*, 2 novembre 2026 · *Release v0.34.0* (« Before you upgrade » : Model Runner V1 retiré), 16 novembre 2026 · advisory *GHSA-xgh8-qwjh-q853*, 18 novembre 2026 · *Release v0.35.0* (CUDA 13.2.1 par défaut, ROCm 10.1), 8 décembre 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3> · <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · <https://github.com/vllm-project/vllm/security/advisories/GHSA-xgh8-qwjh-q853> · <https://github.com/vllm-project/vllm/releases/tag/v0.35.0>
