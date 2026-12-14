@@ -1,7 +1,7 @@
 ---
 title: "📚 The guide"
 description: "Overview of the Zero to Hero guide on self-hosted AI: who it is for, what it covers, how its information is sourced and under which licence it is published."
-last_modified: "2026-12-08"
+last_modified: "2026-12-14"
 ---
 
 > [!tip] In brief
@@ -22,6 +22,7 @@ last_modified: "2026-12-08"
 | Blueprints | Four scenarios, from developer workstation to datacenter | [[04-blueprints/tco-comparison\|Cost comparison]] |
 | Agents and assistants | AIs that use your data or act for you | [[05-agents-et-assistants-on-prem/index\|Overview]] |
 | Implementation | Install, test, monitor, secure | [[06-mise-en-oeuvre/getting-started-with-ollama\|Getting started with Ollama]] |
+| Confidentiality | Where your data goes online, what a guarantee is worth, what is on sale | [[07-confidentialite/index\|Overview]] |
 
 The guide has more than 120 pages per language, many of them glossary entries. It reads like a digital garden, by following the links. The [[00-index|index]] offers a path for beginners and a table for choosing a scenario.
 

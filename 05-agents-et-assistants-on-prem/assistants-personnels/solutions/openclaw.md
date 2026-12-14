@@ -7,7 +7,7 @@ last_modified: "2026-12-13"
 freshness: volatile
 prerequisites:
   - "05-agents-et-assistants-on-prem/assistants-personnels/index"
-  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
+  - "07-confidentialite/sovereignty-and-privacy"
 ---
 
 > [!danger] Avis du CERT-FR

@@ -4,7 +4,7 @@ description: >
   Taxonomy of local AI application patterns: pure assistant, custodian agent, hybrid.
   Comparison table, hardware requirements, and relationship between the two tracks.
 sidebar:
-  order: 3
+  order: 2
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
@@ -159,7 +159,7 @@ This guide covers architecture theory. To move to practice, here are the recomme
 
 ## 🔗 See also
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — tool evaluation grid
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — tool evaluation grid
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 On-Premise Personal Assistants]]
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 On-Premise Custodian Agents]]
 - [[00-lexique/autonomous-agent|Autonomous agent]] · [[00-lexique/rag|RAG]]

@@ -98,6 +98,7 @@ function classFromPath(rel) {
   if (top === "03-stack-logicielle") return "evolving";
   if (top === "06-mise-en-oeuvre") return "evolving";
   if (top.startsWith("05-")) return "evolving";
+  if (top === "07-confidentialite") return "evolving";
   if (top === "04-blueprints") return "evolving";
 
   if (top === "00-lexique") {

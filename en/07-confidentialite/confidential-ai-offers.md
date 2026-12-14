@@ -2,13 +2,13 @@
 title: "📇 AI Offers with Enhanced Confidentiality: What Exists"
 description: "Dated list of online AI offers that go further than a promise: AI on SecNumCloud-qualified infrastructure, model APIs in an enclave the customer verifies, building blocks to assemble and ready-to-use assistants."
 sidebar:
-  order: 8
+  order: 7
 last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees"
-  - "05-agents-et-assistants-on-prem/fondations-communes/confidential-inference"
+  - "07-confidentialite/contract-vs-technical-guarantees"
+  - "07-confidentialite/confidential-inference"
 ---
 
 > [!tip] In brief
@@ -16,7 +16,7 @@ prerequisites:
 
 For now, no offer combines a SecNumCloud-qualified perimeter with an enclave that the customer verifies themselves. This is the state of the market on 5 December 2026, not a rule: the first pieces exist, they are not yet assembled.
 
-The two neighboring pages explain what each protection is worth: [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]] and [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]]. This one does not repeat the explanation: it says who sells what.
+The two neighboring pages explain what each protection is worth: [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]] and [[07-confidentialite/confidential-inference|Confidential inference]]. This one does not repeat the explanation: it says who sells what.
 
 ---
 
@@ -94,7 +94,7 @@ In this family, the model runs in an enclave and software installed on your side
 | **Phala Cloud** | Phala, country not verified | Not specified | Open models[^17] | Not recorded | Ordinary libraries verify nothing: you need the verifier or proxy provided[^17] | 2026-12-05 |
 | **Venice**, `e2ee-` models | Venice, country not verified | Not specified | Text models only[^18] | Not recorded | Only the end-to-end encrypted mode protects you from Venice; in "TEE" mode alone, the request reaches it in the clear[^18] | 2026-12-05 |
 
-The details on Privatemode (verification, retention, plans) are in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]].
+The details on Privatemode (verification, retention, plans) are in [[07-confidentialite/confidential-inference|Confidential inference]].
 
 **On trial at a major provider.** OpenAI's chief executive announced on 25 November 2026 the testing of a "Private Inference" with a small group of customers. According to the trade press, neither the models concerned, nor the price, nor the opening date are published[^19]. As long as the way the customer verifies the enclave is not public, this offer cannot be placed in this table.
 
@@ -137,8 +137,8 @@ When an assistant is presented as "sovereign" or "hosted on SecNumCloud", ask fo
 
 - **"On a qualified infrastructure" does not mean "qualified service".** This is the case for every line of the first table.
 - **"Qualification in progress" is not a qualification.** A project can be suspended, and it is then removed from ANSSI's list[^4].
-- **"Confidential", "private" or "encrypted" does not mean "verified by you".** The four questions to ask are in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]], section "The look-alikes".
-- **The "no-retention" APIs of European hosts** offer a contractual guarantee: see [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Local agent, remote model]].
+- **"Confidential", "private" or "encrypted" does not mean "verified by you".** The four questions to ask are in [[07-confidentialite/confidential-inference|Confidential inference]], section "The look-alikes".
+- **The "no-retention" APIs of European hosts** offer a contractual guarantee: see [[07-confidentialite/local-agent-remote-model|Local agent, remote model]].
 
 ---
 
@@ -156,9 +156,9 @@ An offer enters a table when its evidence is public and could be re-read. An ann
 
 ## 🔗 See also
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth, threat by threat
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Confidential inference]] — the principle of the enclave, its limits, the look-alikes
-- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Local agent, remote model]] — where to place the agent, the no-retention APIs
+- [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth, threat by threat
+- [[07-confidentialite/confidential-inference|🛡️ Confidential inference]] — the principle of the enclave, its limits, the look-alikes
+- [[07-confidentialite/local-agent-remote-model|🧭 Local agent, remote model]] — where to place the agent, the no-retention APIs
 - Private Inference Observatory — an independent registry that compares, provider by provider, the attestation evidence of enclave services[^27]
 - The ANSSI catalog — the official list of qualified services[^2]
 - The DINUM overview — about 100 AI solutions selected for public administrations[^28]

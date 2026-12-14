@@ -39,7 +39,7 @@ Before comparing, align the units. LLM usage is measured in **millions of tokens
 | Mistral Large 4 (API, price since the weights release on 2026-10-29)[^3] | $0.70/M tok ($0.07 cached) | $2.10/M tok | Open weights (Mistral Ecosystem Open-Weight license, modified MIT) |
 | Groq (openai/gpt-oss-120b)[^4] | $0.15/M tok | $0.60/M tok | Open weights, cloud (Llama 3.3 70B: quote-based pricing since 2026) |
 | Together AI (Llama 3.3 70B)[^5] | $1.04/M tok | $1.04/M tok | Open weights, cloud |
-| DeepSeek V4.1 Flash (DeepSeek API, `deepseek-flash` model, peak hours; captured 2026-10-10)[^11] | $0.30/M tok | $1.20/M tok | Open weights, Chinese cloud — half price off-peak; **data processed in China, outside the EU and the United States** (see [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy\|Sovereignty & Privacy]]) |
+| DeepSeek V4.1 Flash (DeepSeek API, `deepseek-flash` model, peak hours; captured 2026-10-10)[^11] | $0.30/M tok | $1.20/M tok | Open weights, Chinese cloud — half price off-peak; **data processed in China, outside the EU and the United States** (see [[07-confidentialite/sovereignty-and-privacy\|Sovereignty & Privacy]]) |
 | Open-weights cloud API (70B–300B MoE)[^4][^5] | ~$0.15–1.40/M tok | ~$0.30–4.40/M tok | Together AI / Groq range, October 2026 |
 
 **On-premise side:** cost is fixed (hardware amortization) + variable (electricity, maintenance). No per-token billing.
@@ -176,7 +176,7 @@ The comparisons above use a US provider (Lambda). Two French hosts publish their
 | OVHcloud Public Cloud (prices excl. VAT)[^16] | €2.80/h (`h100-380` instance) | 4 H100: €11.20/h; 8 H200: €42.00/h | 4 H100: ≈ €8,200/month | These instances are not in the ANSSI catalogue; OVHcloud's qualified offers (SNC Cloud Platform, Bare Metal Pod) are quote-only[^18] |
 | Scaleway (the page does not say whether the price is excl. VAT)[^17] | €2.87/h (H100 PCIe) | 8 H100 SXM: €25.33/h | 8 H100 SXM: ≈ €18,500/month | No: Scaleway is absent from the ANSSI catalogue[^18] |
 
-For blueprint C, four H100s at OVHcloud running continuously (≈ €8,200 per month) sit slightly below the range of the US provider cited above (€8,600 to €12,600). The break-even calculation therefore barely changes. What changes is the applicable law: a French host is not subject to US law, but only a SecNumCloud-qualified offer provides the guarantees detailed in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|Confidential AI offers]], and its prices are not public.
+For blueprint C, four H100s at OVHcloud running continuously (≈ €8,200 per month) sit slightly below the range of the US provider cited above (€8,600 to €12,600). The break-even calculation therefore barely changes. What changes is the applicable law: a French host is not subject to US law, but only a SecNumCloud-qualified offer provides the guarantees detailed in [[07-confidentialite/confidential-ai-offers|Confidential AI offers]], and its prices are not public.
 
 ## Summary — When to choose what?
 
@@ -257,7 +257,7 @@ Direct comparison only makes sense for the **same model and same quantization**.
 - [[04-blueprints/scenario-b-sme-appliance|🏢 Scenario B — SME Appliance]]
 - [[04-blueprints/scenario-c-desktop-cluster|🖥️ Scenario C — Desktop Cluster]]
 - [[04-blueprints/scenario-d-datacenter|🏭 Scenario D — Datacenter]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]]
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]]
 - [[06-mise-en-oeuvre/evaluate-local-model|🧪 Evaluate a local model]]
 
 ---

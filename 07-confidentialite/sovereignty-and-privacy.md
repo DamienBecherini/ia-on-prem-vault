@@ -4,7 +4,7 @@ description: >
   Grille d'évaluation en 6 critères pour auditer tout outil d'IA locale, protocole de vérification
   concrète, contexte réglementaire RGPD/AI Act et checklist pratique.
 sidebar:
-  order: 2
+  order: 3
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
@@ -164,7 +164,7 @@ L'API d'un fournisseur cloud (Mistral, OpenAI, Anthropic) est utilisée sous cla
 
 **Pour qui :** acteurs B2B adressant le secteur public, la santé, les collectivités, les grands comptes français.
 
-Le prestataire IA n'est plus un cloud américain mais l'**éditeur lui-même**, hébergeant les GPU sur une infrastructure qualifiée **SecNumCloud** et/ou certifiée **HDS** en France. La qualification porte sur un service, pas sur un fournisseur : les services qualifiés qui portent de l'IA sont dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|Offres d'IA à confidentialité renforcée]], ce que la qualification garantit dans [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]].
+Le prestataire IA n'est plus un cloud américain mais l'**éditeur lui-même**, hébergeant les GPU sur une infrastructure qualifiée **SecNumCloud** et/ou certifiée **HDS** en France. La qualification porte sur un service, pas sur un fournisseur : les services qualifiés qui portent de l'IA sont dans [[07-confidentialite/confidential-ai-offers|Offres d'IA à confidentialité renforcée]], ce que la qualification garantit dans [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]].
 
 | Aspect | Tier 1 | Tier 2 |
 | :-- | :-- | :-- |
@@ -195,16 +195,16 @@ Le modèle et toute la stack d'inférence tournent **chez le client final**, sur
 
 Entre ces trois niveaux, il existe des montages intermédiaires, et les garanties de chaque niveau ne sont pas de même nature :
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]] détaille ce qu'un contrat ZDR ou une qualification SecNumCloud empêchent vraiment, et ce qu'ils ne font que dissuader ;
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]] présente les API qui font tourner le modèle dans une enclave matérielle vérifiable par le client ;
-- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]] décrit le montage où l'agent et les données restent chez vous quand le budget ne permet pas une machine de calcul.
+- [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]] détaille ce qu'un contrat ZDR ou une qualification SecNumCloud empêchent vraiment, et ce qu'ils ne font que dissuader ;
+- [[07-confidentialite/confidential-inference|Inférence confidentielle]] présente les API qui font tourner le modèle dans une enclave matérielle vérifiable par le client ;
+- [[07-confidentialite/local-agent-remote-model|Agent chez soi, modèle par API]] décrit le montage où l'agent et les données restent chez vous quand le budget ne permet pas une machine de calcul.
 
 ---
 
 ## 🔗 Voir aussi
 
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Architectures Possibles]] — taxonomie et comparatif des patterns
-- [[05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]] — conservation, profilage, publicité : le cas des assistants grand public
+- [[07-confidentialite/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]] — conservation, profilage, publicité : le cas des assistants grand public
 - [[05-agents-et-assistants-on-prem/assistants-personnels/index|🧑‍💼 Assistants Personnels]] — fiches solution avec verdict souveraineté
 - [[05-agents-et-assistants-on-prem/agents-custodiens/index|🤖 Agents Custodiens]] — fiches solution avec verdict souveraineté
 - [[00-lexique/on-premise|On-Premise (IA)]] — définition et motivations

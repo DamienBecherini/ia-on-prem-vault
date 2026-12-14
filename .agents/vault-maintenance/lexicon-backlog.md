@@ -50,7 +50,7 @@ History sections archived to `archives/` when they exceed ~150 lines total.
 
 - `00-lexique/sglang.md` — created 2026-06-09, verified 2026-06-09 (Sonnet 4.6). Source: `03-stack-logicielle/inference-engines-vllm-ollama.md`
 - `00-lexique/radixattention.md` — created 2026-06-09, verified 2026-06-09 (Sonnet 4.6). Source: `03-stack-logicielle/inference-engines-vllm-ollama.md`
-- `00-lexique/zero-data-retention.md` — created 2026-06-09, verified 2026-06-09 (Sonnet 4.6). Source: `05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy.md`
+- `00-lexique/zero-data-retention.md` — created 2026-06-09, verified 2026-06-09 (Sonnet 4.6). Source: `07-confidentialite/sovereignty-and-privacy.md`
 - `00-lexique/multi-tenant.md` — created 2026-06-09, verified 2026-06-09 (Sonnet 4.6). Source: `03-stack-logicielle/rag-and-agents.md`
 
 *(older items archived to `archives/lexicon-done-2026-06.md` on 2026-06-09)*

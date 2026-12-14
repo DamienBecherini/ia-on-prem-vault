@@ -7,7 +7,7 @@ last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees"
+  - "07-confidentialite/contract-vs-technical-guarantees"
   - "00-lexique/confidential-computing"
 ---
 
@@ -73,24 +73,24 @@ Au 4 décembre 2026, un seul service européen réunit une enclave pour le proce
 | API | Chemins au format d'OpenAI (`/v1/chat/completions`) et d'Anthropic (`/v1/messages`)[^3] |
 | Formules | Essai de 5 millions de tokens ; paiement à l'usage sans engagement ; formule Business à partir de 250 € par mois[^4] |
 
-Hébergeurs et prix au million de tokens : [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|tableau des offres]].
+Hébergeurs et prix au million de tokens : [[07-confidentialite/confidential-ai-offers|tableau des offres]].
 
 Deux réserves. L'attestation est vérifiée au démarrage du proxy et des serveurs, pas à chaque requête[^2]. Et les deux hébergeurs gardent l'accès physique aux machines, ce qui renvoie aux limites décrites plus bas.
 
 ### Les autres acteurs européens
 
-- **Prem AI (Suisse)** propose une API en enclave avec vérification côté client ; lieux, modèles et prix sont dans le [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|tableau des offres]]. La même plateforme vend aussi un mode « Zero Data Retention » sans enclave : choisissez le mode confidentiel explicitement[^5].
-- **Les hébergeurs européens** (OVHcloud, Scaleway, IONOS, Infomaniak, STACKIT) vendent des API de modèles avec un engagement de non-conservation, et pour certains des machines virtuelles confidentielles à assembler soi-même. Aucun ne vend, à cette date, une API de modèles attestée côté client. Leurs engagements restent contractuels : voir [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]].
+- **Prem AI (Suisse)** propose une API en enclave avec vérification côté client ; lieux, modèles et prix sont dans le [[07-confidentialite/confidential-ai-offers|tableau des offres]]. La même plateforme vend aussi un mode « Zero Data Retention » sans enclave : choisissez le mode confidentiel explicitement[^5].
+- **Les hébergeurs européens** (OVHcloud, Scaleway, IONOS, Infomaniak, STACKIT) vendent des API de modèles avec un engagement de non-conservation, et pour certains des machines virtuelles confidentielles à assembler soi-même. Aucun ne vend, à cette date, une API de modèles attestée côté client. Leurs engagements restent contractuels : voir [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]].
 
 ---
 
 ## 🌐 Fournisseurs non européens
 
-**Tinfoil** (États-Unis) vérifie l'attestation à chaque connexion par ses bibliothèques, avec une API au format d'OpenAI et l'appel d'outils[^6]. **NEAR AI Cloud** et **Phala Cloud** servent des modèles ouverts en enclave. Chez NEAR AI, un modèle propriétaire appelé à travers la passerelle du service n'est pas, lui, en enclave[^7] ; chez Phala, les bibliothèques standard ne vérifient rien d'elles-mêmes, il faut le vérificateur ou le proxy fournis[^8]. Lieux, prix et dates de vérification : [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|tableau des offres]].
+**Tinfoil** (États-Unis) vérifie l'attestation à chaque connexion par ses bibliothèques, avec une API au format d'OpenAI et l'appel d'outils[^6]. **NEAR AI Cloud** et **Phala Cloud** servent des modèles ouverts en enclave. Chez NEAR AI, un modèle propriétaire appelé à travers la passerelle du service n'est pas, lui, en enclave[^7] ; chez Phala, les bibliothèques standard ne vérifient rien d'elles-mêmes, il faut le vérificateur ou le proxy fournis[^8]. Lieux, prix et dates de vérification : [[07-confidentialite/confidential-ai-offers|tableau des offres]].
 
 Une enclave limite ce que le fournisseur peut lire, pas le droit qui s'applique à lui. Un fournisseur américain reste soumis au Cloud Act : il ne peut pas livrer le contenu de vos requêtes s'il ne peut pas le lire, mais il peut livrer les métadonnées et les données de facturation.
 
-Les grands services d'IA n'offrent pas cette garantie à ce jour : ni Claude, ni les modèles d'OpenAI, ni ceux de Mistral ne sont proposés à tous dans une enclave que le client peut vérifier. Deux mouvements sont à suivre, détaillés dans le [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|tableau des offres]] : OpenAI teste depuis le 25 novembre 2026 une « Private Inference » avec un petit groupe de clients[^12], et Cohere documente un mode chiffré de son service Model Vault, vérifié par un proxy installé chez le client, aux États-Unis seulement à cette date[^13]. Choisir le meilleur modèle du marché, c'est donc encore accepter une garantie contractuelle.
+Les grands services d'IA n'offrent pas cette garantie à ce jour : ni Claude, ni les modèles d'OpenAI, ni ceux de Mistral ne sont proposés à tous dans une enclave que le client peut vérifier. Deux mouvements sont à suivre, détaillés dans le [[07-confidentialite/confidential-ai-offers|tableau des offres]] : OpenAI teste depuis le 25 novembre 2026 une « Private Inference » avec un petit groupe de clients[^12], et Cohere documente un mode chiffré de son service Model Vault, vérifié par un proxy installé chez le client, aux États-Unis seulement à cette date[^13]. Choisir le meilleur modèle du marché, c'est donc encore accepter une garantie contractuelle.
 
 ---
 
@@ -130,15 +130,15 @@ Ce qu'il faut en tirer :
 - Un modèle ouvert suffit à la tâche : mesurez-le sur vos propres documents avant de vous engager (voir [[06-mise-en-oeuvre/evaluate-local-model|Évaluer un modèle local]]).
 - Vous acceptez de faire confiance aux fabricants de processeurs plutôt qu'au personnel de l'hébergeur.
 
-Pour l'assemblage complet, avec l'agent sur votre machine ou sur un serveur loué : [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]].
+Pour l'assemblage complet, avec l'agent sur votre machine ou sur un serveur loué : [[07-confidentialite/local-agent-remote-model|Agent chez soi, modèle par API]].
 
 ---
 
 ## 🔗 Voir aussi
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|📇 Offres d'IA à confidentialité renforcée]] — qui vend quoi, avec la date de vérification
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — les trois niveaux de déploiement
+- [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie
+- [[07-confidentialite/confidential-ai-offers|📇 Offres d'IA à confidentialité renforcée]] — qui vend quoi, avec la date de vérification
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — les trois niveaux de déploiement
 - [[00-lexique/confidential-computing|Calcul confidentiel]]
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 

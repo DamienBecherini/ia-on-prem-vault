@@ -7,14 +7,14 @@ last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
-  - "05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees"
+  - "07-confidentialite/sovereignty-and-privacy"
+  - "07-confidentialite/contract-vs-technical-guarantees"
 ---
 
 > [!tip] In brief
 > Running a good model at home takes an expensive machine. There is an intermediate setup: the agent, the documents and the memory stay on a small machine of your own, and only the model is rented, called through an API. The protection then depends on the API chosen: a promise to keep nothing, or an enclave you can verify. If you do not want to manage any hardware, the agent goes to a host as well, and the trust question arises a second time.
 
-This page extends the three tiers of [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]]. It details what exists between "everything at home" and "everything in the cloud".
+This page extends the three tiers of [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]. It details what exists between "everything at home" and "everything in the cloud".
 
 ---
 
@@ -59,9 +59,9 @@ Make no mistake: everything the agent reads in order to work ends up passing thr
 | :-- | :-- | :-- | :-- |
 | **No-retention API** from a major vendor ([[00-lexique/zero-data-retention\|ZDR]] clause) | Contractual, under US law | The best on the market | Data whose reading by a third party would be awkward, not serious |
 | **European API with no retention by default** | Contractual, under European or Swiss law | Open models | The same, when a foreign state's order is the risk to rule out |
-| **Enclave API** ([[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference\|confidential inference]]) | Technical, verifiable | Open models, narrow choice | Data whose reading by a third party would be serious |
+| **Enclave API** ([[07-confidentialite/confidential-inference\|confidential inference]]) | Technical, verifiable | Open models, narrow choice | Data whose reading by a third party would be serious |
 
-What each type of guarantee is worth is detailed in [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
+What each type of guarantee is worth is detailed in [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
 
 ---
 
@@ -101,7 +101,7 @@ Before committing, query the target model (`GET /v1/models/<identifier>`): the r
 No surcharge is published for no-retention itself, neither at Anthropic nor at AWS. What you pay for is the processing location: 10% more in both cases[^3][^6].
 
 > [!warning] The limit common to both routes
-> Anthropic and AWS are US companies. No retention is a commitment you cannot verify, and US law applies to what transits. See [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
+> Anthropic and AWS are US companies. No retention is a commitment you cannot verify, and US law applies to what transits. See [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
 
 ---
 
@@ -120,7 +120,7 @@ Several European hosts serve open models and state that they keep nothing of the
 
 These are statements from public pages. Before signing, read the contractual terms and the data processing agreement, and check that the proposed model handles your task (see [[06-mise-en-oeuvre/evaluate-local-model|Evaluate a local model]]).
 
-For a technical rather than declarative guarantee, see [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]].
+For a technical rather than declarative guarantee, see [[07-confidentialite/confidential-inference|Confidential inference]].
 
 ---
 
@@ -130,7 +130,7 @@ Whatever the API, three settings limit what leaves your premises.
 
 - **Sort by sensitivity.** Not all documents have the same value. An agent can be configured never to open certain folders, or to process the most sensitive ones with a small local model and the rest with the API.
 - **Mask before sending.** A filter placed between the agent and the API replaces names, addresses and numbers with markers, then restores them in the response. Presidio, a free tool under the MIT license, does this job. Its warning applies to all tools of this kind: since detection is automatic, nothing guarantees that it finds all sensitive information[^11]. Masking reduces exposure; it does not replace the choice of API.
-- **Close the other exits.** An agent does not only talk to the model. Disable telemetry, keep logs local, and allow outbound traffic only to the address of the chosen API. A web search tool, for example, sends your questions to one more third party. The grid in [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]] serves to check these points.
+- **Close the other exits.** An agent does not only talk to the model. Disable telemetry, keep logs local, and allow outbound traffic only to the address of the chosen API. A web search tool, for example, sends your questions to one more third party. The grid in [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]] serves to check these points.
 
 ---
 
@@ -150,7 +150,7 @@ What to know about each setup:
 
 - **A** is the simplest and cheapest. It suits data whose reading by a third party would not be serious.
 - **B** rules out a foreign state's order and negligence. It does not remove the host's ability to read. Check that the model service is within the qualified perimeter.
-- **C** extends the technical guarantee to the whole chain. Both enclaves have the limits described in [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Confidential inference]].
+- **C** extends the technical guarantee to the whole chain. Both enclaves have the limits described in [[07-confidentialite/confidential-inference|Confidential inference]].
 - **D** amounts to renting a protected compute machine and installing the model on it yourself. It is the most expensive and most technical setup: it requires the skills of situation 1, without the hardware.
 - **E** remains the reference: the only setup where nobody but you has control of the machine.
 
@@ -173,9 +173,9 @@ The same organization often combines two setups: everyday work through an API, s
 
 ## 🔗 See also
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the three deployment tiers and the audit grid
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Confidential inference]] — providers, prices, limits
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the three deployment tiers and the audit grid
+- [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth
+- [[07-confidentialite/confidential-inference|🛡️ Confidential inference]] — providers, prices, limits
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Possible Architectures]] — taxonomy of agents and sizing
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 

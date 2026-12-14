@@ -31,4 +31,4 @@ La section 06 transforme les concepts des fondations, du matériel, de la stack 
 
 - [[03-stack-logicielle/inference-engines-vllm-ollama|Moteurs d'inférence]]
 - [[01-fondations/quantization-4bit-8bit|Quantification]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]
+- [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]]

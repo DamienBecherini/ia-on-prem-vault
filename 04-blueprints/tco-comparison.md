@@ -39,7 +39,7 @@ Avant de comparer, il faut aligner les unités. L'usage d'un LLM se mesure en **
 | Mistral Large 4 (API, tarif depuis la publication des poids le 2026-10-29)[^3] | 0,70 $/M tok (0,07 $ en cache) | 2,10 $/M tok | Poids ouverts (Mistral Ecosystem Open-Weight license, MIT modifiée) |
 | Groq (openai/gpt-oss-120b)[^4] | 0,15 $/M tok | 0,60 $/M tok | Open weights, cloud (Llama 3.3 70B : tarif sur devis depuis 2026) |
 | Together AI (Llama 3.3 70B)[^5] | 1,04 $/M tok | 1,04 $/M tok | Open weights, cloud |
-| DeepSeek V4.1 Flash (API DeepSeek, modèle `deepseek-flash`, heures pleines ; relevé du 2026-10-10)[^11] | 0,30 $/M tok | 1,20 $/M tok | Open weights, cloud chinois — moitié prix en heures creuses ; **données traitées en Chine, hors UE et hors États-Unis** (voir [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy\|Souveraineté & Confidentialité]]) |
+| DeepSeek V4.1 Flash (API DeepSeek, modèle `deepseek-flash`, heures pleines ; relevé du 2026-10-10)[^11] | 0,30 $/M tok | 1,20 $/M tok | Open weights, cloud chinois — moitié prix en heures creuses ; **données traitées en Chine, hors UE et hors États-Unis** (voir [[07-confidentialite/sovereignty-and-privacy\|Souveraineté & Confidentialité]]) |
 | API cloud open-weights (70B–300B MoE)[^4][^5] | ~0,15–1,40 $/M tok | ~0,30–4,40 $/M tok | Fourchette Together AI / Groq, octobre 2026 |
 
 **Côté on-premise :** le coût est fixe (amortissement matériel) + variable (électricité, maintenance). Pas de facturation au token.
@@ -177,7 +177,7 @@ Les comparaisons ci-dessus prennent un loueur américain (Lambda). Deux héberge
 | OVHcloud Public Cloud (prix HT)[^16] | 2,80 €/h (instance `h100-380`) | 4 H100 : 11,20 €/h ; 8 H200 : 42,00 €/h | 4 H100 : ≈ 8 200 €/mois | Ces instances ne figurent pas au catalogue de l'ANSSI ; les offres qualifiées d'OVHcloud (SNC Cloud Platform, Bare Metal Pod) sont sur devis[^18] |
 | Scaleway (la page ne dit pas si le prix est HT)[^17] | 2,87 €/h (H100 PCIe) | 8 H100 SXM : 25,33 €/h | 8 H100 SXM : ≈ 18 500 €/mois | Non : Scaleway est absent du catalogue de l'ANSSI[^18] |
 
-Pour le blueprint C, quatre H100 chez OVHcloud en continu (≈ 8 200 € par mois) se situent un peu sous la fourchette du loueur américain cité plus haut (8 600 à 12 600 €). Le calcul de rentabilité ne change donc presque pas. Ce qui change, c'est la loi applicable : un hébergeur français n'est pas soumis au droit américain, mais seule une offre qualifiée SecNumCloud apporte les garanties détaillées dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-ai-offers|Offres d'IA confidentielle]], et ses prix ne sont pas publics.
+Pour le blueprint C, quatre H100 chez OVHcloud en continu (≈ 8 200 € par mois) se situent un peu sous la fourchette du loueur américain cité plus haut (8 600 à 12 600 €). Le calcul de rentabilité ne change donc presque pas. Ce qui change, c'est la loi applicable : un hébergeur français n'est pas soumis au droit américain, mais seule une offre qualifiée SecNumCloud apporte les garanties détaillées dans [[07-confidentialite/confidential-ai-offers|Offres d'IA confidentielle]], et ses prix ne sont pas publics.
 
 ## Synthèse — Quand choisir quoi ?
 
@@ -258,7 +258,7 @@ La comparaison directe n'a de sens que pour le **même modèle et la même quant
 - [[04-blueprints/scenario-b-sme-appliance|🏢 Scénario B — Appliance PME]]
 - [[04-blueprints/scenario-c-desktop-cluster|🖥️ Scénario C — Cluster Bureau]]
 - [[04-blueprints/scenario-d-datacenter|🏭 Scénario D — Datacenter]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]]
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]]
 - [[06-mise-en-oeuvre/evaluate-local-model|🧪 Évaluer un modèle local]]
 
 ---

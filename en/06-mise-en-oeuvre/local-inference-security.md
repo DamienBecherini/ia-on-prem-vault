@@ -429,4 +429,4 @@ Interaction traceability is a security and accountability requirement (GDPR, Art
 - [Firecracker MicroVM](https://firecracker-microvm.github.io/) — lightweight isolation for untrusted code execution
 - [Podman Rootless Containers](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md)
 - [[05-agents-et-assistants-on-prem/agents-custodiens/vision-agent-custodian|🔭 Vision: Custodian Agent]] — section on indirect prompt injection
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — GDPR/AI Act grid
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — GDPR/AI Act grid

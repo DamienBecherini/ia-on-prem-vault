@@ -2,10 +2,10 @@
 title: "👁️ What Happens to Your Conversations with an Online AI"
 description: "Retention, training, human review, advertising, court rulings: what consumer AI assistants do with your conversations in December 2026, what research has measured on profiling and influence on purchases, and what a local model changes."
 sidebar:
-  order: 7
+  order: 2
 last_modified: "2026-12-13"
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy"
+  - "07-confidentialite/sovereignty-and-privacy"
   - "00-lexique/on-premise"
 ---
 
@@ -32,7 +32,7 @@ Three practical consequences:
 
 - **Deleting is neither immediate nor always complete.** The usual delay is 30 days, and what has been reviewed or flagged follows another rule.
 - **The default setting decides for you** as long as you have not opened the privacy menu.
-- **These rules are those of consumer plans.** API access or a business plan falls under other conditions: see [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]] and [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Local agent, remote model]].
+- **These rules are those of consumer plans.** API access or a business plan falls under other conditions: see [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]] and [[07-confidentialite/local-agent-remote-model|Local agent, remote model]].
 
 ---
 
@@ -44,7 +44,7 @@ What the service keeps, a court can dispose of, and it can also forbid the servi
 - **Hand over conversations to the opposing party.** In the same case, an order of 7 November 2025, confirmed on 5 January 2026, requires OpenAI to give the plaintiffs a sample of 20 million ordinary user conversations, stripped of identifying elements[^7].
 - **No professional privilege.** In February 2026, a federal judge in New York ruled that a defendant's written exchanges with Claude were protected neither by attorney-client privilege nor by the protection of documents prepared for trial. The roughly thirty documents at issue had been seized at his home[^8]. The decision belongs to American law and to a personal use of a consumer plan; it says nothing about a tool deployed by a firm under contract. The head of OpenAI said it himself in July 2025: a conversation with ChatGPT does not have the legal protection of an exchange with a doctor or a lawyer, and the company would be required to produce it in court[^28].
 
-These cases concern the justice system of the provider's country. Orders from a foreign state addressed to a host are covered in [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
+These cases concern the justice system of the provider's country. Orders from a foreign state addressed to a host are covered in [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
 
 ---
 
@@ -127,13 +127,13 @@ None of the providers read says it sells conversations. The documented cases go 
 | Do they feed an advertising profile? | Depending on the service | No: there is no advertiser and no account |
 | Can a judge obtain them from a third party? | Yes, from the provider | No: the request must be addressed to you |
 
-Between the two, an API under a zero-retention agreement removes most of these risks without buying hardware: see [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Local agent, remote model]].
+Between the two, an API under a zero-retention agreement removes most of these risks without buying hardware: see [[07-confidentialite/local-agent-remote-model|Local agent, remote model]].
 
 What a local model does not change:
 
 - **What is at your place can be seized.** In the case tried in New York, the documents were taken from the defendant's home[^8]. A local model prevents a third party from holding your exchanges, not someone from coming to get them at your place.
 - **Software installed on your computer sees what you see.** An extension allowed to read all pages also reads that of a local interface open in the browser.
-- **The tools plugged into the model have their own outputs.** A web search sends your question to a third party. The grid in [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]] is used to check them.
+- **The tools plugged into the model have their own outputs.** A web search sends your question to a third party. The grid in [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]] is used to check them.
 - **The level of the model is not guaranteed.** A model that fits on your machine does not necessarily match the best online assistant, especially for long tasks that chain tools. Test it on your own cases: see [[06-mise-en-oeuvre/evaluate-local-model|Evaluate a local model]] and [[03-stack-logicielle/choose-your-model|Choose your local model]].
 - **The model keeps the biases of its training.** Hosting it at your place does not correct them. On the other hand, an open model is a file: once downloaded, it works without a connection and sends nothing to the company that trained it, whatever its country.
 
@@ -149,9 +149,9 @@ What a local model does not change:
 
 ## 🔗 See also
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the 6-criteria audit grid
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth, threat by threat
-- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Local agent, remote model]] — the intermediate solutions
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the 6-criteria audit grid
+- [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth, threat by threat
+- [[07-confidentialite/local-agent-remote-model|🧭 Local agent, remote model]] — the intermediate solutions
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 - [[00-lexique/on-premise|On-Premise (AI)]]
 

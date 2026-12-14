@@ -67,7 +67,7 @@ SearXNG est un métamoteur libre qui agrège les résultats de nombreux services
 ## Voir aussi
 
 - [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Briques autour de l'agent]] : réglages de SearXNG, outils pour lire les pages trouvées
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]
+- [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]]
 
 ## 📚 Sources
 

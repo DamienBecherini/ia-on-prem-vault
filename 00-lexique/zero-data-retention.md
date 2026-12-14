@@ -48,15 +48,15 @@ ZDR traite la **persistance** des données chez le fournisseur, pas leur **trans
 
 ## 💡 Pourquoi c'est important
 
-Pour les équipes qui ne peuvent pas encore migrer vers l'[[00-lexique/on-premise|on-premise]] mais doivent traiter des données sensibles via API, la clause ZDR est un prérequis d'audit — pas une garantie de souveraineté complète. Voir [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]] pour la grille d'évaluation complète.
+Pour les équipes qui ne peuvent pas encore migrer vers l'[[00-lexique/on-premise|on-premise]] mais doivent traiter des données sensibles via API, la clause ZDR est un prérequis d'audit — pas une garantie de souveraineté complète. Voir [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]] pour la grille d'évaluation complète.
 
-Au 4 décembre 2026, la liste des *Covered Models* d'Anthropic comprend aussi Claude Fable 5.2 et Mythos 5.2[^5]. La marche à suivre pour obtenir une clause ZDR, et la voie par Amazon Bedrock, sont décrites dans [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]]. Une clause ZDR reste un engagement que le client ne peut pas contrôler : pour une garantie technique, voir [[00-lexique/confidential-computing|Calcul confidentiel]].
+Au 4 décembre 2026, la liste des *Covered Models* d'Anthropic comprend aussi Claude Fable 5.2 et Mythos 5.2[^5]. La marche à suivre pour obtenir une clause ZDR, et la voie par Amazon Bedrock, sont décrites dans [[07-confidentialite/local-agent-remote-model|Agent chez soi, modèle par API]]. Une clause ZDR reste un engagement que le client ne peut pas contrôler : pour une garantie technique, voir [[00-lexique/confidential-computing|Calcul confidentiel]].
 
 ## 🔗 Voir aussi
 
 - [[00-lexique/on-premise|On-Premise (IA)]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Souveraineté & Confidentialité]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]]
+- [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]]
+- [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]]
 - [[00-lexique/confidential-computing|Calcul confidentiel]]
 - [[00-lexique/ai-glossary|📖 Glossaire IA]]
 

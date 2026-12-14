@@ -64,7 +64,7 @@ Cost rules for a content pass run from an expensive main model (the obvious savi
 ## Layout
 
 ```
-00-lexique/ … 06-mise-en-oeuvre/   FR content (chapters, lexicon)
+00-lexique/ … 07-confidentialite/  FR content (chapters, lexicon)
 en/                                 EN mirrors (same paths)
 .agents/rules/  .agents/skills/     canonical rules and skills
 .agents/vault-maintenance/          watchlist, source tiers, feeds, reports, lexicon backlog

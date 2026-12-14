@@ -2,13 +2,13 @@
 title: "📇 Offres d'IA à confidentialité renforcée : ce qui existe"
 description: "Liste datée des offres d'IA en ligne qui vont plus loin qu'une promesse : IA sur une infrastructure qualifiée SecNumCloud, API de modèles dans une enclave que le client vérifie, briques à assembler et assistants prêts à l'emploi."
 sidebar:
-  order: 8
+  order: 7
 last_modified: "2026-12-13"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
-  - "05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees"
-  - "05-agents-et-assistants-on-prem/fondations-communes/confidential-inference"
+  - "07-confidentialite/contract-vs-technical-guarantees"
+  - "07-confidentialite/confidential-inference"
 ---
 
 > [!tip] En bref
@@ -16,7 +16,7 @@ prerequisites:
 
 Pour le moment, aucune offre ne réunit un périmètre qualifié SecNumCloud et une enclave que le client vérifie lui-même. C'est l'état du marché au 5 décembre 2026, pas une règle : les premières pièces existent, elles ne sont pas encore assemblées.
 
-Les deux pages voisines expliquent ce que vaut chaque protection : [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|Contrat, qualification, technique]] et [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]]. Celle-ci ne refait pas l'explication : elle dit qui vend quoi.
+Les deux pages voisines expliquent ce que vaut chaque protection : [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]] et [[07-confidentialite/confidential-inference|Inférence confidentielle]]. Celle-ci ne refait pas l'explication : elle dit qui vend quoi.
 
 ---
 
@@ -94,7 +94,7 @@ Dans cette famille, le modèle tourne dans une enclave et un logiciel installé 
 | **Phala Cloud** | Phala, pays non vérifié | Non précisé | Modèles ouverts[^17] | Non relevé | Les bibliothèques ordinaires ne vérifient rien : il faut le vérificateur ou le proxy fournis[^17] | 2026-12-05 |
 | **Venice**, modèles `e2ee-` | Venice, pays non vérifié | Non précisé | Modèles de texte uniquement[^18] | Non relevé | Seul le mode chiffré de bout en bout protège de Venice ; en mode « TEE » seul, la requête lui arrive en clair[^18] | 2026-12-05 |
 
-Le détail de Privatemode (vérification, conservation, formules) est dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]].
+Le détail de Privatemode (vérification, conservation, formules) est dans [[07-confidentialite/confidential-inference|Inférence confidentielle]].
 
 **À l'essai chez un grand fournisseur.** Le dirigeant d'OpenAI a annoncé le 25 novembre 2026 le test d'une « Private Inference » avec un petit groupe de clients. D'après la presse spécialisée, ni les modèles concernés, ni le prix, ni la date d'ouverture ne sont publiés[^19]. Tant que la façon dont le client vérifie l'enclave n'est pas publique, cette offre ne peut pas être rangée dans ce tableau.
 
@@ -137,8 +137,8 @@ Devant un assistant présenté comme « souverain » ou « hébergé sur SecNumC
 
 - **« Sur une infrastructure qualifiée » ne veut pas dire « service qualifié ».** C'est le cas de toutes les lignes du premier tableau.
 - **« En cours de qualification » ne vaut pas qualification.** Un projet peut être suspendu, et il est alors retiré de la liste de l'ANSSI[^4].
-- **« Confidentiel », « privé » ou « chiffré » ne veut pas dire « vérifié par vous ».** Les quatre questions à poser sont dans [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|Inférence confidentielle]], section « Les faux amis ».
-- **Les API « sans conservation » des hébergeurs européens** offrent une garantie contractuelle : voir [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|Agent chez soi, modèle par API]].
+- **« Confidentiel », « privé » ou « chiffré » ne veut pas dire « vérifié par vous ».** Les quatre questions à poser sont dans [[07-confidentialite/confidential-inference|Inférence confidentielle]], section « Les faux amis ».
+- **Les API « sans conservation » des hébergeurs européens** offrent une garantie contractuelle : voir [[07-confidentialite/local-agent-remote-model|Agent chez soi, modèle par API]].
 
 ---
 
@@ -156,9 +156,9 @@ Une offre entre dans un tableau quand sa preuve est publique et a pu être relue
 
 ## 🔗 Voir aussi
 
-- [[05-agents-et-assistants-on-prem/fondations-communes/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie, menace par menace
-- [[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|🛡️ Inférence confidentielle]] — le principe de l'enclave, ses limites, les faux amis
-- [[05-agents-et-assistants-on-prem/fondations-communes/local-agent-remote-model|🧭 Agent chez soi, modèle par API]] — où placer l'agent, les API sans conservation
+- [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie, menace par menace
+- [[07-confidentialite/confidential-inference|🛡️ Inférence confidentielle]] — le principe de l'enclave, ses limites, les faux amis
+- [[07-confidentialite/local-agent-remote-model|🧭 Agent chez soi, modèle par API]] — où placer l'agent, les API sans conservation
 - Private Inference Observatory — un registre indépendant qui compare, fournisseur par fournisseur, les preuves d'attestation des services en enclave[^27]
 - Le catalogue de l'ANSSI — la liste officielle des services qualifiés[^2]
 - Le panorama de la DINUM — environ 100 solutions d'IA sélectionnées pour les administrations publiques[^28]

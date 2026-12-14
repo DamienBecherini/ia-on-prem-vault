@@ -29,7 +29,7 @@ L'[[00-lexique/inference|inférence]] on-premise peut être réalisée avec des 
 
 Trois motivations principales orientent ce choix :
 
-**Conformité réglementaire** — RGPD (données personnelles de résidents UE), secret médical, secret professionnel, normes sectorielles (HDS, ISO 27001, ANSSI) peuvent interdire l'envoi de certaines données vers des serveurs tiers. Quand la donnée ne doit pas quitter ce périmètre, l'IA on-premise est la seule réponse technique ; si elle peut transiter chiffrée chez un tiers, l'[[05-agents-et-assistants-on-prem/fondations-communes/confidential-inference|inférence confidentielle]] apporte une garantie technique sans serveur de calcul à soi.
+**Conformité réglementaire** — RGPD (données personnelles de résidents UE), secret médical, secret professionnel, normes sectorielles (HDS, ISO 27001, ANSSI) peuvent interdire l'envoi de certaines données vers des serveurs tiers. Quand la donnée ne doit pas quitter ce périmètre, l'IA on-premise est la seule réponse technique ; si elle peut transiter chiffrée chez un tiers, l'[[07-confidentialite/confidential-inference|inférence confidentielle]] apporte une garantie technique sans serveur de calcul à soi.
 
 **Économie à l'échelle** — Les API cloud facturent au token. Au-delà d'un seuil d'utilisation intensive, le coût d'amortissement d'une machine dédiée peut devenir inférieur à la facture mensuelle cloud, mais tout dépend de l'API comparée : aux prix de novembre 2026, une appliance PME est amortie en 9 à 19 mois face aux modèles haut de gamme et frontière, et jamais face aux API facturées sous 1 $ le million de tokens (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]).
 

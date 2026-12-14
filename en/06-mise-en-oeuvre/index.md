@@ -31,4 +31,4 @@ Section 06 turns concepts from foundations, hardware, the software stack, and bl
 
 - [[03-stack-logicielle/inference-engines-vllm-ollama|Inference engines]]
 - [[01-fondations/quantization-4bit-8bit|Quantization]]
-- [[05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy|Sovereignty & Privacy]]
+- [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]
