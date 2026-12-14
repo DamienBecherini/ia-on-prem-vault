@@ -3,7 +3,7 @@ title: 💾 Le KV Cache & La Gestion du Contexte
 description: "Calcul de la mémoire du KV cache et moyens de la réduire : GQA, quantification, PagedAttention, puis MLA, attention sparse et attention linéaire."
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -289,7 +289,7 @@ Pour tout déploiement d'assistant on-premise, la gestion du KV cache dicte votr
 [^23]: Qwen, *Qwen3-Next-80B-A3B-Instruct*, 2025. <https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct> ; Qwen, *Qwen3.8-27B*, août 2026. <https://huggingface.co/Qwen/Qwen3.8-27B>
 [^24]: Kimi Team, *Kimi Linear: An Expressive, Efficient Attention Architecture* (arXiv:2510.26692), octobre 2025. <https://arxiv.org/abs/2510.26692> ; Moonshot AI, *Kimi K3*, juillet 2026. <https://huggingface.co/moonshotai/Kimi-K3>
 [^25]: MiniMax, *MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention* (arXiv:2506.13585), juin 2025. <https://arxiv.org/abs/2506.13585>
-[^26]: vLLM Documentation, *Supported Models*, consulté le 2026-10-11. <https://docs.vllm.ai/en/latest/models/supported_models.html> · llama.cpp, *Kimi-Linear support* (PR #18755, fusionnée le 2026-02-06). <https://github.com/ggml-org/llama.cpp/pull/18755> · llama.cpp, *models : optimizing qwen3next graph* (PR #19375 ; fusionnée le 2026-02-14). <https://github.com/ggml-org/llama.cpp/pull/19375> · llama.cpp, *New GGML_OP_LIGHTNING_INDEXER that implements DeepSeek V3.2/V4 lightning indexer* (PR #24231, fusionnée le 2026-07-11). <https://github.com/ggml-org/llama.cpp/pull/24231>
+[^26]: vLLM Documentation, *Supported Models*, consulté le 2026-12-14. <https://docs.vllm.ai/en/latest/models/supported_models/> · llama.cpp, *Kimi-Linear support* (PR #18755, fusionnée le 2026-02-06). <https://github.com/ggml-org/llama.cpp/pull/18755> · llama.cpp, *models : optimizing qwen3next graph* (PR #19375 ; fusionnée le 2026-02-14). <https://github.com/ggml-org/llama.cpp/pull/19375> · llama.cpp, *New GGML_OP_LIGHTNING_INDEXER that implements DeepSeek V3.2/V4 lightning indexer* (PR #24231, fusionnée le 2026-07-11). <https://github.com/ggml-org/llama.cpp/pull/24231>
 [^27]: Birgitta Böckeler, *Viability of local models for coding*, martinfowler.com, page non datée, consultée le 2026-12-05. <https://martinfowler.com/articles/exploring-gen-ai/local-models-for-coding-factors.html>
 [^28]: Ollama, *Context length*, consulté le 2026-12-05. <https://docs.ollama.com/context-length>
 [^29]: ggml-org, *llama.cpp — llama-server README*, relu le 2026-12-05. <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md> ; ggml-org, *llama : add --n-cpu-moe option* (PR #15077, fusionnée le 2025-08-04). <https://github.com/ggml-org/llama.cpp/pull/15077> ; ggml-org, PR #16653 (fusionnée le 2025-12-15). <https://github.com/ggml-org/llama.cpp/pull/16653>
