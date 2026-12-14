@@ -5,7 +5,7 @@ description: >
   GDPR/AI Act regulatory context, and practical checklist.
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -110,11 +110,12 @@ Since 2 August 2026, Article 50 of Regulation (EU) 2024/1689 (EU AI Act) has imp
 
 #### Health data: HDS in France, different rules elsewhere
 
-Four points come up as soon as an AI tool touches patient data.
+Five points come up as soon as an AI tool touches patient data.
 
 - **HDS is an obligation of French law.** Article L. 1111-8 of the Public Health Code requires a certificate from any entity that hosts personal health data collected during prevention, diagnosis, care or social and medico-social follow-up activities, on behalf of the patient or of those who care for them[^22].
 - **Encrypting does not exempt you.** The Agence du numérique en santé (ANS) answers that "encryption has no impact on the certification obligation"[^23]. A host that receives only encrypted data must still be certified.
 - **"Processing without retaining" is not a written exemption.** The decree provides for only one exclusion: being entrusted with data "for a short period" for "data entry, formatting, materialization or dematerialization processing". The ANS specifies that it covers only these activities[^24]. Neither the decree nor the ANS FAQ says whether calling an AI model that keeps nothing ([[00-lexique/zero-data-retention|ZDR]] clause, for *Zero Data Retention*) falls within this exclusion. Until a lawyer or the ANS has answered for your case, the prudent choice is an HDS-certified service or a machine of your own.
+- **The HAS and the CNIL restate it for AI in healthcare.** Their joint guide, published on 27 November 2026 for healthcare professionals and organizations, repeats that the third party hosting the health data processed by an AI system, "for example, cloud computing", must be HDS-certified. It also calls for "particular vigilance" when a processor, even an indirect one, is subject to non-European law: ask the vendor for the list of its sub-processors and where they are established[^31].
 - **Other countries have their own rules.** In Germany, § 393 of the Social Code (SGB V) imposes three conditions on care providers, health and long-term care insurance funds, and their data processors for processing health data in the cloud: processing in Germany, in the European Union or in a country recognized as adequate by the European Commission; an establishment in Germany; a type 2 C5 attestation, or one of a comparable level[^25]; C5 is the cloud security criteria catalogue of the German Federal Office for Information Security (BSI)[^26]. In addition there is professional secrecy: § 203 of the German Criminal Code requires a doctor, lawyer or tax advisor who entrusts a secret to a service provider to ensure that the latter is bound to secrecy[^27].
 
 ---
@@ -234,3 +235,4 @@ Between these three tiers there are intermediate setups, and the guarantees of e
 [^28]: Ordre des avocats du Barreau de Paris, *Stratégie numérique de l'Ordre des avocats du Barreau de Paris — « Vers un barreau souverain »*, report of 7 May 2026 presented to the Conseil de l'Ordre on 19 May 2026, read on 2026-12-04. <https://www.avocatparis.org/sites/bdp/files/2026-05/Rapport%20Vers%20un%20barreau%20souverain_Strat%C3%A9gie%20num%C3%A9rique%20du%20Barreau%20de%20Paris_2026.pdf>
 [^29]: Regulation (EU) 2026/1744 of 8 July 2026, Article 1, point 5, OJ L of 2026-07-24, accessed on EUR-Lex on 2026-12-07. <https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1744>
 [^30]: European Commission, *AI Literacy - Questions & Answers*, updated 2026-11-26, accessed 2026-12-07. <https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers>
+[^31]: HAS and CNIL, *IA en contexte de soins : accompagner le bon usage*, adopted on 18 November 2026, published on 27 November 2026, pp. 23 and 30. <https://www.cnil.fr/sites/default/files/2026-11/guide_ia_en_contexte_de_soin.pdf>

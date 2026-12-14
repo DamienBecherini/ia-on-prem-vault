@@ -3,7 +3,7 @@ title: "⚙️ Inference Engines: vLLM, Ollama, and TensorRT-LLM"
 description: Comparison of local deployment engines. When to use GGUF and llama.cpp on Mac, and when to switch to vLLM or TensorRT-LLM in production.
 sidebar:
   order: 1
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -92,7 +92,7 @@ The constraint is no longer compilation but the release cadence: as of Q4 2026, 
 
 ## 🔧 Before the first vLLM startup
 
-Three points avoid the most common failures. The NVIDIA driver must be compatible with CUDA 13.0, which vLLM has targeted by default since 0.28 and only since 0.33[^16]. An out-of-memory error on load most often comes from a maximum context too large for the VRAM left after the weights: `--max-model-len` reduces the pre-allocated KV Cache (see [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configure vLLM]]). Without `--api-key`, vLLM accepts any key, and the option does not cover all routes: a reverse proxy is mandatory in production (see [[06-mise-en-oeuvre/local-inference-security|Security]]).
+Three points avoid the most common failures. The NVIDIA driver must be compatible with CUDA 13.2, which vLLM has targeted by default since 0.35 (December 2026); vLLM has no longer published a CUDA 12 variant since 0.33[^16]. An out-of-memory error on load most often comes from a maximum context too large for the VRAM left after the weights: `--max-model-len` reduces the pre-allocated KV Cache (see [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configure vLLM]]). Without `--api-key`, vLLM accepts any key, and the option does not cover all routes: a reverse proxy is mandatory in production (see [[06-mise-en-oeuvre/local-inference-security|Security]]).
 
 Standard vLLM is **not compatible** with Tenstorrent accelerators (Wormhole N150/N300, Blackhole): you need the `tenstorrent/vllm` fork, which is not maintained by the main vLLM team (community source [^10]) — to consider before buying this hardware if vLLM is a prerequisite of your stack.
 
@@ -128,7 +128,7 @@ For an on-premise agent project deployed at customer sites, engine choice depend
 [^11]: vLLM Project, *Automatic Prefix Caching* and *Engine Arguments*, accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/> · <https://docs.vllm.ai/en/stable/configuration/engine_args/>
 [^12]: Ollama, *FAQ — How does Ollama handle concurrent requests?*, accessed 2026-10-09. <https://docs.ollama.com/faq>
 [^14]: SGLang Project, *Release v0.5.20*, September 18, 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20>
-[^16]: vLLM Project, *Release v0.28.0*, 2026-08-26 · *Release v0.31.0*, 2026-10-05 · *Release v0.33.0* (CUDA 13.0 only wheels and images), 2026-11-02. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.31.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
+[^16]: vLLM Project, *Release v0.28.0*, 2026-08-26 · *Release v0.31.0*, 2026-10-05 · *Release v0.33.0* (no more CUDA 12.9 variants), 2026-11-02 · *Release v0.35.0* (CUDA 13.2.1 by default), 2026-12-08. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.31.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3> · <https://github.com/vllm-project/vllm/releases/tag/v0.35.0>
 [^17]: NVIDIA, *TensorRT-LLM — Quick Start* (`trtllm-serve`, OpenAI-compatible API), accessed 2026-10-09 · Triton Inference Server, `tensorrtllm_backend` repository, accessed 2026-10-09. <https://nvidia.github.io/TensorRT-LLM/> · <https://github.com/triton-inference-server/tensorrtllm_backend>
 [^18]: vLLM Project, *Structured Outputs*, accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/structured_outputs/>
 [^19]: NVIDIA, *TensorRT-LLM — Release v1.3.0*, November 20, 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, `tensorrt-llm`, checked 2026-11-19. <https://pypi.org/project/tensorrt-llm/>

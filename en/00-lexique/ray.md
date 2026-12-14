@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -27,7 +27,7 @@ De facto standard for sovereign datacenters. The only architecture that guarante
 
 ## ⚠️ Common pitfalls
 - Complex to operate: requires configured AI networking (RoCE/InfiniBand), shared storage, HPC skills.
-- Leaving a multi-node cluster without authentication: in Ray 2.59 (2 October 2026) and 2.60, token authentication was on by default only for local clusters, and a remote or multi-node cluster stayed open unless `RAY_AUTH_MODE=token` was set on every node[^1]. Since Ray 2.61.0 (5 December 2026), the same token is required on every node and every client of any cluster (`RAY_AUTH_MODE=disabled` turns it off, to be avoided): generate it (`ray get-auth-token --generate`) and distribute it before the update, otherwise nodes and clients will no longer be able to connect to the cluster[^1].
+- Leaving a multi-node cluster without authentication: in Ray 2.59 (2 October 2026) and 2.60, token authentication was on by default only for local clusters, and a remote or multi-node cluster stayed open unless `RAY_AUTH_MODE=token` was set on every node[^1]. Since Ray 2.61.0 (5 December 2026), the same token is required on every node and every client of any cluster (`RAY_AUTH_MODE=disabled` turns it off, to be avoided): generate it (`ray get-auth-token --generate`) and distribute it before the update, otherwise nodes and clients will no longer be able to connect to the cluster. A `~/.ray/auth_token` file created before Ray 2.60.1 (23 November 2026) keeps the default permissions (often `0644`, readable by other local users): restrict it with `chmod 600 ~/.ray/auth_token`[^1].
 - Unnecessary and oversized for office or SMB scenarios.
 
 ## 📚 Go deeper
@@ -42,4 +42,4 @@ De facto standard for sovereign datacenters. The only architecture that guarante
 - [[00-lexique/roce|RoCE]]
 - [[00-lexique/ai-glossary|📖 AI Glossary]]
 
-[^1]: Ray Project, *Release ray-2.59.0*, 2026-10-02; Ray Docs, *Token authentication*, consulted on 2026-10-10; *Release ray-2.61.0*, 2026-12-05. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://docs.ray.io/en/latest/ray-security/token-auth.html> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0>
+[^1]: Ray Project, *Release ray-2.59.0*, 2026-10-02; Ray Docs, *Token authentication*, consulted on 2026-10-10; *Release ray-2.60.1*, 2026-11-23; *Release ray-2.61.0*, 2026-12-05. <https://github.com/ray-project/ray/releases/tag/ray-2.59.0> · <https://docs.ray.io/en/latest/ray-security/token-auth.html> · <https://github.com/ray-project/ray/releases/tag/ray-2.60.1> · <https://github.com/ray-project/ray/releases/tag/ray-2.61.0>
