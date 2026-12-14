@@ -3,7 +3,7 @@ title: "⚙️ Configure vLLM for multi-GPU production"
 description: Tensor parallelism, multi-node deployment with Ray and critical production parameters for vLLM on NVIDIA GPUs.
 sidebar:
   order: 5
-last_modified: "2026-12-13"
+last_modified: "2026-12-14"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -13,13 +13,13 @@ verified_hitl: true
 > vLLM turns a GPU server into a high-performance inference API. This page covers single- and multi-GPU configuration choices, multi-node deployment via Ray and critical production parameters.
 
 > [!info] Prerequisites
-> This guide assumes NVIDIA GPUs (compute capability ≥ 7.5) with a **CUDA 13.0**-compatible driver — the default target of vLLM wheels and images since 0.28 (August 2026) and the only one since 0.33 (November 2026), which no longer publishes CUDA 12.9 variants — and **Python 3.11 to 3.14**[^1][^9]. For Apple Silicon or AMD ROCm, installation steps differ — see the [official vLLM documentation](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/).
+> This guide assumes NVIDIA GPUs (compute capability ≥ 7.5) with a **CUDA 13.2**-compatible driver — the default target of vLLM wheels and images since 0.35 (December 2026); since 0.33 (November 2026), vLLM no longer publishes CUDA 12.9 variants — and **Python 3.11 to 3.14**[^1][^9]. For Apple Silicon or AMD ROCm, installation steps differ — see the [official vLLM documentation](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/).
 
 ---
 
 ## 1. Installation
 
-vLLM is installed with `pip` (Python 3.11 to 3.14; the default wheel targets CUDA 13.0, the only variant since vLLM 0.33) or with Docker, recommended in production: the official `vllm/vllm-openai` image avoids CUDA dependency conflicts[^1].
+vLLM is installed with `pip` (Python 3.11 to 3.14; the default wheel targets CUDA 13.2 since vLLM 0.35, with no CUDA 12 variant since 0.33) or with Docker, recommended in production: the official `vllm/vllm-openai` image (Python 3.14 by default since 0.35) avoids CUDA dependency conflicts[^1][^9].
 
 ---
 
@@ -149,7 +149,7 @@ Run vLLM under a dedicated user, listening on the machine only (`--host 127.0.0.
 [^6]: vLLM Project, *Quantized KV Cache*, accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/quantization/quantized_kvcache/>
 [^7]: vLLM Project, *Automatic Prefix Caching*, accessed 2026-10-10. <https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/>
 [^8]: vLLM Project, *CLI Reference — `vllm serve`*, accessed 2026-10-09 · vLLM Project, *Release v0.29.0* (addition of `--max-num-queued-reqs`), 2026-09-09. <https://docs.vllm.ai/en/stable/cli/serve/> · <https://github.com/vllm-project/vllm/releases/tag/v0.29.0>
-[^9]: vLLM Project, *Release v0.28.0*, 2026-08-26 · *Release v0.33.0*, 2026-11-02. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
+[^9]: vLLM Project, *Release v0.28.0*, 2026-08-26 · *Release v0.33.0*, 2026-11-02 · *Release v0.35.0* (CUDA 13.2.1 by default, Docker images on Python 3.14), 2026-12-08. <https://github.com/vllm-project/vllm/releases/tag/v0.28.0> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3> · <https://github.com/vllm-project/vllm/releases/tag/v0.35.0>
 [^10]: vLLM Project, *GGUF*, accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/quantization/gguf/>
 [^12]: vLLM Project, *Release v0.24.0*, 2026-06-29. <https://github.com/vllm-project/vllm/releases/tag/v0.24.0>
 [^13]: vLLM Project, *Release v0.31.0*, 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
