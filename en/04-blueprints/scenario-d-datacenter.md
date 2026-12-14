@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Your client is a large enterprise, a sovereign cloud host, or a public institution. The requirements are uncompromising: host a 70B-class model or an MoE giant of 300B to over 1T parameters, and above all, **serve dozens or even hundreds of users at the same time** with instant response time.

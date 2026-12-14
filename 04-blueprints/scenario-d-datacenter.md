@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Votre client est un grand compte, un hébergeur cloud souverain ou une institution publique. Le cahier des charges est implacable : il faut héberger un modèle de la classe 70B ou un géant MoE de 300B à plus de 1T de paramètres, et surtout, pouvoir **servir des dizaines, voire des centaines d'utilisateurs en même temps** avec un temps de réponse instantané.

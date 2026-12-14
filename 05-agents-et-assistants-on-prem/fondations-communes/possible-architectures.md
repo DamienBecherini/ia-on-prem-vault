@@ -8,8 +8,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Toutes les applications IA locales ne font pas la même chose. Avant de choisir un outil, il est utile de comprendre dans quelle **catégorie architecturale** il s'inscrit — et ce que cette catégorie implique en termes de matériel, de complexité et de souveraineté.

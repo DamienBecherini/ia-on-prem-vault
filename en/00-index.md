@@ -4,8 +4,7 @@ description: "Entry point of the Zero to Hero on-premise AI course: why run AI l
 last_modified: "2026-12-11"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Welcome to the Local AI "Zero to Hero" guide. This vault is designed as a digital garden: don't read it linearly. Follow your needs, click on concepts you haven't mastered yet, and build your expertise step by step.

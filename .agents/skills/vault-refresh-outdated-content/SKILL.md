@@ -126,7 +126,7 @@ For each target page (FR version only):
    - update the watchlist rows to `current` with the new values;
    - run `npm test` and `npm run audit:sources:offline`;
    - commit `chore(refresh): <scope>`, push, open a PR using the template in `.agents/rules/git-workflow.md`, with the report path and the `audit:i18n:strict` stale count in the body. EN sync is deferred to `vault-translate-content` unless the user asked for it.
-4. Merging the PR is the HITL sign-off. After merge, the human (or a script run on their request) stamps `verified_hitl` / `verified_hitl_url` from `site.config.json` on the pages the PR audited.
+4. Merging the PR is the HITL sign-off. After merge, the human (or a script run on their request) stamps `verified_hitl: true` (unquoted, no `verified_hitl_url`; name and link come from `site.config.json` → `editorial.hitl`) on the pages the PR audited.
 
 ---
 

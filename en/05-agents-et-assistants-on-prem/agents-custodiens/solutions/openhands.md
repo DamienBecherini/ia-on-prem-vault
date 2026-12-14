@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 prerequisites:
   - "05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code"
   - "05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop"

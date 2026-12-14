@@ -45,7 +45,7 @@ Run Node one-liners from a `.js` file when they contain regex backslashes; shell
 - `main` is protected by a GitHub ruleset: PR required, checks `Vault quality checks` and `Internal link audit (engine)` required, no bypass. Never force-push; history rewrites need the user.
 - Never invent a source. Numeric claims need a tier A/B source with date (`.agents/vault-maintenance/source-tiers.md`); a video or forum is a lead, never a citation.
 - Every substantive FR edit: `last_modified` = today, and the EN mirror synced in the same PR (CI runs `audit:i18n:strict`).
-- `last_verified` / `verified_by` only on pages actually audited; `verified_hitl*` only after human sign-off (the PR merge). Never stamp the whole vault.
+- `last_verified` / `verified_by` only on pages actually audited; `verified_hitl: true` (unquoted, no `verified_hitl_url`; name and link come from `site.config.json` → `editorial.hitl`) only after human sign-off (the PR merge). Never stamp the whole vault.
 - Agent-only notes never go into public pages: use `.agents/plans/`, `.agents/vault-maintenance/` (lexicon backlog, watchlist, reports) or the PR body.
 - Time-sensitive claims are tracked in `.agents/vault-maintenance/watchlist/` with a **Recheck by** date when they have a known deadline.
 

@@ -24,7 +24,7 @@ Excluded from translation scope:
 | `description` | Translate to English |
 | `sidebar.order` | Copy from FR |
 | `last_modified` | Match FR date after translation |
-| `last_verified`, `verified_by`, `verified_hitl*` | Copy from FR unless EN was independently verified |
+| `last_verified`, `verified_by`, `verified_hitl*` | Copy from FR unless EN was independently verified (`verified_hitl: true` is copied as is) |
 
 ## Wikilinks and code
 

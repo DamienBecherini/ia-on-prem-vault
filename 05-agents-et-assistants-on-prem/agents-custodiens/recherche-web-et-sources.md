@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Un agent custodien qui maintient un vault technique doit vérifier l'actualité des sources. Mais lui donner un accès web brut peut exposer les requêtes, les documents et les intentions de l'organisation.

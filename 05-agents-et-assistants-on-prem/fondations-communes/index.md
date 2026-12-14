@@ -8,8 +8,7 @@ sidebar:
 last_modified: "2026-12-07"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Cette section pose les bases communes aux deux pistes de la section 05.

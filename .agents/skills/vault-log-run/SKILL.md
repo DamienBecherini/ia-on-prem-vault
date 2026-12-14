@@ -98,13 +98,12 @@ Only open the full detailed log when investigating a specific run.
 When a human (HITL) approves the results of a verification run:
 
 1. Read `site.config.json` → `editorial.hitl` (see `.agents/references/site-config-editorial.md`).
-2. Set `verified_hitl` and `verified_hitl_url` from that config in each verified page frontmatter.
+2. Set `verified_hitl: true` (unquoted boolean, no `verified_hitl_url`) in each verified page frontmatter; the name and link come from that config at build time. Use the `"Name"` + `verified_hitl_url` form only for a reviewer other than `editorial.hitl`.
 3. Record the approval in the run log under `## Validation`, or in the PR/plan if no run log was created.
 4. Do not set HITL fields autonomously without explicit human confirmation.
 
 ```yaml
-verified_hitl: <editorial.hitl.name>
-verified_hitl_url: <editorial.hitl.url>
+verified_hitl: true
 ```
 
 See `docs/frontmatter-schema.md` for the full field specification.

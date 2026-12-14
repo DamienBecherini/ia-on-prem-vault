@@ -3,19 +3,21 @@
  * backfill-verified.mjs
  *
  * Sets editorial verification frontmatter on vault pages:
- *   last_verified, verified_by, verified_hitl, verified_hitl_url
+ *   last_verified, verified_by, verified_hitl
  *
  * Usage:
  *   node scripts/backfill-verified.mjs                                       # dry-run, whole vault
  *   node scripts/backfill-verified.mjs --write --paths=a.md,b.md             # stamp last_verified + verified_by on the listed pages
- *   node scripts/backfill-verified.mjs --write --paths=... --hitl-approved   # also stamp verified_hitl* (after explicit human sign-off)
+ *   node scripts/backfill-verified.mjs --write --paths=... --hitl-approved   # also stamp `verified_hitl: true` (after explicit human sign-off)
  *   node scripts/backfill-verified.mjs --write --all --baseline              # deliberate whole-vault bulk stamp (a baseline, never a per-page audit)
  *
  * Guards (added 2026-10-10, after the 2026-06-05 bulk stamp turned out to be
  * indistinguishable from real per-page verifications):
  *   - --write without --paths requires --all --baseline
- *   - verified_hitl / verified_hitl_url are only written with --hitl-approved;
- *     the human sign-off is the PR merge, not this script
+ *   - verified_hitl is only written with --hitl-approved, as the boolean `true`
+ *     (name and link come from site.config.json -> editorial.hitl at build time);
+ *     any verified_hitl_url left in the page is removed. The human sign-off is
+ *     the PR merge, not this script
  */
 
 import { readFileSync, writeFileSync, readdirSync } from 'fs';
@@ -44,13 +46,12 @@ if (!DRY_RUN && !ONLY_PATHS && !(ALL && BASELINE)) {
   process.exit(2);
 }
 
-const { hitl, defaultAgent } = loadEditorialConfig();
+const { defaultAgent } = loadEditorialConfig();
 const today = new Date().toISOString().slice(0, 10);
 
 const VERIFICATION_FIELDS = {
   last_verified: today,
   verified_by: defaultAgent,
-  ...(HITL_APPROVED ? { verified_hitl: hitl.name, verified_hitl_url: hitl.url } : {}),
 };
 
 function* walkMd(dir) {
@@ -79,6 +80,16 @@ function upsertField(fmBody, key, value) {
   return `${fmBody}\n${line}`;
 }
 
+function upsertBoolean(fmBody, key, value) {
+  const line = `${key}: ${value}`;
+  const re = new RegExp(`^${key}:.*$`, 'm');
+  return re.test(fmBody) ? fmBody.replace(re, line) : `${fmBody}\n${line}`;
+}
+
+function removeField(fmBody, key) {
+  return fmBody.replace(new RegExp(`^${key}:.*(\\r?\\n|$)`, 'm'), '').replace(/\r?\n$/, '');
+}
+
 function applyVerificationFields(text) {
   const fm = parseFrontmatter(text);
   if (!fm) return null;
@@ -86,6 +97,10 @@ function applyVerificationFields(text) {
   let body = fm.body;
   for (const [key, value] of Object.entries(VERIFICATION_FIELDS)) {
     body = upsertField(body, key, value);
+  }
+  if (HITL_APPROVED) {
+    body = upsertBoolean(body, 'verified_hitl', 'true');
+    body = removeField(body, 'verified_hitl_url');
   }
 
   return text.replace(/^---\r?\n[\s\S]*?\r?\n---/, `---\n${body}\n---`);
@@ -141,6 +156,7 @@ console.log('\nFields applied:');
 for (const [k, v] of Object.entries(VERIFICATION_FIELDS)) {
   console.log(`- \`${k}\`: ${v}`);
 }
+if (HITL_APPROVED) console.log('- `verified_hitl`: true (name and link from site.config.json -> editorial.hitl); `verified_hitl_url` removed');
 
 if (DRY_RUN && updated.length > 0) {
   console.log('\n> Re-run with `--write` to apply changes.');

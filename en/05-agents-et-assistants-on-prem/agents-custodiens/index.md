@@ -8,8 +8,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 A [[00-lexique/agent-custodian|custodian agent]] is not an assistant: you do not talk to it to ask questions. You assign it **recurring or event-driven tasks** — keeping a vault up to date, detecting obsolete code, proposing sourced fixes — and it works autonomously while leaving the final decision to a human.

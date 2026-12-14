@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Un **[[00-lexique/agent-custodian|agent custodien]]** est un [[00-lexique/autonomous-agent|agent autonome]] chargé de maintenir un actif numérique : vault Markdown, documentation technique, dépôt Git, backlog de sources, index de liens, ou base de connaissances.

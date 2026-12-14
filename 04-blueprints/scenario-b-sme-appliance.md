@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 Votre client (une agence d'avocats, un cabinet médical, une PME) a besoin d'un assistant local capable de traiter des documents confidentiels. Le modèle retenu est un LLM lourd : soit un 70B dense quantifié (~40 Go de poids, l'étalon de capacité de ce blueprint), soit — plus rapide sur ce matériel — un MoE léger comme gpt-oss-120b (~70 Go, 34–38 t/s mesurés sur un APU 128 Go) ou un dense de 27–30B comme Qwen3.8-27B (~18 Go en Q4)[^6]. 

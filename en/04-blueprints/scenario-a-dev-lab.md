@@ -6,8 +6,7 @@ sidebar:
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
-verified_hitl: "Damien BECHERINI"
-verified_hitl_url: "https://damien.becherini.fr"
+verified_hitl: true
 ---
 
 You are a solo developer, a hobbyist (*homelab*), or a very small business that wants to test autonomous agents without immediately investing €5,000 to €10,000 in a dedicated AI machine.
