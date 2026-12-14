@@ -147,43 +147,43 @@
       "label": "01 - Les Fondations",
       "translations": { "en": "01 - Foundations" },
       "collapsed": true,
-      "items": [{ "autogenerate": { "directory": "01-fondations" } }]
+      "items": [{ "autogenerate": { "directory": "01-fondations", "collapsed": true } }]
     },
     {
       "label": "02 - Le Matériel",
       "translations": { "en": "02 - Hardware" },
       "collapsed": true,
-      "items": [{ "autogenerate": { "directory": "02-materiel" } }]
+      "items": [{ "autogenerate": { "directory": "02-materiel", "collapsed": true } }]
     },
     {
       "label": "03 - La Stack Logicielle",
       "translations": { "en": "03 - Software Stack" },
       "collapsed": true,
-      "items": [{ "autogenerate": { "directory": "03-stack-logicielle" } }]
+      "items": [{ "autogenerate": { "directory": "03-stack-logicielle", "collapsed": true } }]
     },
     {
       "label": "04 - Les Blueprints",
       "translations": { "en": "04 - Blueprints" },
       "collapsed": true,
-      "items": [{ "autogenerate": { "directory": "04-blueprints" } }]
+      "items": [{ "autogenerate": { "directory": "04-blueprints", "collapsed": true } }]
     },
     {
       "label": "05 - Agents & Assistants",
       "translations": { "en": "05 - Agents & Assistants" },
       "collapsed": true,
-      "items": [{ "autogenerate": { "directory": "05-agents-et-assistants-on-prem" } }]
+      "items": [{ "autogenerate": { "directory": "05-agents-et-assistants-on-prem", "collapsed": true } }]
     },
     {
       "label": "06 - Mise en œuvre",
       "translations": { "en": "06 - Implementation" },
       "collapsed": true,
-      "items": [{ "autogenerate": { "directory": "06-mise-en-oeuvre" } }]
+      "items": [{ "autogenerate": { "directory": "06-mise-en-oeuvre", "collapsed": true } }]
     },
     {
       "label": "07 - Confidentialité",
       "translations": { "en": "07 - Confidentiality" },
       "collapsed": true,
-      "items": [{ "autogenerate": { "directory": "07-confidentialite" } }]
+      "items": [{ "autogenerate": { "directory": "07-confidentialite", "collapsed": true } }]
     }
   ]
 }

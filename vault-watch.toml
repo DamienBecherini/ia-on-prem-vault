@@ -85,7 +85,7 @@ name = "Agents custodiens"
 paths = ["05-agents-et-assistants-on-prem/agents-custodiens/"]
 
 [[chapter]]
-name = "Assistants personnels et souveraineté"
+name = "Assistants personnels et fondations des agents"
 paths = ["05-agents-et-assistants-on-prem/"]
 
 [[chapter]]
