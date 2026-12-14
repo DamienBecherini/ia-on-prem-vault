@@ -20,6 +20,10 @@
     "GHSA-wmff-wfqp-j3gr": {
       "page": "03-stack-logicielle/rag-and-agents.md",
       "why": "Milvus management port 9091, configuration disclosure: same answer as GHSA-v48h-wg8v-4qxq (v3.0.3 with common.security.adminAuthEnabled, or v2.6.25 with common.security.managementMetricsOnly, and a filtered port). The guide gives no Milvus floor."
+    },
+    "GHSA-3pfc-79r8-p8r7": {
+      "page": "00-lexique/ray.md",
+      "why": "Ray Data read_numpy, deserialization of untrusted data (allow_pickle=True): affects Ray < 2.57.0, fixed in 2.57.0. The glossary page describes Ray 2.61.0 (2026-12-05) as the current release, where the authentication token is required on every node and client of any cluster, and how to prepare that upgrade: the version the guide leads to is past the fix. The guide gives no Ray floor (no adv-ray entry in 'floors'). Remove when the guide gives a Ray floor."
     }
   }
 }
