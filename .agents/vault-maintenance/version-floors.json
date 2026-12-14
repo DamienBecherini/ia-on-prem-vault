@@ -1,6 +1,6 @@
 {
   "$comment": "Minimum versions the vault recommends (callout 'Planchers de version' in 06-mise-en-oeuvre/local-inference-security.md, or the tool's own page when the callout does not list it, such as Jan). Keyed by the advisory feed id of feeds.json. When the vault gives one minimum per release line, use the lowest. The collector (vault-watch-agent) marks an advisory as covered when the floor is outside its vulnerable range or already fixed on its own line, so it never reaches the agent. Update this file in the same PR as the page. 'answered' lists the advisories the vault answers another way than a floor (a workaround, a setting), with the page that says it: the collector drops them, « Check the sources » lists them; remove one when the vault changes its answer.",
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "floors": {
     "adv-vllm": "0.34.0",
     "adv-litellm": "1.108.25",
@@ -8,5 +8,18 @@
     "adv-open-webui": "0.14.0",
     "adv-jan": "0.8.8"
   },
-  "answered": {}
+  "answered": {
+    "GHSA-w5h5-479w-p5hx": {
+      "page": "05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm.md",
+      "why": "LiteLLM JWT / SSO e-mail fallback: fixed only from 1.111.0, so the 1.108 line (floor 1.108.25) stays in its range; the tool page gives the workaround (only e-mail addresses assigned and verified by the administrator, user_email_jwt_field removed in JWT) and the callout 'Planchers de version' of 06-mise-en-oeuvre/local-inference-security.md asks for >= 1.112.2 when the proxy signs users in by JWT or SSO. Remove when the guide drops the 1.108 line."
+    },
+    "GHSA-v48h-wg8v-4qxq": {
+      "page": "03-stack-logicielle/rag-and-agents.md",
+      "why": "Milvus management port 9091 without authentication: the vector database table asks for v3.0.3 with common.security.adminAuthEnabled (or v2.6.25 with common.security.managementMetricsOnly) and a filtered port. The guide gives no Milvus floor (no adv-milvus entry in 'floors')."
+    },
+    "GHSA-wmff-wfqp-j3gr": {
+      "page": "03-stack-logicielle/rag-and-agents.md",
+      "why": "Milvus management port 9091, configuration disclosure: same answer as GHSA-v48h-wg8v-4qxq (v3.0.3 with common.security.adminAuthEnabled, or v2.6.25 with common.security.managementMetricsOnly, and a filtered port). The guide gives no Milvus floor."
+    }
+  }
 }
