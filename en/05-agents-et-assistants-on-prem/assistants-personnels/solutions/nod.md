@@ -1,7 +1,8 @@
 ---
-title: "Nod"
+title: "Nod: open source personal agent from n8n Labs"
 description: "Open source personal agent from n8n Labs (Apache-2.0, preview): local data and models possible, but app connections go through a hosted service and telemetry is on by default."
 sidebar:
+  label: "Nod"
   order: 6
 last_modified: "2026-12-13"
 last_verified: "2026-11-29"

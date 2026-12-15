@@ -1,7 +1,8 @@
 ---
-title: "Nod"
+title: "Nod : agent personnel open source de n8n Labs"
 description: "Agent personnel open source de n8n Labs (Apache-2.0, préversion) : données et modèles locaux possibles, mais connexions d'applications par un service hébergé et télémétrie activée par défaut."
 sidebar:
+  label: "Nod"
   order: 6
 last_modified: "2026-12-13"
 last_verified: "2026-11-29"

@@ -1,7 +1,8 @@
 ---
-title: "Open WebUI"
+title: "Open WebUI : portail web pour modèles locaux"
 description: Portail web à installer chez soi pour partager des modèles locaux entre plusieurs utilisateurs ; les administrateurs y lisent toutes les conversations par défaut, et les correctifs de sécurité sont à suivre de près.
 sidebar:
+  label: "Open WebUI"
   order: 2
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"

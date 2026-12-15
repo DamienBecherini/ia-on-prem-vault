@@ -1,7 +1,8 @@
 ---
-title: "AnythingLLM"
+title: "AnythingLLM: query your documents locally"
 description: Open application (MIT) to query your documents with a local model, for a team or on a single workstation; statistics and online web search are on by default, and no password protects a new installation.
 sidebar:
+  label: "AnythingLLM"
   order: 3
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"

@@ -1,7 +1,8 @@
 ---
-title: "OpenCode"
+title: "OpenCode: command-line coding agent"
 description: Command-line coding agent (MIT), the most followed in Q4 2026, which finds a local Ollama, LM Studio or vLLM model on its own, but allows all its actions by default.
 sidebar:
+  label: "OpenCode"
   order: 1
 last_modified: "2026-12-13"
 freshness: volatile
@@ -28,7 +29,7 @@ prerequisites:
 ## ⚠️ Limits and risks
 
 - **Almost everything is allowed, by default.** Modifying files, running commands, reading a web page, leaving the project folder: everything is allowed, only reading `.env` files asks for approval. To configure in `permissions`: `"ask"` for `shell`, `edit`, `webfetch` and `external_directory`[^3].
-- **Without an interface, nobody to approve.** Only run `opencode run` unattended in a disposable container or virtual machine ([[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code#Ce que montre le tableau|rules common to these agents]]).
+- **Without an interface, nobody to approve.** Only run `opencode run` unattended in a disposable container or virtual machine ([[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code#What the table shows|rules common to these agents]]).
 - **Access from the Internet is one command away.** `opencode pair --remote` publishes the machine's server through a third party's tunnel, `opentunnel.xyz`. It is off at the start and protected by a password, but the rule that lets a company forbid it only arrives with the next version: until then, block this domain on the network[^6].
 - **Quality depends on the local model**: a small model misses edits or loops (see [[03-stack-logicielle/choose-your-model|Choosing your model]]).
 - **Security advisories.** No published advisory without a fix as of 12 December 2026. Four advisories in 2026, one of them critical, all through the local server or its web interface: the built-in server is the attack surface to watch. The latest dates from 12 December: a malicious web page could make the machine run commands, from 2.0.0 to 2.2.5[^7].

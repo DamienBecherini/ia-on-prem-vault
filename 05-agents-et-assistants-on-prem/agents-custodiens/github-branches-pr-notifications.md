@@ -1,5 +1,5 @@
 ---
-title: "🌿 Branches, PRs & Notifications"
+title: "🌿 Branches, pull requests et notifications"
 description: Comment isoler les travaux d'un agent custodien dans Git et notifier un humain sans automatiser le merge.
 sidebar:
   order: 4

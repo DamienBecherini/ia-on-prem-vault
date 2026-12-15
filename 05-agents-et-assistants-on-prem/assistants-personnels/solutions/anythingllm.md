@@ -1,7 +1,8 @@
 ---
-title: "AnythingLLM"
+title: "AnythingLLM : interroger ses documents en local"
 description: Application ouverte (MIT) pour interroger ses documents avec un modèle local, en équipe ou sur un poste ; statistiques et recherche web en ligne sont actives par défaut, et aucun mot de passe ne protège une installation neuve.
 sidebar:
+  label: "AnythingLLM"
   order: 3
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"

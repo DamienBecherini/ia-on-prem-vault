@@ -1,7 +1,8 @@
 ---
-title: "OpenClaw"
+title: "OpenClaw: a personal assistant to isolate"
 description: "The most widespread open personal assistant (MIT), reachable through messaging apps and able to act on the machine; the CERT-FR prohibits it on workstations: use it only on an isolated, hardened machine."
 sidebar:
+  label: "OpenClaw"
   order: 7
 last_modified: "2026-12-13"
 freshness: volatile

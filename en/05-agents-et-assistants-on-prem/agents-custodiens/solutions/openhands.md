@@ -1,7 +1,8 @@
 ---
-title: "OpenHands"
+title: "OpenHands: software development agent platform"
 description: Software development agent platform (Agent Canvas, SDK, Docker sandbox), powerful but heavier to operate than a simple CLI.
 sidebar:
+  label: "OpenHands"
   order: 3
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"

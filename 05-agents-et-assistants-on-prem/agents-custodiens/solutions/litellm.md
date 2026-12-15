@@ -1,7 +1,8 @@
 ---
-title: "LiteLLM"
+title: "LiteLLM : passerelle entre applications et modèles"
 description: Gateway OpenAI-compatible pour router agents et applications vers Ollama, vLLM, cloud providers ou modèles internes.
 sidebar:
+  label: "LiteLLM"
   order: 4
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"

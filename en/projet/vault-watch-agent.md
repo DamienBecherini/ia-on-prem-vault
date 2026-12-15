@@ -1,6 +1,8 @@
 ---
-title: "🤖 vault-watch-agent"
+title: "🤖 vault-watch-agent: the guide's watch agent"
 description: "Overview of vault-watch-agent, the AI agent that proposes sourced corrections for this guide, waits for human review and prepares the pull request."
+sidebar:
+  label: "🤖 vault-watch-agent"
 last_modified: "2026-11-21"
 ---
 

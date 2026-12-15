@@ -1,7 +1,8 @@
 ---
-title: "OpenCode"
+title: "OpenCode : agent de code en ligne de commande"
 description: Agent de code en ligne de commande (MIT), le plus suivi au T4 2026, qui trouve tout seul un modèle local Ollama, LM Studio ou vLLM, mais autorise par défaut toutes ses actions.
 sidebar:
+  label: "OpenCode"
   order: 1
 last_modified: "2026-12-13"
 freshness: volatile

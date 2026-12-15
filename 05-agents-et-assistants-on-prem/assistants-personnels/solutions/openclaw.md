@@ -1,7 +1,8 @@
 ---
-title: "OpenClaw"
+title: "OpenClaw : assistant personnel à isoler"
 description: "L'assistant personnel ouvert le plus répandu (MIT), joignable par messagerie et capable d'agir sur la machine ; le CERT-FR le proscrit sur les postes de travail : à n'utiliser que sur une machine isolée, réglée."
 sidebar:
+  label: "OpenClaw"
   order: 7
 last_modified: "2026-12-13"
 freshness: volatile

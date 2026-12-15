@@ -1,7 +1,8 @@
 ---
-title: "Goose"
+title: "Goose: open agent for local models"
 description: Open agent (Apache-2.0) from the Agentic AI Foundation, as a command line and a desktop application, which works with a local model but starts in autonomous mode.
 sidebar:
+  label: "Goose"
   order: 2
 last_modified: "2026-12-13"
 freshness: volatile

@@ -1,7 +1,8 @@
 ---
-title: "LiteLLM"
+title: "LiteLLM: gateway between applications and models"
 description: OpenAI-compatible gateway to route agents and applications to Ollama, vLLM, cloud providers or internal models.
 sidebar:
+  label: "LiteLLM"
   order: 4
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
