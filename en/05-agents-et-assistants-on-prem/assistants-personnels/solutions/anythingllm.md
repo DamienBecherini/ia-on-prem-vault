@@ -4,7 +4,7 @@ description: Open application (MIT) to query your documents with a local model, 
 sidebar:
   label: "AnythingLLM"
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -31,6 +31,7 @@ prerequisites:
 - **No password at the start.** Without one, the server accepts all requests[^6], and the Docker command in the documentation opens port 3001 to the whole network[^2]. To configure before importing a document: `-p 127.0.0.1:3001:3001`, then a password or multi-user mode.
 - **A single password gives everything.** In single-user mode, anyone who has it can change the settings and read all conversations: for a team, switch to multi-user mode[^7].
 - **More to administer than a simple interface** for Ollama: that is the price of all-in-one.
+- **Search tuned for English at the start.** The built-in default embedding model, `all-MiniLM-L6-v2`, lists only English on its model card. To configure before importing documents in French: `multilingual-e5-small`, offered in the application (about a hundred languages), or a multilingual model served by Ollama; changing it afterwards forces you to reindex all documents[^11]. Search works by meaning only: exact-word search (a reference, a proper noun) has been requested since August 2025, and the request is still open as of 15 December 2026[^12]. Reranking of the passages found ("Accuracy Optimized" mode) exists, off at the start and limited to LanceDB, the default vector database[^13].
 - **Security advisories.** 23 advisories in 2026, one of them critical: in the desktop application, a malicious model response could run code on the workstation (fixed in 1.11.2)[^8]. **One high-severity advisory has no declared fix** as of 12 December 2026: the server accepts requests coming from any site, and its code still does[^9]. A malicious web page opened in your browser could therefore query your instance; the vendor judges the attack feasible with Firefox, not with Chrome or Edge. One more reason to set a password: requests without a login token are then refused[^6].
 
 ## 🔒 Sovereignty and privacy
@@ -58,3 +59,6 @@ prerequisites:
 [^8]: Mintplex Labs, security advisories, including GHSA-rrmw-2j6x-4mf2 (critical, 2026-03-13), count of 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/security/advisories>
 [^9]: Mintplex Labs, advisory GHSA-24qj-pw4h-3jmm (2026-03-12) and `server/index.js` (`cors({ origin: true })`), accessed 2026-12-12. <https://github.com/Mintplex-Labs/anything-llm/security/advisories/GHSA-24qj-pw4h-3jmm> · <https://github.com/Mintplex-Labs/anything-llm/blob/master/server/index.js>
 [^10]: Mintplex Labs, *AnythingLLM and You.com bring real-time web search to everyone*, accessed 2026-12-12. <https://anythingllm.com/blog/you-com-search>
+[^11]: Mintplex Labs, `server/utils/EmbeddingEngines/native/constants.js`, v1.21.0 (`all-MiniLM-L6-v2`: "The default model for AnythingLLM", `lang: "English"`; `multilingual-e5-small`: "100+ languages"); Sentence Transformers, `all-MiniLM-L6-v2` model card (`language: en`), accessed 2026-12-15. <https://github.com/Mintplex-Labs/anything-llm/blob/v1.21.0/server/utils/EmbeddingEngines/native/constants.js> · <https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2>
+[^12]: Mintplex Labs, issue 4338, "[FEAT]: RAG with Hybrid Search" (2025-08-29), accessed 2026-12-15. <https://github.com/Mintplex-Labs/anything-llm/issues/4338>
+[^13]: Mintplex Labs, `VectorSearchMode/index.jsx`, v1.21.0 (`supportedVectorDBs = ["lancedb"]`), and README ("LanceDB (default)"), accessed 2026-12-15. <https://github.com/Mintplex-Labs/anything-llm/blob/v1.21.0/frontend/src/pages/WorkspaceSettings/VectorDatabase/VectorSearchMode/index.jsx>

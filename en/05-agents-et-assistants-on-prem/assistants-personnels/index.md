@@ -5,7 +5,7 @@ description: >
   voice and meetings, evaluated on what leaves the machine by default and what they do without asking.
 sidebar:
   order: 1
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -79,7 +79,7 @@ No page for now; these building blocks run entirely locally.
 | Home Assistant Assist | Apache-2.0 | Home Assistant's voice assistant: "your spoken commands never leave your home" with Whisper and Piper locally[^16] |
 | whisper.cpp | MIT | Speech transcription (Whisper model) on the machine[^17] |
 | Piper | GPL-3.0 | Local speech synthesis; the original `rhasspy/piper` repository is archived, the project continues under `OHF-Voice/piper1-gpl`[^17] |
-| Meetily | MIT | Meeting transcription and summary on the machine, no bot in the meeting; statistics off by default[^18] |
+| Meetily | MIT | Meeting transcription (Whisper or Parakeet, your choice; for French, see [[01-fondations/multimodality-vram-impact\|Multimodality]]) and summary on the machine, no bot in the meeting; statistics off by default[^18] |
 | anarlog | MIT (community client) | Local meeting notepad; on-device transcription for compatible Macs, cloud sync off by default[^18] |
 
 ---
@@ -128,7 +128,7 @@ Each page starts with a verdict: when to choose the tool, and from which version
 [^15]: agent0ai, *agent-zero*, accessed 2026-12-07. <https://github.com/agent0ai/agent-zero>
 [^16]: Home Assistant, *Set up a fully local voice assistant*, accessed 2026-12-07. <https://www.home-assistant.io/voice_control/voice_remote_local_assistant/>
 [^17]: ggml-org, *whisper.cpp* (MIT, v1.9.6 of 2026-11-23); OHF-Voice, *piper1-gpl*; rhasspy, *piper*, accessed 2026-12-07. <https://github.com/ggml-org/whisper.cpp> · <https://github.com/OHF-Voice/piper1-gpl> · <https://github.com/rhasspy/piper>
-[^18]: Zackriya-Solutions, *meetily*; fastrepl, *anarlog*, accessed 2026-12-07. <https://github.com/Zackriya-Solutions/meetily> · <https://github.com/fastrepl/anarlog>
+[^18]: Zackriya-Solutions, *meetily* (README: "using Whisper or Parakeet models"), accessed 2026-12-15; fastrepl, *anarlog*, accessed 2026-12-07. <https://github.com/Zackriya-Solutions/meetily> · <https://github.com/fastrepl/anarlog>
 [^19]: khoj-ai, *khoj* — Releases and commit history (last commit on 2026-08-02), accessed 2026-12-07. <https://github.com/khoj-ai/khoj/releases> · <https://github.com/khoj-ai/khoj/commits/master>
 [^20]: tinyhumansai, *openhuman* — security advisories published in 2026 (12, including 2 critical and 8 high) and releases (latest v0.64.15 of 2026-10-09), accessed 2026-12-07. <https://github.com/tinyhumansai/openhuman/security/advisories>
 [^21]: nomic-ai, *gpt4all*, accessed 2026-12-07. <https://github.com/nomic-ai/gpt4all>

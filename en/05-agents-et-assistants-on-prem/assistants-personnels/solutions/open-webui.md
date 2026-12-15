@@ -4,7 +4,7 @@ description: Web portal to install on your own premises to share local models be
 sidebar:
   label: "Open WebUI"
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -35,6 +35,7 @@ prerequisites:
 - **Added tools and functions run code on the server**, with Open WebUI's rights, and can install Python packages. To configure: reserve their creation for trusted people, and `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=false`[^6][^7].
 - **An update can change the database**, like 0.14.0: back up first, and update all instances at the same time[^8].
 - **Each user can no longer connect their own model.** “Direct Connections” disappeared in 0.13.4; the Tether desktop application replaces them, with an Enterprise license required in an organization[^9].
+- **Document search tuned for English at the start.** The default [[00-lexique/embedding|embedding]] model, `all-MiniLM-L6-v2`, lists only English on its model card[^12]. To configure for documents in French: a multilingual model (`EMBEDDING_MODEL`, or *Settings > Documents*), then "Reindex Vectors", because documents already imported keep their old vectors. Exact-word search (`ENABLE_HYBRID_SEARCH`) and reranking of the passages found (`RERANKING_MODEL`) exist, but are off at the start[^6].
 - **Security advisories.** 160 advisories in 2026, one of them critical and 66 of high severity, all fixed as of 12 December; they include account takeovers through OAuth, requests to internal services (SSRF) and tools run on behalf of another user[^10]. The list lags behind the fixes: 0.14.0 (7 December) fixes flaws that the vendor will only describe once their numbers are assigned, and it recommends installing it as soon as possible[^8]. Never freeze a version, and apply the official hardening guide[^7].
 
 ## 🔒 Sovereignty and privacy
@@ -55,9 +56,10 @@ prerequisites:
 [^3]: Open WebUI, README, accessed 2026-12-13. <https://github.com/open-webui/open-webui>
 [^4]: Open WebUI, *Release v0.10.0*, 2026-06-29. <https://github.com/open-webui/open-webui/releases/tag/v0.10.0>
 [^5]: Open WebUI, *Release v0.11.0*, 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
-[^6]: Open WebUI Docs, *Environment variable configuration*, entries `ENABLE_OTEL`, `ENABLE_ADMIN_CHAT_ACCESS`, `CORS_ALLOW_ORIGIN`, `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS`, `OLLAMA_BASE_URL` and `OFFLINE_MODE`, accessed 2026-12-13. <https://docs.openwebui.com/reference/env-configuration/>
+[^6]: Open WebUI Docs, *Environment variable configuration*, entries `ENABLE_OTEL`, `ENABLE_ADMIN_CHAT_ACCESS`, `CORS_ALLOW_ORIGIN`, `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS`, `OLLAMA_BASE_URL` and `OFFLINE_MODE`, accessed 2026-12-13; `EMBEDDING_MODEL`, `ENABLE_HYBRID_SEARCH` and `RERANKING_MODEL`, on 2026-12-15. <https://docs.openwebui.com/reference/env-configuration/>
 [^7]: Open WebUI Docs, *Hardening*, accessed 2026-12-12. <https://docs.openwebui.com/getting-started/advanced-topics/hardening>
 [^8]: Open WebUI, *Release v0.14.0*, “Security Advisory” and “Database Migrations”, 2026-12-07. <https://github.com/open-webui/open-webui/releases/tag/v0.14.0>
 [^9]: Open WebUI, *Open WebUI v0.13.4: AI that does the work, not just answers*, 2026-11-19. <https://openwebui.com/blog/v0-13-4-ai-that-does-the-work-not-just-answers>
 [^10]: Open WebUI, security advisories, including GHSA-2r4p-jpmg-48f4 (critical, fixed in 0.9.0), count of 2026-12-12. <https://github.com/open-webui/open-webui/security/advisories>
 [^11]: Open WebUI, `Dockerfile`, accessed 2026-12-12. <https://github.com/open-webui/open-webui/blob/main/Dockerfile>
+[^12]: Sentence Transformers, `all-MiniLM-L6-v2` model card (`language: en`), accessed 2026-12-15. <https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2>

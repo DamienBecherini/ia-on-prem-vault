@@ -3,7 +3,7 @@ title: "🧩 RAG & Agents: The knowledge architecture"
 description: "How to give a local LLM private memory and autonomy: from standard RAG to agentic workflows (SmolAgents, LangGraph) and the Memory Tree approach."
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -28,6 +28,9 @@ Classic RAG (very popular between 2023 and 2024) is a linear chain:
 > [!tip] Parsing often decides RAG quality
 > Before chunking, the text has to be extracted. A scanned PDF, a table or a multi-column layout that is read badly produces wrong chunks, which neither the embedding model nor the LLM can fix. In Q4 2026, **Docling** converts PDF, DOCX, PPTX or images into Markdown or JSON while preserving layout and tables. The project is hosted by LF AI & Data, its code is MIT-licensed and it can run locally, offline. It runs on CPU and hands scans over to the OCR engine of your choice (Tesseract, EasyOCR, RapidOCR…)[^19]. For difficult scans (handwriting, forms, long tables), a small OCR vision-language model does better, but it requires a GPU. **LightOnOCR-3** (LightOn, October 2026, Apache 2.0, 0.8B, 1B and 4B, served by vLLM) ranks first on the French fr-bench-pdf2md benchmark according to its publisher, and Docling has supported it since v2.146.0 (3 November 2026). In late November 2026, IBM replaced Granite-Docling 258M with **Granite Docling V2** (2B and 500M, Apache 2.0, served by Transformers, vLLM, MLX or Docling). According to IBM, it is markedly better than its predecessor outside English (especially in Chinese, Japanese, Korean, Hindi, Russian and Arabic) and on handwriting, and the 2B version is ahead of LightOnOCR-3 on the publisher's benchmarks[^20]. Test the parser on a sample of your own documents before indexing: this is often where answer quality is decided.
 
+> [!warning] Ready-made applications: default settings designed for English
+> [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]] and [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/anythingllm|AnythingLLM]] index by default with `all-MiniLM-L6-v2`, an embedding model whose model card lists English only, on chunks of 1,024 and 1,000 characters. They search by meaning only: in Open WebUI, exact-word search (BM25) and reranking have to be turned on; AnythingLLM has no exact-word search[^26][^30]. For documents in French, choose a multilingual embedding model (section 7) before importing: changing it later forces a full reindex.
+
 ### ⚠️ The physical limit (The KV Cache wall)
 Standard RAG has an architectural flaw on-premise: it is blind. To avoid missing anything, developers often configure the database to return the top 20 results. The final prompt swells enormously, saturating the model's [[00-lexique/context-window|context window]].
 As we saw in the hardware chapter, a huge context explodes the **[[01-fondations/kv-cache-and-context|KV Cache]]** size, destroying your server VRAM and collapsing [[00-lexique/inference|inference]] performance[^2].
@@ -37,7 +40,7 @@ Between retrieval and generation, you can insert a **reranker**. It is a small m
 
 - **Which models.** Under the Apache 2.0 license: `BAAI/bge-reranker-v2-m3` (0.6 billion parameters, multilingual) and the `Qwen3-Reranker` family (0.6, 4 and 8 billion parameters, more than 100 languages). Check the license before choosing: `jina-reranker-v3` is under CC BY-NC 4.0, so it is ruled out for commercial use[^22].
 - **What gain.** Qwen measured its rerankers on the top 100 results of its 0.6-billion-parameter embedding model. On the multilingual retrieval set (MMTEB-R), the embedding alone scores 64.64; the 0.6-billion reranker rises to 66.36 and the 4-billion one to 72.74. In the same table, `bge-reranker-v2-m3` does worse than the embedding alone on this set (58.36) and better on long documents (MLDR: 59.51 versus 50.26)[^23]. These are the publisher's measurements, and the gain is not automatic: test a reranker on your own documents before adopting it.
-- **How to serve it.** llama.cpp (`llama-server --reranking`), vLLM (*pooling* mode) and Hugging Face's Text Embeddings Inference, which has a CPU image, expose a `/rerank` route[^24]. Ollama has no reranking route in its API documentation: the request, filed in March 2024, was still open on 8 December 2026[^25]. In Open WebUI, the setting is `RAG_RERANKING_MODEL`: it expects a Hugging Face identifier or a local path, not an Ollama model[^26].
+- **How to serve it.** llama.cpp (`llama-server --reranking`), vLLM (*pooling* mode) and Hugging Face's Text Embeddings Inference, which has a CPU image, expose a `/rerank` route[^24]. Ollama has no reranking route in its API documentation: the request, filed in March 2024, was still open on 8 December 2026[^25]. In Open WebUI, the setting is `RERANKING_MODEL` (the old name, `RAG_RERANKING_MODEL`, is still accepted): it expects a Hugging Face identifier or a local path, not an Ollama model[^26].
 
 ---
 
@@ -150,7 +153,7 @@ flowchart TD
     G --> H["Main LLM (27–70B)\n— answer generation"]
 ```
 
-**Recommended local embedding models:** EmbeddingGemma 2 (Google, October 2026, Apache 2.0; 8k context, 768 dimensions truncatable to 512/256/128), in text-only (`embeddinggemma-2:270m`, ~378 MB) or multimodal (740M, text + image, ~1.3 GB) version[^11]. `nomic-embed-text` and `mxbai-embed-large` remain valid for existing indexes: never mix two embedding models in the same collection.
+**Recommended local embedding models:** EmbeddingGemma 2 (Google, October 2026, Apache 2.0, multilingual; 8k context, 768 dimensions truncatable to 512/256/128), in text-only (`embeddinggemma-2:270m`, ~378 MB) or multimodal (740M, text + image, ~1.3 GB) version[^11]. `nomic-embed-text` and `mxbai-embed-large`, whose model cards list English only, remain valid for existing indexes in that language[^31]: never mix two embedding models in the same collection.
 
 The endpoint Ollama documents is `/api/embed` (`input` field, string or array); the former `/api/embeddings` (`prompt` field) is no longer documented[^17].
 
@@ -194,7 +197,9 @@ To build a sovereign enterprise software stack in Q4 2026:
 [^23]: QwenLM, *Qwen3-Embedding*, README, "Reranker" table, accessed 2026-12-08. <https://github.com/QwenLM/Qwen3-Embedding/blob/main/README.md>
 [^24]: ggml-org, *llama.cpp — llama-server README* · vLLM Project, *Scoring models*, v0.34.0 · Hugging Face, *Text Embeddings Inference*, README, accessed 2026-12-08. <https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md> · <https://docs.vllm.ai/en/stable/models/pooling_models/scoring/> · <https://github.com/huggingface/text-embeddings-inference>
 [^25]: Ollama, issue 3368 "Reranking models" (2024-03-27); no occurrence of "rerank" in `docs/api.md` on the same date. <https://github.com/ollama/ollama/issues/3368>
-[^26]: Open WebUI, *Environment Variable Configuration*, accessed 2026-12-08. <https://docs.openwebui.com/reference/env-configuration>
+[^26]: Open WebUI, *Environment Variable Configuration* (`EMBEDDING_MODEL`, `CHUNK_SIZE`, `ENABLE_HYBRID_SEARCH`, `RERANKING_MODEL` and its alias `RAG_RERANKING_MODEL`), accessed 2026-12-15. <https://docs.openwebui.com/reference/env-configuration>
 [^27]: A2A Project, *A2A and MCP* and `a2aproject/A2A` repository (2026-05-28) · LiteLLM, *Agent Gateway (A2A Protocol)*, accessed 2026-12-08. <https://a2a-protocol.org/latest/topics/a2a-and-mcp/> · <https://github.com/a2aproject/A2A> · <https://docs.litellm.ai/docs/a2a>
 [^28]: Microsoft, *GraphRAG*, README ("This project is largely in maintenance mode, and won't be accepting new PRs or implementing new features"), MIT license, accessed 2026-12-08. <https://github.com/microsoft/graphrag>
 [^29]: HKUDS, *LightRAG*, README, v1.5.8 of 2026-11-23, accessed 2026-12-08. <https://github.com/HKUDS/LightRAG> · Z. Guo et al., *LightRAG: Simple and Fast Retrieval-Augmented Generation*, arXiv:2410.05779. <https://arxiv.org/abs/2410.05779>
+[^30]: Mintplex Labs, AnythingLLM v1.21.0, `server/utils/EmbeddingEngines/native/constants.js` ("The default model for AnythingLLM") and `server/utils/TextSplitter/index.js` (`chunkSize = 1000`); issue 4338, "[FEAT]: RAG with Hybrid Search", open; Sentence Transformers, `all-MiniLM-L6-v2` model card (`language: en`), accessed 2026-12-15. <https://github.com/Mintplex-Labs/anything-llm/tree/v1.21.0/server/utils> · <https://github.com/Mintplex-Labs/anything-llm/issues/4338> · <https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2>
+[^31]: Hugging Face, metadata of the `nomic-ai/nomic-embed-text-v1.5` and `mixedbread-ai/mxbai-embed-large-v1` model cards (`language: en`) and `google/embeddinggemma-2` (`language: multilingual`), noted on 2026-12-15. <https://huggingface.co/nomic-ai/nomic-embed-text-v1.5> · <https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1> · <https://huggingface.co/google/embeddinggemma-2>
