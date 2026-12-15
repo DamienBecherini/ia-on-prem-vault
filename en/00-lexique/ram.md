@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-11-08"
+last_modified: "2026-12-15"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -20,7 +20,7 @@ The machine's primary memory, used by the CPU for the OS and applications. In lo
 
 A DDR5-5600 stick in dual-channel offers about **85–90 GB/s** bandwidth under ideal conditions. That is roughly 15× less than GDDR6X VRAM (1,000+ GB/s) and 30× less than datacenter HBM3.
 
-In LLM inference, this difference translates directly into generation throughput: a 7B model entirely in VRAM generates 40–60 tokens/s; the same model partly in RAM often falls to 5–15 tokens/s, because the layers left in RAM are computed by the CPU at DDR5 speed (~85–90 GB/s), with only the activations crossing PCIe.
+In LLM inference, this difference translates directly into generation throughput: a 7B model in Q4 entirely in VRAM generates 76 tokens/s on an RTX 3060 and 186 on an RTX 4090[^1], against 11 for an 8B in Q4 computed by a Ryzen 9 7950X with no graphics card[^2] (read on 2026-12-15). A model split between the two falls between these extremes, because the layers left in RAM are computed by the CPU at DDR5 speed (~85–90 GB/s), with only the activations crossing PCIe.
 
 RAM remains useful in three cases:
 
@@ -50,3 +50,6 @@ Scenario A (Dev Lab) explicitly relies on RAM offloading to run a 70B model on a
 - [[00-lexique/vram|VRAM]]
 - [[00-lexique/offloading|Offloading]]
 - [[00-lexique/pcie|PCIe]]
+
+[^1]: ggml-org, *Performance of llama.cpp on Nvidia CUDA* ("no FA" table, tg128 column), version of 2026-09-06. <https://github.com/ggml-org/llama.cpp/discussions/15013>
+[^2]: I. Kawrakow, *Latest CPU performance comparison with llama.cpp* ("8B Q4_0", tg128, llama.cpp column), 2024-12-24. <https://github.com/ikawrakow/ik_llama.cpp/discussions/164>

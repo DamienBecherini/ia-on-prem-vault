@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-11-08"
+last_modified: "2026-12-15"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -21,7 +21,7 @@ Mémoire principale de la machine, utilisée par le CPU pour l'OS et les applica
 
 Une barrette DDR5-5600 en dual-channel offre une bande passante d'environ **85–90 Go/s** en conditions idéales. C'est environ 15× moins qu'une VRAM GDDR6X (1 000+ Go/s) et 30× moins qu'une HBM3 de puce datacenter.
 
-En inférence LLM, cette différence se traduit directement en débit de génération : un modèle 7B entièrement en VRAM génère 40–60 tokens/s ; le même modèle partiellement en RAM tombe souvent à 5–15 tokens/s, car les couches restées en RAM sont calculées par le CPU au rythme de la DDR5 (~85–90 Go/s), seules les activations transitant par PCIe.
+En inférence LLM, cette différence se traduit directement en débit de génération : un modèle 7B en Q4 entièrement en VRAM génère 76 tokens/s sur une RTX 3060 et 186 sur une RTX 4090[^1], contre 11 pour un 8B en Q4 calculé par un Ryzen 9 7950X sans carte graphique[^2] (relevé le 2026-12-15). Un modèle partagé entre les deux se situe entre ces extrêmes, car les couches restées en RAM sont calculées par le CPU au rythme de la DDR5 (~85–90 Go/s), seules les activations transitant par PCIe.
 
 La RAM reste utile dans trois cas :
 
@@ -51,3 +51,6 @@ Le Scénario A (Labo Dev) repose explicitement sur l'offloading RAM pour faire t
 - [[00-lexique/vram|VRAM]]
 - [[00-lexique/offloading|Offloading]]
 - [[00-lexique/pcie|PCIe]]
+
+[^1]: ggml-org, *Performance of llama.cpp on Nvidia CUDA* (tableau « no FA », colonne tg128), version du 2026-09-06. <https://github.com/ggml-org/llama.cpp/discussions/15013>
+[^2]: I. Kawrakow, *Latest CPU performance comparison with llama.cpp* (« 8B Q4_0 », tg128, colonne llama.cpp), 2024-12-24. <https://github.com/ikawrakow/ik_llama.cpp/discussions/164>
