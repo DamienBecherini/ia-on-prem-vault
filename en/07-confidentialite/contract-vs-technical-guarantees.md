@@ -3,7 +3,7 @@ title: "⚖️ Contract, Qualification, Technical Safeguards: What a Guarantee I
 description: "What a contract, a SecNumCloud qualification, a hardware enclave and a machine of your own really prevent, threat by threat, when a company entrusts sensitive data to a host and an AI."
 sidebar:
   order: 4
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 prices_valid_as_of: "2026-12"
 prerequisites:
   - "07-confidentialite/sovereignty-and-privacy"
@@ -74,9 +74,13 @@ Three practical consequences:
 - the standard imposes no [[00-lexique/confidential-computing|confidential computing]];
 - it governs the infrastructure, not what an AI service does with requests (retention, reuse) if that service is not in the qualified perimeter.
 
+The director general of ANSSI repeated it under oath at the National Assembly on 30 April 2026: « SecNumCloud ne garantit pas la protection des données contre l'opérateur de cloud, mais par celui-ci contre des tiers, et impose qu'il soit européen. » (our translation: "SecNumCloud does not guarantee the protection of data against the cloud operator, but by the operator against third parties, and requires it to be European.")[^15]
+
+The same chapter of the standard points out that virtualization « ne doit pas être considérée comme un mécanisme de cloisonnement équivalent à une séparation physique » (our translation: "must not be considered an isolation mechanism equivalent to physical separation")[^1]. A virtual machine may share its server with those of other customers. If sharing a server is a concern, ask for a dedicated one, and check that it is within the qualified perimeter.
+
 ### Qualified offers useful for AI
 
-In the ANSSI catalog updated on 3 December 2026, fifteen providers have at least one qualified service[^2]. For renting infrastructure: OVHcloud (Bare Metal Pod, SNC Cloud Platform), Outscale, Cloud Temple, NumSpot, S3NS, Orange Business, Worldline, Free Pro, Cegedim, Ecritel and Magellan. Scaleway and Bleu do not appear there at this date.
+In the ANSSI catalog updated on 14 December 2026, fifteen providers have at least one qualified service[^2]. For renting infrastructure: OVHcloud (Bare Metal Pod, SNC Cloud Platform), Outscale, Cloud Temple, NumSpot, S3NS, Orange Business, Worldline, Free Pro, Cegedim, Ecritel and Magellan. Scaleway and Bleu (Microsoft technology) do not appear there at this date: ANSSI lists them among the qualifications in progress[^16]. "In progress" is not "qualified": nothing guarantees the outcome or the date.
 
 No line of the catalog names a graphics card or a language model: ask the host for the text of its qualification decision and check that the service you are interested in is in it.
 
@@ -96,6 +100,14 @@ Two limits to keep in mind:
 
 - **A contract does not bind a state.** No clause exempts a host from obeying the law it is subject to.
 - **SecNumCloud only targets non-European law.** A regular requisition from a French judge applies to a qualified host as it does to you.
+
+### The other risk: the service being cut off
+
+A foreign law can also force a provider to **cut off** its service, for example under export controls[^15]. Encryption changes nothing here: your data stays secret, but you can no longer access it. The director general of ANSSI puts it this way: « le chiffrement ne protège pas du Cloud Act et encore moins d'un *kill switch* » (our translation: "encryption does not protect against the Cloud Act, and even less against a kill switch")[^15].
+
+SecNumCloud reduces this risk. A non-European provider that takes part in the service must guarantee the host "continuous operating autonomy", unless it is itself qualified: the host must be able to keep the service running by its own means, or with services offered by at least two other companies (requirement 19.6.d)[^1]. That leaves updates: losing them for a long time would be "a major problem, whatever the cloud model", because security degrades quickly[^15].
+
+On your own machine, an open-weight model you have already downloaded keeps running without anyone's permission. The software around it still needs updates like any other.
 
 ---
 
@@ -125,8 +137,10 @@ In other words, faced with deliberate exploitation by the host or one of its adm
 | Threat | Contract alone | SecNumCloud | Hardware enclave | Machine of your own |
 | :-- | :-- | :-- | :-- | :-- |
 | Curious or negligent administrator | Deters | **Reduces** (supervised and logged access) | **Prevents** access by software | Not applicable: the risk becomes internal |
-| Order from a non-European state | No effect | **Strongly reduces** | Reduces: the host can only hand over what it can read | **Reduces**: the request would be addressed to you |
+| Order from a non-European state | Prevents nothing; may provide for the host to notify you, if the law allows it | **Strongly reduces** | Reduces: the host can only hand over what it can read. An order addressed to whoever holds the key or publishes the enclave software is still possible | **Reduces**: the request would be addressed to you |
+| Service cut off from abroad | Prevents nothing | **Reduces** (operating autonomy) | No effect: the enclave protects secrecy, not availability | **Reduces**: the model already installed keeps running |
 | French or European requisition | No effect | No effect | Limits what the host can hand over | You are served directly |
+| Subcontractor unknown to you | Forbidden without your written authorization (it may be general), for personal data (GDPR, Article 28)[^10] | **Reduces**: third parties identified in the contract (19.1.b); no technical access for a non-European third party (19.6.c)[^1] | Reduces: the subcontractor cannot read by software, but may have access to the hardware | No host; that leaves the contractor who maintains your machine |
 | Hacking of the host | Repairs after the fact | **Reduces** (hardening, audits) | Reduces for data being processed | All the defense rests on you |
 | Deliberate exploitation by the host | Deters | Deters | **Strongly reduces**: blocks reading by software; not enough against targeted attacks (physical access, firmware) | **Prevents**: there is no host |
 | Retention or reuse by the AI service | To be written into the contract | Not covered outside the perimeter | Reduces during processing | **Controlled**: local model and logs |
@@ -146,14 +160,14 @@ ANSSI published its position on confidential computing on 17 October 2025: it is
 
 ## ✅ Takeaways
 
-- A qualification is a good answer to three common risks: the foreign order, negligence, cascading subcontracting. It is not an answer to a host that wants to harm you.
+- A qualification is a good answer to four risks: the foreign order, a cut-off decided abroad, negligence, cascading subcontracting. It is not an answer to a host that wants to harm you.
 - Ask the question per piece of data, not per tool: what happens if this document is read by a third party without your knowing? If the answer is "nothing serious", a contractual commitment is enough. If it is "we lose the contract", you need a technical guarantee.
 - Technical guarantees exist without buying a compute server: see [[07-confidentialite/local-agent-remote-model|Local agent, remote model]].
 
 ---
 
 [^1]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud) — référentiel d'exigences* (cloud computing service providers, requirements standard), version 3.2 of 8 March 2022, read on 2026-12-04. <https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf>
-[^2]: ANSSI, *Catalogue des produits et services certifiés, qualifiés et agréés* (catalog of certified, qualified and approved products and services), December 2026 edition, updated 2026-12-03. <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
+[^2]: ANSSI, *Catalogue des produits et services certifiés, qualifiés et agréés* (catalog of certified, qualified and approved products and services), December 2026 edition, updated 2026-12-14, read on 2026-12-15. <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
 [^3]: ANSSI, qualification decision no. 2057/ANSSI/SDE/NP of 17 December 2025, *Cloud de confiance S3NS* (valid for three years, « protection vis-à-vis du droit extra-européen » — our translation: "protection against non-European law"). <https://messervices.cyber.gouv.fr/visas/2025_2057_np.pdf>
 [^5]: United States, 18 U.S.C. § 2713, added by the *CLOUD Act* (Pub. L. 115-141, 23 March 2018). <https://www.govinfo.gov/link/uscode/18/2713>
 [^6]: Sénat (French Senate), commission of inquiry into the actual costs and procedures of public procurement, hearing of Messrs. Anton Carniaux and Pierre Lagarde (Microsoft France), minutes of 10 June 2025. <https://senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html>
@@ -165,3 +179,5 @@ ANSSI published its position on confidential computing on 17 October 2025: it is
 [^12]: Draft order approving the certification standard for health data hosts (version 2), notification 2023/0682/FR to the European Commission: storage in the European Economic Area, informing the customer of « une éventuelle sujétion à une réglementation extra-communautaire » (our translation: "a possible subjection to non-EU regulation"), and the choice « de ne pas s'aligner, à date, sur les exigences en termes d'immunité extra-territoriale » (our translation: "not to align, to date, with the requirements in terms of extra-territorial immunity") of SecNumCloud 3.2; read on 2026-12-04. <https://technical-regulation-information-system.ec.europa.eu/it/notification/25159/text/D/FR>
 [^13]: Agence du numérique en santé, *Référentiel de certification Hébergeur de données de santé (HDS) — Exigences* (health data host certification standard — requirements), working document of version 2.1, which shows the differences from version 2.0 approved by the order of 26 April 2024: requirements 28, 23-2 and 31 (public information); read on 2026-12-04. <https://esante.gouv.fr/produits-services/cybersecurite/hds>
 [^14]: ANSSI, *Technical Position Paper on Confidential Computing*, version 1.0, published on 17 October 2025, read on 2026-12-05. <https://messervices.cyber.gouv.fr/guides/en-technical-position-paper-confidential-computing>
+[^15]: Assemblée nationale, commission d'enquête sur les dépendances structurelles et les vulnérabilités systémiques dans le secteur du numérique (commission of inquiry into structural dependencies and systemic vulnerabilities in the digital sector), hearing of Mr Vincent Strubel, director general of ANSSI, record no. 35 of 30 April 2026 (pages 4 and 8), read on 2026-12-15. <https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/cenum/l17cenum2526035_compte-rendu.pdf>
+[^16]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud)* (cloud computing service providers), list of providers undergoing qualification, read on 2026-12-05. <https://cyber.gouv.fr/secnumcloud>

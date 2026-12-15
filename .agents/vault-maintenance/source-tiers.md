@@ -33,6 +33,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - anythingllm.com
 - apple.com
 - arxiv.org
+- assemblee-nationale.fr
 - avocatparis.org
 - aws.amazon.com
 - axolotl.ai
