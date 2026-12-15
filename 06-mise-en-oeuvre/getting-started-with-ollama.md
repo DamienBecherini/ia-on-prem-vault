@@ -3,7 +3,7 @@ title: "🚀 Démarrer avec Ollama"
 description: Ce qu'il faut savoir pour démarrer avec Ollama — prérequis, taille des modèles, API, réglages de contexte et de concurrence, exposition au réseau.
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -94,15 +94,28 @@ Par défaut, Ollama n'écoute que sur `localhost`. La variable `OLLAMA_HOST=0.0.
 
 ## Vérifier les performances
 
-Ordres de grandeur indicatifs (mesures communautaires sur llama.cpp, mi-2026, non sourcées individuellement ; sur Apple Silicon, Ollama ≥ 0.40 utilise MLX par défaut et les débits peuvent différer — mesurez avec les champs `eval_count` et `eval_duration` des réponses et le protocole de [[06-mise-en-oeuvre/evaluate-local-model|🧪 Évaluer un modèle local]]). Les lignes Apple portent sur la génération précédente, faute de mesure publiée pour le Mac Studio M5 (bornes théoriques dans [[01-fondations/memory-bandwidth|🏎️ La Bande Passante Mémoire]]) :
+Débits de génération publiés, **relevés le 15 décembre 2026**. Chaque chiffre vient d'un seul poste, avec une requête à la fois :
 
-| Matériel | Modèle 8B Q4 | Modèle 70B Q4 |
+| Matériel | Petit modèle (7B en Q4, 3,8 Go) | Grand modèle (70B en Q4, 42,5 Go) |
 | :-- | :-- | :-- |
-| MacBook Pro M4 Pro 48 Go (génération 2024, 273 Go/s) | ~30–50 tok/s | ✗ (~40 Go de poids > ~36 Go allouables au GPU par défaut ; borne ≤ 6,8 tok/s même après `sysctl`) |
-| Mac Studio M3 Ultra 256 Go (génération 2025, 819 Go/s) | ~50–70 tok/s | ~12–18 tok/s |
-| AMD Ryzen AI Max PRO (192 Go, 273 Go/s) | ~25–35 tok/s | ~4–6 tok/s |
-| RTX 4090 (24 Go VRAM) | ~50–80 tok/s | Partiel offloading |
-| CPU seul (pas de GPU) | ~3–8 tok/s | < 2 tok/s |
+| RTX 5090 (32 Go) | 290 tok/s[^9] | Ne tient pas dans la carte |
+| RTX 4090 (24 Go) | 186 tok/s[^9] | Ne tient pas dans la carte |
+| RTX 3060 (12 Go) | 76 tok/s[^9] | Ne tient pas dans la carte |
+| Mac M5 Ultra (GPU 80 cœurs) | 179 tok/s[^10] | Pas de mesure trouvée |
+| Mac M5 Max (GPU 40 cœurs) | 120 tok/s[^10] | Pas de mesure trouvée |
+| Mac M3 Ultra (GPU 80 cœurs) | 92 tok/s[^10] | 14 tok/s[^12] |
+| Mac M4 Pro (GPU 20 cœurs) | 51 tok/s[^10] | Ne tient pas dans 48 Go (~36 Go allouables au GPU par défaut) |
+| NVIDIA DGX Spark (128 Go) | 57 tok/s[^9] | 4,7 tok/s[^12] |
+| AMD Ryzen AI Max+ 395 (128 Go) | 50 tok/s[^11] | 5,0 tok/s[^12] |
+| Processeur seul (Ryzen 9 7950X) | 11 tok/s[^13] | Pas de mesure trouvée |
+
+Un petit modèle répond vite sur toutes ces machines, sauf sur le processeur seul. Le 70B dense reste lent partout où il a été mesuré, Mac Ultra mis à part ; un [[00-lexique/moe|MoE]] récent est souvent un meilleur choix ([[03-stack-logicielle/choose-your-model|🗺️ Choisir son modèle local]]).
+
+- **Le test.** `llama-bench`, l'outil de mesure de llama.cpp, fait générer 128 tokens à Llama 2 7B (Llama 3.1 8B pour le processeur seul) et à Llama 3.1 70B. Les modèles sont anciens, mais les mêmes d'une machine à l'autre : ces chiffres comparent des machines, ils n'annoncent pas le débit de votre modèle.
+- **Les Mac M3 et M4** ont été mesurés avec une version de llama.cpp de novembre 2023, imposée par le protocole de l'époque : une version actuelle peut donner un autre résultat.
+- **Ollama sur Mac** utilise MLX par défaut depuis la 0.40. Sur un M5 Ultra, Qwen3.8-27B en 4 bits génère 55 tok/s avec MLX, contre 48 avec llama.cpp[^14].
+
+Pour votre machine, calculez le débit avec les champs `eval_count` et `eval_duration` des réponses, et suivez le protocole de [[06-mise-en-oeuvre/evaluate-local-model|🧪 Évaluer un modèle local]]. Le lien entre débit et mémoire est expliqué dans [[01-fondations/memory-bandwidth|🏎️ La Bande Passante Mémoire]].
 
 ---
 
@@ -125,3 +138,9 @@ Ordres de grandeur indicatifs (mesures communautaires sur llama.cpp, mi-2026, no
 [^6]: Ollama, *Context length* et code source `envconfig/config.go` ; *FAQ*, consultés le 2026-12-05. <https://docs.ollama.com/context-length> · <https://github.com/ollama/ollama/blob/main/envconfig/config.go> · <https://docs.ollama.com/faq>
 [^7]: MITRE, *CVE-2026-102697*, publiée le 2026-09-29 · Ollama, *Release v0.31.2*, 6 juillet 2026. <https://cveawg.mitre.org/api/cve/CVE-2026-102697> · <https://github.com/ollama/ollama/releases/tag/v0.31.2>
 [^8]: VulnCheck, *Ollama 0.30.0 through 0.33.2 SSRF via Cross-Host Tensor Blob Redirect* (CVE-2026-85180), 2026-09-03 · Ollama, *PR #18512 « x/transfer, server: tighten redirect handling for registry requests »* (commit du 2026-09-17). <https://www.vulncheck.com/advisories/ollama-0.30.0-through-0.33.2-ssrf-via-cross-host-tensor-blob-redirect> · <https://github.com/ollama/ollama/pull/18512>
+[^9]: ggml-org, *Performance of llama.cpp on Nvidia CUDA* (tableau « no FA », colonne tg128), version du 2026-09-06. <https://github.com/ggml-org/llama.cpp/discussions/15013>
+[^10]: ggml-org, *Performance of llama.cpp on Apple Silicon M-series* (colonne « Q4_0 TG »), version du 2026-11-24. <https://github.com/ggml-org/llama.cpp/discussions/4167>
+[^11]: ggml-org, *Performance of llama.cpp on AMD ROCm (HIP)* (tableau « no FA », colonne tg128), version du 2025-12-07. <https://github.com/ggml-org/llama.cpp/discussions/15021>
+[^12]: J. Geerling, *AI Benchmarks*, section « Llama 3.1:70b » (Q4_K_M, 39,59 Gio), version du 2026-09-22. <https://github.com/geerlingguy/ai-benchmarks>
+[^13]: I. Kawrakow, *Latest CPU performance comparison with llama.cpp* (« 8B Q4_0 », tg128, colonne llama.cpp), 2024-12-24. <https://github.com/ikawrakow/ik_llama.cpp/discussions/164>
+[^14]: tristanbes, *m5-ultra-llm-bench* (Qwen3.8 27B, prompt de 512 tokens), mesures du 2026-10-23. <https://huggingface.co/datasets/tristanbes/m5-ultra-llm-bench>
