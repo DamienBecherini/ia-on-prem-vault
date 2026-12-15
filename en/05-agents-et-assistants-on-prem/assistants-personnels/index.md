@@ -46,6 +46,7 @@ The guide details only the tools it recommends: **living project**, **open code*
 | LobeHub | "Community" license (Apache-2.0 plus conditions) | Not open in the OSI sense: a commercial license is required to distribute a derivative work, and the vendor can change the terms[^10] |
 | Ollama app | MIT | Ollama's desktop interface; account only for cloud models, which can be disabled; limited usage metadata (version, request counts), updates downloaded automatically[^11] |
 | Msty | Proprietary | Free only for personal non-commercial use; paid license for work[^12] |
+| TextGen | AGPL-3.0 | New name of text-generation-webui (oobabooga) since April 2026, a desktop app since May. GGUF models through llama.cpp, and also ExLlamaV3 or Transformers; OpenAI- and Anthropic-compatible API, tool calling and MCP servers; "zero telemetry" according to its README. No page: no release since 4.9 of 2026-05-20, last code change on 2026-06-01. The `--share` and `--public-api` options publish the interface or the API on the Internet (Gradio link, Cloudflare tunnel): do not use them[^22] |
 
 ---
 
@@ -132,3 +133,4 @@ Each page starts with a verdict: when to choose the tool, and from which version
 [^19]: khoj-ai, *khoj* — Releases and commit history (last commit on 2026-08-02), accessed 2026-12-07. <https://github.com/khoj-ai/khoj/releases> · <https://github.com/khoj-ai/khoj/commits/master>
 [^20]: tinyhumansai, *openhuman* — security advisories published in 2026 (12, including 2 critical and 8 high) and releases (latest v0.64.15 of 2026-10-09), accessed 2026-12-07. <https://github.com/tinyhumansai/openhuman/security/advisories>
 [^21]: nomic-ai, *gpt4all*, accessed 2026-12-07. <https://github.com/nomic-ai/gpt4all>
+[^22]: oobabooga, *textgen* (repository renamed on 2026-04-13, commit "Rename project from text-generation-webui to textgen"; AGPL-3.0 license; README: "A desktop app for local LLMs. Open source, no telemetry", "100% offline and private, with zero telemetry, external resources, or remote update requests", "OpenAI/Anthropic-compatible API: Chat, Completions, and Messages endpoints with tool-calling support", "MCP servers are also supported"; options `--share` "Create a public URL" and `--public-api` "Create a public URL for the API using Cloudflare"; release v4.7.3 of 2026-05-03: "Native desktop app"; latest release v4.9 of 2026-05-20; last code commit on 2026-06-01), accessed 2026-12-15. <https://github.com/oobabooga/textgen>
