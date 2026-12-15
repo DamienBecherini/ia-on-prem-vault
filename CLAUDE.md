@@ -9,6 +9,7 @@ Obsidian vault (content only) of *Zero to Hero : IA on-premise*, published as a 
 | `.agents/rules/git-workflow.md` | branches from `main`, one PR at a time (never stacked), squash merge, PR template, no AI attribution |
 | `.agents/rules/language-policy.md` | English for tooling, French-first for notes, `en/` only on translation tasks |
 | `.agents/rules/editorial-basics.md` | sources, wikilinks, footnotes, lexicon structure |
+| `.agents/rules/scope.md` | whom the guide serves, the decisions it helps with, what earns a place and what does not, the size limit (French pages under 600,000 tokens); read before proposing an addition or a removal |
 | `docs/frontmatter-schema.md` | `last_modified`, `last_verified`, `verified_by`, `verified_hitl*`, `prices_valid_as_of`, `freshness`; June 2026 baseline dates |
 | `docs/quality-checks.md` | every audit script and CI workflow |
 
