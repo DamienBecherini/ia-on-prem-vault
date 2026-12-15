@@ -3,7 +3,7 @@ title: "📇 AI Offers with Enhanced Confidentiality: What Exists"
 description: "Dated list of online AI offers that go further than a promise: AI on SecNumCloud-qualified infrastructure, model APIs in an enclave the customer verifies, building blocks to assemble and ready-to-use assistants."
 sidebar:
   order: 7
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -85,16 +85,20 @@ In this family, the model runs in an enclave and software installed on your side
 
 | Service | Company | Where the machines run | Models (examples) | Public price, per million tokens | Point of attention | Checked on |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **Privatemode** | Edgeless Systems, Germany | European Union, at Scaleway (France) and Lyceum Technology (Germany)[^12] | GLM-5.3, GLM-5.3-Flash, gpt-oss-120b[^12] | GLM-5.3: €1.55 input, €5.74 output; GLM-5.3-Flash and gpt-oss-120b: €0.20 and €0.65[^12] | Neither host is qualified; Scaleway is among the qualifications in progress[^4] | 2026-12-05 |
-| **Prem**, confidential mode | Prem AI | Own hardware in Switzerland, hardware rented in Europe and the United States[^13] | Qwen 3.8 27B, DeepSeek V4.1 Flash[^13] | Qwen 3.8 27B: $0.30 and $2.40; DeepSeek V4.1 Flash: $0.35 and $1.40[^13] | The same platform sells a "Zero Data Retention" mode without an enclave or verification software: choose the confidential mode explicitly[^13] | 2026-12-05 |
-| **Tinfoil** | Tinfoil, United States | Not specified | GLM-5.3, GPT-OSS, DeepSeek V4.1 Flash[^14] | GLM-5.3: $1.80 and $5.75; GPT-OSS: $0.15 and $0.60[^14] | US company, subject to the Cloud Act for what it can read: metadata and billing | 2026-12-05 |
-| **Maple**, API through a proxy | Maple, country not verified | At Amazon Web Services, in Nitro enclaves[^29] | GLM 5.3, GPT-OSS 120B, DeepSeek V4.1 Flash[^29] | GLM 5.3: $2.61 and $9.66; GPT-OSS 120B: $0.23 and $0.90[^29] | Hosted at a US provider; your proxy verifies Maple's enclave, which in turn verifies the model's; API access requires a subscription, from $20 per month[^29] | 2026-12-05 |
-| **Cohere**, Model Vault in encrypted mode | Cohere, Canada | United States; European Union and Canada announced[^15] | Cohere models and open models (Gemma, GPT-OSS, Phi, Qwen), each on one NVIDIA H100 card[^15] | Not recorded | No processing in Europe at this date; verification goes through a proxy to install on your side, whose code is published[^15] | 2026-12-05 |
-| **NEAR AI Cloud** | NEAR AI, country not verified | Not specified | Open models[^16] | Not recorded | Direct endpoints are deprecated and are no longer supported after 18 December 2026: use the service's gateway[^16] | 2026-12-13 |
-| **Phala Cloud** | Phala, country not verified | Not specified | Open models[^17] | Not recorded | Ordinary libraries verify nothing: you need the verifier or proxy provided[^17] | 2026-12-05 |
-| **Venice**, `e2ee-` models | Venice, country not verified | Not specified | Text models only[^18] | Not recorded | Only the end-to-end encrypted mode protects you from Venice; in "TEE" mode alone, the request reaches it in the clear[^18] | 2026-12-05 |
+| **Privatemode** | Edgeless Systems, Germany | European Union, at Scaleway (France) and Lyceum Technology (Germany)[^12] | GLM-5.3, GLM-5.3-Flash, gpt-oss-120b[^12] | GLM-5.3: €1.55 input, €5.74 output; GLM-5.3-Flash and gpt-oss-120b: €0.20 and €0.65[^12] | Neither host is qualified; Scaleway is among the qualifications in progress[^4] | 2026-12-15 |
+| **Prem**, confidential mode | Prem AI | Own hardware in Switzerland, hardware rented in Europe and the United States[^13] | Qwen 3.8 27B, DeepSeek V4.1 Flash[^13] | Qwen 3.8 27B: $0.30 and $2.40; DeepSeek V4.1 Flash: $0.35 and $1.40[^13] | The same platform sells a "Zero Data Retention" mode without an enclave or verification software: choose the confidential mode explicitly[^13] | 2026-12-15 |
+| **Tinfoil** | Tinfoil, United States | Not specified | GLM-5.3, GPT-OSS, DeepSeek V4.1 Flash[^14] | GLM-5.3: $1.80 and $5.75; GPT-OSS: $0.15 and $0.60[^14] | US company, subject to the Cloud Act for what it can read: metadata and billing | 2026-12-15 |
+| **Maple**, API through a proxy | Maple Privacy Labs Inc.; its terms refer to the courts of Delaware, United States[^29] | At Amazon Web Services, in Nitro enclaves[^29] | GLM 5.3, GPT-OSS 120B, DeepSeek V4.1 Flash[^29] | GLM 5.3: $2.61 and $9.66; GPT-OSS 120B: $0.23 and $0.90[^29] | Hosted at a US provider; your proxy verifies Maple's enclave, which in turn verifies the model's; API access requires a subscription, from $20 per month[^29] | 2026-12-15 |
+| **Cohere**, Model Vault in encrypted mode | Cohere, Canada | United States; European Union and Canada announced[^15] | Cohere models and open models (Gemma, GPT-OSS, Phi, Qwen), each on one NVIDIA H100 card[^15] | Per card-hour, not per token: $9.00 for one H100 in encrypted mode, $4.25 as a promotion until 31 March 2027[^33] | No processing in Europe at this date; verification goes through a proxy to install on your side, whose code is published[^15] | 2026-12-15 |
+| **NEAR AI Cloud** | Jasnah Inc., United States (Delaware)[^34] | Its own cards, location not specified[^16] | Qwen 3.8 27B, GLM 5.3 Flash, DeepSeek V4.1 Flash[^34] | Qwen 3.8 27B: $0.04 and $1.35; GLM 5.3 Flash: $0.08 and $0.50; DeepSeek V4.1 Flash: $0.30 and $1.20[^34] | Only the "Private TEE" tier puts the model in NEAR AI's enclave; in "Incognito", it runs at its publisher, without an enclave. Direct endpoints are no longer supported after 18 December 2026: use the gateway[^16][^34] | 2026-12-15 |
+| **Phala Cloud** | Hashforest Technology LLC; terms under California law[^35] | Not specified | GLM 5.3, Qwen3.8 27B, GPT OSS 120B[^35] | GLM 5.3: $1.40 and $4.40; Qwen3.8 27B: $0.20 and $2.50; GPT OSS 120B: $0.15 and $0.60[^35] | Ordinary libraries verify nothing: you need the verifier or proxy provided[^17]. Some of the models run at another enclave provider (Tinfoil, NEAR AI, Chutes)[^35] | 2026-12-15 |
+| **Venice**, `e2ee-` models | Venice; terms under Wyoming law, United States[^36] | Not specified | Text models only[^18], including GLM 5.3 and Qwen 3.8 27B[^36] | GLM 5.3: $1.75 and $5.50; Qwen 3.8 27B: $0.47 and $3.53[^36] | Only the end-to-end encrypted mode protects you from Venice; in "TEE" mode alone, the request reaches it in the clear[^18] | 2026-12-15 |
 
 The details on Privatemode (verification, retention, plans) are in [[07-confidentialite/confidential-inference|Confidential inference]].
+
+**Announced certifications.** They cover the provider's organization, not the enclave. Privatemode: ISO 27001; the vendor considers that it reaches the highest attestation level of the German C5:2026 standard, but writes that it has not been audited for C5[^37]. Tinfoil and Prem: SOC 2 Type II[^13][^38]. Phala: SOC 2 Type I[^35]. Maple: no audit to date[^29]. Not recorded for the others.
+
+**Health data.** None of the pages read for these five services mentions HDS certification, mandatory in France to host health data, even encrypted: see [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]. Get the provider's answer in writing before you entrust it with patient data.
 
 **On trial at a major provider.** OpenAI's chief executive announced on 25 November 2026 the testing of a "Private Inference" with a small group of customers. According to the trade press, neither the models concerned, nor the price, nor the opening date are published[^19]. As long as the way the customer verifies the enclave is not public, this offer cannot be placed in this table.
 
@@ -174,13 +178,13 @@ An offer enters a table when its evidence is public and could be re-read. An ann
 [^9]: Orange, press release *New SecNumCloud qualification: Orange Business expands its trusted cloud portfolio for critical applications and AI*, 7 October 2026, and Orange Business, *Cloud Avenue & SecNumCloud*, read on 2026-12-05. <https://www.orange.com/en/press-release/new-secnumcloud-qualification-orange-business-expands-its-trusted-cloud-portfolio-for-critical-applications-and-ai-505984> · <https://www.orange-business.com/fr/solutions/cloud-avenue-secnumcloud>
 [^10]: S3NS, *PREMI3NS, the Trusted Cloud by S3NS*, list of services, read on 2026-12-05. <https://www.s3ns.io/en/offers/premi3ns-trusted-cloud>
 [^11]: Le Monde Informatique, *Mistral AI s'allie à NumSpot pour proposer une IA hébergée en France* (Mistral AI teams up with NumSpot to offer AI hosted in France), 16 September 2026. <https://www.lemondeinformatique.fr/actualites/lire-mistral-ai-s-allie-a-numspot-pour-proposer-une-ia-hebergee-en-france-100789.html>
-[^12]: Edgeless Systems, *Privatemode — Pricing* (prices excluding VAT) and *Models overview*, recorded on 2026-12-05; *Data Processing Agreement*, updated 24 July 2026, read on 2026-12-04. <https://www.privatemode.ai/pricing> · <https://docs.privatemode.ai/models/overview> · <https://www.privatemode.ai/dpa>
-[^13]: Prem AI, *Models and pricing* and *Trust and compliance*, recorded on 2026-12-05. <https://docs.prem.io/models-and-pricing> · <https://docs.prem.io/trust-and-compliance>
-[^14]: Tinfoil, *Pricing*, recorded on 2026-12-05. <https://tinfoil.sh/pricing>
-[^15]: Cohere, *Model Vault Encrypted* documentation, read on 2026-12-05. <https://docs.cohere.com/docs/model-vault/encrypted> · <https://docs.cohere.com/docs/model-vault/encrypted/supported-models> · <https://docs.cohere.com/docs/model-vault/encrypted/faq>
-[^16]: NEAR AI, *Private inference*, *Available Models* and *Move from Direct to Gateway*, read on 2026-12-13. <https://docs.near.ai/cloud/private-inference/> · <https://docs.near.ai/cloud/models> · <https://docs.near.ai/cloud/guides/direct-to-gateway>
-[^17]: Phala, *Confidential AI API*, read on 2026-12-05. <https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api>
-[^18]: Venice, *TEE and E2EE models*, read on 2026-12-05. <https://docs.venice.ai/guides/features/tee-e2ee-models>
+[^12]: Edgeless Systems, *Privatemode — Pricing* (prices excluding VAT) and *Models overview*, recorded on 2026-12-15; *Data Processing Agreement*, updated 24 July 2026, read on 2026-12-15. <https://www.privatemode.ai/pricing> · <https://docs.privatemode.ai/models/overview> · <https://www.privatemode.ai/dpa>
+[^13]: Prem AI, *Models and pricing* and *Trust and compliance*, recorded on 2026-12-15. <https://docs.prem.io/models-and-pricing> · <https://docs.prem.io/trust-and-compliance>
+[^14]: Tinfoil, *Pricing*, recorded on 2026-12-15. <https://tinfoil.sh/pricing>
+[^15]: Cohere, *Model Vault Encrypted* documentation, read on 2026-12-15. <https://docs.cohere.com/docs/model-vault/encrypted> · <https://docs.cohere.com/docs/model-vault/encrypted/supported-models> · <https://docs.cohere.com/docs/model-vault/encrypted/faq>
+[^16]: NEAR AI, *Private inference*, *Available Models* and *Move from Direct to Gateway*, read on 2026-12-15. <https://docs.near.ai/cloud/private-inference/> · <https://docs.near.ai/cloud/models> · <https://docs.near.ai/cloud/guides/direct-to-gateway>
+[^17]: Phala, *Confidential AI API*, read on 2026-12-15. <https://docs.phala.com/phala-cloud/confidential-ai/confidential-model/confidential-ai-api>
+[^18]: Venice, *TEE and E2EE models*, read on 2026-12-15. <https://docs.venice.ai/guides/features/tee-e2ee-models>
 [^19]: Channel Insider, *OpenAI Begins Alpha Testing Private Inference to Protect Data During AI Processing*, 26 November 2026. <https://www.channelinsider.com/enterprise/news-openai-private-inference-alpha-msp/>
 [^20]: OVHcloud Labs, *Confidential computing — Attestation Service (OCCAM)*, read on 2026-12-05. <https://labs.ovhcloud.com/en/confidential-computing-occam/>
 [^21]: Google Cloud, *Verifiable, private AI: Google Cloud expands Confidential Computing frontiers*, 24 June 2026. <https://cloud.google.com/blog/products/identity-security/verifiable-trust-in-the-ai-era-whats-new-in-confidential-computing>
@@ -191,7 +195,13 @@ An offer enters a table when its evidence is public and could be re-read. An ann
 [^26]: Le Monde Informatique, *La plateforme Wimi qualifiée SecNumCloud* (the Wimi platform qualified SecNumCloud), updated 25 May 2026. <https://www.lemondeinformatique.fr/actualites/lire-la-plateforme-wimi-qualifiee-secnumcloud-maj-100240.html>
 [^27]: *Private Inference Observatory*, repository `amiller/awesome-private-inference` (analyses under CC-BY 4.0 license), read on 2026-12-05. <https://amiller.github.io/awesome-private-inference/>
 [^28]: DINUM, *Panorama des solutions IA sur étagère pour les administrations publiques* (overview of off-the-shelf AI solutions for public administrations), read on 2026-12-05. <https://ia.numerique.gouv.fr/ressources/panorama-des-solutions-ia-sur-etagere-pour-les-administrations-publiques/>
-[^29]: Maple, *Proof*, *Maple Proxy*, *Pricing* and *Model library*, read on 2026-12-05. <https://maple.ai/proof> · <https://maple.ai/proxy-api> · <https://maple.ai/pricing> · <https://maple.ai/learn/models>
+[^29]: Maple, *Proof*, *Maple Proxy*, *Pricing* and *Terms*, read on 2026-12-15. <https://maple.ai/proof> · <https://maple.ai/proxy-api> · <https://maple.ai/pricing> · <https://maple.ai/terms>
 [^30]: enclaive, *Buckypaper* and *Garnet*, read on 2026-12-05. <https://www.enclaive.io/platform/buckypaper> · <https://www.enclaive.io/platform/garnet>
 [^31]: Eviden, *Confidential VM*, read on 2026-12-05. <https://eviden.com/en/products/cybersecurity/data-protection/pet/confidential-vm>
 [^32]: T Cloud Public, *Confidential Computing*, read on 2026-12-05. <https://www.t-cloud-public.com/en/data-security-gdpr-cloud/confidential-computing>
+[^33]: Cohere, *Pricing*, *Model Vault* section, recorded on 2026-12-15. <https://cohere.com/pricing>
+[^34]: NEAR AI, *Models* (prices and privacy tiers) and *Privacy Policy*, recorded on 2026-12-15. <https://near.ai/models> · <https://near.ai/privacy-policy>
+[^35]: Phala, *Pricing*, API catalog (`providers` field), *Trust Center* and *Terms*, recorded on 2026-12-15. <https://phala.com/pricing> · <https://inference.phala.com/v1/models> · <https://phala.com/trust> · <https://phala.com/terms>
+[^36]: Venice, *API Pricing* and *Terms of Service*, recorded on 2026-12-15. <https://docs.venice.ai/pricing> · <https://venice.ai/legal/tos>
+[^37]: Edgeless Systems, *Privatemode — Security*, read on 2026-12-15. <https://www.privatemode.ai/security-and-encryption>
+[^38]: Tinfoil, *Security & Privacy FAQ*, read on 2026-12-15. <https://tinfoil.sh/security-and-privacy-faq>
