@@ -3,7 +3,7 @@ title: "🛠️ Scenario A: Dev Lab (GPU PC or unified memory)"
 description: Blueprint to get started with local AI at low cost. RTX PC with CPU offloading, or laptop/station with unified memory for better solo comfort.
 sidebar:
   order: 1
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -77,7 +77,7 @@ This is the most favorable case of offloading. A [[00-lexique/moe|MoE]] with a s
 
 ### What about a MoE larger than RAM + VRAM?
 
-Since October 2026, a machine of this class can also load a giant MoE by reading its experts from the NVMe SSD. InferSSD (Apache-2.0; Windows and Linux on CUDA, macOS on Metal) keeps an expert cache in VRAM and RAM and reads the others from disk. Its repository reports DeepSeek-V4.1-Flash in Q8_0 at 7.3 tokens/s in generation on an RTX 5090 + 32 GB of RAM, and 2.6 on an RTX 5060 Ti 16 GB + 8 GB of RAM. On a MacBook Pro M5 Max 48 GB, it reports 2.9 tokens/s: under Metal, without a VRAM cache, the routed experts are computed by the CPU during generation. These are the publisher's measurements[^15]. It is a way to evaluate a model from scenarios C or D before buying, not to serve a team: generation stays in single digits, context is limited by the fast memory, and you need a fast NVMe SSD with room for the model (~508 GB for this Q8_0; publisher benchmarks on 2 TB SSDs). Its API has no authentication: never launch it with `--host 0.0.0.0` outside an isolated network (see [[06-mise-en-oeuvre/local-inference-security|Sécurité]]). If the model fits in RAM, stay on llama.cpp or Ollama.
+Since October 2026, a machine of this class can also load a giant MoE by reading its experts from the NVMe SSD. InferSSD (Apache-2.0; Windows and Linux on CUDA, macOS on Metal) keeps an expert cache in VRAM and RAM and reads the others from disk. Its repository reports DeepSeek-V4.1-Flash in Q8_0 at 7.3 tokens/s in generation on an RTX 5090 + 32 GB of RAM, and 2.6 on an RTX 5060 Ti 16 GB + 8 GB of RAM. On a MacBook Pro M5 Max 48 GB, it reports 2.9 tokens/s: under Metal, without a VRAM cache, the routed experts are computed by the CPU during generation. These are the publisher's measurements[^15]. The guide's author separately measured Qwen3.8 Flash Next in 4-bit (105 GiB file) on a laptop with an 8 GB RTX 5070 and 32 GB of RAM, under Windows: 6.0 to 7.8 tokens/s on short prompts, and a 5,800-token prompt read in 30 seconds (10 November 2026, a single machine, not reproduced by a third party). It is a way to evaluate a model from scenarios C or D before buying, not to serve a team: generation stays in single digits, the context, first limited by the fast memory, can since the December 2026 versions spill over into RAM and then onto the SSD, at the cost of throughput[^17], and you need a fast NVMe SSD with room for the model (~508 GB for this Q8_0; publisher benchmarks on 2 TB SSDs). Its API has no authentication: never launch it with `--host 0.0.0.0` outside an isolated network (see [[06-mise-en-oeuvre/local-inference-security|Sécurité]]). If the model fits in RAM, stay on llama.cpp or Ollama.
 
 ---
 
@@ -112,3 +112,4 @@ For daily SME use with 70B models without suffering this heavy transfer penalty,
 [^14]: NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF*, published 2026-10-15, accessed 2026-11-20; Ollama, *nemotron-3.5-bolt*, accessed 2026-11-20. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF> · <https://ollama.com/library/nemotron-3.5-bolt>
 [^15]: WiCi, *InferSSD*, accessed 2026-11-22. <https://github.com/wici-ai/inferssd> · <https://github.com/wici-ai/inferssd/blob/main/docs/architecture.md>
 [^16]: A. Raj, *I changed one llama.cpp flag, and my 8GB laptop GPU now runs a 35B model faster than I can read*, XDA, 2026-10-22. <https://www.xda-developers.com/i-stopped-thinking-my-8gb-gpu-was-too-small-after-learning-to-offload-moe-llm-layers-to-ram/>
+[^17]: WiCi, *InferSSD*, release notes 261205.520 (2026-12-05) and 261207.551 (2026-12-07), accessed 2026-12-15. <https://github.com/wici-ai/inferssd/releases>

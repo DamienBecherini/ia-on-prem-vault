@@ -3,7 +3,7 @@ title: "🛠️ Scénario A : Le Labo Dev (PC GPU ou mémoire unifiée)"
 description: Le blueprint pour s'initier à l'IA locale à moindre coût. PC RTX avec CPU offloading, ou laptop/station à mémoire unifiée pour un meilleur confort solo.
 sidebar:
   order: 1
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -77,7 +77,7 @@ C'est le cas le plus favorable de l'offloading. Un [[00-lexique/moe|MoE]] à pet
 
 ### Et un MoE plus gros que RAM + VRAM ?
 
-Depuis octobre 2026, une machine de cette classe peut aussi charger un MoE géant en lisant ses experts sur le SSD NVMe. InferSSD (Apache-2.0 ; Windows et Linux en CUDA, macOS en Metal) garde un cache d'experts en VRAM et en RAM et lit les autres sur le disque. Son dépôt annonce DeepSeek-V4.1-Flash en Q8_0 à 7,3 tokens/s en génération sur RTX 5090 + 32 Go de RAM, et 2,6 sur RTX 5060 Ti 16 Go + 8 Go de RAM. Sur MacBook Pro M5 Max 48 Go, il annonce 2,9 tokens/s : sous Metal, sans cache VRAM, les experts routés y sont calculés par le CPU pendant la génération. Ce sont des mesures de l'éditeur[^15]. C'est un moyen d'évaluer un modèle des scénarios C ou D avant d'acheter, pas de servir une équipe : la génération reste à un chiffre, le contexte est limité par la mémoire rapide, et il faut un SSD NVMe rapide avec la place du modèle (~508 Go pour ce Q8_0 ; bancs de l'éditeur sur des SSD de 2 To). Son API n'a pas d'authentification : ne la lancez jamais avec `--host 0.0.0.0` hors d'un réseau isolé (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]]). Si le modèle tient en RAM, restez sur llama.cpp ou Ollama.
+Depuis octobre 2026, une machine de cette classe peut aussi charger un MoE géant en lisant ses experts sur le SSD NVMe. InferSSD (Apache-2.0 ; Windows et Linux en CUDA, macOS en Metal) garde un cache d'experts en VRAM et en RAM et lit les autres sur le disque. Son dépôt annonce DeepSeek-V4.1-Flash en Q8_0 à 7,3 tokens/s en génération sur RTX 5090 + 32 Go de RAM, et 2,6 sur RTX 5060 Ti 16 Go + 8 Go de RAM. Sur MacBook Pro M5 Max 48 Go, il annonce 2,9 tokens/s : sous Metal, sans cache VRAM, les experts routés y sont calculés par le CPU pendant la génération. Ce sont des mesures de l'éditeur[^15]. L'auteur du guide a mesuré de son côté Qwen3.8 Flash Next en 4 bits (fichier de 105 Gio) sur un portable à RTX 5070 de 8 Go et 32 Go de RAM, sous Windows : 6,0 à 7,8 tokens/s sur des prompts courts, et un prompt de 5 800 tokens lu en 30 secondes (10 novembre 2026, un seul poste, non reproduit par un tiers). C'est un moyen d'évaluer un modèle des scénarios C ou D avant d'acheter, pas de servir une équipe : la génération reste à un chiffre, le contexte, d'abord limité par la mémoire rapide, peut depuis les versions de décembre 2026 déborder en RAM puis sur le SSD, au prix du débit[^17], et il faut un SSD NVMe rapide avec la place du modèle (~508 Go pour ce Q8_0 ; bancs de l'éditeur sur des SSD de 2 To). Son API n'a pas d'authentification : ne la lancez jamais avec `--host 0.0.0.0` hors d'un réseau isolé (voir [[06-mise-en-oeuvre/local-inference-security|Sécurité]]). Si le modèle tient en RAM, restez sur llama.cpp ou Ollama.
 
 ---
 
@@ -112,3 +112,4 @@ Pour un usage PME quotidien avec des modèles 70B sans subir cette lourde pénal
 [^14]: NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF*, publié le 2026-10-15, consulté le 2026-11-20 ; Ollama, *nemotron-3.5-bolt*, consulté le 2026-11-20. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF> · <https://ollama.com/library/nemotron-3.5-bolt>
 [^15]: WiCi, *InferSSD*, consulté le 2026-11-22. <https://github.com/wici-ai/inferssd> · <https://github.com/wici-ai/inferssd/blob/main/docs/architecture.md>
 [^16]: A. Raj, *I changed one llama.cpp flag, and my 8GB laptop GPU now runs a 35B model faster than I can read*, XDA, 2026-10-22. <https://www.xda-developers.com/i-stopped-thinking-my-8gb-gpu-was-too-small-after-learning-to-offload-moe-llm-layers-to-ram/>
+[^17]: WiCi, *InferSSD*, notes des versions 261205.520 (2026-12-05) et 261207.551 (2026-12-07), consultées le 2026-12-15. <https://github.com/wici-ai/inferssd/releases>

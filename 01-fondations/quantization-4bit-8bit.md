@@ -3,7 +3,7 @@ title: 🗜️ La Quantification (4-bit & 8-bit)
 description: Comprendre la physique mathématique de la compression de modèles (GGUF, AWQ, MXFP4) et l'arbitrage Perplexité vs VRAM.
 sidebar:
   order: 4
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -110,6 +110,8 @@ Une erreur classique : préférer un **petit modèle non quantifié** à un **gr
 > [!tip] Règle d'or
 > Un grand modèle quantifié (ex. **Llama 3.1 70B en Q4_K_M**, ~40 Go, ou **Muse Glimmer 30B en K-Quant 24 Go**, −1,0 % de qualité mesurée par Meta sur 15 benchmarks) reste généralement bien plus capable qu'un petit modèle en BF16 (ex. **Llama 3.1 8B**, ~16 Go), même si la compression est agressive [^11].
 
+Pour un agent, regardez aussi les appels d'outils, que les scores globaux cachent. Sur Qwen3-1.7B, le 4 bits (NF4) fait passer les appels d'outils requis manqués de 6,0 % à 17,3 %, sans effet sur Qwen3-4B (7,3 % dans les deux cas) : les auteurs demandent de valider le 4 bits modèle par modèle, pas d'après un seuil de taille. Sur des agents de code de 7B à 32B, une autre étude ne détecte aucune perte de précision significative en 4 bits (AWQ, GPTQ)[^19]. Aucune des deux ne mesure un GGUF Q4_K_M de 27B à 35B dans une boucle d'agent : testez sur vos tâches (voir [[06-mise-en-oeuvre/evaluate-local-model|Évaluer un modèle local]]).
+
 ---
 
 ## 📋 Le Conseil de l'Architecte
@@ -143,3 +145,4 @@ Pour un déploiement souverain d'agents locaux on-premise :
 [^16]: NVIDIA Research, *NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB*, 2026-10-15. <https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/>
 [^17]: Mistral AI, *Mistral-Large-4-1T-A52B-NVFP4*, octobre 2026. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B*, consulté le 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B>
 [^18]: Hugging Face, *text-generation-inference*, consulté le 2026-12-07. <https://github.com/huggingface/text-generation-inference>
+[^19]: M. Roshaan, M. Aaliyan, S. Bin Zubair, *Compression Breaks Discipline: Quantization Increases Missed Tool Calls in Small Language Models, but Not Mid-Size Ones*, atelier SLM-Agents, NeurIPS 2026 (13 décembre 2026). <https://neurips.cc/virtual/2026/171153> · A. Mehboob et al., *Beyond Accuracy: How Quantization Affects Coding Agents*, arXiv:2611.02368, 2 novembre 2026. <https://arxiv.org/abs/2611.02368>

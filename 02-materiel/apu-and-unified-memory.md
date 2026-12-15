@@ -3,7 +3,7 @@ title: 🧠 APU & Mémoire Unifiée
 description: "Comparatif des puces Apple Silicon M5 Max / M5 Ultra, des APU AMD Ryzen AI Max PRO 400 et de NVIDIA Grace Blackwell (DGX Spark) pour l'inférence de grands LLM."
 sidebar:
   order: 1
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 prerequisites:
   - "00-lexique/vram"
   - "01-fondations/memory-bandwidth"
@@ -115,6 +115,9 @@ sudo sysctl iogpu.wired_limit_mb=122880
 > [!note] Lecture des chiffres
 > Les débits Apple sont des **bornes théoriques memory-bound** (bande passante ÷ poids du modèle), pas des mesures : au 2026-10-09, aucun benchmark MLX du M5 Max / M5 Ultra avec méthodologie publiée n'était disponible, et **llama.cpp/Metal** est généralement un peu plus lent que MLX en decode pur. Les chiffres NVIDIA DGX Spark en inférence ne sont pas publiés officiellement — les claims des sources communautaires ne sont pas repris ici. NVIDIA publie en revanche un tableau de capacité (1 × 128 Go ≈ 200 B paramètres, 2 × ≈ 400 B, 4 × ≈ 700 B) sans débit associé [^14]. La méthode de calcul de la borne memory-bound est détaillée dans [[01-fondations/unified-memory-vs-ram-vs-vram|Mémoire unifiée vs RAM vs VRAM]].
 
+> [!note] Pour un agent, comptez aussi la lecture du contexte
+> Ce tableau compare la génération. Or un agent lit sans cesse du texte nouveau : résultats d'outils, fichiers, pages. Artificial Analysis a rejoué des sessions d'agent réelles sur quatre machines (septembre 2026 : un seul agent, modèles en 4 bits, contexte jusqu'à ~56 000 tokens). Avec Qwen3.8-27B, cette lecture ([[00-lexique/prefill|prefill]]) prend 22 à 41 % du temps total ; quand un outil renvoie un gros fichier, l'agent attend jusqu'à 24 secondes sur un Ryzen AI Halo de 128 Go et 39 secondes sur un MacBook Pro M5 Pro de 64 Go, contre environ 2 secondes sur une RTX 5090. Sur la session entière, la RTX 5090 termine plus de 3,5 fois plus vite que les autres machines, dans la limite de ses 32 Go, et le DGX Spark 1,4 à 1,7 fois plus vite que le Halo sur trois modèles sur quatre. Un [[00-lexique/moe|MoE]] à 3B actifs (Qwen3.6-35B-A3B) est le plus rapide sur chaque machine, de l'ordre de 2 à 3 fois plus que le 27B dense[^39].
+
 > [!warning] Prix mémoire en hausse (T4 2026)
 > La DRAM (les puces de mémoire vive) renchérit encore chaque trimestre (voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]]) et Framework prévient que « le prix de la mémoire pour toutes les capacités continuera d'augmenter sur les six prochains mois » [^18]. Les tarifs de ce tableau sont donc à relire à chaque achat ; la mémoire soudée se paie désormais au prix fort.
 
@@ -164,3 +167,4 @@ Pour un déploiement souverain on-premise :
 [^36]: Framework, *Framework Desktop DIY Edition — AMD Ryzen AI Max PRO 400 Series* (192 Go : à partir de 7 659 € TTC, précommande avec acompte, lot 3, expédition en décembre), boutique française, relevé le 2026-12-14. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax400/configuration/new>
 [^37]: NVIDIA, *NVIDIA Windows on ARM Porting Guide* (RTX Spark, version 0.1.0), page *Overview*, consultée le 2026-12-14. <https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/0.1.0/overview.html>
 [^38]: Apple, *Mac Studio* — Apple Store France, configurateur relevé le 2026-12-14 (prix TTC ; M5 Max GPU 40 cœurs 128 Go : 5 859 € ; M5 Ultra 256 Go : 10 999 € en 30c/64c, 12 429 € en 36c/80c). <https://www.apple.com/fr/shop/buy-mac/mac-studio>
+[^39]: Artificial Analysis, *AA-AgentPerf-Local*, 29 septembre 2026, consulté le 2026-12-15. <https://artificialanalysis.ai/articles/aa-agentperf-local>

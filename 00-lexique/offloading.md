@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - stack
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -33,7 +33,7 @@ $$\text{tokens/s} \approx \frac{1}{\frac{P_{VRAM}}{D_{VRAM}} + \frac{P_{RAM}}{D_
 Dans un [[00-lexique/moe|MoE]], les experts font l'essentiel du poids du fichier, mais chaque token n'en utilise que quelques-uns. Au lieu de couper le modèle par couches, on peut donc garder sur la carte ce qui sert à chaque token (l'attention, les embeddings et le [[00-lexique/kv-cache|KV Cache]]) et placer les experts en RAM :
 
 - **llama.cpp** : `--cpu-moe` garde tous les experts côté CPU, `--n-cpu-moe N` ceux des N premières couches. Depuis décembre 2025, l'option `--fit`, active par défaut, ajuste seule les réglages que vous n'avez pas fixés pour que le modèle tienne sur la carte. Elle choisit aussi le contexte, qui peut descendre jusqu'à 4 096 tokens : fixez-le avec `-c`[^3].
-- **Trois moteurs dédiés**[^4] : **NInfer-all** (Apache-2.0) épingle les experts en RAM ou les lit dans le fichier (`--expert-residency host` ou `disk`), sur cartes NVIDIA seulement et dans un format de fichier propre (`.ninfer`), converti par exemple depuis un GGUF ; **Basalt** (MIT) place en RAM ce qui ne tient pas en VRAM, sur les cartes NVIDIA Blackwell (série RTX 50) ; **Colibri** (Apache-2.0), moteur en C qui répartit les experts entre la carte, la RAM et le SSD et tourne aussi sans GPU, se présente comme une plateforme de recherche.
+- **Quatre moteurs dédiés**[^4][^7] : **NInfer-all** (Apache-2.0) épingle les experts en RAM ou les lit dans le fichier (`--expert-residency host` ou `disk`), sur cartes NVIDIA seulement et dans un format de fichier propre (`.ninfer`), converti par exemple depuis un GGUF ; **Basalt** (MIT) place en RAM ce qui ne tient pas en VRAM, sur les cartes NVIDIA Blackwell (série RTX 50) ; **Colibri** (Apache-2.0), moteur en C qui répartit les experts entre la carte, la RAM et le SSD et tourne aussi sans GPU, se présente comme une plateforme de recherche ; **Strata** (MIT, depuis septembre 2026 ; cartes NVIDIA, AMD, Intel et Apple) garde dans la carte les experts les plus demandés, qu'il repère à l'usage, et fait calculer les autres par le processeur depuis la RAM. Il lui faut par défaut tous les experts en RAM, plus une dizaine de Go pour le système ; sinon il lit les experts manquants sur le SSD, bien plus lentement avec une petite carte.
 
 Le dimensionnement ne se résume plus à « le modèle tient-il en VRAM ? » :
 
@@ -44,7 +44,7 @@ Le dimensionnement ne se résume plus à « le modèle tient-il en VRAM ? » :
 
 Le contexte passe avant les experts : chaque Go de cache de contexte en plus est un Go d'experts en moins sur la carte, donc un débit plus bas[^1]. Calculez d'abord le cache pour le contexte dont vous avez besoin (voir [[01-fondations/kv-cache-and-context|💾 KV Cache & Contexte]]).
 
-Deux séries de mesures publiées donnent l'ordre de grandeur : sur un portable à RTX 3070 de 8 Go, Qwen3.6-35B-A3B génère 32,8 tokens/s avec les experts déportés, contre 4,0 sans[^5] (détail dans [[04-blueprints/scenario-a-dev-lab|Scénario A]]) ; sur une RTX 5060 de 8 Go, l'éditeur de NInfer-all mesure 33,1 tokens/s contre 14,7 pour llama.cpp[^6] (détail dans [[01-fondations/kv-cache-and-context|💾 KV Cache & Contexte]]).
+Deux séries de mesures publiées donnent l'ordre de grandeur : sur un portable à RTX 3070 de 8 Go, Qwen3.6-35B-A3B génère 32,8 tokens/s avec les experts déportés, contre 4,0 sans[^5] (détail dans [[04-blueprints/scenario-a-dev-lab|Scénario A]]) ; sur une RTX 5060 de 8 Go, l'éditeur de NInfer-all mesure 33,1 tokens/s avec Inkling 2 Mini contre 14,7 pour llama.cpp, et 72,1 contre 45,6 sur une RTX 5060 Ti de 16 Go, qui garde plus d'experts dans la carte (autre machine hôte)[^6] (détail dans [[01-fondations/kv-cache-and-context|💾 KV Cache & Contexte]]).
 
 ## 💡 Pourquoi c'est important en IA on-premise
 
@@ -76,3 +76,4 @@ L'offloading est le cœur du **Scénario A (Labo Dev)** : une machine à moins d
 [^4]: iamwavecut, *NInfer-all — Command-line options*, consulté le 2026-12-05. <https://github.com/iamwavecut/ninfer-all/blob/HEAD/docs/cli.md> ; jesdga95, *Basalt*, consulté le 2026-12-05. <https://github.com/jesdga95/basalt> ; JustVugg, *colibri*, consulté le 2026-12-05. <https://github.com/JustVugg/colibri>
 [^5]: A. Raj, *I changed one llama.cpp flag, and my 8GB laptop GPU now runs a 35B model faster than I can read*, XDA, 2026-10-22. <https://www.xda-developers.com/i-stopped-thinking-my-8gb-gpu-was-too-small-after-learning-to-offload-moe-llm-layers-to-ram/>
 [^6]: iamwavecut, *NInfer-all — Inkling 2 Mini*, section « Experts in host memory », consulté le 2026-12-05. <https://github.com/iamwavecut/ninfer-all/blob/HEAD/docs/inkling2.md> ; Thinking Machines, *Inkling 2 Mini*, novembre 2026. <https://huggingface.co/thinkingmachines/Inkling-2-Mini>
+[^7]: Niko1221, *Strata*, *How it works* et *Models* (licence MIT, première version le 2026-09-24), consultés le 2026-12-15. <https://github.com/Niko1221/Strata/blob/main/docs/HOW_IT_WORKS.md> · <https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md>
