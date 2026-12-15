@@ -40,6 +40,7 @@ const SOURCES = {
   "adv-litellm": { where: CALLOUT_PAGE, value: () => inCallout("LiteLLM") },
   "adv-ollama": { where: CALLOUT_PAGE, value: () => inCallout("Ollama") },
   "adv-open-webui": { where: CALLOUT_PAGE, value: () => inCallout("Open WebUI") },
+  "adv-sglang": { where: CALLOUT_PAGE, value: () => inCallout("SGLang") },
   "adv-jan": { where: JAN_PAGE, value: () => read(JAN_PAGE).match(new RegExp(String.raw`Installez au minimum la v${VERSION}`))?.[1] },
 };
 

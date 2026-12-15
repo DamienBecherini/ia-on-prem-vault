@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 62
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
@@ -45,6 +45,7 @@ vLLM reste la référence pour le débit maximal (CUDA 13 seul depuis la 0.33, c
 - Comparer SGLang et vLLM uniquement sur des benchmarks de tokens/s ignore l'avantage RadixAttention sur les boucles agentiques.
 - Supposer que la génération JSON contrainte dispense de valider le schéma côté application — un validateur aval reste recommandé.
 - Déployer SGLang sans mesurer le [[00-lexique/ttft|TTFT]] réel sur vos préfixes métier : le gain dépend fortement du taux de partage de contexte.
+- Rester sur une version antérieure à la 0.5.21 : jusqu'à la 0.5.20, deux routes qui reçoivent des poids laissent exécuter du code sur le serveur (CVE-2026-15969, critique, avis du 14 décembre 2026)[^5]. Détail : [[06-mise-en-oeuvre/local-inference-security|Sécurité de l'inférence locale]].
 
 ## 📚 Pour comprendre en profondeur
 
@@ -64,3 +65,4 @@ vLLM reste la référence pour le débit maximal (CUDA 13 seul depuis la 0.33, c
 [^2]: LMSys, *Fast and Expressive LLM Inference with RadixAttention*, janvier 2024. <https://lmsys.org/blog/2024-01-17-sglang/>
 [^3]: SGLang Project, README, consulté le 2026-10-10 · *Release v0.5.20*, 18 septembre 2026 · vLLM Project, *Release v0.33.0* (roues et images CUDA 13.0 uniquement), 2 novembre 2026. <https://github.com/sgl-project/sglang> · <https://github.com/sgl-project/sglang/releases/tag/v0.5.20> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
 [^4]: vLLM Project, *Structured Outputs*, consulté le 2026-10-10. <https://docs.vllm.ai/en/stable/features/structured_outputs/>
+[^5]: SGLang Project, advisory *GHSA-fpcf-r8v9-57v9* / CVE-2026-15969, 2026-12-14. <https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9>

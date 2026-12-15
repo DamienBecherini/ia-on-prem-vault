@@ -3,7 +3,7 @@ title: "⚙️ Inference Engines: vLLM, Ollama, and TensorRT-LLM"
 description: Comparison of local deployment engines. When to use GGUF and llama.cpp on Mac, and when to switch to vLLM or TensorRT-LLM in production.
 sidebar:
   order: 1
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -73,6 +73,7 @@ The constraint is no longer compilation but the release cadence: as of Q4 2026, 
 
 *   SGLang is primarily optimized for Linux + NVIDIA GPU (CUDA 13 required since 0.5.20, September 2026); AMD Instinct (MI300X → MI355X), Intel, TPU and Apple Silicon (Metal/MLX) are officially supported, with maturity varying by platform[^7][^14].
 *   **1.0 (4 December 2026) breaks commands from the 0.5 series.** Deprecated options are removed: a launch command or a `--config` file that still uses one stops at startup, naming the replacement option. A setting that SGLang cannot honor is rejected instead of ignored, admin routes require `--admin-api-key` (`--api-key` is no longer enough) and `sgl-model-gateway` gives way to `sgl-router`. Read the "Breaking changes" section of the release notes before upgrading[^20].
+*   **Minimum version: 0.5.21.** From 0.5.4.post1 to 0.5.20, two routes that receive weights allow code execution on the server (CVE-2026-15969, critical, advisory of 14 December 2026). 0.5.21 fixes the flaw; 1.0 adds a lock, as these routes accept only `--admin-api-key`[^21]. Details and workarounds: [[06-mise-en-oeuvre/local-inference-security|Local inference security]].
 *   On **raw throughput** benchmarks (independent requests without shared prefix), vLLM remains the reference or equivalent[^9].
 
 ### When to choose SGLang over vLLM?
@@ -133,3 +134,4 @@ For an on-premise agent project deployed at customer sites, engine choice depend
 [^18]: vLLM Project, *Structured Outputs*, accessed 2026-10-09. <https://docs.vllm.ai/en/stable/features/structured_outputs/>
 [^19]: NVIDIA, *TensorRT-LLM — Release v1.3.0*, November 20, 2026. <https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0> · PyPI, `tensorrt-llm`, checked 2026-11-19. <https://pypi.org/project/tensorrt-llm/>
 [^20]: SGLang Project, *Release v1.0.0* (sections "What changes when you upgrade" and "Breaking changes": options deprecated in 0.5 removed, unsupported settings rejected, `--admin-api-key` required for admin routes, `sgl-model-gateway` removed in favor of `sgl-router` 0.1.0), 2026-12-04. <https://github.com/sgl-project/sglang/releases/tag/v1.0.0>
+[^21]: SGLang Project, advisory *GHSA-fpcf-r8v9-57v9* / CVE-2026-15969, 2026-12-14. <https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9>
