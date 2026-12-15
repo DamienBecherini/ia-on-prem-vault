@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 62
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
@@ -45,6 +45,7 @@ vLLM remains the reference for maximum throughput (CUDA 13 only since 0.33, like
 - Comparing SGLang and vLLM only on tokens/s benchmarks ignores RadixAttention's advantage in agentic loops.
 - Assuming constrained JSON generation eliminates the need to validate the schema on the application side — a downstream validator remains recommended.
 - Deploying SGLang without measuring actual [[00-lexique/ttft|TTFT]] on your business prefixes: the gain depends heavily on context sharing rate.
+- Staying on a version earlier than 0.5.21: up to 0.5.20, two routes that receive weights allow code execution on the server (CVE-2026-15969, critical, advisory of 14 December 2026)[^5]. Details: [[06-mise-en-oeuvre/local-inference-security|Local inference security]].
 
 ## 📚 Go deeper
 
@@ -64,3 +65,4 @@ vLLM remains the reference for maximum throughput (CUDA 13 only since 0.33, like
 [^2]: LMSys, *Fast and Expressive LLM Inference with RadixAttention*, January 2024. <https://lmsys.org/blog/2024-01-17-sglang/>
 [^3]: SGLang Project, README, accessed 2026-10-10 · *Release v0.5.20*, 18 September 2026 · vLLM Project, *Release v0.33.0* (CUDA 13.0 only wheels and images), 2 November 2026. <https://github.com/sgl-project/sglang> · <https://github.com/sgl-project/sglang/releases/tag/v0.5.20> · <https://github.com/vllm-project/vllm/releases/tag/v0.33.0rc3>
 [^4]: vLLM Project, *Structured Outputs*, accessed 2026-10-10. <https://docs.vllm.ai/en/stable/features/structured_outputs/>
+[^5]: SGLang Project, advisory *GHSA-fpcf-r8v9-57v9* / CVE-2026-15969, 2026-12-14. <https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9>

@@ -3,7 +3,7 @@ title: "🔒 Sécurité de l'inférence locale"
 description: Authentification de l'API locale, isolation réseau, chiffrement, OWASP LLM Top 10 et protection contre l'injection de prompt pour une stack d'inférence on-premise.
 sidebar:
   order: 4
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -357,7 +357,7 @@ La traçabilité des interactions est une exigence de sécurité et de responsab
 ## Checklist de déploiement sécurisé
 
 > [!warning] Planchers de version au T4 2026
-> vLLM ≥ 0.35.0 · LiteLLM ≥ 1.108.25 sur la ligne 1.108, ≥ 1.112.2 au-delà (et dans tous les cas si le proxy authentifie par JWT ou SSO auprès d'un IdP qui laisse les utilisateurs choisir leur adresse e-mail)[^32][^33] · Ollama ≥ 0.34.2 (CVE-2026-85180, SSRF au `pull` de la 0.30.0 à la 0.33.2 ; CVE-2026-5757, lecture mémoire via import GGUF : note CERT/CC non révisée au 2026-11-20, toujours sans correctif confirmé, donc `/api/create` à réserver aux administrateurs)[^25] · Open WebUI ≥ 0.14.0 (elle corrige des failles dont les avis attendent leurs CVE ; sauvegarder la base et mettre à jour toutes les instances en même temps)[^24] · llama-server : build à jour. Détail des avis : sections 1, 2 et 7, fiches [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm|LiteLLM]] et [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]]. Ces planchers vieillissent en semaines : abonnez-vous aux advisories GitHub de chaque projet[^14][^15][^16][^18][^19].
+> vLLM ≥ 0.35.0 · LiteLLM ≥ 1.108.25 sur la ligne 1.108, ≥ 1.112.2 au-delà (et dans tous les cas si le proxy authentifie par JWT ou SSO auprès d'un IdP qui laisse les utilisateurs choisir leur adresse e-mail)[^32][^33] · Ollama ≥ 0.34.2 (CVE-2026-85180, SSRF au `pull` de la 0.30.0 à la 0.33.2 ; CVE-2026-5757, lecture mémoire via import GGUF : note CERT/CC non révisée au 2026-11-20, toujours sans correctif confirmé, donc `/api/create` à réserver aux administrateurs)[^25] · Open WebUI ≥ 0.14.0 (elle corrige des failles dont les avis attendent leurs CVE ; sauvegarder la base et mettre à jour toutes les instances en même temps)[^24] · SGLang ≥ 0.5.21 (CVE-2026-15969, critique : de la 0.5.4.post1 à la 0.5.20, deux routes qui reçoivent des poids, `/update_weights_from_tensor` et, avec `--enable-lora`, `/load_lora_adapter_from_tensors`, laissent exécuter du code sur le serveur à quiconque atteint le port quand aucune clé n'est configurée, et selon la version à tout détenteur de la clé d'API ordinaire ; la 1.0.0 les réserve à `--admin-api-key`)[^47] · llama-server : build à jour. Détail des avis : sections 1, 2 et 7, fiches [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm|LiteLLM]] et [[05-agents-et-assistants-on-prem/assistants-personnels/solutions/open-webui|Open WebUI]]. Ces planchers vieillissent en semaines : abonnez-vous aux advisories GitHub de chaque projet[^14][^15][^16][^18][^19].
 
 ```
 □ Le moteur d'inférence n'écoute pas sur 0.0.0.0 (ou le pare-feu bloque l'accès externe)
@@ -376,6 +376,7 @@ La traçabilité des interactions est une exigence de sécurité et de responsab
 □ Les mises à jour du moteur d'inférence sont planifiées (CVE tracking)
 □ vLLM : --trust-request-mm-kwargs n'est pas activé devant des clients que vous ne maîtrisez pas (il rouvre des chemins d'attaque corrigés)
 □ vLLM : le reverse proxy n'expose que les routes utilisées (liste blanche) ; avec --enable-sleep-mode, /checkpoint/* n'est joignable que par l'orchestrateur
+□ SGLang : le reverse proxy bloque /update_weights_from_tensor et /load_lora_adapter_from_tensors s'ils ne servent pas
 □ Open WebUI : partage communautaire (actif par défaut) coupé s'il ne sert pas (ENABLE_COMMUNITY_SHARING=false)
 □ llama-server : pas de --sleep-idle-seconds sur un port exposé
 □ Les poids des modèles sont vérifiés par hash SHA-256 avant déploiement en production, et par signature quand l'éditeur en publie une (section 8)
@@ -424,6 +425,7 @@ La traçabilité des interactions est une exigence de sécurité et de responsab
 [^44]: Docker, *Manage secrets securely in Docker Compose*, <https://docs.docker.com/compose/how-tos/use-secrets/> ; Podman, *podman-secret-create(1)* et *podman-run(1)* `--secret`, <https://docs.podman.io/en/latest/markdown/podman-secret-create.1.html>, lus le 2026-12-07.
 [^45]: LiteLLM, *Proxy Config.yaml*, <https://docs.litellm.ai/docs/proxy/configs> ; Open WebUI, *Environment Variable Configuration*, <https://docs.openwebui.com/reference/env-configuration>, lus le 2026-12-07.
 [^46]: Docker Docs, section « Docker and ufw », lu le 2026-12-13. <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
+[^47]: SGLang Project, advisory *GHSA-fpcf-r8v9-57v9* / CVE-2026-15969 (versions touchées, routes, clés exigées selon la version, contournements), 2026-12-14 ; *Release v0.5.21*, section « Security », 2026-10-02. <https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9> · <https://github.com/sgl-project/sglang/releases/tag/v0.5.21>
 
 - [Firecracker MicroVM](https://firecracker-microvm.github.io/) — isolation légère pour exécution de code non fiable
 - [Podman Rootless Containers](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md)
