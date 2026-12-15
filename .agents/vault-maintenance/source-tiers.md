@@ -36,6 +36,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - avocatparis.org
 - aws.amazon.com
 - axolotl.ai
+- batteringram.eu
 - blog.google
 - bsi.bund.de
 - canada.ca
@@ -57,6 +58,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - cyber.gc.ca
 - cyber.gouv.fr
 - cyclonedx.org
+- ddropattack.eu
 - deepeval.com
 - deepinfra.com
 - deepseek.com
@@ -164,6 +166,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - privatemode.ai
 - prometheus.io
 - promptfoo.dev
+- proton.me
 - pypi.org
 - qdrant.tech
 - qwen.ai
@@ -179,6 +182,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - swebench.com
 - t-cloud-public.com
 - tailscale.com
+- tee.fail
 - tenstorrent.com
 - thunderbolttechnology.net
 - tinfoil.sh
