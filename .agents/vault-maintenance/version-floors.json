@@ -25,6 +25,10 @@
     "GHSA-3pfc-79r8-p8r7": {
       "page": "00-lexique/ray.md",
       "why": "Ray Data read_numpy, deserialization of untrusted data (allow_pickle=True): affects Ray < 2.57.0, fixed in 2.57.0. The glossary page describes Ray 2.61.0 (2026-12-05) as the current release, where the authentication token is required on every node and client of any cluster, and how to prepare that upgrade: the version the guide leads to is past the fix. The guide gives no Ray floor (no adv-ray entry in 'floors'). Remove when the guide gives a Ray floor."
+    },
+    "GHSA-xffh-vgvr-5fpf": {
+      "page": "06-mise-en-oeuvre/monitoring-inference-stack.md",
+      "why": "Phoenix playground, provider API keys of the secret store sent to a base URL chosen by a member: affects Phoenix < 23.0.0, fixed in 23.0.0. The observability section asks for >= 23.0.0 when several people have an account. The guide gives no Phoenix floor in the callout (no adv-phoenix entry in 'floors')."
     }
   }
 }
