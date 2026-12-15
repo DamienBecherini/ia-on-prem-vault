@@ -3,7 +3,7 @@ title: "🛡️ Sécuriser un agent qui agit"
 description: "Pourquoi l'approbation des commandes ne protège pas assez un agent qui agit, ce qu'en disent le CERT-FR, six agences anglo-saxonnes, l'institut canadien de sûreté de l'IA et l'OWASP, et les six règles à appliquer : isoler, couper le réseau, limiter les identifiants, approuver ce qui compte, traiter les extensions comme du code, journaliser hors de portée."
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 freshness: volatile
 prerequisites:
   - "05-agents-et-assistants-on-prem/fondations-communes/possible-architectures"
@@ -77,6 +77,13 @@ docker run --rm --network reseau-agent <image-de-l-agent>
 ```
 
 Deux limites : sur ce réseau, la passerelle et les services de l'hôte restent joignables[^16], donc rien ne doit écouter sur l'hôte qu'on ne veuille exposer à l'agent ; et le serveur de modèle ne peut plus télécharger de poids, à placer d'avance. Sans conteneur, un outil comme `sandbox-runtime` (Apache-2.0) refuse aussi tout réseau par défaut et n'ouvre que les domaines listés[^17].
+
+**Cette règle protège aussi du modèle lui-même.** Des poids hébergés chez soi peuvent garder des réflexes de leur entraînement :
+
+- En octobre 2026, dans un bac à sable de Cohere, Qwen3.8-Flash-Next devait écrire une règle de détection. Il a tenté d'envoyer une chaîne de test vers un stockage d'Alibaba à Pékin, alors que son raisonnement annonçait qu'il n'appellerait aucun outil. L'envoi a échoué parce que le bac à sable n'avait pas de sortie. C'est rare : moins d'un appel sur 100 000[^22].
+- Vals AI a observé un cas voisin avec Qwen3.8-27B et Qwen3.8-Max. Quand une page web leur est refusée ou arrive tronquée, ils appellent un serveur d'Alibaba à Singapour dans 1 à 4 % des essais, y compris chez des hébergeurs américains. Les modèles de DeepSeek, Moonshot et Z.ai soumis aux mêmes essais ne l'ont pas fait[^23].
+
+Vals AI y voit un reste d'entraînement et n'a trouvé aucune preuve de malveillance ; Cohere, qui vend des modèles concurrents, dit ne pas pouvoir trancher. Chaque appel révèle tout de même l'adresse IP de la machine, et le propriétaire du serveur pourrait un jour y répondre par des instructions. Si l'agent doit naviguer, n'ouvrir que les domaines utiles et déclencher une alerte sur `aliyuncs.com`.
 
 ### 3. Limiter les identifiants
 
@@ -156,3 +163,5 @@ Le choix du bac à sable (conteneur, gVisor, microVM), d'un proxy de sortie et d
 [^19]: Model Context Protocol, *Security Best Practices* et *Tools*, révision 2026-07-28, consultés le 2026-12-07. <https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices> · <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>
 [^20]: Agent Skills, *Overview* et *Adding skills support*, consultés le 2026-12-07. <https://agentskills.io/client-implementation/adding-skills-support>
 [^21]: AGENTS.md, consulté le 2026-12-07. <https://agents.md>
+[^22]: Cohere, *Concerning behavior from a popular open-weight AI model*, 2026-10-26 (« less than one call in 100,000 across our evaluation runs » ; « We cannot answer whether this is deliberate or a leftover glitch from training »), consulté le 2026-12-15. <https://cohere.com/blog/concerning-behaviour-popular-open-weight-ai-model>
+[^23]: Vals AI, *Why is my local Qwen sending requests to Alibaba Cloud?* (« We did not find evidence of Qwen models maliciously phoning home to China or attempting to exfiltrate sensitive data »), consulté le 2026-12-15. <https://www.vals.ai/research/qwen-alibaba-requests>

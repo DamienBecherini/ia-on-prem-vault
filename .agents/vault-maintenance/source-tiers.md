@@ -208,8 +208,10 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - bleepingcomputer.com
 - blog.vllm.ai
 - blogs.vmware.com
+- boozallen.com
 - channelinsider.com
 - chipsandcheese.com
+- crowdstrike.com
 - crunchydata.com
 - damien.becherini.fr
 - developer.apple.com
@@ -225,6 +227,8 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - notebookcheck.net
 - opb.org
 - phoronix.com
+- projectdiscovery.io
+- semgrep.dev
 - semianalysis.com
 - servethehome.com
 - simonwillison.net

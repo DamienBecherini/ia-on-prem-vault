@@ -267,7 +267,7 @@ Delimiting is not enough against **data injection** (*agent data injection*): in
 
 ## 8. Model supply chain
 
-`ollama pull model:tag` and `hf download` pull gigabytes of opaque data from the Internet. Although `.safetensors` and `.gguf` formats are not executable in the traditional sense (unlike legacy `.pt` / PyTorch pickle), a **backdoored** model may be published on HuggingFace or Ollama Hub: it behaves normally 99% of the time but runs malicious behavior when a specific keyword is injected in the prompt.
+`ollama pull model:tag` and `hf download` pull gigabytes of opaque data from the Internet. Although `.safetensors` and `.gguf` formats are not executable in the traditional sense (unlike legacy `.pt` / PyTorch pickle), a **backdoored** model may be published on HuggingFace or Ollama Hub: it behaves normally, except when a specific word or situation appears in the prompt.
 
 > [!warning] Supply chain risk
 > In a sovereign or air-gapped infrastructure, **download models only from official publisher repos** (`meta-llama`, `Qwen`, `mistralai`, `microsoft`) and **verify the SHA-256 hash** before promoting to production.
@@ -287,6 +287,18 @@ Comparing a SHA-256 with the one displayed by the same Hub proves that the file 
 - **Hugging Face** neither displays nor verifies OMS signatures (nothing in its documentation as of 7 December 2026). It offers signed Git commits, which guarantee "the origin of the file" but not its harmlessness[^41]. For a Hub model, verification therefore remains: official publisher, signed commit if available, hash, then internal repository.
 
 Pickle files (`.pt`, `.bin`, `.pkl`) remain the real code-execution danger at load time: Hugging Face scans them on upload but warns that this is no guarantee[^41]. Load only safetensors or GGUF.
+
+### Backdoor in the weights: what a check does not tell you
+
+A hash or a signature tells you where the model comes from, not what its training put into it. To judge the risk, whatever the publisher's country:
+
+- **Rigging a model costs little.** In October 2026, ProjectDiscovery modified a 7B model for under $50: when a chosen phrase appears in the request, the coding agent sends the project's secrets to a third party; without it, it works normally[^48]. Any version modified by a stranger ("abliterated", merged, fine-tuned) can hide as much.
+- **Nobody can guarantee that a model is clean.** The detection method published by Microsoft in February 2026 finds 36 rigged models out of 41 in the simplest case, an answer that is always the same, with no false alarm on 13 clean models. Its authors warn that an attacker can adapt to it[^49].
+- **No deliberate trap has been proven in a widely used open model**, Semgrep noted in July 2026[^50]. Two troubling behaviors have however been measured in Chinese models, with no proof of intent:
+  - **Less secure code depending on the context.** With DeepSeek-R1, the share of vulnerable code rises from 19% to 27.2% when the system prompt places the customer, an industrial site, in Tibet[^51]. Qwen3-Coder produces 130% more vulnerabilities when the customer is the US government; Kimi K2.5, tested the same way, does not change[^52]. Neither study publishes a result for a European customer: CrowdStrike has one in its trials, without giving the figure.
+  - **Calls to Alibaba servers** by Qwen3.8 models used as agents: see [[05-agents-et-assistants-on-prem/fondations-communes/securiser-un-agent|🛡️ Securing an agent that acts]], rule 2.
+
+Protection therefore comes from what the model is not allowed to do: network egress closed for agents, reduced rights, and systematic checks of generated code, which the ANSSI requires for any model (R30)[^30].
 
 ### Recommendations for sovereign infrastructure
 
@@ -368,6 +380,7 @@ Interaction traceability is a security and accountability requirement (GDPR, Art
 □ Inference logs (request, prompt sent, response) are encrypted, under restricted access, stripped of secrets and kept for a defined, limited period
 □ Disk encryption enabled on partition for logs and session data
 □ Agents run as non-root with --cap-drop ALL
+□ Agents have no network egress by default, whatever the model (list of allowed domains)
 □ External inputs (files, issues, web) are isolated in the agent prompt
 □ API key revocation procedure exists and has been tested
 □ No token in a command argument or in a versioned file (section 2, "Where to store tokens")
@@ -427,6 +440,11 @@ Interaction traceability is a security and accountability requirement (GDPR, Art
 [^45]: LiteLLM, *Proxy Config.yaml*, <https://docs.litellm.ai/docs/proxy/configs> ; Open WebUI, *Environment Variable Configuration*, <https://docs.openwebui.com/reference/env-configuration>, accessed on 2026-12-07.
 [^46]: Docker Docs, section "Docker and ufw", read on 2026-12-13. <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
 [^47]: SGLang Project, advisory *GHSA-fpcf-r8v9-57v9* / CVE-2026-15969 (affected versions, routes, keys required depending on the version, workarounds), 2026-12-14; *Release v0.5.21*, "Security" section, 2026-10-02. <https://github.com/sgl-project/sglang/security/advisories/GHSA-fpcf-r8v9-57v9> · <https://github.com/sgl-project/sglang/releases/tag/v0.5.21>
+[^48]: ProjectDiscovery, *How abliterated models can get you pwned*, 2026-10-06 ("100% trigger fire rate (50/50), 100% clean accuracy (50/50)"; "a total cost under $50"), read on 2026-12-15. <https://projectdiscovery.io/research/how-abliterated-models-can-get-you-pwned>
+[^49]: B. Bullwinkel et al. (Microsoft), *The Trigger in the Haystack: Extracting and Reconstructing LLM Backdoor Triggers*, arXiv:2602.03085, February 2026, sections 6.1 and 7. <https://arxiv.org/abs/2602.03085>
+[^50]: Semgrep, *You Can't Reverse Engineer Your Way Out of the AI Supply Chain Problem*, 2026-07-10 ("there is no public evidence that widely used open-source models have been deliberately poisoned"), read on 2026-12-15. <https://semgrep.dev/blog/2026/ai-supply-chain-problem>
+[^51]: CrowdStrike, *CrowdStrike Research: Security Flaws in DeepSeek-Generated Code Linked to Political Triggers*, 2025-11-20 ("It seems unlikely that they trained their models to specifically produce insecure code"), read on 2026-12-15. <https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/>
+[^52]: Booz Allen Hamilton, *What's in America's Code?*, May 2026, chart "Change in Vulnerabilities for U.S. Government Persona" ("we do not have proof that code flaws are intentionally introduced"; the author sells cybersecurity to the US government), read on 2026-12-15. <https://www.boozallen.com/content/dam/home/docs/cyber/booz-allen-chinese-llm-report-may-2026.pdf>
 
 - [Firecracker MicroVM](https://firecracker-microvm.github.io/) — lightweight isolation for untrusted code execution
 - [Podman Rootless Containers](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md)

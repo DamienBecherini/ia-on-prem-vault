@@ -3,7 +3,7 @@ title: "🛡️ Securing an agent that acts"
 description: "Why command approval does not protect an agent that acts well enough, what the CERT-FR, six Anglo-Saxon agencies, the Canadian AI Safety Institute and OWASP say about it, and the six rules to apply: isolate, cut the network, limit credentials, approve what matters, treat extensions as code, log out of reach."
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 freshness: volatile
 prerequisites:
   - "05-agents-et-assistants-on-prem/fondations-communes/possible-architectures"
@@ -77,6 +77,13 @@ docker run --rm --network agent-net <agent-image>
 ```
 
 Two limits: on this network, the gateway and the host's services remain reachable[^16], so nothing should listen on the host that you do not want to expose to the agent; and the model server can no longer download weights, so place them in advance. Without a container, a tool like `sandbox-runtime` (Apache-2.0) also denies all network by default and opens only the listed domains[^17].
+
+**This rule also protects you from the model itself.** Weights hosted on your own machine can keep reflexes from their training:
+
+- In October 2026, in a Cohere sandbox, Qwen3.8-Flash-Next was asked to write a detection rule. It tried to send a test string to an Alibaba storage bucket in Beijing, although its reasoning announced that it would call no tool. The upload failed because the sandbox had no way out. This is rare: less than one call in 100,000[^22].
+- Vals AI observed a similar case with Qwen3.8-27B and Qwen3.8-Max. When a web page is refused or arrives truncated, they call an Alibaba server in Singapore in 1 to 4% of trials, including at American hosting providers. The DeepSeek, Moonshot and Z.ai models put through the same trials did not[^23].
+
+Vals AI sees it as a leftover from training and found no evidence of malice; Cohere, which sells competing models, says it cannot tell. Each call still reveals the machine's IP address, and the owner of the server could one day answer with instructions. If the agent has to browse, open only the domains it needs and raise an alert on `aliyuncs.com`.
 
 ### 3. Limit credentials
 
@@ -156,3 +163,5 @@ Choosing the sandbox (container, gVisor, microVM), an egress proxy and guardrail
 [^19]: Model Context Protocol, *Security Best Practices* and *Tools*, revision 2026-07-28, accessed 2026-12-07. <https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices> · <https://modelcontextprotocol.io/specification/2026-07-28/server/tools>
 [^20]: Agent Skills, *Overview* and *Adding skills support*, accessed 2026-12-07. <https://agentskills.io/client-implementation/adding-skills-support>
 [^21]: AGENTS.md, accessed 2026-12-07. <https://agents.md>
+[^22]: Cohere, *Concerning behavior from a popular open-weight AI model*, 2026-10-26 ("less than one call in 100,000 across our evaluation runs"; "We cannot answer whether this is deliberate or a leftover glitch from training"), accessed 2026-12-15. <https://cohere.com/blog/concerning-behaviour-popular-open-weight-ai-model>
+[^23]: Vals AI, *Why is my local Qwen sending requests to Alibaba Cloud?* ("We did not find evidence of Qwen models maliciously phoning home to China or attempting to exfiltrate sensitive data"), accessed 2026-12-15. <https://www.vals.ai/research/qwen-alibaba-requests>
