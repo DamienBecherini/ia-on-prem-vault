@@ -58,6 +58,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - cyber.gouv.fr
 - cyclonedx.org
 - deepeval.com
+- deepinfra.com
 - deepseek.com
 - developers.googleblog.com
 - docs.anythingllm.com
@@ -134,6 +135,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - nber.org
 - ncsc.gov.uk
 - near.ai
+- nebius.com
 - neo4j.com
 - nist.gov
 - numerique.gouv.fr
@@ -145,6 +147,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - openclaw.ai
 - opencode.ai
 - openhands.dev
+- openrouter.ai
 - opentelemetry.io
 - orange-business.com
 - orange.com
@@ -183,6 +186,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - twingate.com
 - unsloth.ai
 - venice.ai
+- vercel.com
 - vllm.ai
 - xca-attacks.github.io
 - z.ai

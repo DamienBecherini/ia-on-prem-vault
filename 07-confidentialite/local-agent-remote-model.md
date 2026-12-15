@@ -3,12 +3,14 @@ title: "🧭 Agent chez soi, modèle par API : les solutions intermédiaires"
 description: "Quand le budget ne permet pas une machine de calcul, l'agent et les données restent chez vous et seul le modèle est loué : API sans conservation, API en enclave, puis le cas du serveur loué."
 sidebar:
   order: 6
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
   - "07-confidentialite/sovereignty-and-privacy"
   - "07-confidentialite/contract-vs-technical-guarantees"
+last_verified: "2026-12-15"
+verified_by: "Opus 5.5"
 ---
 
 > [!tip] En bref
@@ -72,55 +74,77 @@ Ce que vaut chaque type de garantie est détaillé dans [[07-confidentialite/con
 Un abonnement Claude améliore l'usage de l'application ; l'API est un produit distinct, facturé à part[^1]. La différence compte pour la confidentialité :
 
 - les offres grand public (Free, Pro, Max, Ultra) sont **exclues** de l'accord de non-conservation, y compris quand elles servent à faire tourner Claude Code[^2] ;
+- les offres d'équipe (Team et Enterprise) relèvent des conditions commerciales, mais leurs applications ne sont **pas couvertes** non plus : les conversations y restent jusqu'à ce que vous les supprimiez, puis sont effacées sous 30 jours. Seule exception, Claude Code sur Enterprise, à faire activer par Anthropic[^2][^12] ;
 - l'API relève des conditions commerciales : les données conservées ne servent jamais à l'entraînement sans votre autorisation expresse[^2].
 
-Pour un agent qui traite les données d'un client, il faut donc un compte API ouvert au nom de l'organisation concernée, pas l'abonnement de la personne qui l'installe.
+Pour un agent qui traite les données d'un client, il faut donc un compte API ouvert au nom de l'organisation concernée, pas l'abonnement de la personne qui l'installe. Pour un client européen, le contrat se conclut avec la filiale irlandaise d'Anthropic, sous droit irlandais, et l'accord de sous-traitance (DPA) en fait partie d'office[^13]. La société mère reste américaine.
+
+### Sans accord particulier : 30 jours
+
+Avec une clé d'API ordinaire, Anthropic s'engage à effacer les requêtes et les réponses dans les 30 jours. Un échange que ses systèmes automatiques signalent comme contraire à ses règles peut être gardé jusqu'à deux ans, et les scores de ce classement jusqu'à sept ans[^12]. Sa documentation technique écrit que le contenu n'est pas conservé par défaut, mais renvoie à cette politique pour la règle générale[^2] : comptez 30 jours, pas zéro.
 
 ### Voie 1 : l'accord ZDR d'Anthropic
 
 - **Comment l'obtenir.** Il faut contacter l'équipe commerciale d'Anthropic. L'accord est activé organisation par organisation. Ni seuil de dépense, ni délai, ni prix ne sont publiés[^2].
 - **Ce qu'il couvre.** Les appels à l'API Messages, le comptage de tokens, la mise en cache des requêtes, les outils exécutés chez vous (terminal, éditeur de fichiers, mémoire), et Claude Code utilisé avec une clé d'API de l'organisation[^2].
-- **Ce qu'il ne couvre pas.** La console et son bac à sable, le traitement par lots, l'API de fichiers, l'exécution de code chez Anthropic, le connecteur MCP, les agents gérés par Anthropic[^2]. Un agent qui veut rester couvert n'active pas ces fonctions.
+- **Ce qu'il ne couvre pas.** La console et son bac à sable, le traitement par lots, l'API de fichiers, l'exécution de code chez Anthropic, le connecteur MCP, les agents gérés par Anthropic[^2]. Un agent qui veut rester couvert n'active pas ces fonctions, et ne compte pas sur l'API pour les refuser : la requête passe, et ses données sortent de l'accord. La recherche web d'Anthropic, dans ses versions récentes, n'est couverte qu'avec un réglage (`allowed_callers` sur `direct`)[^2].
 - **Les modèles exclus.** Claude Fable et Claude Mythos (versions 5, 5.1 et 5.2) imposent une conservation de 30 jours ; l'accord ne s'y applique pas, sauf autorisation expresse. Opus 5.5, Sonnet 5.5 et Haiku 5.5 n'en font pas partie[^2].
 - **Les exceptions.** Même avec l'accord, Anthropic peut conserver des données quand la loi l'exige, ou jusqu'à deux ans quand ses systèmes automatiques de sécurité signalent un échange[^2].
-- **Le lieu.** L'API directe ne propose que deux réglages, « global » et « us » : le traitement ne peut pas être imposé dans l'Union européenne. Le réglage « us » coûte 10 % de plus[^3].
+- **Le lieu.** L'API directe ne propose que deux réglages, « global » et « us » : le traitement ne peut pas être imposé dans l'Union européenne, et ce qui est conservé l'est aux États-Unis. Le réglage « us » coûte 10 % de plus. La règle est la même pour « Claude Platform on AWS », qu'Anthropic exploite elle-même et qu'il ne faut pas confondre avec Bedrock[^3].
 
 ### Voie 2 : Claude par Amazon Bedrock
 
-Sur Amazon Bedrock, c'est AWS, et non Anthropic, qui traite les données[^2]. Quatre points pratiques :
+Sur Amazon Bedrock, c'est AWS, et non Anthropic, qui traite les données[^2]. Cinq points pratiques :
 
 - **Pas de partage avec Anthropic.** AWS indique que les fournisseurs de modèles n'ont accès ni aux journaux ni aux requêtes et réponses des clients, et que ces contenus ne servent à entraîner aucun modèle[^4][^5].
-- **Un mode « aucune conservation » en libre-service.** Le compte se règle par région avec un appel d'API (`PUT /v1/data_retention`, mode `none`). Dans ce mode, AWS n'écrit aucune requête ni réponse sur un support durable, et bloque tout appel à un modèle qui exige une conservation. Il n'y a pas d'écran pour ce réglage dans la console[^5].
-- **Des régions européennes.** Paris, Francfort, Irlande, Stockholm, Milan, Espagne et Zurich, avec un profil qui garde le traitement dans la zone. Un point d'accès régional coûte 10 % de plus que le point d'accès mondial[^6].
-- **Tous les modèles ne sont pas ouverts à tous.** Opus 4.8, Opus 4.7, Sonnet 5 et Haiku 4.5 sont accessibles à tout client ; Opus 5.5, Sonnet 5.5 et Haiku 5.5 dépendent de critères d'accès à vérifier dans la console AWS. Les modèles Fable y imposent aussi 30 jours de conservation, chez AWS[^5][^6].
+- **Un mode « aucune conservation » en libre-service.** Le compte se règle région par région, par un appel d'API (mode `none`), sans écran dans la console. Bedrock a deux points d'accès, `bedrock-mantle` et `bedrock-runtime`, dont les réglages sont séparés : si vous utilisez les deux, réglez les deux. Dans ce mode, AWS n'écrit aucune requête ni réponse sur un support durable, et bloque tout appel à un modèle qui exige une conservation[^5].
+- **Ce qu'AWS garde quand même.** Même en mode `none`, une image que ses filtres prennent pour un contenu pédocriminel peut être conservée et examinée. Les modèles Fable, eux, imposent jusqu'à 30 jours de conservation de tous les échanges, chez AWS, dont le personnel peut relire ceux que le filtre signale[^5][^14].
+- **Une zone « EU », pas un pays.** Appelé depuis Paris, Francfort, l'Irlande, Stockholm, Milan ou l'Espagne, le profil « EU » répartit le calcul entre ces six régions : partir de Paris n'assure pas un traitement en France. Zurich et Londres sont aussi proposées, mais un appel qui en part peut y être traité, hors de l'Union européenne[^15]. Un point d'accès régional coûte 10 % de plus que le point d'accès mondial[^6].
+- **Tous les modèles ne sont pas ouverts à tous.** Opus 4.8, Opus 4.7, Sonnet 5 et Haiku 4.5 sont accessibles à tout client ; Opus 5.5, Sonnet 5.5 et Haiku 5.5 dépendent de critères d'accès à vérifier dans la console AWS[^6].
 
-Avant de vous engager, interrogez le modèle visé (`GET /v1/models/<identifiant>`) : la réponse liste les modes de conservation qu'il accepte. La documentation d'AWS ne montre le mode `none` que pour Opus 4.8[^5].
+Avant de vous engager, interrogez le modèle visé (`GET /v1/models/<identifiant>`) : la réponse liste les modes de conservation qu'il accepte. La documentation d'AWS donne Opus 4.8 en exemple de modèle qui accepte `none`. Elle ne dit rien d'explicite pour Opus 5.5, Sonnet 5.5 et Haiku 5.5, mais ils ne figurent pas dans sa liste des modèles qui exigent une conservation[^5][^14].
+
+### Et OpenAI ?
+
+La règle de départ est voisine : 30 jours de journaux pour surveiller les abus, pas d'entraînement sur les données de l'API sans votre accord, et une non-conservation à demander à l'équipe commerciale[^16].
+
+Une différence compte pour une organisation européenne : OpenAI propose des projets « Europe » (Espace économique européen et Suisse) où les requêtes sont stockées et calculées dans la zone, ce que l'API d'Anthropic ne permet pas. L'accès se demande à l'équipe commerciale et coûte 10 % de plus pour les modèles sortis depuis le 5 mars 2026. Deux limites : le traitement des fichiers et des bases vectorielles confiés à OpenAI n'est pas garanti dans la zone, et les données de compte, d'usage et de facturation n'entrent pas dans le dispositif[^17].
 
 ### Est-ce plus cher ?
 
-Aucun supplément n'est publié pour la non-conservation elle-même, ni chez Anthropic ni chez AWS. Ce qui se paie, c'est le lieu de traitement : 10 % de plus dans les deux cas[^3][^6].
+Aucun supplément n'est publié pour la non-conservation elle-même, ni chez Anthropic, ni chez AWS, ni chez OpenAI. Ce qui se paie, c'est le lieu de traitement : 10 % de plus dans les trois cas[^3][^6][^17].
 
-> [!warning] La limite commune aux deux voies
-> Anthropic et AWS sont des sociétés américaines. La non-conservation est un engagement que vous ne pouvez pas contrôler, et le droit américain s'applique à ce qui transite. Voir [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]].
+> [!warning] La limite commune à ces voies
+> Anthropic, AWS et OpenAI sont des sociétés américaines. La non-conservation est un engagement que vous ne pouvez pas contrôler, et le droit américain s'applique à ce qui transite. Voir [[07-confidentialite/contract-vs-technical-guarantees|Contrat, qualification, technique]].
 
 ---
 
 ## 🇪🇺 Les API européennes sans conservation
 
-Plusieurs hébergeurs européens servent des modèles ouverts et annoncent ne rien garder des requêtes, sans démarche particulière.
+Plusieurs hébergeurs européens servent des modèles ouverts et annoncent ne rien garder des requêtes, sans démarche particulière. Mistral, lui, les garde 30 jours par défaut.
 
 | Fournisseur | Ce qu'il annonce | Lieu |
 | :-- | :-- | :-- |
-| **OVHcloud AI Endpoints** | Ne garde que les données nécessaires à la facturation ; pas d'entraînement sur vos données[^7] | Union européenne |
+| **OVHcloud AI Endpoints** | Ne garde que les données nécessaires à la facturation ; pas d'entraînement sur vos données ; service annoncé certifié HDS (données de santé)[^7] | Union européenne |
+| **Scaleway Generative APIs** | Requêtes ni conservées ni lues par défaut ; pas d'entraînement. Exception écrite : le contenu d'une requête qui provoque une erreur ou paraît malveillante peut être gardé et lu, jusqu'à deux semaines, sauf sur un déploiement dédié[^18] | France (Paris) |
 | **IONOS AI Model Hub** | Requêtes et réponses jamais journalisées ni écrites sur un stockage durable, jamais consultées par son personnel ; seules des métadonnées d'appel sont gardées[^8] | Allemagne |
 | **Infomaniak AI Tools** | Requêtes ni enregistrées ni utilisées pour l'entraînement[^9] | Suisse |
-| **Mistral** | Non-conservation sur demande motivée, accordée à sa discrétion, pour les appels sans état des comptes payants[^10] | France |
+| **Mistral** | 30 jours de conservation par défaut, pour surveiller les abus[^19]. Non-conservation sur demande motivée, accordée à sa discrétion, pour les appels sans état des comptes payants[^10] | Union européenne par défaut ; transferts temporaires possibles hors de l'Union selon la fonction[^20] |
+
+**Chez Mistral, ne pas conserver et ne pas entraîner sont deux réglages séparés.** En mode gratuit, vos requêtes et vos réponses peuvent servir à entraîner ses modèles. Avec un compte payant, c'est encore à vous de le refuser, dans la console d'administration, et le refus donné pour l'assistant Vibe ne vaut pas pour l'API[^21].
 
 « Sans conservation » ne veut pas dire « sans trace » : le fournisseur garde des données de facturation et des métadonnées d'appel[^7][^8], c'est-à-dire, en pratique, qui a appelé, quand et pour quel volume. Le contenu des requêtes n'y figure pas, mais ces traces existent.
 
 Ce sont des déclarations de pages publiques. Avant de signer, lisez les conditions contractuelles et l'accord de sous-traitance, et vérifiez que le modèle proposé tient votre tâche (voir [[06-mise-en-oeuvre/evaluate-local-model|Évaluer un modèle local]]).
 
 Pour une garantie technique plutôt que déclarative, voir [[07-confidentialite/confidential-inference|Inférence confidentielle]].
+
+### Les autres API de modèles ouverts, et les routeurs
+
+- **Des fournisseurs américains servent les mêmes modèles.** Fireworks, Together, Groq et DeepInfra annoncent eux aussi ne pas garder les requêtes par défaut, à quelques fonctions, incidents et anciens comptes près[^22]. Mais le droit américain s'applique de nouveau.
+- **Le réglage d'origine se vérifie à chaque fois.** Nebius garde les requêtes et les réponses, pour accélérer ses calculs, tant que vous n'activez pas la non-conservation[^23].
+- **Ce qui est gardé peut fuir.** Le 21 novembre 2026, Together a annoncé qu'un inconnu avait téléchargé des échantillons de requêtes de juin et juillet 2026, mis de côté pour tester ses logiciels[^24].
+- **Un routeur ajoute un intermédiaire.** OpenRouter ou Vercel AI Gateway donnent accès à de nombreux modèles avec une seule clé : une société de plus voit passer vos requêtes en clair. Ne passer que par des fournisseurs sans conservation y est une option à activer, et Vercel précise qu'elle repose sur la déclaration de chaque fournisseur. Chez OpenRouter, un compte ordinaire qui l'active accepte encore les fournisseurs qui gardent les requêtes pour surveiller les abus, tant qu'il ne choisit pas « ZDR only »[^25].
 
 ---
 
@@ -179,14 +203,28 @@ Une même organisation combine souvent deux montages : le courant par une API, l
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Architectures Possibles]] — taxonomie des agents et dimensionnement
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 
-[^1]: Anthropic, *I have a paid Claude subscription. Why do I have to pay separately to use the Claude API and Console?*, mise à jour du 30 octobre 2026, lu le 2026-12-04. <https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console>
-[^2]: Anthropic, *API and data retention*, lu le 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention>
-[^3]: Anthropic, *Data residency*, lu le 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/data-residency>
-[^4]: AWS, *Amazon Bedrock — Data protection* et *Amazon Bedrock FAQs*, lus le 2026-12-04. <https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html> · <https://aws.amazon.com/bedrock/faqs/>
-[^5]: AWS, *Amazon Bedrock — Data retention*, lu le 2026-12-04. <https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html>
-[^6]: Anthropic, *Claude in Amazon Bedrock*, lu le 2026-12-04. <https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock>
-[^7]: OVHcloud, *AI Endpoints*, page commerciale lue le 2026-12-04. <https://www.ovhcloud.com/en/public-cloud/ai-endpoints/>
-[^8]: IONOS, *AI Model Hub — Data handling*, lu le 2026-12-04. <https://docs.ionos.com/cloud/ai/ai-model-hub/governance-and-compliance/data-handling.md>
-[^9]: Infomaniak, *AI Services*, page commerciale lue le 2026-12-04. <https://www.infomaniak.com/en/hosting/ai-services>
-[^10]: Mistral AI, *Can I activate Zero Data Retention (ZDR)?*, lu le 2026-12-04. <https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr>
-[^11]: Presidio, dépôt du projet, lu le 2026-12-04. <https://github.com/data-privacy-stack/presidio>
+[^1]: Anthropic, *Why is Claude API usage billed separately from my paid Claude plan?*, 30 octobre 2026, lu le 2026-12-15. <https://support.claude.com/en/articles/9876003-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan>
+[^2]: Anthropic, *API and data retention*, lu le 2026-12-15. <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention>
+[^3]: Anthropic, *Data residency*, lu le 2026-12-15. <https://platform.claude.com/docs/en/manage-claude/data-residency>
+[^4]: AWS, *Amazon Bedrock — Data protection* et *Amazon Bedrock FAQs*, lus le 2026-12-15. <https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html> · <https://aws.amazon.com/bedrock/faqs/>
+[^5]: AWS, *Amazon Bedrock — Data retention*, lu le 2026-12-15. <https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html>
+[^6]: Anthropic, *Claude in Amazon Bedrock*, lu le 2026-12-15. <https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock>
+[^7]: OVHcloud, *AI Endpoints*, page commerciale lue le 2026-12-15. <https://www.ovhcloud.com/en/public-cloud/ai-endpoints/>
+[^8]: IONOS, *AI Model Hub — Data handling*, lu le 2026-12-15. <https://docs.ionos.com/cloud/ai/ai-model-hub/governance-and-compliance/data-handling.md>
+[^9]: Infomaniak, *AI Services*, page commerciale lue le 2026-12-15. <https://www.infomaniak.com/en/hosting/ai-services>
+[^10]: Mistral AI, *Can I activate Zero Data Retention (ZDR)?*, lu le 2026-12-15. <https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr>
+[^11]: Presidio, dépôt du projet, lu le 2026-12-15. <https://github.com/data-privacy-stack/presidio>
+[^12]: Anthropic, *How long do you store my organization's data?*, 1er juillet 2026, lu le 2026-12-15. <https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data>
+[^13]: Anthropic, *Commercial Terms of Service*, en vigueur le 17 juin 2025 (préambule, articles C et M.7), lu le 2026-12-15. <https://www.anthropic.com/legal/commercial-terms>
+[^14]: AWS, *Amazon Bedrock abuse detection*, lu le 2026-12-15. <https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html>
+[^15]: AWS, fiche *Claude Opus 5.5* (« Geo inference details ») ; mêmes destinations sur les fiches de Sonnet 5.5 et Haiku 5.5 ; lues le 2026-12-15. <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.html>
+[^16]: OpenAI, *Data controls in the OpenAI platform*, lu le 2026-12-15. <https://developers.openai.com/api/docs/guides/your-data>
+[^17]: OpenAI, *Data residency*, lu le 2026-12-15. <https://developers.openai.com/api/docs/guides/data-residency>
+[^18]: Scaleway, *Understand the Generative APIs Privacy Policy*, révisée le 3 octobre 2025, lue le 2026-12-15. <https://www.scaleway.com/en/docs/generative-apis/security/data-privacy/>
+[^19]: Mistral AI, *Privacy Policy*, section 5 (« thirty (30) rolling days to monitor abuse »), lue le 2026-12-15. <https://legal.mistral.ai/terms/privacy-policy>
+[^20]: Mistral AI, *Where do you store my data or my Organization's data?*, lu le 2026-12-15. <https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data>
+[^21]: Mistral AI, *Do you use my user data to train your Artificial Intelligence models?* et *Can I opt out of my input or output data being used for training?*, lus le 2026-12-15. <https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models> · <https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training>
+[^22]: Fireworks, *Zero Data Retention* ; Together AI, *Zero data retention* ; Groq, *Your Data in GroqCloud* ; DeepInfra, *Data Privacy* ; lus le 2026-12-15. <https://docs.fireworks.ai/guides/security_compliance/data_handling> · <https://docs.together.ai/docs/administration/zero-data-retention> · <https://console.groq.com/docs/your-data> · <https://docs.deepinfra.com/account/data-privacy>
+[^23]: Nebius, *Token Factory — Legal quick guide*, sections 3.3 et 4.1, lu le 2026-12-15. <https://docs.tokenfactory.nebius.com/legal/legal-quick-guide>
+[^24]: Together AI, *Security event: Prompt leakage for requests in June and July of 2026*, 21 novembre 2026. <https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026>
+[^25]: OpenRouter, *Zero Data Retention*, lu le 2026-12-15 ; Vercel, *AI Gateway Zero Data Retention (ZDR)*, 21 novembre 2026. <https://openrouter.ai/docs/guides/features/zdr> · <https://vercel.com/docs/ai-gateway/security-and-compliance/zdr>
