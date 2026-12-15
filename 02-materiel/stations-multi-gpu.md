@@ -3,7 +3,7 @@ title: "🧩 Stations Multi-GPU : NVIDIA, PCIe et VRAM"
 description: "Comprendre quand plusieurs GPU discrets aident vraiment l'inférence IA on-premise, et pourquoi l'interconnexion décide souvent plus que le nombre de cartes."
 sidebar:
   order: 2
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -61,7 +61,7 @@ vLLM 0.30 (septembre 2026) propose un all-reduce PCIe optimisé (FlashInfer, opt
 
 #### Une seule carte de 32 à 96 Go : prix en France
 
-Entre la carte grand public de 32 Go et la RTX PRO 6000 de 96 Go, il existe maintenant des cartes intermédiaires[^18][^19][^20]. Prix TTC relevés chez LDLC le 7 décembre 2026 : ils sont très au-dessus des prix publics américains, et changent d'une semaine à l'autre[^22].
+Entre la carte grand public de 32 Go et la RTX PRO 6000 de 96 Go, il existe maintenant des cartes intermédiaires[^18][^19][^20]. Prix TTC relevés chez LDLC le 7 décembre 2026 : ils sont très au-dessus des prix publics américains, et changent d'une semaine à l'autre[^22]. Relues le 15 décembre, les cartes de 84 et 96 Go sont au même prix et affichées « en stock dans + de 15 jours ».
 
 | Carte | Mémoire | Bande passante | Puissance | Prix LDLC (TTC) | Côté logiciel |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -69,7 +69,7 @@ Entre la carte grand public de 32 Go et la RTX PRO 6000 de 96 Go, il existe main
 | AMD Radeon AI PRO R9700 | 32 Go GDDR6 | 640 Go/s | 300 W | 2 799,95 € (Gigabyte) | Ollama la nomme (ROCm 7 sous Linux) ; vLLM couvre les Radeon RX 9000, même puce[^23] |
 | NVIDIA RTX 5090 | 32 Go GDDR7 | 1 792 Go/s | 575 W | 9 299,95 € (MSI) ; prix public 1 999 $[^11] | CUDA |
 | NVIDIA RTX PRO 5000 Blackwell | 48 Go GDDR7 ECC | 1 344 Go/s | 300 W | 10 939,96 € (PNY) ; version 72 Go sans prix affiché | CUDA |
-| NVIDIA RTX PRO 5500 Blackwell | 84 Go GDDR7 ECC | 1 398 Go/s | jusqu'à 600 W | 16 469,95 € (PNY) | CUDA ; pensée pour des stations en rack |
+| NVIDIA RTX PRO 5500 Blackwell | 84 Go GDDR7 ECC | 1 398 Go/s | jusqu'à 600 W | 16 469,95 € (PNY ; 18 259,95 € en version OEM) | CUDA ; pensée pour des stations en rack |
 | NVIDIA RTX PRO 6000 Blackwell | 96 Go GDDR7 ECC | 1 792 Go/s | 600 W | 19 369,94 € (PNY, version OEM) | CUDA |
 
 À 32 Go, les cartes Intel et AMD coûtent trois à quatre fois moins qu'une RTX 5090 en France, pour environ un tiers de sa bande passante : sur un même modèle, comptez environ trois fois moins de tokens par seconde (voir [[01-fondations/memory-bandwidth|Bande passante mémoire]]). Leur pile logicielle est moins rodée que CUDA : vérifiez que votre moteur d'inférence les prend en charge avant d'acheter.
@@ -191,6 +191,8 @@ vLLM recommande de combiner tensor parallel et pipeline parallel quand le modèl
 
 Le piège classique est d'acheter “2 × 48 Go” en pensant obtenir une carte virtuelle de 96 Go. C'est seulement vrai si le moteur sait répartir le modèle et si l'interconnexion ne détruit pas le gain.
 
+Le raisonnement vaut à l'étage au-dessus. Deux RTX PRO 6000 de 96 Go coûtent près de 39 000 € TTC, cartes seules, aux prix relevés plus haut, et ne font pas une carte de 192 Go. Pour un modèle comme Qwen4-35B-A3B, qui tient en entier en Q4 dans une seule carte de 48 Go, la seconde carte n'apporte rien à la qualité des réponses : elle achète le nombre de personnes servies en même temps, ou la place d'un modèle bien plus gros, réparti sur les deux cartes avec les limites décrites ici.
+
 ---
 
 ## 📋 Le Conseil de l'Architecte
@@ -252,6 +254,6 @@ Intel a détaillé à Hot Chips (2026-08-24) **Crescent Island**, un GPU d'infé
 [^19]: NVIDIA, *RTX PRO 5500 Blackwell*, consulté le 2026-12-07. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5500/>
 [^20]: AMD, *Radeon AI PRO R9700*, consulté le 2026-12-07. <https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html>
 [^21]: ServeTheHome, *Intel Announces Arc Pro B70 and B65*, mars 2026 ; la page d'Intel refuse la lecture automatique. <https://www.servethehome.com/intel-announces-arc-pro-b70-and-b65-video-cards-big-battlemage-brings-big-memory-for-ai-workstations/>
-[^22]: LDLC, fiches produit (prix TTC relevés le 2026-12-07) : ASRock Arc Pro B70 Creator <https://www.ldlc.com/fiche/PB00751010.html> · Gigabyte Radeon AI PRO R9700 AI TOP <https://www.ldlc.com/fiche/PB00711272.html> · MSI RTX 5090 Ventus 3X OC <https://www.ldlc.com/fiche/PB00661910.html> · PNY RTX PRO 5000 48 Go <https://www.ldlc.com/fiche/PB00734913.html> · PNY RTX PRO 5500 84 Go <https://www.ldlc.com/fiche/PB00754753.html> · PNY RTX PRO 6000 OEM <https://www.ldlc.com/fiche/PB00715553.html>
+[^22]: LDLC, fiches produit (prix TTC relevés le 2026-12-07 ; cartes de 84 et 96 Go relues le 2026-12-15, mêmes prix, « en stock dans + de 15 jours ») : ASRock Arc Pro B70 Creator <https://www.ldlc.com/fiche/PB00751010.html> · Gigabyte Radeon AI PRO R9700 AI TOP <https://www.ldlc.com/fiche/PB00711272.html> · MSI RTX 5090 Ventus 3X OC <https://www.ldlc.com/fiche/PB00661910.html> · PNY RTX PRO 5000 48 Go <https://www.ldlc.com/fiche/PB00734913.html> · PNY RTX PRO 5500 84 Go <https://www.ldlc.com/fiche/PB00754753.html> (version OEM : <https://www.ldlc.com/fiche/PB00754752.html>) · PNY RTX PRO 6000 OEM <https://www.ldlc.com/fiche/PB00715553.html>
 [^23]: Ollama, *Hardware support* ; vLLM, *GPU installation* ; llama.cpp, *SYCL backend*, consultés le 2026-12-07. <https://docs.ollama.com/gpu> · <https://docs.vllm.ai/en/latest/getting_started/installation/gpu/> · <https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/SYCL.md>
 [^24]: OVHcloud, *Cloud GPU* ; Scaleway, *GPU Instances* (tarifs) ; OUTSCALE, *VM Types*, catalogues consultés le 2026-12-14. <https://www.ovhcloud.com/en/public-cloud/gpu/> · <https://www.scaleway.com/en/pricing/gpu/> · <https://docs.outscale.com/en/userguide/VM-Types.html>

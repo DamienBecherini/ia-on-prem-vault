@@ -3,7 +3,7 @@ title: 🗜️ Quantization (4-bit & 8-bit)
 description: Understand the mathematical physics of model compression (GGUF, AWQ, MXFP4) and the Perplexity vs VRAM trade-off.
 sidebar:
   order: 4
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -110,6 +110,8 @@ A classic mistake: preferring a **small unquantized model** over a **large quant
 > [!tip] Golden rule
 > A large quantized model (e.g. **Llama 3.1 70B in Q4_K_M**, ~40 GB, or **Muse Glimmer 30B in K-Quant 24 GB**, −1.0% quality as measured by Meta on 15 benchmarks) is generally far more capable than a small BF16 model (e.g. **Llama 3.1 8B**, ~16 GB), even with aggressive compression [^11].
 
+For an agent, also look at tool calls, which overall scores hide. On Qwen3-1.7B, 4-bit (NF4) raises missed required tool calls from 6.0% to 17.3%, with no effect on Qwen3-4B (7.3% in both cases): the authors ask for 4-bit to be validated model by model, not from a size threshold. On coding agents from 7B to 32B, another study detects no significant accuracy loss in 4-bit (AWQ, GPTQ)[^19]. Neither measures a 27B to 35B GGUF Q4_K_M in an agent loop: test on your own tasks (see [[06-mise-en-oeuvre/evaluate-local-model|Evaluate a local model]]).
+
 ---
 
 ## 📋 The Architect's Advice
@@ -143,3 +145,4 @@ For sovereign on-premise local agent deployments:
 [^16]: NVIDIA Research, *NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB*, 2026-10-15. <https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/>
 [^17]: Mistral AI, *Mistral-Large-4-1T-A52B-NVFP4*, October 2026. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B-NVFP4> · vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B*, consulted 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B>
 [^18]: Hugging Face, *text-generation-inference*, consulted on 2026-12-07. <https://github.com/huggingface/text-generation-inference>
+[^19]: M. Roshaan, M. Aaliyan, S. Bin Zubair, *Compression Breaks Discipline: Quantization Increases Missed Tool Calls in Small Language Models, but Not Mid-Size Ones*, SLM-Agents workshop, NeurIPS 2026 (13 December 2026). <https://neurips.cc/virtual/2026/171153> · A. Mehboob et al., *Beyond Accuracy: How Quantization Affects Coding Agents*, arXiv:2611.02368, 2 November 2026. <https://arxiv.org/abs/2611.02368>

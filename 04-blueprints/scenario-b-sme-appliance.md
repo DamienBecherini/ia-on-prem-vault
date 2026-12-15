@@ -3,13 +3,13 @@ title: "🏢 Scénario B : L'Appliance PME (Mémoire Unifiée)"
 description: Le blueprint idéal pour les PME. Comment servir une équipe de 10 à 50 personnes avec un modèle 70B en utilisant un Mac Studio ou un APU AMD.
 sidebar:
   order: 2
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
 ---
 
-Votre client (une agence d'avocats, un cabinet médical, une PME) a besoin d'un assistant local capable de traiter des documents confidentiels. Le modèle retenu est un LLM lourd : soit un 70B dense quantifié (~40 Go de poids, l'étalon de capacité de ce blueprint), soit — plus rapide sur ce matériel — un MoE léger comme gpt-oss-120b (~70 Go, 34–38 t/s mesurés sur un APU 128 Go) ou un dense de 27–30B comme Qwen3.8-27B (~18 Go en Q4)[^6]. 
+Votre client (une agence d'avocats, un cabinet médical, une PME) a besoin d'un assistant local capable de traiter des documents confidentiels. Le modèle retenu est un LLM lourd : soit un 70B dense quantifié (~40 Go de poids, l'étalon de capacité de ce blueprint), soit — plus rapide sur ce matériel — un MoE léger comme gpt-oss-120b (65 Go ; sur un APU de 128 Go, autour de 50 tokens/s avec llama.cpp à contexte court et 31 à 36 à 32 000 tokens de contexte, d'après des mesures communautaires) ou un dense de 27–30B comme Qwen3.8-27B (~18 Go en Q4)[^6]. 
 
 Comme vu dans le [[04-blueprints/scenario-a-dev-lab|Scénario A]], un PC classique s'effondre à cause du [[00-lexique/offloading|CPU Offloading]]. Acheter un serveur multi-GPU coûte très cher, fait le bruit d'un avion au décollage et consomme énormément d'électricité. La solution la plus élégante en 2026 est l'**Appliance à Mémoire Unifiée**.
 
@@ -103,6 +103,6 @@ Pour dépasser cette contrainte de capacité fixe et rester sur du matériel de 
 [^2]: ServeTheHome & ignasivt (GitHub), *Strix Halo / Gorgon Halo 192GB Unified Memory Benchmarks*, Mai 2026. <https://www.servethehome.com/amd-reveals-ryzen-ai-max-pro-400-series-192gb-ram-for-ai-systems/> · <https://github.com/ignasivt/strix-halo-guide>
 [^3]: Apple, *Mac Studio* — Apple Store France, relevé le 2026-10-09 ; M5 Max GPU 40 cœurs, SSD 512 Go : 48 Go 3 659 €, 64 Go 4 099 €, 128 Go 5 859 € TTC, relevé le 2026-12-11. <https://www.apple.com/fr/shop/buy-mac/mac-studio>
 [^4]: Framework, *The 192GB Framework Desktop is open for pre-order*, 30 septembre 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order> · Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (128 Go 3 889 € TTC, en rupture), relevé le 2026-10-09. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300> · Framework, *Framework Desktop DIY Edition — AMD Ryzen AI Max PRO 400 Series* (192 Go : à partir de 7 659 € TTC, lot 3, expédition en décembre), relevé le 2026-12-14. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax400/configuration/new>
-[^6]: Qwen, *Qwen3.8-27B*, août 2026. <https://huggingface.co/Qwen/Qwen3.8-27B> · Ollama, *qwen3.8*. <https://ollama.com/library/qwen3.8> · ignasivt, *Strix Halo Guide*, relu le 2026-10-10. <https://github.com/ignasivt/strix-halo-guide>
+[^6]: Qwen, *Qwen3.8-27B*, août 2026. <https://huggingface.co/Qwen/Qwen3.8-27B> · Ollama, *qwen3.8*. <https://ollama.com/library/qwen3.8> · ignasivt, *Strix Halo Guide* (gpt-oss-120b : comparaison avec le DGX Spark et mesures de lhl de 2 000 à 32 000 tokens de contexte), relu le 2026-12-15. <https://github.com/ignasivt/strix-halo-guide> · Ollama, *gpt-oss* (`120b` 65 Go), consulté le 2026-12-15. <https://ollama.com/library/gpt-oss/tags>
 [^9]: Ollama, *Release v0.40.0* (MLX utilisé par défaut sur Apple Silicon), octobre 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.0> · ggml-org, *llama.cpp — Release b11521*, 9 octobre 2026. <https://github.com/ggml-org/llama.cpp/releases/tag/b11521>
 [^10]: SGLang Project, *Release v0.5.20*, 18 septembre 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20> · ignasivt, *Strix Halo Guide*, relu le 2026-10-09. <https://github.com/ignasivt/strix-halo-guide>
