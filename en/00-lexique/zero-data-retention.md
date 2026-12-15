@@ -10,58 +10,75 @@ tags:
   - compliance
 sidebar:
   order: 71
-last_modified: "2026-12-13"
-last_verified: "2026-10-10"
-verified_by: "Fable 5.1"
+last_modified: "2026-12-15"
+last_verified: "2026-12-15"
+verified_by: "Opus 5.5"
 ---
 
 ## 📝 Short definition
 
-Contractual clause (*Zero Data Retention*, ZDR) in enterprise API agreements with cloud LLM providers (OpenAI, Anthropic, Mistral, etc.): for the covered models and endpoints, prompts and model outputs are neither retained after the response, nor reused for training, nor subject to routine human review. As of Q4 2026, coverage is negotiated model by model: it is no longer a given for frontier models[^3].
+Contractual commitment (*Zero Data Retention*, "no data retention") of a model provider offering an API: for the covered models and features, it keeps neither your requests nor its responses once the response has been sent. It has to be requested or enabled, it has exceptions, and the customer has no way to verify it.
 
 ## 📖 Detailed definition
 
-Under a ZDR clause, the provider commits to:
+Under a ZDR clause, the content of exchanges is neither stored nor logged after the response. So nothing is left to be read, stolen or handed to a judge, apart from the exceptions below. The provider does keep billing data, however: who called, when, for what volume.
 
-- **not retaining** prompts and responses beyond the processing of the request: no durable storage or logging of the content (except abuse monitoring, see below);
-- **never using** that data for model training or fine-tuning;
-- **excluding any human review** of request content.
+Two related things are not part of it:
 
-This is the minimum contractual bar for organizations that want to use cloud LLM APIs while meeting their GDPR data-processing obligations[^1][^2].
+- **Opting out of training.** A provider can promise not to train its models on your data, and still keep it for 30 days. OpenAI and Anthropic do not train on API data without your agreement, with or without ZDR; at Mistral, opting out is a separate setting[^1][^2][^3].
+- **The data processing agreement** that the GDPR requires for personal data. A ZDR clause does not replace it.
 
-## ⚠️ What ZDR does not cover (as of Q4 2026)
+### Without ZDR, what is kept
 
-- **Frontier models**: since 9 June 2026, Anthropic has designated *Covered Models* (Claude Fable 5 and 5.1, Mythos 5 and 5.1) subject to a minimum 30-day retention on all platforms (API, Bedrock, Google Cloud, Microsoft Foundry); ZDR is unavailable for them, and a ZDR organization must enable retention on the relevant workspace, otherwise the API returns `400`[^3].
-- **Stateful endpoints**: files, batch, agents, conversations, and fine-tuning store by design; OpenAI and Mistral explicitly exclude them from ZDR[^1][^4].
-- **Experimental models**: at Mistral, Labs/Preview models are excluded from ZDR and from the training opt-out (Terms of 25 September 2026)[^4].
-- **Abuse monitoring**: OpenAI grants ZDR only upon approval and, without ZDR, retains up to 30 days of logs; under ZDR, flagged image/file inputs may still be retained for review[^1]. Anthropic is preparing a variant where this data stays in the customer's cloud (*Enterprise Frontier Safeguards*, announced on 1 September 2026)[^3].
-
-## ⚠️ Important nuance: persistence ≠ transit
-
-ZDR addresses data **persistence** at the provider, not **transit**. Data still leaves the organization's infrastructure and transits to the vendor's servers. For organizations that accept no external transit — defense, healthcare with patient identifiers — ZDR is **insufficient**: a fully [[00-lexique/on-premise|on-premise]] deployment (Tier 3) is required.
-
-| Requirement | ZDR cloud | On-premise |
+| Provider | Default rule | To obtain ZDR |
 | :-- | :-- | :-- |
-| No storage at provider | ✅ for covered models/endpoints | ✅ |
-| No transit outside perimeter | ❌ | ✅ |
-| Full control over processing | Partial | ✅ |
+| **Anthropic** | Deletion within 30 days; up to 2 years for a flagged exchange[^4] | Request to the sales team, organization by organization[^2] |
+| **OpenAI** | 30 days of logs, to monitor abuse[^1] | Prior approval, through the sales team[^1] |
+| **Mistral** | 30 days, to monitor abuse[^5] | Reasoned request, paid accounts, at its discretion[^3] |
+| **Amazon Bedrock** | Depends on the model: up to 30 days for Claude Fable, nothing for the Claude models released before Fable 5[^6] | `none` mode, self-service[^6] |
+| **Microsoft Foundry** (OpenAI models on Azure) | A flagged exchange can be stored and reviewed by an employee[^7] | Form, under conditions; closes on 15 January 2027 for GPT-6.2 and later OpenAI models[^7] |
+
+The procedure at Anthropic and Amazon, the case of OpenAI in Europe and the European hosts that keep nothing by default are in [[07-confidentialite/local-agent-remote-model|Local agent, remote model]].
+
+## ⚠️ What ZDR does not cover (December 2026)
+
+- **Anthropic's most powerful models.** Claude Fable and Mythos (versions 5, 5.1 and 5.2), called *Covered Models*, impose at least 30 days of retention on all platforms, except with express authorization. A variant in public beta, *Enterprise Frontier Safeguards*, places this data in storage the customer controls[^8].
+- **Features that store by design**: files, batch processing, hosted agents, conversations. All three vendors exclude them[^1][^2][^3], and nothing guarantees that the API refuses them: at Anthropic, the request goes through and its data falls outside the agreement[^2].
+- **Mistral's experimental models** (*Labs* and *Preview*), excluded from ZDR and from the training opt-out[^9].
+- **Flagged content.** Anthropic can keep for up to two years an exchange that its systems flag[^2]; OpenAI keeps, for review by a person, an image that its filter takes for child sexual abuse material[^1].
+- **The future.** Anthropic offered ZDR on its models, then released the most powerful ones without it from June 2026[^8]. OpenAI reserves the right to exclude a model for a given customer, after notifying them in writing[^1]. Check the list again with each new model.
+
+## ⚠️ Not keeping is not the same as not seeing
+
+ZDR governs what the provider **keeps**, not what it **sees**. Your data still leaves the organization, and the provider processes it in the clear while it answers.
+
+| Requirement | ZDR | Enclave API | On-premise |
+| :-- | :-- | :-- | :-- |
+| Nothing is kept at the provider | ✅ promised, for what is covered | Depends on the offer | ✅ |
+| The provider cannot read | ❌ | ✅ verifiable, with limits | ✅ |
+| Nothing leaves your premises | ❌ | ❌ | ✅ |
+
+For health data, no text says that ZDR exempts you from using an HDS-certified host: see [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]].
 
 ## 💡 Why it matters
 
-For teams that cannot yet migrate to [[00-lexique/on-premise|on-premise]] but must process sensitive data via API, a ZDR clause is an audit prerequisite — not a guarantee of full sovereignty. See [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]] for the full evaluation grid.
-
-As of 4 December 2026, Anthropic's list of *Covered Models* also includes Claude Fable 5.2 and Mythos 5.2[^5]. How to obtain a ZDR clause, and the route through Amazon Bedrock, are described in [[07-confidentialite/local-agent-remote-model|Local agent, remote model]]. A ZDR clause remains a commitment the customer cannot verify: for a technical guarantee, see [[00-lexique/confidential-computing|Confidential computing]].
+The retention period decides what a third party can still obtain. In 2025, a US court barred OpenAI from deleting conversations, including those of the API without a ZDR agreement (see [[07-confidentialite/what-happens-to-your-conversations|What Happens to Your Conversations with an Online AI]]). But ZDR remains a promise: for a technical guarantee, see [[00-lexique/confidential-computing|Confidential computing]]; for nothing to leave, an [[00-lexique/on-premise|on-premise]] model.
 
 ## 🔗 See also
 
-- [[00-lexique/on-premise|On-Premise (AI)]]
-- [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]
+- [[07-confidentialite/local-agent-remote-model|Local agent, remote model]]
 - [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]]
+- [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]
 - [[00-lexique/confidential-computing|Confidential computing]]
+- [[00-lexique/on-premise|On-Premise (AI)]]
 - [[00-lexique/ai-glossary|📖 AI Glossary]]
 
-[^1]: OpenAI, *Your data — data controls in the OpenAI platform*, read on 2026-10-09. <https://developers.openai.com/api/docs/guides/your-data>
-[^2]: Microsoft, *Data, privacy, and security for Foundry Models sold by Azure in Microsoft Foundry*, updated 2026-06-05. <https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy>
-[^3]: Anthropic, *Covered Models*, *API and data retention* and the *Enterprise Frontier Safeguards* announcement (2026-09-01), read on 2026-10-10. <https://support.claude.com/en/articles/15425695-covered-models> · <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention> · <https://www.anthropic.com/news/enterprise-frontier-safeguards>
-[^4]: Mistral AI, *Commercial Terms of Service* and *Can I activate Zero Data Retention (ZDR)?*, read on 2026-10-09. <https://legal.mistral.ai/terms/commercial-terms-of-service> · <https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr>
-[^5]: Anthropic, *API and data retention*, read on 2026-12-04. <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention>
+[^1]: OpenAI, *Data controls in the OpenAI platform*, read on 2026-12-15. <https://developers.openai.com/api/docs/guides/your-data>
+[^2]: Anthropic, *API and data retention*, read on 2026-12-15. <https://platform.claude.com/docs/en/manage-claude/api-and-data-retention>
+[^3]: Mistral AI, *Can I activate Zero Data Retention (ZDR)?*, read on 2026-12-15. <https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr>
+[^4]: Anthropic, *How long do you store my organization's data?*, 1 July 2026, read on 2026-12-15. <https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data>
+[^5]: Mistral AI, *Privacy Policy*, section 5, read on 2026-12-15. <https://legal.mistral.ai/terms/privacy-policy>
+[^6]: AWS, *Amazon Bedrock — Data retention* and *Amazon Bedrock abuse detection*, read on 2026-12-15. <https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html> · <https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html>
+[^7]: Microsoft, *Data, privacy, and security for Foundry Models sold by Azure in Microsoft Foundry* and *Abuse monitoring* ("Modified abuse monitoring"), read on 2026-12-15. <https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy> · <https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/abuse-monitoring>
+[^8]: Anthropic, *Covered Models*, read on 2026-12-15. <https://support.claude.com/en/articles/15425695-covered-models>
+[^9]: Mistral AI, *Commercial Terms of Service*, in force on 25 September 2026, article 4.3, read on 2026-12-15. <https://legal.mistral.ai/terms/commercial-terms-of-service>
