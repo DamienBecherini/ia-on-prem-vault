@@ -1,7 +1,7 @@
 # Scope of the guide
 
-**Draft of 2026-12-10, reviewed by the editor on 2026-12-15** (readers, decisions, what earns a place, size, the
-confidential offers page, the datacenter blueprint); two points stay open at the end. What the guide is for, whom it
+**Written on 2026-12-10, reviewed and validated by the editor on 2026-12-15** (readers, decisions, what earns a
+place, size, the confidential offers page, the datacenter blueprint); two points stay open at the end. What the guide is for, whom it
 serves, what earns a place in it and what does not. The pruning check of `vault-watch-agent` reads this file (`[rules] scope` in
 `vault-watch.toml`) and lists what the guide could drop; an addition should pass the same test before it is written.
 Not reader-facing: the public statement is `projet/guide.md`.

@@ -1,7 +1,7 @@
 ---
 title: "📚 Le guide"
 description: "Présentation du guide Zero to Hero sur l'IA auto-hébergée : à qui il s'adresse, ce qu'il couvre, comment ses informations sont sourcées et sous quelle licence il est publié."
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 ---
 
 > [!tip] En bref
@@ -11,6 +11,7 @@ last_modified: "2026-12-14"
 
 - **Aux dirigeants et responsables** qui se demandent si l'IA locale répond à leurs contraintes de confidentialité et de coût. Chaque article s'ouvre sur un résumé sans jargon.
 - **Aux développeurs et administrateurs** qui découvrent l'IA locale ou la déploient. Le corps des articles reste technique, et chaque terme renvoie à sa fiche de [[00-lexique/ai-glossary|lexique]].
+- **À toute personne** qui utilise un assistant d'IA en ligne et se demande ce que deviennent ses conversations, ou qui veut garder la main sur ses données plutôt que de la laisser aux grands fournisseurs. Le chapitre [[07-confidentialite/index|Confidentialité]], le lexique et le résumé en tête de chaque article se lisent sans bagage technique.
 
 ## Ce qu'il couvre
 

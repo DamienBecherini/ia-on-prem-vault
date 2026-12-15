@@ -1,7 +1,7 @@
 ---
 title: "📚 The guide"
 description: "Overview of the Zero to Hero guide on self-hosted AI: who it is for, what it covers, how its information is sourced and under which licence it is published."
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 ---
 
 > [!tip] In brief
@@ -11,6 +11,7 @@ last_modified: "2026-12-14"
 
 - **Managers and decision-makers** wondering whether local AI meets their confidentiality and cost constraints. Each article opens with a jargon-free summary.
 - **Developers and administrators** discovering or deploying local AI. The body of the articles stays technical, and each term links to its [[00-lexique/ai-glossary|glossary]] entry.
+- **Anyone** who uses an online AI assistant and wonders what becomes of their conversations, or who wants to keep control of their data rather than leave it to the large providers. The [[07-confidentialite/index|Confidentiality]] chapter, the glossary and the summary at the top of each article can be read without a technical background.
 
 ## What it covers
 
