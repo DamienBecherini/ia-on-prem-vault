@@ -3,7 +3,7 @@ title: "🖼️ Multimodalité : Impact Matériel (VRAM & KV Cache)"
 description: "Ce que changent images, documents scannés et audio pour l'infrastructure : encodeurs visuels, coût en VRAM, lien avec le KV Cache et blueprints concernés."
 sidebar:
   order: 6
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -116,6 +116,8 @@ flowchart TD
 > [!tip] Whisper peut tourner en CPU
 > Pour la transcription non-temps-réel (batch), Whisper fonctionne correctement sur CPU avec `whisper.cpp`. La VRAM GPU n'est mobilisée que si vous forcez la transcription GPU pour la latence temps réel.
 
+**En français, Whisper n'est pas le plus précis.** Sur du français lu à voix haute, le classement ASR Leaderboard, hébergé par Hugging Face, mesure 6,36 % de mots erronés (WER) pour Whisper large-v3, 5,42 % pour Parakeet TDT 0.6B v3 et 4,83 % pour Canary 1B v2, deux modèles de NVIDIA sous licence CC BY 4.0. Les meilleurs modèles ouverts du tableau sont Cohere Transcribe (4,05 %) et Voxtral Small 24B (4,13 %), sous Apache 2.0[^6]. Sur la carte de datacenter du banc d'essai, Parakeet est aussi une quinzaine de fois plus rapide que Whisper large-v3. L'écart de précision reste faible, et il vient de textes lus (livres audio, Wikipédia) : rien n'y est mesuré sur de vraies réunions en français. Comparez-les sur vos propres enregistrements ; Meetily propose Whisper et Parakeet (voir [[05-agents-et-assistants-on-prem/assistants-personnels/index|Assistants personnels]]).
+
 **Temps réel : une alternative à Whisper.** Pour sous-titrer une réunion en direct, Mistral publie depuis février 2026 **Voxtral Mini 4B Realtime** (Apache 2.0) : un modèle de transcription nativement en streaming, avec un délai réglable de 80 ms à 2,4 s, 13 langues dont le français (WER de 6,4 % en français à 480 ms de délai selon l'éditeur), servi par vLLM[^5]. Contrairement à Whisper, il ne se pose pas sur CPU : l'éditeur indique un GPU d'au moins 16 Go (poids BF16, ~4,4B paramètres), à prévoir en plus du LLM. Whisper sur CPU reste le bon choix pour le batch ; Voxtral se justifie quand la latence compte. Mistral en décline des variantes par langue (dialectes arabes en octobre 2026).
 
 **Conséquence architecturale :** Whisper peut coexister avec un VLM sur la même machine sans compétition VRAM significative, à condition de ne pas les exécuter simultanément sur GPU. En pipeline asynchrone (transcription → résumé LLM), une séquence est parfaitement viable sur un Blueprint B.
@@ -167,3 +169,4 @@ flowchart TD
 [^3]: OpenAI, *Whisper model card*. <https://github.com/openai/whisper>
 [^4]: vLLM Project, *Production Metrics — KV cache usage*. <https://docs.vllm.ai/en/stable/usage/metrics/>
 [^5]: Mistral AI, *Voxtral Mini 4B Realtime 2602*, Hugging Face, février 2026 ; *Voxtral Mini 4B Realtime Arabic*, 2026-10-08. <https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602> · <https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic>
+[^6]: V. Srivastav et al., *ASR Leaderboard: Towards Reproducible and Transparent Multilingual and Long-Form Speech Recognition Evaluation*, arXiv:2510.06961v4, 2026-03-30 (tableau 4, colonnes FR et RTFx : 1 720 pour Parakeet, 111 pour Whisper ; jeux CoVoST-2, FLEURS et MLS ; mesures sur une NVIDIA A100 80 Go) ; licences : fiches Hugging Face `nvidia/canary-1b-v2`, `nvidia/parakeet-tdt-0.6b-v3`, `CohereLabs/cohere-transcribe-03-2026` et `mistralai/Voxtral-Small-24B-2507`, relevées le 2026-12-15. <https://arxiv.org/abs/2510.06961v4>

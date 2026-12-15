@@ -4,7 +4,7 @@ description: Portail web à installer chez soi pour partager des modèles locaux
 sidebar:
   label: "Open WebUI"
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -35,6 +35,7 @@ prerequisites:
 - **Les outils et fonctions ajoutés exécutent du code sur le serveur**, avec les droits d'Open WebUI, et peuvent installer des paquets Python. À régler : réserver leur création aux personnes de confiance, et `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS=false`[^6][^7].
 - **Une mise à jour peut changer la base de données**, comme la 0.14.0 : sauvegarder avant, et mettre à jour toutes les instances en même temps[^8].
 - **Chaque utilisateur ne peut plus brancher son propre modèle.** Les « Direct Connections » ont disparu en 0.13.4 ; l'application de bureau Tether les remplace, avec une licence Enterprise exigée en organisation[^9].
+- **Une recherche dans les documents réglée pour l'anglais au départ.** Le modèle d'[[00-lexique/embedding|embedding]] par défaut, `all-MiniLM-L6-v2`, n'annonce que l'anglais sur sa fiche[^12]. À régler pour des documents en français : un modèle multilingue (`EMBEDDING_MODEL`, ou *Settings > Documents*), puis « Reindex Vectors », car les documents déjà importés gardent leurs anciens vecteurs. La recherche par mots exacts (`ENABLE_HYBRID_SEARCH`) et le reclassement des passages trouvés (`RERANKING_MODEL`) existent, mais sont éteints au départ[^6].
 - **Avis de sécurité.** 160 avis en 2026, dont un critique et 66 de gravité haute, tous corrigés au 12 décembre ; on y trouve des prises de contrôle de compte par OAuth, des requêtes vers les services internes (SSRF) et des outils lancés au nom d'un autre utilisateur[^10]. La liste a du retard sur les correctifs : la 0.14.0 (7 décembre) corrige des failles que l'éditeur ne décrira qu'une fois leurs numéros attribués, et il recommande de l'installer au plus vite[^8]. Ne jamais figer une version, et appliquer le guide de durcissement officiel[^7].
 
 ## 🔒 Souveraineté et confidentialité
@@ -55,9 +56,10 @@ prerequisites:
 [^3]: Open WebUI, README, consulté le 2026-12-13. <https://github.com/open-webui/open-webui>
 [^4]: Open WebUI, *Release v0.10.0*, 2026-06-29. <https://github.com/open-webui/open-webui/releases/tag/v0.10.0>
 [^5]: Open WebUI, *Release v0.11.0*, 2026-07-27. <https://github.com/open-webui/open-webui/releases/tag/v0.11.0>
-[^6]: Open WebUI Docs, *Environment variable configuration*, entrées `ENABLE_OTEL`, `ENABLE_ADMIN_CHAT_ACCESS`, `CORS_ALLOW_ORIGIN`, `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS`, `OLLAMA_BASE_URL` et `OFFLINE_MODE`, consulté le 2026-12-13. <https://docs.openwebui.com/reference/env-configuration/>
+[^6]: Open WebUI Docs, *Environment variable configuration*, entrées `ENABLE_OTEL`, `ENABLE_ADMIN_CHAT_ACCESS`, `CORS_ALLOW_ORIGIN`, `ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS`, `OLLAMA_BASE_URL` et `OFFLINE_MODE`, consulté le 2026-12-13 ; `EMBEDDING_MODEL`, `ENABLE_HYBRID_SEARCH` et `RERANKING_MODEL`, le 2026-12-15. <https://docs.openwebui.com/reference/env-configuration/>
 [^7]: Open WebUI Docs, *Hardening*, consulté le 2026-12-12. <https://docs.openwebui.com/getting-started/advanced-topics/hardening>
 [^8]: Open WebUI, *Release v0.14.0*, « Security Advisory » et « Database Migrations », 2026-12-07. <https://github.com/open-webui/open-webui/releases/tag/v0.14.0>
 [^9]: Open WebUI, *Open WebUI v0.13.4: AI that does the work, not just answers*, 2026-11-19. <https://openwebui.com/blog/v0-13-4-ai-that-does-the-work-not-just-answers>
 [^10]: Open WebUI, avis de sécurité, dont GHSA-2r4p-jpmg-48f4 (critique, corrigé en 0.9.0), décompte du 2026-12-12. <https://github.com/open-webui/open-webui/security/advisories>
 [^11]: Open WebUI, `Dockerfile`, consulté le 2026-12-12. <https://github.com/open-webui/open-webui/blob/main/Dockerfile>
+[^12]: Sentence Transformers, fiche `all-MiniLM-L6-v2` (`language: en`), consultée le 2026-12-15. <https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2>
