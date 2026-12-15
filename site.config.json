@@ -84,7 +84,18 @@
     }
   },
   "seo": {
-    "noindex": ["00-lexique/**", "!00-lexique/ai-glossary", "!00-lexique/lexicon-index"]
+    "noindex": [
+      "00-lexique/**",
+      "!00-lexique/ai-glossary",
+      "!00-lexique/lexicon-index",
+      "05-agents-et-assistants-on-prem/agents-custodiens/solutions/**",
+      "05-agents-et-assistants-on-prem/assistants-personnels/solutions/**",
+      "05-agents-et-assistants-on-prem/agents-custodiens/github-branches-pr-notifications",
+      "05-agents-et-assistants-on-prem/agents-custodiens/recherche-web-et-sources",
+      "05-agents-et-assistants-on-prem/agents-custodiens/workflow-human-in-the-loop",
+      "projet/**",
+      "!projet/how-it-works"
+    ]
   },
   "feedback": {
     "email": "ia-on-prem@damien.becherini.fr",
