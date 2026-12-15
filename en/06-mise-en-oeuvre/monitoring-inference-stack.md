@@ -3,7 +3,7 @@ title: "📊 Monitoring the inference stack"
 description: What to monitor on a vLLM or Ollama stack with Prometheus and Grafana — GPU metrics, KV Cache, throughput, alerts and traces.
 sidebar:
   order: 6
-last_modified: "2026-12-14"
+last_modified: "2026-12-15"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -175,6 +175,8 @@ For a sovereign on-prem infrastructure, three options:
 > [!warning] Telemetry enabled by default
 > Langfuse and Phoenix send usage statistics to their publisher even when self-hosted (no traces or prompts, according to their documentation). To switch off: `TELEMETRY_ENABLED=false` on all Langfuse containers, `PHOENIX_TELEMETRY_ENABLED=false` for Phoenix. Opik (Apache-2.0) does the same (`OPIK_USAGE_REPORT_ENABLED=false`). Details and sources: [[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent|🧱 Bricks around the agent]].
 
+**Phoenix with several accounts:** use 23.0.0 (11 December 2026) or later. Before it, an ordinary member could have the model providers' API keys stored by the administrator, which members are not allowed to read, sent to a server of their choice[^18].
+
 **Minimal stack for a custodian agent:** Langfuse and an OpenTelemetry collector. Langfuse v4 is no longer a single container: it needs PostgreSQL, ClickHouse, Redis or Valkey and S3 storage (MinIO locally)[^6]. The collector receives traces on two ports (4317 and 4318), to be published on `127.0.0.1` only.
 
 > [!note] Metrics ≠ traces: both are complementary
@@ -237,3 +239,4 @@ The target recovery time depends on the scenario: see [[04-blueprints/scenario-b
 [^15]: Docker Hub, `grafana/grafana-oss` repositories (latest version: 13.0.2, 2026-06-02) and `grafana/grafana` (13.3.2), checked on 2026-12-07. <https://hub.docker.com/r/grafana/grafana-oss/tags>
 [^16]: OpenTelemetry, *Semantic conventions for generative AI systems* and `open-telemetry/semantic-conventions-genai` repository (README: "Status: Development"), accessed 2026-12-08. <https://opentelemetry.io/docs/specs/semconv/gen-ai/> · <https://github.com/open-telemetry/semantic-conventions-genai>
 [^17]: vLLM Project, `vllm/tracing/utils.py` at v0.34.0 · LiteLLM, *OpenTelemetry Integration*, accessed 2026-12-08. <https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/tracing/utils.py> · <https://docs.litellm.ai/docs/observability/opentelemetry_integration>
+[^18]: Arize AI, *GHSA-xffh-vgvr-5fpf*, 2026-12-14 (medium severity, versions < 23.0.0) · *Release arize-phoenix-v23.0.0*, 2026-12-11. <https://github.com/Arize-ai/phoenix/security/advisories/GHSA-xffh-vgvr-5fpf> · <https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0>
