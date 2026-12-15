@@ -1,7 +1,8 @@
 ---
-title: "Jan.ai"
+title: "Jan.ai: chat with a local model"
 description: Open desktop application (Apache-2.0) to chat with a local model, with no statistics unless you accept them; install v0.8.8 at least.
 sidebar:
+  label: "Jan.ai"
   order: 4
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"

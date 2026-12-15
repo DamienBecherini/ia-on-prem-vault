@@ -1,7 +1,8 @@
 ---
-title: "Open WebUI"
+title: "Open WebUI: web portal for local models"
 description: Web portal to install on your own premises to share local models between several users; administrators can read all conversations by default, and security fixes must be followed closely.
 sidebar:
+  label: "Open WebUI"
   order: 2
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"

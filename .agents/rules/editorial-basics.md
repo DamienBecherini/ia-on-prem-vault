@@ -28,6 +28,8 @@ A sheet gives the reader what they need to judge the tool, about 6 to 8 KB: stre
 5. `## 🔒 Souveraineté et confidentialité`: bullets **Données**, **Modèle** (which local servers), **Télémétrie** (or **Journaux**), then **Mises à jour**, **Recherche web**, **Mémoire** when they apply, and **Hors ligne**. Everything that leaves the machine by default goes here, with its setting.
 6. `## 🔗 Voir aussi` on one line, without the pages already in `prerequisites`.
 
+The `title` is the name of the tool followed by what it is, in the language of the page (« Goose : agent ouvert pour modèles locaux », « Goose: open agent for local models »), and `sidebar.label` keeps the name alone for the menu. Outside the lexicon, a French page and its English mirror never share the same title: a search engine shows both.
+
 A rule that holds for every tool of a comparison is written once, in the comparison page.
 
 ## Lisibilité : lecture à trois étages

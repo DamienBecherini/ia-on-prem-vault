@@ -1,7 +1,8 @@
 ---
-title: "Codex CLI"
+title: "Codex CLI : agent de code ouvert d'OpenAI"
 description: Agent de code ouvert d'OpenAI (Apache-2.0), le seul de la sélection qui isole ses commandes et coupe le réseau par défaut ; fonctionne avec Ollama ou LM Studio sans compte, mais envoie par défaut des statistiques d'usage à OpenAI.
 sidebar:
+  label: "Codex CLI"
   order: 3
 last_modified: "2026-12-13"
 freshness: volatile

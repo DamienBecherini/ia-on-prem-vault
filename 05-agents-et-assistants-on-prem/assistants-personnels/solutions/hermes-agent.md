@@ -1,7 +1,8 @@
 ---
-title: "Hermes Agent"
+title: "Hermes Agent : assistant personnel ouvert"
 description: "Assistant personnel ouvert de Nous Research (MIT), joignable par messagerie, avec un moteur local intégré sans compte ; demande avant les commandes dangereuses, mais les exécute sur la machine hôte par défaut."
 sidebar:
+  label: "Hermes Agent"
   order: 8
 last_modified: "2026-12-13"
 freshness: volatile

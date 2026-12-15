@@ -21,6 +21,7 @@
     "text": "Guide de Damien BECHERINI, écrit avec l'aide d'agents IA. L'auteur relit et valide chaque modification avant publication, et chaque chiffre cite sa source primaire. Contenu dédié au domaine public (CC0 1.0).",
     "links": [
       { "label": "Méthode", "href": "/projet/how-it-works/" },
+      { "label": "English version", "href": "/en/" },
       { "label": "Licence", "href": "https://github.com/DamienBecherini/ia-on-prem-vault/blob/main/LICENSE" }
     ],
     "translations": {
@@ -28,6 +29,7 @@
         "text": "A guide by Damien BECHERINI, written with the help of AI agents. The author reviews and approves every change before publication, and every figure cites its primary source. Content dedicated to the public domain (CC0 1.0).",
         "links": [
           { "label": "Method", "href": "/en/projet/how-it-works/" },
+          { "label": "Version française", "href": "/" },
           { "label": "Licence", "href": "https://github.com/DamienBecherini/ia-on-prem-vault/blob/main/LICENSE" }
         ]
       }
@@ -60,6 +62,13 @@
       "/en/05-agents-et-assistants-on-prem/agents-custodiens/solutions/searxng/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent/",
       "/07-confidentialite/index/": "/07-confidentialite/",
       "/en/07-confidentialite/index/": "/en/07-confidentialite/",
+      "/index/": "/",
+      "/en/index/": "/en/",
+      "/05-agents-et-assistants-on-prem/fondations-communes/index/": "/05-agents-et-assistants-on-prem/fondations-communes/",
+      "/en/05-agents-et-assistants-on-prem/index/": "/en/05-agents-et-assistants-on-prem/",
+      "/en/05-agents-et-assistants-on-prem/agents-custodiens/index/": "/en/05-agents-et-assistants-on-prem/agents-custodiens/",
+      "/en/05-agents-et-assistants-on-prem/assistants-personnels/index/": "/en/05-agents-et-assistants-on-prem/assistants-personnels/",
+      "/en/05-agents-et-assistants-on-prem/fondations-communes/index/": "/en/05-agents-et-assistants-on-prem/fondations-communes/",
       "/05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations/": "/07-confidentialite/what-happens-to-your-conversations/",
       "/en/05-agents-et-assistants-on-prem/fondations-communes/what-happens-to-your-conversations/": "/en/07-confidentialite/what-happens-to-your-conversations/",
       "/05-agents-et-assistants-on-prem/fondations-communes/sovereignty-and-privacy/": "/07-confidentialite/sovereignty-and-privacy/",

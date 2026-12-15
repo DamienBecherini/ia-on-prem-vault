@@ -1,7 +1,8 @@
 ---
-title: "Hermes Agent"
+title: "Hermes Agent: open personal assistant"
 description: "Open personal assistant from Nous Research (MIT), reachable through messaging apps, with a built-in local engine and no account; asks before dangerous commands, but runs them on the host machine by default."
 sidebar:
+  label: "Hermes Agent"
   order: 8
 last_modified: "2026-12-13"
 freshness: volatile

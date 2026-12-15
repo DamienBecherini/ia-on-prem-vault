@@ -1,7 +1,8 @@
 ---
-title: "OpenHands"
+title: "OpenHands : plateforme d'agents de développement"
 description: Plateforme d'agents de développement logiciel (Agent Canvas, SDK, sandbox Docker), puissante mais plus lourde à opérer qu'un CLI simple.
 sidebar:
+  label: "OpenHands"
   order: 3
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"

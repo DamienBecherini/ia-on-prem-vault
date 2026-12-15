@@ -1,7 +1,8 @@
 ---
-title: "Jan.ai"
+title: "Jan.ai : discuter avec un modèle local"
 description: Application de bureau ouverte (Apache-2.0) pour discuter avec un modèle local, sans statistiques tant qu'on ne les accepte pas ; à installer en v0.8.8 au moins.
 sidebar:
+  label: "Jan.ai"
   order: 4
 last_modified: "2026-12-13"
 last_verified: "2026-10-10"
