@@ -3,7 +3,7 @@ title: "⚖️ Contrat, qualification, technique : ce que vaut une garantie"
 description: "Ce qu'un contrat, une qualification SecNumCloud, une enclave matérielle et une machine à soi empêchent vraiment, menace par menace, quand une entreprise confie des données sensibles à un hébergeur et à une IA."
 sidebar:
   order: 4
-last_modified: "2026-12-13"
+last_modified: "2026-12-15"
 prices_valid_as_of: "2026-12"
 prerequisites:
   - "07-confidentialite/sovereignty-and-privacy"
@@ -72,9 +72,13 @@ Trois conséquences pratiques :
 - le référentiel n'impose aucun [[00-lexique/confidential-computing|calcul confidentiel]] ;
 - il encadre l'infrastructure, pas ce qu'un service d'IA fait des requêtes (conservation, réutilisation) si ce service n'est pas dans le périmètre qualifié.
 
+Le directeur général de l'ANSSI l'a redit sous serment à l'Assemblée nationale, le 30 avril 2026 : « SecNumCloud ne garantit pas la protection des données contre l'opérateur de cloud, mais par celui-ci contre des tiers, et impose qu'il soit européen. »[^15]
+
+Le même chapitre du référentiel rappelle que la virtualisation « ne doit pas être considérée comme un mécanisme de cloisonnement équivalent à une séparation physique »[^1]. Une machine virtuelle peut partager son serveur avec celles d'autres clients. Si ce voisinage vous gêne, demandez un serveur dédié, et vérifiez qu'il est dans le périmètre qualifié.
+
 ### Les offres qualifiées utiles à l'IA
 
-Au catalogue de l'ANSSI mis à jour le 3 décembre 2026, quinze prestataires ont au moins un service qualifié[^2]. Pour louer de l'infrastructure : OVHcloud (Bare Metal Pod, SNC Cloud Platform), Outscale, Cloud Temple, NumSpot, S3NS, Orange Business, Worldline, Free Pro, Cegedim, Ecritel et Magellan. Scaleway et Bleu n'y figurent pas à cette date.
+Au catalogue de l'ANSSI mis à jour le 14 décembre 2026, quinze prestataires ont au moins un service qualifié[^2]. Pour louer de l'infrastructure : OVHcloud (Bare Metal Pod, SNC Cloud Platform), Outscale, Cloud Temple, NumSpot, S3NS, Orange Business, Worldline, Free Pro, Cegedim, Ecritel et Magellan. Scaleway et Bleu (technologie Microsoft) n'y figurent pas à cette date : l'ANSSI les range parmi les qualifications en cours[^16]. « En cours » n'est pas « qualifié » : rien ne garantit l'issue ni la date.
 
 Aucune ligne du catalogue ne nomme une carte graphique ou un modèle de langage : demandez à l'hébergeur le texte de sa décision de qualification et vérifiez que le service qui vous intéresse y est.
 
@@ -94,6 +98,14 @@ Deux limites à garder en tête :
 
 - **Un contrat ne lie pas un État.** Aucune clause ne dispense un hébergeur d'obéir à la loi dont il relève.
 - **SecNumCloud ne vise que le droit non européen.** Une réquisition régulière d'un juge français s'impose à un hébergeur qualifié comme à vous.
+
+### L'autre risque : la coupure du service
+
+Une loi étrangère peut aussi forcer un fournisseur à **couper** son service, par exemple au titre du contrôle des exportations[^15]. Chiffrer n'y change rien : vos données restent secrètes, mais vous n'y avez plus accès. Le directeur général de l'ANSSI le dit ainsi : « le chiffrement ne protège pas du Cloud Act et encore moins d'un *kill switch* »[^15].
+
+SecNumCloud réduit ce risque. Un fournisseur non européen qui participe au service doit laisser à l'hébergeur une « autonomie d'exploitation continue », sauf s'il est lui-même qualifié : l'hébergeur doit pouvoir maintenir le service par ses propres moyens, ou avec des prestations que proposent au moins deux autres sociétés (exigence 19.6.d)[^1]. Restent les mises à jour : en être privé longtemps poserait « un problème majeur, quel que soit le modèle de cloud », car la sécurité se dégrade vite[^15].
+
+Chez vous, un modèle à poids ouverts déjà téléchargé continue de fonctionner sans l'accord de personne. Ses logiciels, eux, ont besoin de mises à jour comme les autres.
 
 ---
 
@@ -123,8 +135,10 @@ Autrement dit, face à une exploitation délibérée par l'hébergeur ou par l'u
 | Menace | Contrat seul | SecNumCloud | Enclave matérielle | Machine à soi |
 | :-- | :-- | :-- | :-- | :-- |
 | Administrateur curieux ou négligent | Dissuade | **Réduit** (accès encadré et journalisé) | **Empêche** l'accès par logiciel | Sans objet : le risque devient interne |
-| Ordre d'un État non européen | Aucun effet | **Réduit fortement** | Réduit : l'hébergeur ne peut remettre que ce qu'il peut lire | **Réduit** : c'est à vous que la demande serait adressée |
+| Ordre d'un État non européen | N'empêche rien ; peut prévoir que l'hébergeur vous prévienne, si la loi le lui permet | **Réduit fortement** | Réduit : l'hébergeur ne peut remettre que ce qu'il peut lire. Reste l'ordre adressé à celui qui détient la clé ou qui publie le logiciel de l'enclave | **Réduit** : c'est à vous que la demande serait adressée |
+| Coupure du service imposée de l'étranger | N'empêche rien | **Réduit** (autonomie d'exploitation) | Aucun effet : l'enclave protège le secret, pas la disponibilité | **Réduit** : le modèle déjà installé continue de tourner |
 | Réquisition française ou européenne | Aucun effet | Aucun effet | Limite ce que l'hébergeur peut remettre | Vous êtes saisi directement |
+| Sous-traitant inconnu de vous | Interdit sans votre autorisation écrite (elle peut être générale), pour les données personnelles (RGPD, article 28)[^10] | **Réduit** : tiers identifiés dans le contrat (19.1.b) ; pas d'accès technique pour un tiers non européen (19.6.c)[^1] | Réduit : le sous-traitant ne lit pas par logiciel, mais peut avoir accès au matériel | Pas d'hébergeur ; reste le prestataire qui entretient votre machine |
 | Piratage de l'hébergeur | Répare après coup | **Réduit** (durcissement, audits) | Réduit pour les données en cours de traitement | Toute la défense repose sur vous |
 | Exploitation délibérée par l'hébergeur | Dissuade | Dissuade | **Réduit fortement** : bloque la lecture par logiciel ; ne suffit pas face à des attaques ciblées (accès physique, micrologiciel) | **Empêche** : il n'y a pas d'hébergeur |
 | Conservation ou réutilisation par le service d'IA | À écrire dans le contrat | Non couvert hors périmètre | Réduit pendant le traitement | **Maîtrisé** : modèle et journaux locaux |
@@ -144,14 +158,14 @@ L'ANSSI a publié sa position sur le calcul confidentiel le 17 octobre 2025 : il
 
 ## ✅ Que retenir
 
-- Une qualification est une bonne réponse à trois risques courants : l'ordre étranger, la négligence, la sous-traitance en cascade. Ce n'est pas une réponse à un hébergeur qui voudrait vous nuire.
+- Une qualification est une bonne réponse à quatre risques : l'ordre étranger, la coupure décidée à l'étranger, la négligence, la sous-traitance en cascade. Ce n'est pas une réponse à un hébergeur qui voudrait vous nuire.
 - Posez la question par donnée, pas par outil : qu'arrive-t-il si ce document est lu par un tiers sans que vous le sachiez ? Si la réponse est « rien de grave », un engagement contractuel suffit. Si elle est « nous perdons le marché », il faut une garantie technique.
 - Les garanties techniques existent sans acheter un serveur de calcul : voir [[07-confidentialite/local-agent-remote-model|Agent chez soi, modèle par API]].
 
 ---
 
 [^1]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud) — référentiel d'exigences*, version 3.2 du 8 mars 2022, lu le 2026-12-04. <https://cyber.gouv.fr/sites/default/files/document/secnumcloud-referentiel-exigences-v3.2.pdf>
-[^2]: ANSSI, *Catalogue des produits et services certifiés, qualifiés et agréés*, édition de décembre 2026, mise à jour du 2026-12-03. <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
+[^2]: ANSSI, *Catalogue des produits et services certifiés, qualifiés et agréés*, édition de décembre 2026, mise à jour du 2026-12-14, lu le 2026-12-15. <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
 [^3]: ANSSI, décision de qualification n° 2057/ANSSI/SDE/NP du 17 décembre 2025, *Cloud de confiance S3NS* (validité de trois ans, « protection vis-à-vis du droit extra-européen »). <https://messervices.cyber.gouv.fr/visas/2025_2057_np.pdf>
 [^5]: États-Unis, 18 U.S.C. § 2713, ajouté par le *CLOUD Act* (Pub. L. 115-141, 23 mars 2018). <https://www.govinfo.gov/link/uscode/18/2713>
 [^6]: Sénat, commission d'enquête sur les coûts et les modalités effectifs de la commande publique, audition de MM. Anton Carniaux et Pierre Lagarde (Microsoft France), compte rendu du 10 juin 2025. <https://senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html>
@@ -163,3 +177,5 @@ L'ANSSI a publié sa position sur le calcul confidentiel le 17 octobre 2025 : il
 [^12]: Projet d'arrêté approuvant le référentiel de certification des hébergeurs de données de santé (version 2), notification 2023/0682/FR à la Commission européenne : stockage dans l'Espace économique européen, information du client sur « une éventuelle sujétion à une réglementation extra-communautaire », et choix « de ne pas s'aligner, à date, sur les exigences en termes d'immunité extra-territoriale » de SecNumCloud 3.2 ; lu le 2026-12-04. <https://technical-regulation-information-system.ec.europa.eu/it/notification/25159/text/D/FR>
 [^13]: Agence du numérique en santé, *Référentiel de certification Hébergeur de données de santé (HDS) — Exigences*, document de travail de la version 2.1, qui montre les écarts avec la version 2.0 approuvée par l'arrêté du 26 avril 2024 : exigences 28, 23-2 et 31 (information du public) ; lu le 2026-12-04. <https://esante.gouv.fr/produits-services/cybersecurite/hds>
 [^14]: ANSSI, *Technical Position Paper on Confidential Computing*, version 1.0, publié le 17 octobre 2025, lu le 2026-12-05. <https://messervices.cyber.gouv.fr/guides/en-technical-position-paper-confidential-computing>
+[^15]: Assemblée nationale, commission d'enquête sur les dépendances structurelles et les vulnérabilités systémiques dans le secteur du numérique, audition de M. Vincent Strubel, directeur général de l'ANSSI, compte rendu n° 35 du 30 avril 2026 (pages 4 et 8), lu le 2026-12-15. <https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/cenum/l17cenum2526035_compte-rendu.pdf>
+[^16]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud)*, liste des prestataires en cours de qualification, lue le 2026-12-05. <https://cyber.gouv.fr/secnumcloud>
