@@ -3,7 +3,7 @@ title: "📊 Monitoring de la stack d'inférence"
 description: Quoi surveiller sur une stack vLLM ou Ollama avec Prometheus et Grafana — métriques GPU, KV Cache, débit, alertes et traces.
 sidebar:
   order: 6
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -60,7 +60,7 @@ vLLM expose ses métriques sur `GET /metrics`[^1]. Voici celles à surveiller en
 | Métrique | Description | Seuil d'alerte |
 | :-- | :-- | :-- |
 | `vllm:num_requests_running` | Requêtes en cours de traitement | > 80% de `--max-num-seqs` |
-| `vllm:num_requests_waiting` | Requêtes en file d'attente | > 0 pendant > 30 s |
+| `vllm:num_requests_waiting` | Requêtes en file d'attente | > 0 pendant 1 min |
 | `rate(vllm:generation_tokens_total[1m])` | Débit de génération en tokens/s (dérivé du compteur ; la jauge V0 `avg_generation_throughput_toks_per_s` a disparu)[^1] | < seuil défini par usage |
 | `vllm:prompt_tokens_total` | Tokens de prompt traités (cumulé) | — (trend) |
 | `vllm:generation_tokens_total` | Tokens générés (cumulé) | — (trend) |
@@ -205,7 +205,7 @@ Fréquences suggérées : un snapshot de Qdrant et une sauvegarde de Milvus chaq
 
 ### Procédure de reprise
 
-1. **Redémarrer le conteneur** vLLM ou Ollama → rechargement des poids depuis SSD (~15–120 s selon modèle)
+1. **Redémarrer le conteneur** vLLM ou Ollama → les poids se rechargent depuis le SSD, en quelques secondes ou plusieurs minutes selon la taille du modèle et le disque (durées dans le [[04-blueprints/scenario-d-datacenter|Scénario D]])
 2. **Restaurer Qdrant** depuis le dernier snapshot → `PUT /collections/{name}/snapshots/recover`
 3. **Restaurer SQLite** → copier le fichier `.db` de sauvegarde à la place du fichier corrompu
 4. **Vérifier** l'endpoint de santé (`/health` ou `/v1/models`)

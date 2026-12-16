@@ -3,7 +3,7 @@ title: "🧩 Multi-GPU Workstations: NVIDIA, PCIe, and VRAM"
 description: "Understand when multiple discrete GPUs truly help on-premise AI inference, and why interconnect often matters more than card count."
 sidebar:
   order: 2
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -74,44 +74,13 @@ Between the 32 GB consumer card and the 96 GB RTX PRO 6000, intermediate cards n
 
 At 32 GB, the Intel and AMD cards cost three to four times less than an RTX 5090 in France, for about a third of its bandwidth: on the same model, expect roughly three times fewer tokens per second (see [[01-fondations/memory-bandwidth|Memory Bandwidth]]). Their software stack is less mature than CUDA: check that your inference engine supports them before buying.
 
-### 2. SaaS Inference Servers (L40S, A100)
+#### How far a workstation goes
 
-Between PCIe workstation towers and HGX datacenter nodes, there is a category often overlooked but central for sovereign deployments at team or SaaS scale: the **rack inference server**, optimized to serve 10 to 200 simultaneous users at a controlled cost per token.
+When the data must stay with you, including on an isolated network, datacenter GPUs are not mandatory: a workstation with one or two RTX 6000 Ada (48 GB), or one RTX PRO 6000 (96 GB), can serve a team. The number of people depends on the model, the length of the exchanges and the number of simultaneous requests: measure it with your own workload before buying a second machine.
 
-| GPU | VRAM | Bandwidth | Native FP8 | Positioning |
-| :-- | :-- | :-- | :-- | :-- |
-| **NVIDIA L40S** | 48 GB GDDR6 | 864 GB/s | ✅ Yes (Ada Lovelace) | SaaS inference — best cost/token in production |
-| **NVIDIA A100 (80 GB)** | 80 GB HBM2e | 2,000 GB/s | ❌ No (FP16 max) | Solid legacy; absent from the GPU catalogues of OVHcloud, Scaleway and Outscale as of 2026-12-14 [^24] |
-| **NVIDIA A100 (40 GB)** | 40 GB HBM2e | 1,555 GB/s | ❌ No | Capacity/cost compromise for 13–34B models |
-| RTX 6000 Ada / RTX 5090 | 48 / 32 GB | 960 / 1,792 GB/s | ✅ (Ada Lovelace) / ✅ (Blackwell) | On-prem client air-gapped (client-supplied hardware); RTX 5090 above $6,000 in the United States in Q4 2026 [^11] |
+For a service open day and night to many users, the question becomes one of chassis, cooling and support: see [[02-materiel/gpu-rack-servers|GPU rack servers]], which also compares the L40S and the A100.
 
-#### The NVIDIA L40S — the "hidden gem" of inference as of Q4 2026
-
-The L40S (Ada Lovelace architecture) is often underestimated because it lacks HBM bandwidth like an H100. It compensates with two decisive advantages for production inference[^7]:
-
-1.  **4th-generation Tensor Cores with native FP8:** FP8 quantization of the model and [[00-lexique/kv-cache|KV Cache]] is native, without software workarounds. 4th-generation Tensor Cores (Ada as well as Hopper) execute FP8 natively; the L40S's advantage over the H100 is not the format but the **acquisition cost and power draw (350 W, PCIe)** for quantized models ≤ 70B[^7].
-2.  **Best cost/token in inference:** MLPerf Inference Datacenter results publish per-system throughput (and, optionally, power), never a cost per token; set against list prices, L40S systems offer a competitive cost per token versus the A100 for quantized 70B models — a ratio to recompute with current prices[^8].
-
-A bare-metal server with two L40S cards (96 GB total VRAM) is the reference topology for hosting a 70B model in FP8 quantization and serving 20 to 80 simultaneous users with [[00-lexique/ttft|TTFT]] < 2 s.
-
-#### The A100 — the historical workhorse
-
-The A100 was long the most widespread datacenter GPU at French sovereign hosts. As of 2026-12-14, the public GPU catalogues of OVHcloud, Scaleway and Outscale no longer list it: all three offer the H100, OVHcloud and Scaleway the L40S [^24]. Its immense HBM2e bandwidth compensates for the lack of native FP8 for FP16 or BF16 models. It remains relevant for:
-- Models not yet available with optimized FP8.
-- Servers already in place, and hosts that still rent it.
-
-NVIDIA has not retired any of these cards from AI Enterprise support (Infra 8.1, May 2026); only V100, RTX 4000 SFF Ada, RTX A4000, and the Quadro RTX cards are dropped [^16].
-
-#### RTX Workstation for On-Prem Client (Tier Air-Gapped)
-
-When a client deploys the stack on **its own hardware** (Tier 3 / air-gapped), it is not always necessary to impose datacenter GPUs: a workstation with one or two RTX 6000 Ada cards (48 GB PCIe) or one RTX PRO 6000 (96 GB, ~$16,000 in Q3 2026) is enough to serve internal requests for a team of 10 to 30 people, provided the inference engine (vLLM or SGLang) is configured correctly.
-
-> [!warning] RTX workstation ≠ SLA guarantee
-> Without NVLink or HBM, RTX workstation cards cannot match L40S throughput under concurrent load. They suit moderate on-site use, not multi-tenant SaaS with strict SLAs.
-
----
-
-### 3. NVLink / NVSwitch Servers
+### 2. NVLink / NVSwitch Servers
 
 NVIDIA datacenter servers change category: in an HGX/DGX system, GPUs can communicate via **NVLink** and **NVSwitch** rather than PCIe alone.
 
@@ -185,7 +154,7 @@ vLLM recommends combining tensor and pipeline parallel when the model exceeds a 
 | Quantized 70B LLM, low noise, large RAM | APU / unified memory | Simple, high capacity, no RAM→VRAM copy |
 | Model fits in 48–96 GB VRAM | Single workstation GPU | Simple, fast, little synchronization |
 | Several users / several models | Multi-GPU replication | Each GPU serves independent load |
-| Sovereign SaaS, 10–200 users, optimized cost/token | L40S server | Native FP8, best inference TCO, offered by OVHcloud and Scaleway [^24] |
+| Service open around the clock to many users | L40S or H100 rack server, bought or rented | Designed to run day and night; details in [[02-materiel/gpu-rack-servers\|GPU rack servers]] |
 | Model too large for one card, same node | Multi-GPU with TP/PP | Possible if the engine supports sharding |
 | Very large models, low latency, production | NVLink/NVSwitch server | Inter-GPU fabric suited to frequent communication |
 
@@ -202,7 +171,7 @@ For sovereign on-premise deployment:
 1. **Start from service needs, not GPU count.** A single user on a dense large model has different constraints than a multi-user server.
 2. **Prefer single GPU when the model fits.** One RTX PRO 6000 Blackwell 96 GB can be simpler than a 2 × 48 GB station for a model that fits in 96 GB [^2].
 3. **Use PCIe multi-GPU for throughput.** Several cards can serve multiple replicas or models with little inter-card communication.
-4. **For sovereign SaaS or multi-user service, evaluate the L40S.** A bare-metal 2× L40S server offers the best inference TCO for a 70B model in production. At French sovereign hosts, the choice in Q4 2026 is between the L40S and the H100: the A100 is no longer in their public catalogue [^24].
+4. **For a multi-user service, also compare renting.** At French hosts, the choice in Q4 2026 is between the L40S and the H100: the A100 is no longer in their public catalogue [^24]. Compute the cost with your volumes: [[04-blueprints/tco-comparison|💰 What it costs]].
 5. **Reserve demanding tensor parallel for fast interconnect.** vLLM and TensorRT-LLM support TP, but docs stress network/interconnect to avoid communication dominating [^5][^6].
 6. **Do not confuse workstation and datacenter.** NVLink/NVSwitch radically changes the profile but belongs mainly to compatible NVIDIA server platforms [^3].
 
@@ -239,15 +208,12 @@ At Hot Chips (2026-08-24), Intel detailed **Crescent Island**, a 350 W air-coole
 [^4]: PCI-SIG, *PCI Express 5.0 FAQ* (32 GT/s per lane, double PCIe 4.0). <https://pcisig.com/faq?field_category_value%5B%5D=pci_express_5.0>
 [^5]: NVIDIA TensorRT-LLM, *Parallelism in TensorRT LLM* (TP, PP, DP, EP, CP). <https://nvidia.github.io/TensorRT-LLM/features/parallel-strategy.html>
 [^6]: vLLM, *Parallelism and Scaling*. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
-[^7]: NVIDIA, *L40S Product Page*, re-read on 2026-10-09. <https://www.nvidia.com/en-us/data-center/l40s/>
-[^8]: MLCommons, *MLPerf Inference: Datacenter*, re-read on 2026-10-10. <https://mlcommons.org/benchmarks/inference-datacenter/>
 [^9]: Tenstorrent, *vLLM TT Plugin* (README), accessed 2026-12-14. <https://github.com/tenstorrent/vllm-tt-plugin> · Tenstorrent, `tenstorrent/vllm` repository (deprecation notice at the top of the README), accessed 2026-12-14. <https://github.com/tenstorrent/vllm>
 [^10]: Tom's Hardware, *Nvidia doubles RTX PRO 6000 Blackwell's MSRP to a staggering $16,000* (96 GB, pre-orders under $8,000 in 2025), August 2026. <https://www.tomshardware.com/pc-components/gpus/nvidia-doubles-rtx-pro-6000-blackwells-msrp-to-a-staggering-usd16-000-96gb-card-started-pre-orders-below-usd8-000-last-year>
 [^11]: Tom's Hardware, *Nvidia's RTX 5090 vanishes from online retail in the US — third-party sellers now demand as much as $9,500* (MSRP $1,999), 14 September 2026. <https://www.tomshardware.com/pc-components/gpus/nvidias-rtx-5090-vanishes-from-online-retail-in-the-us-third-party-sellers-now-demand-as-much-as-usd9-500-for-nvidias-fastest-gpu> · TweakTown, *NVIDIA RTX 5090 returns to Newegg stock, but prices start at over 3x MSRP*, 15 November 2026. <https://www.tweaktown.com/news/114681/nvidia-rtx-5090-returns-to-newegg-stock-but-prices-start-at-over-3x-msrp/index.html> · NVIDIA, *GeForce RTX 5090* (32 GB GDDR7, 512-bit bus, 575 W). <https://www.nvidia.com/fr-fr/geforce/graphics-cards/50-series/rtx-5090/>
 [^12]: NVIDIA Newsroom, *NVIDIA Announces Financial Results for Second Quarter Fiscal 2027*, 26 August 2026. <https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027>
 [^13]: ServeTheHome, *Intel Crescent Island 160GB to 480GB LPDDR5X AI GPU at Hot Chips 2026*, 24 August 2026. <https://www.servethehome.com/intel-crescent-island-160gb-to-480gb-lpddr5x-ai-gpu-at-hot-chips-2026/>
 [^15]: Tenstorrent, *Blackhole* — product page, captured 2026-10-10. <https://tenstorrent.com/hardware/blackhole>
-[^16]: NVIDIA, *NVIDIA AI Enterprise — End-of-Life Notices*, re-read on 2026-10-10. <https://docs.nvidia.com/ai-enterprise/lifecycle/latest/eol-notices.html>
 [^17]: vLLM Project, *Release v0.30.0*, 22 September 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.30.0>
 [^18]: NVIDIA, *RTX PRO 5000 Blackwell*, accessed 2026-12-07. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/>
 [^19]: NVIDIA, *RTX PRO 5500 Blackwell*, accessed 2026-12-07. <https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5500/>

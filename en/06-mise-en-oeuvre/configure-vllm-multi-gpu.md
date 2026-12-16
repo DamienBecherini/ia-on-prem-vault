@@ -3,7 +3,7 @@ title: "⚙️ Configure vLLM for multi-GPU production"
 description: Tensor parallelism, multi-node deployment with Ray and critical production parameters for vLLM on NVIDIA GPUs.
 sidebar:
   order: 5
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -41,9 +41,9 @@ vLLM reserves the indicated fraction of VRAM for the whole engine (weights, acti
 > If a client sends a prompt + history that exceeds `--max-model-len`, vLLM **rejects the request** with `HTTP 400 Bad Request: prompt is too long (X tokens > Y max)`. It does **not** truncate text automatically.
 >
 > **Solutions:**
-> - **LiteLLM gateway**: enable `trim_messages: true` in `litellm_config.yaml` → LiteLLM removes oldest history turns before sending to the engine.
+> - **LiteLLM gateway**: with `enable_pre_call_checks: true` and `context_window_fallbacks`, a request that is too long goes to a model with a larger context. To shorten the history, `trim_messages` is a function of LiteLLM's Python library, to be called in your application: it is not a proxy setting[^17].
 > - **Client side**: count tokens before send (`tiktoken` or `transformers.AutoTokenizer`) and show an explicit business message ("Document too long — limit: ~6,000 words").
-> - **Prompt engineering**: enforce a reasonable `max_tokens` in the system prompt so long replies do not gradually fill history.
+> - **Response length**: set `max_tokens` in each request, so that long replies do not gradually fill the history. Written in the system prompt, it is only an instruction.
 
 ### Quantized models (AWQ / GPTQ / FP8)
 
@@ -155,3 +155,4 @@ Run vLLM under a dedicated user, listening on the machine only (`--host 127.0.0.
 [^13]: vLLM Project, *Release v0.31.0*, 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
 [^15]: vLLM Project, *Release v0.32.0* (fixes CVE-2026-115917, vLLM ≤ 0.31.x), 18 October 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.32.0> · <https://github.com/vllm-project/vllm/pull/61009>
 [^16]: vLLM Project, *Release v0.34.0*, 16 November 2026 · PR #56492 *[Core] Extensible KV cache*. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · <https://github.com/vllm-project/vllm/pull/56492>
+[^17]: LiteLLM, *Trimming Input Messages*, *Proxy — All settings* and *Fallbacks*, accessed 2026-12-15. <https://docs.litellm.ai/docs/completion/message_trimming> · <https://docs.litellm.ai/docs/proxy/config_settings> · <https://docs.litellm.ai/docs/proxy/reliability>

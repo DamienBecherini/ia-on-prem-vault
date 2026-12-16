@@ -3,7 +3,7 @@ title: "🗺️ Choisir son modèle local"
 description: Guide pratique pour naviguer le paysage des LLM open weights — familles, tailles, spécialisations et correspondance avec les scénarios on-premise.
 sidebar:
   order: 4
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -38,7 +38,7 @@ Voir [[01-fondations/quantization-4bit-8bit|Quantification]] pour calculer l'emp
 | 16 Go | MiniCPM5-15B-A2.5B (9,1 Go, llama.cpp b12847 ou plus récent ; pas encore dans la bibliothèque Ollama)[^26] ou Gemma 4 12B (8,0 Go)[^30] | Pas de prix relevé par le guide |
 | 24 Go | Qwen3.8-27B (18 Go)[^31], Inkling 2 Mini (19 Go ; l'éditeur recommande 32 Go)[^27] ou Gemma 4 31B (19 Go)[^30] ; Qwen4-35B-A3B en Q4, sans marge (21 à 25 Go en mémoire, sa table n-gram restant sur le SSD)[^32] ; malgré son nom, Nemotron 3.5 Bolt 74B-A9B « 24GB » n'a pas de recette NVIDIA pour une carte de 24 Go (la plus légère : 28 Go, pour un GPU de 32 Go ou plus)[^21] | Aucune carte neuve de 24 Go relevée. Carte neuve de 32 Go seule : de 2 399,95 € (Intel Arc Pro B70) à 9 299,95 € (RTX 5090), le 7 décembre 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Stations Multi-GPU]] |
 | 48 Go | Qwen4-35B-A3B en Q4 avec de la marge pour le contexte, ou en Q8 (41 Go en mémoire)[^32] ; Qwen3.8-27B en Q8 (30 Go)[^31] ; Inkling 2 Mini en Q8 (27,8 Go)[^27] | Carte de 48 Go seule : 10 939,96 € (RTX PRO 5000), le 7 décembre 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Stations Multi-GPU]]. Ou une machine à mémoire unifiée de 64 Go, dont le système garde une part : de 2 209 € (Framework Desktop en kit, sans SSD, en rupture de stock) à 4 099 € (Mac Studio M5 Max), le 11 décembre 2026[^35][^36] → [[04-blueprints/scenario-a-dev-lab\|🛠️ A — Labo Dev]] |
-| 80 Go (H100) | 70B en FP8/Q8 (~70 Go, contexte court) ou jusqu'à ~120B en Q4 (≈ 0,55–0,6 octet/paramètre, contexte court)[^7] | Location : 2,80 € HT de l'heure la H100 chez OVHcloud, le 7 décembre 2026[^37] → [[04-blueprints/tco-comparison\|💰 Combien ça coûte]]. Achat : carte de 84 Go seule, 16 469,95 € (RTX PRO 5500), le 7 décembre 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Stations Multi-GPU]] |
+| 80 Go (H100) | 70B en FP8/Q8 (~70 Go, contexte court) ou jusqu'à ~120B en Q4 (≈ 0,55–0,6 octet/paramètre, contexte court) | Location : 2,80 € HT de l'heure la H100 chez OVHcloud, le 7 décembre 2026[^37] → [[04-blueprints/tco-comparison\|💰 Combien ça coûte]]. Achat : carte de 84 Go seule, 16 469,95 € (RTX PRO 5500), le 7 décembre 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Stations Multi-GPU]] |
 | 96 Go | Qwen4-35B-A3B en FP8 officiel (60 Go)[^28] ou gpt-oss-120b (65 Go)[^29] ; Qwen3.5-122B-A10B (81 Go) laisse peu de place au cache[^24] | Carte de 96 Go seule : 19 369,94 € (RTX PRO 6000), le 7 décembre 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Stations Multi-GPU]] |
 | 128–160 Go (APU) | 70B Q8 ou ~150–230B en Q4 selon la mémoire allouable au GPU et la marge KV | Machine complète de 128 Go : de 3 889 € (Framework Desktop en kit, sans SSD, en rupture de stock) à 5 859 € (Mac Studio M5 Max), le 11 décembre 2026[^35][^36] → [[04-blueprints/scenario-b-sme-appliance\|🏢 B — Appliance PME]] |
 
@@ -128,7 +128,7 @@ Règle pratique (T4 2026) :
 | :-- | :-- | :-- |
 | Complétion de code dans un IDE | Granite 4.2 8B[^9] | Qwen3.8-27B[^7] |
 | Agent custodien (corrections contrôlées) | Qwen3.8-27B[^7] | Muse Glimmer 30B[^8] |
-| Agent autonome (maintenance régulière) | Qwen3.8-27B (Apache 2.0, 262k)[^7] | Muse Glimmer 30B (Apache 2.0, SWE-bench Verified 76,0)[^8] ou Granite 4.2 30B (Apache 2.0)[^9] |
+| Agent autonome (maintenance régulière) | Qwen3.8-27B (Apache 2.0, 262k)[^7] | Muse Glimmer 30B (Apache 2.0)[^8] ou Granite 4.2 30B (Apache 2.0)[^9] |
 
 > [!warning] Le piège du 7B généraliste pour les agents
 > Un modèle 7B/8B généraliste peut répondre à une question de code, mais il rate souvent les search-and-replace, corrompt des frontmatter YAML, ou boucle sur des corrections partielles. La souveraineté de l'infrastructure ne compense pas un modèle trop faible pour la tâche. Voir [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|Agents de code]] et [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|Architecture cible]].
@@ -149,7 +149,7 @@ En contrepartie :
 - ils sont surdimensionnés pour les tâches simples (extraction, classification, chat).
 
 > [!note] Conseil
-> Utilisez un modèle de raisonnement uniquement si votre tâche l'exige. Pour un assistant RAG conversationnel, un bon 70B généraliste est plus rapide et tout aussi précis.
+> Utilisez un modèle de raisonnement uniquement si votre tâche l'exige. Pour un assistant qui répond à partir de vos documents, commencez sans raisonnement (ou avec l'effort au minimum) : la réponse arrive plus vite. Ne l'activez que si vos propres tests montrent un gain.
 
 ---
 

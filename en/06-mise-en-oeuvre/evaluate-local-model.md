@@ -3,11 +3,14 @@ title: "🧪 Evaluate a local model"
 description: Practical protocol to compare local LLMs on quality, factuality, hallucinations, RAG, code editing, and performance.
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
 ---
+
+> [!tip] In brief
+> A public leaderboard helps rule models out, not choose yours. First write down your acceptance thresholds, gather questions drawn from your own work with the expected answers, then measure quality, invented answers and speed on your own machine. The protocol has seven steps, further down.
 
 Choosing a local model is not about picking the first name at the top of a leaderboard. A model can excel at math, be mediocre at domain-specific French, fast but hallucinated, or very good at RAG but risky for editing a repository.
 
@@ -244,7 +247,7 @@ All of these install locally and talk to Ollama or vLLM. Status as of 7 December
 | **promptfoo** | MIT, 0.127.0 (2 December 2026); acquired by OpenAI (announced 9 March 2026), remains open source | prompt tests in CI (YAML), red teaming | provider `ollama:chat:<model>`, or `openai:chat:<model>` with `apiBaseUrl` pointing to vLLM | usage telemetry by default (`PROMPTFOO_DISABLE_TELEMETRY=1`); red-teaming attack generation goes through a remote service by default (`PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION=true`) |
 | **DeepEval** (Confident AI) | Apache 2.0, 4.3.7 (1 December 2026) | pytest-style tests, RAG and agent metrics judged by an LLM | `deepeval set-ollama --model=<model>` or `deepeval set-local-model --base-url=http://localhost:8000/v1/` | PostHog telemetry by default (`DEEPEVAL_TELEMETRY_OPT_OUT=1`); the Confident AI platform is optional |
 | **RAGAS** | Apache 2.0, 0.4.4 (14 November 2026); repository moved to `vibrantlabsai` | RAG metrics (faithfulness, relevance, context recall), test set generation | OpenAI client pointed at `http://localhost:11434/v1`, or LiteLLM adapter | anonymous statistics by default (`RAGAS_DO_NOT_TRACK=true`, the value `1` is not enough) |
-| **garak** (NVIDIA) | Apache 2.0, 0.18.0 (4 December 2026) | vulnerability scanner: more than 190 probes (prompt injection, jailbreak, data leakage…) | `--target_type ollama --target_name <model>`, or any OpenAI-compatible API | not verified |
+| **garak** (NVIDIA) | Apache 2.0, 0.18.0 (4 December 2026) | vulnerability scanner: more than 190 probes (prompt injection, jailbreak, data leakage…) | `--target_type ollama --target_name <model>`, or any OpenAI-compatible API | nothing documented (README read on 15 December 2026) |
 
 Sources: GitHub repositories and documentation of each project[^9][^10][^11][^12][^13][^14].
 

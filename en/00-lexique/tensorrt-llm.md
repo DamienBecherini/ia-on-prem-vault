@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -22,7 +22,7 @@ TensorRT-LLM is built on a native PyTorch architecture: the model is loaded and 
 On datacenter Blackwell (B200, B300), TensorRT-LLM natively supports **NVFP4**, halving [[00-lexique/vram|VRAM]] footprint compared to FP8; on SM120 cards (RTX 5090, RTX PRO 6000) support remains partial as of Q3 2026 (NVFP4 MoE models not supported according to the release notes)[^3].
 
 ## 💡 Why it matters for on-prem AI
-Essential to amortize professional accelerators in the datacenter. The reference stack for Scenario D.
+Worth considering when you run your own NVIDIA datacenter GPUs and want to get the maximum throughput from them. In Scenario D, it is one of the two possible engines, along with [[00-lexique/vllm|vLLM]].
 
 ## ⚠️ Common pitfalls
 - Confusing the stable version with *release candidates*: as of Q4 2026, the latest stable is 1.3.0 (November 20, 2026, released after 30 RCs), while 1.4 is already in *release candidates* (1.4.0rcN)[^2]; the RCs bring new models and kernels but change API from one RC to the next, and the move from 1.2.x to 1.3.0 includes breaking changes (e.g. CLI > YAML precedence). Pin the version in production and read the release notes before upgrading[^1][^4].

@@ -3,7 +3,7 @@ title: "🧩 RAG & Agents : L'architecture de la connaissance"
 description: "Comment donner une mémoire privée et de l'autonomie à un LLM local : du RAG standard aux workflows agentiques (SmolAgents, LangGraph) et au Memory Tree."
 sidebar:
   order: 3
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -101,7 +101,9 @@ L'OWASP a formellement classifié ce risque dans son Top 10 LLM sous **LLM08:202
 
 Si votre infrastructure repose déjà sur **PostgreSQL**, l'extension `pgvector` permet de stocker les embeddings dans la même base. Le cloisonnement s'appuie sur le mécanisme natif de **Row-Level Security (RLS)** du moteur[^8] : on l'active sur la table des embeddings, avec une politique qui ne laisse voir à chaque locataire que ses propres lignes (`tenant_id = current_setting('app.current_tenant')`), et l'application positionne le locataire avant chaque recherche.
 
-**Avantage :** le moteur PostgreSQL applique le filtre tenant au plus bas niveau — une requête mal formée au niveau applicatif ne peut pas contourner la politique. Le cloisonnement est **mathématiquement garanti par la base**, pas par la logique applicatif.
+**Avantage :** c'est PostgreSQL qui applique le filtre, à chaque requête. Une clause oubliée dans l'application ne suffit plus à montrer les lignes d'un autre locataire.
+
+**À régler pour que ce soit vrai :** l'application se connecte avec un rôle ordinaire. Un superutilisateur ou un rôle `BYPASSRLS` ignore toujours ces politiques, et le propriétaire de la table aussi, sauf avec `FORCE ROW LEVEL SECURITY`[^32]. Il reste une responsabilité à l'application : indiquer le bon locataire avant chaque recherche.
 
 **Limite :** les performances de `pgvector` restent inférieures à celles d'une base vectorielle native pour des volumes supérieurs à ~1 M embeddings.
 
@@ -111,8 +113,8 @@ Qdrant recommande nativement une architecture de collection unique exploitant le
 
 **Avantage :** une seule collection, pas de multiplications de collections par tenant (ce qui ferait s'effondrer le cluster à grande échelle). Le filtre payload est appliqué avant le calcul de similarité vectorielle.
 
-> [!warning] Isolation applicative ≠ isolation mathématique
-> Ne jamais se reposer uniquement sur un filtre applicatif Python/Node pour le cloisonnement multi-tenant. Si le filtre est omis par erreur (bug, refactoring), les données d'un tenant fuient. Le RLS PostgreSQL et le payload Qdrant garantissent l'isolation au niveau moteur, indépendamment du code applicatif.
+> [!warning] Le filtre de Qdrant est envoyé par votre application
+> Avec un payload `tenant_id`, c'est l'application qui ajoute le filtre à chaque recherche. Oublié une fois (bug, refactoring), il laisse voir les données de tous les locataires. Faites passer toutes les recherches par une seule fonction qui l'impose, et testez qu'un locataire ne voit jamais les documents d'un autre. Pour une séparation plus forte, Qdrant propose un shard par locataire, ou une collection par locataire quand ils sont peu nombreux[^9].
 
 ---
 
@@ -135,7 +137,7 @@ L'inférence GPU coûte cher. Une architecture bien conçue réserve le GPU à l
 Second levier, le pré-filtrage : c'est le service de recherche qui choisit les quelques blocs à envoyer au LLM, pas le LLM qui reçoit tout ce que la base renvoie (voir le mur du KV Cache et le reranking, section 1).
 
 > [!tip] Voir aussi
-> Pour la stratégie FinOps côté matériel (L40S vs A100, TCO par token), voir [[04-blueprints/tco-comparison|💰 Combien ça coûte]] et [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]].
+> Pour choisir le serveur (L40S, A100, H100), voir [[02-materiel/gpu-rack-servers|🏭 Serveurs rack GPU]] ; pour le coût, [[04-blueprints/tco-comparison|💰 Combien ça coûte]].
 
 ---
 
@@ -203,3 +205,4 @@ Pour construire une stack logicielle d'entreprise souveraine au T4 2026 :
 [^29]: HKUDS, *LightRAG*, README, v1.5.8 du 2026-11-23, consulté le 2026-12-08. <https://github.com/HKUDS/LightRAG> · Z. Guo et al., *LightRAG: Simple and Fast Retrieval-Augmented Generation*, arXiv:2410.05779. <https://arxiv.org/abs/2410.05779>
 [^30]: Mintplex Labs, AnythingLLM v1.21.0, `server/utils/EmbeddingEngines/native/constants.js` (« The default model for AnythingLLM ») et `server/utils/TextSplitter/index.js` (`chunkSize = 1000`) ; issue 4338, « [FEAT]: RAG with Hybrid Search », ouverte ; Sentence Transformers, fiche `all-MiniLM-L6-v2` (`language: en`), consultés le 2026-12-15. <https://github.com/Mintplex-Labs/anything-llm/tree/v1.21.0/server/utils> · <https://github.com/Mintplex-Labs/anything-llm/issues/4338> · <https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2>
 [^31]: Hugging Face, métadonnées des fiches `nomic-ai/nomic-embed-text-v1.5` et `mixedbread-ai/mxbai-embed-large-v1` (`language: en`) et `google/embeddinggemma-2` (`language: multilingual`), relevées le 2026-12-15. <https://huggingface.co/nomic-ai/nomic-embed-text-v1.5> · <https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1> · <https://huggingface.co/google/embeddinggemma-2>
+[^32]: PostgreSQL, *Row Security Policies*, lu le 2026-12-15. <https://www.postgresql.org/docs/current/ddl-rowsecurity.html>

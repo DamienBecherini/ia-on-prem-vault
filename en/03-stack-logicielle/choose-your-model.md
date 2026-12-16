@@ -3,7 +3,7 @@ title: "🗺️ Choosing your local model"
 description: Practical guide to navigating the open-weights LLM landscape — families, sizes, specializations, and on-premise scenario mapping.
 sidebar:
   order: 4
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -38,7 +38,7 @@ See [[01-fondations/quantization-4bit-8bit|Quantization]] to calculate exact foo
 | 16 GB | MiniCPM5-15B-A2.5B (9.1 GB, llama.cpp b12847 or newer; not yet in the Ollama library)[^26] or Gemma 4 12B (8.0 GB)[^30] | No price captured by the guide |
 | 24 GB | Qwen3.8-27B (18 GB)[^31], Inkling 2 Mini (19 GB; the publisher recommends 32 GB)[^27] or Gemma 4 31B (19 GB)[^30]; Qwen4-35B-A3B in Q4, with no headroom (21 to 25 GB of memory, its n-gram table staying on the SSD)[^32]; despite its name, Nemotron 3.5 Bolt 74B-A9B "24GB" has no NVIDIA recipe for a 24 GB card (the lightest: 28 GB, for a GPU with 32 GB or more)[^21] | No new 24 GB card captured. New standalone 32 GB card: from €2,399.95 (Intel Arc Pro B70) to €9,299.95 (RTX 5090), on 7 December 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Multi-GPU Workstations]] |
 | 48 GB | Qwen4-35B-A3B in Q4 with headroom for the context, or in Q8 (41 GB of memory)[^32]; Qwen3.8-27B in Q8 (30 GB)[^31]; Inkling 2 Mini in Q8 (27.8 GB)[^27] | 48 GB standalone card: €10,939.96 (RTX PRO 5000), on 7 December 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Multi-GPU Workstations]]. Or a 64 GB unified-memory machine, of which the system keeps a share: from €2,209 (Framework Desktop kit, without SSD, out of stock) to €4,099 (Mac Studio M5 Max), on 11 December 2026[^35][^36] → [[04-blueprints/scenario-a-dev-lab\|🛠️ A — Dev Lab]] |
-| 80 GB (H100) | 70B in FP8/Q8 (~70 GB, short context) or up to ~120B in Q4 (≈ 0.55–0.6 byte/parameter, short context)[^7] | Rental: €2.80 excl. VAT per hour for the H100 at OVHcloud, on 7 December 2026[^37] → [[04-blueprints/tco-comparison\|💰 What it costs]]. Purchase: 84 GB standalone card, €16,469.95 (RTX PRO 5500), on 7 December 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Multi-GPU Workstations]] |
+| 80 GB (H100) | 70B in FP8/Q8 (~70 GB, short context) or up to ~120B in Q4 (≈ 0.55–0.6 byte/parameter, short context) | Rental: €2.80 excl. VAT per hour for the H100 at OVHcloud, on 7 December 2026[^37] → [[04-blueprints/tco-comparison\|💰 What it costs]]. Purchase: 84 GB standalone card, €16,469.95 (RTX PRO 5500), on 7 December 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Multi-GPU Workstations]] |
 | 96 GB | Qwen4-35B-A3B in official FP8 (60 GB)[^28] or gpt-oss-120b (65 GB)[^29]; Qwen3.5-122B-A10B (81 GB) leaves little room for the cache[^24] | 96 GB standalone card: €19,369.94 (RTX PRO 6000), on 7 December 2026[^34] → [[02-materiel/stations-multi-gpu\|🧩 Multi-GPU Workstations]] |
 | 128–160 GB (APU) | 70B Q8 or ~150–230B in Q4 depending on the memory allocatable to the GPU and the KV headroom | Complete 128 GB machine: from €3,889 (Framework Desktop kit, without SSD, out of stock) to €5,859 (Mac Studio M5 Max), on 11 December 2026[^35][^36] → [[04-blueprints/scenario-b-sme-appliance\|🏢 B — SME Appliance]] |
 
@@ -128,7 +128,7 @@ Practical rule (Q4 2026):
 | :-- | :-- | :-- |
 | Code completion in an IDE | Granite 4.2 8B[^9] | Qwen3.8-27B[^7] |
 | Custodian agent (controlled corrections) | Qwen3.8-27B[^7] | Muse Glimmer 30B[^8] |
-| Autonomous agent (regular maintenance) | Qwen3.8-27B (Apache 2.0, 262k)[^7] | Muse Glimmer 30B (Apache 2.0, SWE-bench Verified 76.0)[^8] or Granite 4.2 30B (Apache 2.0)[^9] |
+| Autonomous agent (regular maintenance) | Qwen3.8-27B (Apache 2.0, 262k)[^7] | Muse Glimmer 30B (Apache 2.0)[^8] or Granite 4.2 30B (Apache 2.0)[^9] |
 
 > [!warning] The 7B generalist trap for agents
 > A 7B/8B generalist can answer a code question, but it often misses search-and-replace, corrupts YAML frontmatter, or loops on partial corrections. Infrastructure sovereignty does not compensate for a model too weak for the task. See [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|Coding agents]] and [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible|Target architecture]].
@@ -149,7 +149,7 @@ In exchange:
 - they are oversized for simple tasks (extraction, classification, chat).
 
 > [!note] Tip
-> Use a reasoning model only if your task requires it. For a conversational RAG assistant, a good 70B generalist is faster and equally accurate.
+> Use a reasoning model only if your task requires it. For an assistant that answers from your documents, start without reasoning (or with the effort at minimum): the answer arrives faster. Turn it on only if your own tests show a gain.
 
 ---
 

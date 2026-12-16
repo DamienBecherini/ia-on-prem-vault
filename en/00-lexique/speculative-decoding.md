@@ -8,7 +8,7 @@ tags:
   - lexique
   - fondations
   - inférence
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -49,7 +49,7 @@ For a sovereign stack with a single 70B model in service, speculative decoding c
 
 - **Do not load the same model twice.** With a draft model, it must be a *different*, smaller model aligned with the target (MTP or EAGLE heads do not have this constraint).
 - **Does not improve total throughput (multi-user).** The gain is on **per-request latency**. Under heavy concurrent load, [[00-lexique/pagedattention|PagedAttention]] and continuous batching remain priorities.
-- **Incompatible with some quantization modes.** Very aggressive quantizations (Q2) can degrade acceptance rate and cancel the benefit.
+- **To be measured with a heavily quantized model.** Aggressive quantization (Q2) can lower the acceptance rate and cancel the benefit.
 - **Gain figures: highly variable.** Do not cite a speed multiplier without specifying the model, draft model, measured acceptance rate, and batch size.
 
 ## 📚 To understand in depth

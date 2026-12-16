@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 62
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
@@ -34,7 +34,7 @@ SGLang can constrain the model to produce JSON conforming to a given schema, at 
 | Context | Recommended choice |
 | :-- | :-- |
 | Agentic workloads with many tool calls and shared prefixes | **SGLang** |
-| Applications requiring reliable JSON outputs (APIs, backend integrations) | **SGLang** |
+| Applications requiring reliable JSON outputs (APIs, backend integrations) | **SGLang or vLLM**: both constrain the output to the schema[^4] |
 | Pure throughput benchmarks under heavy concurrency | **vLLM** |
 | Older NVIDIA drivers (CUDA 12) | Neither in an up-to-date version: vLLM is CUDA 13 only since 0.33 (November 2026), SGLang since 0.5.20 (September 2026)[^3] |
 

@@ -7,7 +7,7 @@ prices_valid_as_of: "2026-12"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 ---
 
 > [!tip] In brief
@@ -22,7 +22,7 @@ Before comparing, align the units. LLM usage is measured in **millions of tokens
 **Cloud side:** providers bill per token (input + output separately). Reference rates captured in October 2026, from budget model to frontier model:
 
 > [!warning] Prices — validity
-> Prices captured from **October to December 2026** (snapshot of 2026-10-09; Claude Fable 5.2 and Mistral Large 4 re-checked on 2026-11-20; OpenAI, Groq and Together AI re-checked on 2026-12-14; USD excluding tax; indicative conversion $1 ≈ €0.92). Cloud API prices change frequently: OpenAI doubled GPT-5.5 in April 2026, Google has scheduled a doubling of Gemini Flash prices on 1 January 2027, Groq withdrew the public price of Llama 3.3 70B.
+> Prices captured from **October to December 2026** (snapshot of 2026-10-09; Claude Fable 5.2 and Mistral Large 4 re-checked on 2026-11-20; OpenAI, Groq and Together AI re-checked on 2026-12-14; USD excluding tax; indicative conversion $1 ≈ €0.92). Cloud API prices change frequently: OpenAI launched GPT-5.5 in April 2026 at twice the price of GPT-5.4[^1][^19], Google has scheduled a doubling of Gemini Flash prices on 1 January 2027[^19], Groq withdrew the public price of Llama 3.3 70B[^4].
 > Verify official pricing pages before building a business case:
 > [OpenAI](https://developers.openai.com/api/docs/pricing) · [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) · [Mistral](https://mistral.ai/pricing) · [Google Gemini](https://ai.google.dev/gemini-api/docs/pricing) · [Groq](https://console.groq.com/docs/models) · [Together AI](https://www.together.ai/pricing)
 
@@ -61,7 +61,7 @@ To make the comparison concrete, use a typical SME case:
 
 ## Blueprint A — Dev Lab (used 24 GB GPU or 64 GB unified memory)
 
-**Suitable usage:** solo developer or team of 2–3 people, 8B–14B models.
+**Suitable usage:** solo developer or team of 2–3 people, 8B to 30B models.
 
 | Item | Amount |
 | :-- | :-- |
@@ -284,3 +284,4 @@ Direct comparison only makes sense for the **same model and same quantization**.
 [^16]: OVHcloud, public price catalogue, accessed 2026-12-07. <https://api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR>
 [^17]: Scaleway, *GPU Instances pricing*, accessed 2026-12-07. <https://www.scaleway.com/en/pricing/gpu/?zone=fr-par-2>
 [^18]: ANSSI, *Catalogue of qualified products and services* (updated 03/12/2026: OVH "SNC Cloud Platform" and "Bare Metal Pod", Outscale "IaaS Cloud on Demand"). <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
+[^19]: OpenAI, *GPT-5.4* model page ($2.50 / $15); Google, *Gemini API — Pricing*, accessed 2026-12-15. <https://developers.openai.com/api/docs/models/gpt-5.4> · <https://ai.google.dev/gemini-api/docs/pricing>

@@ -3,7 +3,7 @@ title: "⚖️ Contract, Qualification, Technical Safeguards: What a Guarantee I
 description: "What a contract, a SecNumCloud qualification, a hardware enclave and a machine of your own really prevent, threat by threat, when a company entrusts sensitive data to a host and an AI."
 sidebar:
   order: 4
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 prices_valid_as_of: "2026-12"
 prerequisites:
   - "07-confidentialite/sovereignty-and-privacy"
@@ -35,7 +35,7 @@ The first three add up: a SecNumCloud qualification brings together a supervised
 SecNumCloud is a standard from ANSSI, the French cybersecurity agency. The version in force is 3.2, dated 8 March 2022[^1]. Four points set its scope:
 
 - **It covers a service, not a company.** A host qualified for one offer cannot claim it for its other offers[^1]. A GPU server or a language model sold "as a service" is covered only if it appears in the scope of the decision.
-- **It lasts three years**, subject to compliance with the commitments made[^3].
+- **It lasts three years**, subject to compliance with the commitments made[^3]. A decision replaced along the way does not restart for three years: Cloud Temple's, made on 30 May 2025 and replaced on 31 July 2026, remains valid until 30 May 2028[^17].
 - **It is checked every year** by a qualified auditor, on a sample of the infrastructure. It is the host that schedules this audit in its own audit program (requirement 18.2.1)[^1].
 - **The customer can terminate without penalty** if the qualification is lost (requirement 19.1.g)[^1].
 
@@ -181,3 +181,4 @@ ANSSI published its position on confidential computing on 17 October 2025: it is
 [^14]: ANSSI, *Technical Position Paper on Confidential Computing*, version 1.0, published on 17 October 2025, read on 2026-12-05. <https://messervices.cyber.gouv.fr/guides/en-technical-position-paper-confidential-computing>
 [^15]: Assemblée nationale, commission d'enquête sur les dépendances structurelles et les vulnérabilités systémiques dans le secteur du numérique (commission of inquiry into structural dependencies and systemic vulnerabilities in the digital sector), hearing of Mr Vincent Strubel, director general of ANSSI, record no. 35 of 30 April 2026 (pages 4 and 8), read on 2026-12-15. <https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/cenum/l17cenum2526035_compte-rendu.pdf>
 [^16]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud)* (cloud computing service providers), list of providers undergoing qualification, read on 2026-12-05. <https://cyber.gouv.fr/secnumcloud>
+[^17]: ANSSI, qualification decision no. 3389/ANSSI/SDE/NP of 31 July 2026 (Articles 4 and 5), read on 2026-12-15. <https://messervices.cyber.gouv.fr/visas/2026_3389_np.pdf>

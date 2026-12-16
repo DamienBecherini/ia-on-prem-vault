@@ -1,9 +1,10 @@
 ---
 title: "🔒 Sécurité de l'inférence locale"
 description: Authentification de l'API locale, isolation réseau, chiffrement, OWASP LLM Top 10 et protection contre l'injection de prompt pour une stack d'inférence on-premise.
+freshness: volatile
 sidebar:
   order: 4
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -23,7 +24,7 @@ Après une installation standard :
 
 | Service | Port | Exposé par défaut |
 | :-- | :-- | :-- |
-| Ollama | 11434 | **localhost seulement** ✅ |
+| Ollama | 11434 | **localhost seulement** ✅ ; **toutes interfaces** ⚠️ avec l'image Docker et la commande de sa documentation[^53] |
 | vLLM | 8000 | **toutes interfaces** ⚠️ |
 | Open WebUI | 3000 | **toutes interfaces** ⚠️ |
 | LiteLLM | 4000 | **toutes interfaces** ⚠️ |
@@ -92,7 +93,7 @@ Une clé par usage (interface web, agent, évaluation), révocable seule, et des
 **La solution :** le reverse proxy porte le TLS. Avec Caddy : un certificat Let's Encrypt si vous avez un domaine, ou sa PKI interne (`tls internal`) ; à défaut, un certificat auto-signé.
 
 > [!note] Chiffrement des données au repos
-> Les poids des modèles (fichiers GGUF, safetensors) ne contiennent pas vos données — ils sont publics. En revanche, **les logs d'inférence et le KV Cache persistant** peuvent contenir des prompts sensibles. Appliquez le chiffrement du disque (BitLocker, LUKS) sur la partition qui les héberge.
+> Les poids d'un modèle public ne contiennent pas vos données. Ceux d'un modèle ou d'un adaptateur LoRA entraîné sur vos documents peuvent en restituer des extraits : protégez-les comme ces documents. De même, **les logs d'inférence et le KV Cache persistant** peuvent contenir des prompts sensibles. Appliquez le chiffrement du disque (BitLocker, LUKS) sur la partition qui les héberge.
 
 ---
 
@@ -138,7 +139,7 @@ Deux publications plus récentes, cosignées par l'ANSSI, complètent ce guide :
 Un attaquant insère des instructions dans le prompt pour faire ignorer les consignes système ou exfiltrer des données.
 
 **Contre-mesures :**
-- Garder le system prompt côté serveur, jamais visible par l'utilisateur
+- Écrire le system prompt comme si l'utilisateur pouvait le lire : ni clé, ni donnée, ni règle de sécurité qui ne tiendrait que par lui (voir LLM07)
 - Utiliser un modèle de permissivité strict : si le modèle hésite, il refuse
 - Logger et alerter sur les tentatives de "ignore previous instructions"
 
@@ -182,11 +183,12 @@ Un agent LLM dispose de trop de permissions ou agit sans validation humaine. En 
 
 ### LLM07:2025 — Fuite du System Prompt (LLM08:2026 Hidden Context Exposure)
 
-Des exploits réels ont montré que le contenu du system prompt peut être exfiltré via des attaques spécifiques — inférence multi-tours, manipulation de la mémoire, erreurs backend qui propagent le contexte complet.
+Partez du principe que le system prompt sera lu. L'OWASP écrit qu'il ne doit être ni considéré comme un secret, ni utilisé comme une mesure de sécurité[^54] ; l'ANSSI et le BSI demandent de tenir pour public tout ce que contient la fenêtre de contexte[^34].
 
-Le cas le plus simple : une erreur 500 du moteur (mémoire GPU saturée, timeout, requête malformée) peut contenir la requête qui a échoué, System Prompt compris. Si le gateway la transmet telle quelle, le client lit les instructions de l'agent, ses règles de sécurité, voire des clés injectées dans le contexte.
-
-**Contre-mesure :** le gateway ou le reverse proxy remplace les erreurs 5xx du backend par un message générique.
+**Contre-mesures :**
+- Aucune clé, aucun identifiant, aucune chaîne de connexion dans le system prompt[^54]
+- Les droits et les limites (qui voit quoi, quel plafond) se contrôlent dans l'application, pas dans une consigne au modèle
+- Par précaution, le gateway ou le reverse proxy remplace les erreurs 5xx du moteur par un message générique : une trace d'erreur renvoyée telle quelle peut contenir une partie de la requête
 
 > [!note] Debug vs Production
 > En environnement de développement, les traces complètes sont utiles. En production, activez ce filtrage systématiquement — et loggez les erreurs détaillées **côté serveur uniquement**, dans vos fichiers de log, jamais dans la réponse HTTP.
@@ -218,7 +220,7 @@ Un LLM sans limitation de ressources peut être épuisé par des requêtes abusi
 
 **Contre-mesures :**
 
-- Limiter côté moteur les requêtes simultanées et le contexte accepté (`--max-num-seqs` et `--max-model-len` dans vLLM)
+- Limiter côté moteur le contexte accepté et le nombre de requêtes. Dans vLLM, `--max-model-len` borne le contexte, mais `--max-num-seqs` ne borne que ce qui est calculé en même temps : la file d'attente reste illimitée sans `--max-num-queued-reqs`, qui refuse les requêtes en trop (voir [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configurer vLLM]])
 - Limiter côté gateway les requêtes et les tokens par minute, par clé API (LiteLLM)
 - Définir un timeout côté proxy (Caddy/Nginx) pour les connexions longues
 - Monitorer la file d'attente d'inférence (voir [[06-mise-en-oeuvre/monitoring-inference-stack|Monitoring Prometheus + Grafana]])
@@ -286,7 +288,7 @@ Comparer un SHA-256 à celui qu'affiche le même Hub prouve que le fichier n'a p
 - **NVIDIA** signe avec OMS tous les modèles qu'il publie dans son catalogue NGC depuis mars 2025, vérifiables avec l'outil OpenSSF et son certificat public[^40].
 - **Hugging Face** n'affiche ni ne vérifie de signature OMS (rien dans sa documentation au 7 décembre 2026). Il propose les commits Git signés, qui garantissent « the origin of the file » mais pas son innocuité[^41]. Pour un modèle du Hub, la vérification reste donc : éditeur officiel, commit signé si disponible, hash, puis dépôt interne.
 
-Les fichiers pickle (`.pt`, `.bin`, `.pkl`) restent le vrai danger d'exécution de code au chargement : Hugging Face les analyse à l'envoi mais prévient que ce n'est pas une garantie[^41]. Ne chargez que du safetensors ou du GGUF.
+Les fichiers pickle (`.pt`, `.bin`, `.pkl`) restent le vrai danger d'exécution de code au chargement : Hugging Face les analyse à l'envoi mais prévient que ce n'est pas une garantie[^41]. Ne chargez que du safetensors ou du GGUF. Ces formats ne sont pas faits pour exécuter du code au chargement, mais un fichier piégé peut encore viser une faille du logiciel qui le lit, comme CVE-2026-5757 à l'import d'un GGUF dans Ollama[^25] : gardez la même exigence sur l'origine du fichier.
 
 ### Porte dérobée dans les poids : ce qu'une vérification ne dit pas
 
@@ -444,6 +446,8 @@ La traçabilité des interactions est une exigence de sécurité et de responsab
 [^50]: Semgrep, *You Can't Reverse Engineer Your Way Out of the AI Supply Chain Problem*, 2026-07-10 (« there is no public evidence that widely used open-source models have been deliberately poisoned »), lu le 2026-12-15. <https://semgrep.dev/blog/2026/ai-supply-chain-problem>
 [^51]: CrowdStrike, *CrowdStrike Research: Security Flaws in DeepSeek-Generated Code Linked to Political Triggers*, 2025-11-20 (« It seems unlikely that they trained their models to specifically produce insecure code »), lu le 2026-12-15. <https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/>
 [^52]: Booz Allen Hamilton, *What's in America's Code?*, mai 2026, graphique « Change in Vulnerabilities for U.S. Government Persona » (« we do not have proof that code flaws are intentionally introduced » ; l'auteur vend de la cybersécurité à l'État américain), lu le 2026-12-15. <https://www.boozallen.com/content/dam/home/docs/cyber/booz-allen-chinese-llm-report-may-2026.pdf>
+[^53]: Ollama, *Dockerfile* (`ENV OLLAMA_HOST=0.0.0.0:11434`) et *Docker* (`-p 11434:11434`), lus le 2026-12-15. <https://github.com/ollama/ollama/blob/main/Dockerfile> · <https://docs.ollama.com/docker>
+[^54]: OWASP GenAI Security Project, *LLM07:2025 System Prompt Leakage*, lu le 2026-12-15. <https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/>
 
 - [Firecracker MicroVM](https://firecracker-microvm.github.io/) — isolation légère pour exécution de code non fiable
 - [Podman Rootless Containers](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md)
