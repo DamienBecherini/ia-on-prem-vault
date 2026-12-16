@@ -3,7 +3,7 @@ title: "🏭 Serveurs rack GPU"
 description: Guide de choix des serveurs 1U/2U/4U et nœuds HGX pour l'inférence LLM on-premise — entre workstation et datacenter.
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -48,7 +48,26 @@ Les générations précédentes restent des achats sûrs : NVIDIA AI Enterprise 
 
 ---
 
-## 3. Dimensionnement rapide
+## 3. Serveurs à cartes PCIe : L40S et A100
+
+Entre la station de bureau et le nœud HGX, un serveur rack de deux à quatre cartes PCIe suffit souvent à une équipe, ou à un service en ligne de taille modeste.
+
+| GPU | Mémoire | Bande passante | FP8 natif | Consommation | Chez les hébergeurs français, au 2026-12-14[^18] |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **NVIDIA L40S** | 48 Go GDDR6 | 864 Go/s | ✅ Oui | 350 W | OVHcloud et Scaleway |
+| **NVIDIA A100** | 80 Go HBM2e (existe aussi en 40 Go) | 1 935 Go/s en PCIe, 2 039 Go/s en SXM | ❌ Non (INT8, FP16, BF16) | 300 W en PCIe, 400 W en SXM | Absente des catalogues d'OVHcloud, de Scaleway et d'Outscale |
+
+Spécifications : fiches NVIDIA[^16][^17].
+
+**Le L40S** est fait pour le serveur : refroidissement passif, par le flux d'air du châssis, et usage prévu jour et nuit[^16]. Il n'a ni NVLink ni mémoire HBM, et sa bande passante est la moitié de celle d'une RTX PRO 6000 (1 792 Go/s)[^6][^16] : à un seul utilisateur, la carte de station écrit plus vite. Deux L40S donnent 96 Go : un modèle 70B en FP8 (~70 Go de poids) y tient, et il reste une vingtaine de Go pour le cache des conversations.
+
+**L'A100** n'a pas de FP8 natif, mais sa bande passante HBM2e la garde utile pour des modèles en FP16 ou BF16. Elle a de l'intérêt si vous en avez déjà, ou chez un hébergeur qui la loue encore.
+
+**Le coût par token se calcule, il ne se lit pas.** Les résultats MLPerf Inference donnent des débits et, en option, une puissance, jamais un coût[^19]. Partez du prix d'achat ou de location du moment et d'un débit mesuré avec votre modèle : [[04-blueprints/tco-comparison|💰 Combien ça coûte]].
+
+---
+
+## 4. Dimensionnement rapide
 
 **Étape 1 — Poids du modèle cible**  
 Utilisez [[01-fondations/quantization-4bit-8bit|quantification 4/8-bit]] et [[03-stack-logicielle/choose-your-model|Choisir son modèle]] pour estimer la VRAM poids.
@@ -64,7 +83,7 @@ Au-delà d'un nœud, le fabric [[02-materiel/network-roce-infiniband-thunderbolt
 
 ---
 
-## 4. Pièges d'achat
+## 5. Pièges d'achat
 
 - **Sous-estimer le refroidissement et l'alimentation** : GPU datacenter en 1U = bruit et thermique extrêmes ; prévoir salle ou baie adaptée.
 - **PCIe x16 partagé** : vérifier le découpage des lanes quand 4 GPU partagent le même CPU — voir [[02-materiel/stations-multi-gpu|Stations multi-GPU]] (mêmes principes).
@@ -97,3 +116,7 @@ Pour un **datacenter** : commencez par le modèle cible (405B ? 70B dense ? MoE 
 [^13]: ANSSI, *Recommandations de sécurité pour un système d'IA générative*, 29 avril 2024. <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
 [^14]: NVIDIA, *MIG User Guide*, mis à jour le 2026-11-04, consulté le 2026-11-22. <https://docs.nvidia.com/datacenter/tesla/mig-user-guide/introduction.html> · <https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-gpus.html>
 [^15]: Proxmox, *PCI Passthrough*, modifiée le 2026-01-14. <https://pve.proxmox.com/wiki/PCI_Passthrough>
+[^16]: NVIDIA, *L40S GPU*, relue le 2026-12-15. <https://www.nvidia.com/en-us/data-center/l40s/>
+[^17]: NVIDIA, *A100 Tensor Core GPU*, lue le 2026-12-15. <https://www.nvidia.com/en-us/data-center/a100/>
+[^18]: OVHcloud, *Cloud GPU* ; Scaleway, *GPU Instances* (tarifs) ; OUTSCALE, *VM Types*, catalogues consultés le 2026-12-14. <https://www.ovhcloud.com/en/public-cloud/gpu/> · <https://www.scaleway.com/en/pricing/gpu/> · <https://docs.outscale.com/en/userguide/VM-Types.html>
+[^19]: MLCommons, *MLPerf Inference: Datacenter*, relu le 2026-10-10. <https://mlcommons.org/benchmarks/inference-datacenter/>

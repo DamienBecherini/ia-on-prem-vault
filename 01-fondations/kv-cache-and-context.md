@@ -3,7 +3,7 @@ title: 💾 Le KV Cache & La Gestion du Contexte
 description: "Calcul de la mémoire du KV cache et moyens de la réduire : GQA, quantification, PagedAttention, puis MLA, attention sparse et attention linéaire."
 sidebar:
   order: 3
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -236,7 +236,7 @@ Quand les experts d'un [[00-lexique/moe|MoE]] sont déportés en RAM (voir [[00-
 1.  **Le contexte prend la place des experts.** Chaque Go de cache est un Go d'experts renvoyé en RAM, donc un débit plus bas.
 2.  **Le contexte maximal est borné par la VRAM, pas par la RAM.** Ajouter de la RAM permet de charger un modèle plus gros, pas d'allonger le contexte.
 
-### Le débit baisse quand le contexte se remplit
+### Le débit peut baisser quand le contexte se remplit
 
 Un débit mesuré avec un prompt de 512 tokens ne dit pas ce qu'un agent obtiendra à 30 000 ou 60 000 tokens. Le dépôt de NInfer-all publie les deux : sur une RTX 5060 de 8 Go avec les experts en RAM, Inkling 2 Mini passe de 33,1 à 28,8 tokens/s après un prompt de 10 000 tokens (mesures de l'éditeur) [^31].
 
@@ -248,6 +248,8 @@ Un débit mesuré avec un prompt de 512 tokens ne dit pas ce qu'un agent obtiend
 | 15 000 tokens | 36 | 41 | 28 |
 | 30 000 tokens | 35 | 37 | 19 |
 | 57 000 à 60 000 tokens | 32 | 33 | 21 |
+
+L'effet dépend du moteur : sur ce poste, NInfer-all perd environ un quart de son débit entre 2 000 et 60 000 tokens, alors que llama.cpp finit au même niveau qu'au départ.
 
 Avec un prompt de 57 000 tokens, le premier mot de Qwen3.6-35B-A3B arrive après 37 s avec NInfer-all et 63 s avec llama.cpp : à cette profondeur, c'est la lecture du prompt qui fait l'attente. NInfer-all a refusé un contexte de 131 072 tokens, faute de VRAM.
 

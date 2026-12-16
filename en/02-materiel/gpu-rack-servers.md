@@ -3,7 +3,7 @@ title: "🏭 GPU rack servers"
 description: Guide to choosing 1U/2U/4U servers and HGX nodes for on-premise LLM inference — between workstation and datacenter.
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -48,7 +48,26 @@ Previous generations remain safe purchases: NVIDIA AI Enterprise Infra 8.x (May 
 
 ---
 
-## 3. Quick sizing
+## 3. Servers with PCIe cards: L40S and A100
+
+Between the workstation and the HGX node, a rack server with two to four PCIe cards is often enough for a team, or for a modest online service.
+
+| GPU | Memory | Bandwidth | Native FP8 | Power draw | At French hosts, as of 2026-12-14[^18] |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **NVIDIA L40S** | 48 GB GDDR6 | 864 GB/s | ✅ Yes | 350 W | OVHcloud and Scaleway |
+| **NVIDIA A100** | 80 GB HBM2e (also exists as 40 GB) | 1,935 GB/s in PCIe, 2,039 GB/s in SXM | ❌ No (INT8, FP16, BF16) | 300 W in PCIe, 400 W in SXM | Absent from the catalogues of OVHcloud, Scaleway and Outscale |
+
+Specifications: NVIDIA data sheets[^16][^17].
+
+**The L40S** is made for the server: passive cooling, by the chassis airflow, and designed for round-the-clock use[^16]. It has neither NVLink nor HBM memory, and its bandwidth is half that of an RTX PRO 6000 (1,792 GB/s)[^6][^16]: with a single user, the workstation card writes faster. Two L40S give 96 GB: a 70B model in FP8 (~70 GB of weights) fits, and about twenty GB remain for the conversation cache.
+
+**The A100** has no native FP8, but its HBM2e bandwidth keeps it useful for models in FP16 or BF16. It is of interest if you already own some, or at a host that still rents it.
+
+**The cost per token is computed, not read.** MLPerf Inference results give throughputs and, optionally, power, never a cost[^19]. Start from the current purchase or rental price and from a throughput measured with your model: [[04-blueprints/tco-comparison|💰 What it costs]].
+
+---
+
+## 4. Quick sizing
 
 **Step 1 — Target model weight**  
 Use [[01-fondations/quantization-4bit-8bit|4/8-bit quantization]] and [[03-stack-logicielle/choose-your-model|Choosing your model]] to estimate weight VRAM.
@@ -64,7 +83,7 @@ Beyond one node, the [[02-materiel/network-roce-infiniband-thunderbolt|RoCE or I
 
 ---
 
-## 4. Purchase pitfalls
+## 5. Purchase pitfalls
 
 - **Underestimating cooling and power**: datacenter GPUs in 1U = extreme noise and thermals; plan for a suitable room or rack.
 - **Shared PCIe x16**: check lane splitting when 4 GPUs share the same CPU — see [[02-materiel/stations-multi-gpu|Multi-GPU workstations]] (same principles).
@@ -97,3 +116,7 @@ For a **datacenter**: start with the target model (405B? 70B dense? MoE?) and wo
 [^13]: ANSSI, *Recommandations de sécurité pour un système d'IA générative*, 29 April 2024. <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
 [^14]: NVIDIA, *MIG User Guide*, updated 2026-11-04, accessed 2026-11-22. <https://docs.nvidia.com/datacenter/tesla/mig-user-guide/introduction.html> · <https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-gpus.html>
 [^15]: Proxmox, *PCI Passthrough*, modified 2026-01-14. <https://pve.proxmox.com/wiki/PCI_Passthrough>
+[^16]: NVIDIA, *L40S GPU*, re-read on 2026-12-15. <https://www.nvidia.com/en-us/data-center/l40s/>
+[^17]: NVIDIA, *A100 Tensor Core GPU*, read on 2026-12-15. <https://www.nvidia.com/en-us/data-center/a100/>
+[^18]: OVHcloud, *Cloud GPU*; Scaleway, *GPU Instances* (pricing); OUTSCALE, *VM Types*, catalogues accessed 2026-12-14. <https://www.ovhcloud.com/en/public-cloud/gpu/> · <https://www.scaleway.com/en/pricing/gpu/> · <https://docs.outscale.com/en/userguide/VM-Types.html>
+[^19]: MLCommons, *MLPerf Inference: Datacenter*, re-read on 2026-10-10. <https://mlcommons.org/benchmarks/inference-datacenter/>

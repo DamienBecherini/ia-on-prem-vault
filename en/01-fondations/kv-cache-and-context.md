@@ -3,7 +3,7 @@ title: 💾 KV Cache & Context Management
 description: "Computing KV cache memory and the ways to reduce it: GQA, quantization, PagedAttention, then MLA, sparse attention and linear attention."
 sidebar:
   order: 3
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -236,7 +236,7 @@ When the experts of an [[00-lexique/moe|MoE]] are offloaded to RAM (see [[00-lex
 1.  **Context takes the place of experts.** Each GB of cache is one GB of experts sent back to RAM, hence lower throughput.
 2.  **The maximum context is bounded by VRAM, not by RAM.** Adding RAM lets you load a bigger model, not lengthen the context.
 
-### Throughput drops as the context fills
+### Throughput can drop as the context fills
 
 A throughput measured with a 512-token prompt does not tell you what an agent will get at 30,000 or 60,000 tokens. The NInfer-all repository publishes both: on an 8 GB RTX 5060 with the experts in RAM, Inkling 2 Mini goes from 33.1 to 28.8 tokens/s after a 10,000-token prompt (vendor measurements) [^31].
 
@@ -250,6 +250,8 @@ A throughput measured with a 512-token prompt does not tell you what an agent wi
 | 57,000 to 60,000 tokens | 32 | 33 | 21 |
 
 With a 57,000-token prompt, the first word of Qwen3.6-35B-A3B arrives after 37 s with NInfer-all and 63 s with llama.cpp: at this depth, prompt reading is what causes the wait. NInfer-all refused a 131,072-token context, for lack of VRAM.
+
+The effect depends on the engine: on this workstation, NInfer-all loses about a quarter of its throughput between 2,000 and 60,000 tokens, whereas llama.cpp ends at the same level as at the start.
 
 ---
 

@@ -7,7 +7,7 @@ prices_valid_as_of: "2026-12"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 ---
 
 > [!tip] En bref
@@ -22,7 +22,7 @@ Avant de comparer, il faut aligner les unités. L'usage d'un LLM se mesure en **
 **Côté cloud :** les fournisseurs facturent au token (input + output séparément). Les tarifs de référence relevés en octobre 2026, du modèle économique au modèle frontière :
 
 > [!warning] Prix et tarifs — validité
-> Tarifs capturés d'**octobre à décembre 2026** (relevé du 2026-10-09 ; Claude Fable 5.2 et Mistral Large 4 relus le 2026-11-20 ; OpenAI, Groq et Together AI relus le 2026-12-14 ; USD hors taxes ; conversion indicative 1 $ ≈ 0,92 €). Les prix des API cloud varient fréquemment : OpenAI a doublé GPT-5.5 en avril 2026, Google a programmé un doublement des Gemini Flash au 1er janvier 2027, Groq a retiré le prix public de Llama 3.3 70B.
+> Tarifs capturés d'**octobre à décembre 2026** (relevé du 2026-10-09 ; Claude Fable 5.2 et Mistral Large 4 relus le 2026-11-20 ; OpenAI, Groq et Together AI relus le 2026-12-14 ; USD hors taxes ; conversion indicative 1 $ ≈ 0,92 €). Les prix des API cloud varient fréquemment : OpenAI a lancé GPT-5.5 en avril 2026 à deux fois le prix de GPT-5.4[^1][^19], Google a programmé un doublement des Gemini Flash au 1er janvier 2027[^19], Groq a retiré le prix public de Llama 3.3 70B[^4].
 > Vérifiez les pages tarifaires officielles avant de construire un business case :
 > [OpenAI](https://developers.openai.com/api/docs/pricing) · [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) · [Mistral](https://mistral.ai/pricing) · [Google Gemini](https://ai.google.dev/gemini-api/docs/pricing) · [Groq](https://console.groq.com/docs/models) · [Together AI](https://www.together.ai/pricing)
 
@@ -61,7 +61,7 @@ Pour rendre la comparaison concrète, utilisons un cas typique de PME :
 
 ## Blueprint A — Labo Dev (GPU 24 Go d'occasion ou mémoire unifiée 64 Go)
 
-**Usage adapté :** développeur solo ou équipe de 2-3 personnes, modèles 8B-14B.
+**Usage adapté :** développeur solo ou équipe de 2-3 personnes, modèles de 8B à 30B.
 
 | Poste | Montant |
 | :-- | :-- |
@@ -285,3 +285,4 @@ La comparaison directe n'a de sens que pour le **même modèle et la même quant
 [^16]: OVHcloud, catalogue public des prix, consulté le 2026-12-07. <https://api.ovh.com/1.0/order/catalog/public/cloud?ovhSubsidiary=FR>
 [^17]: Scaleway, *GPU Instances pricing*, consulté le 2026-12-07. <https://www.scaleway.com/en/pricing/gpu/?zone=fr-par-2>
 [^18]: ANSSI, *Catalogue des produits et services qualifiés* (mis à jour le 03/12/2026 : OVH « SNC Cloud Platform » et « Bare Metal Pod », Outscale « IaaS Cloud on Demand »). <https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf>
+[^19]: OpenAI, fiche *GPT-5.4* (2,50 / 15 $) ; Google, *Gemini API — Pricing*, lus le 2026-12-15. <https://developers.openai.com/api/docs/models/gpt-5.4> · <https://ai.google.dev/gemini-api/docs/pricing>

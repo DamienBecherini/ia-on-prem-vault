@@ -3,7 +3,7 @@ title: "🛡️ Inférence confidentielle : le modèle dans une enclave"
 description: "Des services font tourner le modèle dans une enclave matérielle que le client vérifie avant d'envoyer ses données : principe, fournisseurs européens et non européens, faux amis et limites connues."
 sidebar:
   order: 5
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -129,7 +129,7 @@ Plusieurs de ces attaques falsifient l'attestation elle-même : DDRop et TEE.fai
 Ce qu'il faut en tirer :
 
 - **La menace change de visage, elle ne disparaît pas.** L'enclave écarte l'administrateur qui lit depuis son poste. Elle n'écarte pas une équipe qui interviendrait physiquement sur le serveur, ni un hébergeur qui laisserait un micrologiciel vulnérable.
-- **Le choix de l'hébergeur physique compte toujours.** Une enclave chez un hébergeur européen audité cumule la garantie technique et la garantie juridique.
+- **Le choix de l'hébergeur physique compte toujours.** Une enclave chez un hébergeur européen qualifié cumulerait la garantie technique et la garantie juridique. Au 5 décembre 2026, aucune offre publique ne réunit les deux : voir [[07-confidentialite/confidential-ai-offers|Offres d'IA à confidentialité renforcée]].
 - **« Corrigé par AMD » ne veut pas dire « installé chez votre hébergeur ».** La mise à jour passe par le fabricant du serveur, puis par l'hébergeur. Et l'attestation ne le montre pas toujours : pour Fabricked et BreakFAST, les bulletins d'AMD ne donnent aucune valeur à y contrôler ; pour Mior, ils en donnent une[^21][^22].
 - **Demandez au fournisseur** quels correctifs sont appliqués, comment votre logiciel le vérifie, et ce qu'il oppose aux attaques physiques. Privatemode publie cette liste, attaque par attaque : les quatre attaques par logiciel y sont marquées corrigées. Contre les attaques physiques, son proxy n'accepte que les machines contrôlées à leur installation, ce qui écarte une machine piégée ailleurs, pas une intervention sur l'une d'elles[^16][^23]. Tinfoil reconnaît que ces attaques sont la menace la plus crédible, et inscrit la version du micrologiciel dans l'attestation que son logiciel contrôle[^24].
 

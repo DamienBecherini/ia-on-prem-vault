@@ -3,7 +3,7 @@ title: "⚖️ Contrat, qualification, technique : ce que vaut une garantie"
 description: "Ce qu'un contrat, une qualification SecNumCloud, une enclave matérielle et une machine à soi empêchent vraiment, menace par menace, quand une entreprise confie des données sensibles à un hébergeur et à une IA."
 sidebar:
   order: 4
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 prices_valid_as_of: "2026-12"
 prerequisites:
   - "07-confidentialite/sovereignty-and-privacy"
@@ -35,7 +35,7 @@ Les trois premières se cumulent : une qualification SecNumCloud réunit un cont
 SecNumCloud est un référentiel de l'ANSSI, l'agence française de cybersécurité. La version en vigueur est la 3.2, du 8 mars 2022[^1]. Quatre points fixent sa portée :
 
 - **Elle porte sur un service, pas sur une entreprise.** Un hébergeur qualifié pour une offre ne peut pas s'en prévaloir pour ses autres offres[^1]. Un serveur à carte graphique ou un modèle de langage vendu « en service » n'est couvert que s'il figure dans le périmètre de la décision.
-- **Elle dure trois ans**, sous réserve du respect des engagements pris[^3].
+- **Elle dure trois ans**, sous réserve du respect des engagements pris[^3]. Une décision remplacée en cours de route ne repart pas pour trois ans : celle de Cloud Temple, prise le 30 mai 2025 et remplacée le 31 juillet 2026, reste valable jusqu'au 30 mai 2028[^17].
 - **Elle est contrôlée chaque année** par un auditeur qualifié, sur un échantillon de l'infrastructure. C'est l'hébergeur qui inscrit cet audit à son propre programme d'audit (exigence 18.2.1)[^1].
 - **Le client peut résilier sans pénalité** si la qualification est perdue (exigence 19.1.g)[^1].
 
@@ -179,3 +179,4 @@ L'ANSSI a publié sa position sur le calcul confidentiel le 17 octobre 2025 : il
 [^14]: ANSSI, *Technical Position Paper on Confidential Computing*, version 1.0, publié le 17 octobre 2025, lu le 2026-12-05. <https://messervices.cyber.gouv.fr/guides/en-technical-position-paper-confidential-computing>
 [^15]: Assemblée nationale, commission d'enquête sur les dépendances structurelles et les vulnérabilités systémiques dans le secteur du numérique, audition de M. Vincent Strubel, directeur général de l'ANSSI, compte rendu n° 35 du 30 avril 2026 (pages 4 et 8), lu le 2026-12-15. <https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/cenum/l17cenum2526035_compte-rendu.pdf>
 [^16]: ANSSI, *Prestataires de services d'informatique en nuage (SecNumCloud)*, liste des prestataires en cours de qualification, lue le 2026-12-05. <https://cyber.gouv.fr/secnumcloud>
+[^17]: ANSSI, décision de qualification n° 3389/ANSSI/SDE/NP du 31 juillet 2026 (articles 4 et 5), lue le 2026-12-15. <https://messervices.cyber.gouv.fr/visas/2026_3389_np.pdf>

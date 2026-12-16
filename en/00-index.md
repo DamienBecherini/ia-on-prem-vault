@@ -1,7 +1,7 @@
 ---
 title: 🚀 Zero to Hero Index
 description: "Entry point of the Zero to Hero on-premise AI course: why run AI locally, and a table of contents of the vault by chapter, from foundations to implementation."
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -19,7 +19,7 @@ Welcome to the Local AI "Zero to Hero" guide. This vault is designed as a digita
 You may already use ChatGPT or Claude daily. Why bother hosting a model yourself?
 
 **1. Data sovereignty**
-Every prompt sent to a cloud service is processed on third-party servers, often outside the European Union. In medical practices, legal departments, public administration, or industrial companies, some data cannot legally leave your premises — GDPR, professional secrecy, classification. [[00-lexique/on-premise|On-premise AI]] is the only technical answer to that constraint. For a 6-criteria audit grid and the GDPR/AI Act framework, see [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]].
+Every prompt sent to a cloud service is processed on third-party servers, often outside the European Union. In medical practices, legal departments, public administration, or industrial companies, some data can leave only under strict conditions (GDPR, professional secrecy, certified hosting for health data), and other data cannot leave at all (classified information). [[00-lexique/on-premise|On-premise AI]] is the answer that is easiest to verify: nothing leaves. If it is out of reach, [[07-confidentialite/confidential-inference|confidential inference]] reduces the risk without removing it. For a 6-criteria audit grid and the GDPR/AI Act framework, see [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]].
 
 **2. Your conversations are yours alone**
 An online assistant keeps what you write to it, sometimes for years, and may use it to train its models. Some services also use it to choose the ads you see, and research shows that an assistant told to sell can steer a purchase without the user noticing. A model that runs at your place has no advertiser, no profile to fill in and no log outside your disk. The details, with sources: [[07-confidentialite/what-happens-to-your-conversations|👁️ What Happens to Your Conversations with an Online AI]].

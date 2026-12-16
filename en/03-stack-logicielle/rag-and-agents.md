@@ -3,7 +3,7 @@ title: "🧩 RAG & Agents: The knowledge architecture"
 description: "How to give a local LLM private memory and autonomy: from standard RAG to agentic workflows (SmolAgents, LangGraph) and the Memory Tree approach."
 sidebar:
   order: 3
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -101,7 +101,9 @@ OWASP formally classified this risk in its Top 10 LLM under **LLM08:2025 Vector 
 
 If your infrastructure already relies on **PostgreSQL**, the `pgvector` extension lets you store embeddings in the same database. Isolation relies on the engine's native **Row-Level Security (RLS)** mechanism[^8]: it is enabled on the embeddings table, with a policy that lets each tenant see only its own rows (`tenant_id = current_setting('app.current_tenant')`), and the application sets the tenant before each search.
 
-**Advantage:** the PostgreSQL engine applies the tenant filter at the lowest level — a malformed application-level query cannot bypass the policy. Isolation is **mathematically guaranteed by the database**, not by application logic.
+**Advantage:** PostgreSQL applies the filter, on every query. A clause forgotten in the application is no longer enough to show another tenant's rows.
+
+**To set up so that this holds true:** the application connects with an ordinary role. A superuser or a `BYPASSRLS` role always ignores these policies, and so does the table owner, unless `FORCE ROW LEVEL SECURITY` is used[^32]. One responsibility remains with the application: stating the right tenant before each search.
 
 **Limit:** `pgvector` performance remains below that of a native vector database for volumes above ~1M embeddings.
 
@@ -111,8 +113,8 @@ Qdrant natively recommends a single-collection architecture using **Payload-base
 
 **Advantage:** a single collection, no multiplication of collections per tenant (which would collapse the cluster at scale). The payload filter is applied before vector similarity computation.
 
-> [!warning] Application-level isolation ≠ mathematical isolation
-> Never rely solely on a Python/Node application filter for multi-tenant isolation. If the filter is omitted by mistake (bug, refactoring), one tenant's data leaks. PostgreSQL RLS and Qdrant payload filtering guarantee isolation at the engine level, independent of application code.
+> [!warning] Qdrant's filter is sent by your application
+> With a `tenant_id` payload, the application adds the filter to each search. Forgotten once (bug, refactoring), it lets the data of all tenants be seen. Route all searches through a single function that enforces it, and test that a tenant never sees another tenant's documents. For stronger separation, Qdrant offers one shard per tenant, or one collection per tenant when there are few of them[^9].
 
 ---
 
@@ -135,7 +137,7 @@ GPU inference is expensive. A well-designed architecture reserves the GPU for th
 Second lever, pre-filtering: it is the search service that chooses the few blocks to send to the LLM, not the LLM receiving everything the database returns (see the KV Cache wall and reranking, section 1).
 
 > [!tip] See also
-> For FinOps strategy on the hardware side (L40S vs A100, TCO per token), see [[04-blueprints/tco-comparison|💰 What it costs]] and [[02-materiel/stations-multi-gpu|🧩 Multi-GPU Workstations]].
+> To choose the server (L40S, A100, H100), see [[02-materiel/gpu-rack-servers|🏭 GPU rack servers]]; for the cost, [[04-blueprints/tco-comparison|💰 What it costs]].
 
 ---
 
@@ -203,3 +205,4 @@ To build a sovereign enterprise software stack in Q4 2026:
 [^29]: HKUDS, *LightRAG*, README, v1.5.8 of 2026-11-23, accessed 2026-12-08. <https://github.com/HKUDS/LightRAG> · Z. Guo et al., *LightRAG: Simple and Fast Retrieval-Augmented Generation*, arXiv:2410.05779. <https://arxiv.org/abs/2410.05779>
 [^30]: Mintplex Labs, AnythingLLM v1.21.0, `server/utils/EmbeddingEngines/native/constants.js` ("The default model for AnythingLLM") and `server/utils/TextSplitter/index.js` (`chunkSize = 1000`); issue 4338, "[FEAT]: RAG with Hybrid Search", open; Sentence Transformers, `all-MiniLM-L6-v2` model card (`language: en`), accessed 2026-12-15. <https://github.com/Mintplex-Labs/anything-llm/tree/v1.21.0/server/utils> · <https://github.com/Mintplex-Labs/anything-llm/issues/4338> · <https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2>
 [^31]: Hugging Face, metadata of the `nomic-ai/nomic-embed-text-v1.5` and `mixedbread-ai/mxbai-embed-large-v1` model cards (`language: en`) and `google/embeddinggemma-2` (`language: multilingual`), noted on 2026-12-15. <https://huggingface.co/nomic-ai/nomic-embed-text-v1.5> · <https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1> · <https://huggingface.co/google/embeddinggemma-2>
+[^32]: PostgreSQL, *Row Security Policies*, accessed 2026-12-15. <https://www.postgresql.org/docs/current/ddl-rowsecurity.html>

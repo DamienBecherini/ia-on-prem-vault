@@ -5,7 +5,7 @@ description: >
   GDPR/AI Act regulatory context, and practical checklist.
 sidebar:
   order: 3
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -36,7 +36,8 @@ Five questions, then a verdict. The tool sheets in this chapter answer them in t
 
 | Verdict | Meaning |
 | :-- | :-- |
-| ✅ Native sovereign | All 5 criteria are at ✅ level without special configuration. |
+| ✅ Sovereign by default | All 5 criteria are at ✅ level without special configuration. |
+| ✅ Sovereign once set up (or isolated) | Everything stays with you after a few settings, which the tool page names and which are made before first use. |
 | ⚠️ Configurable | Can be made sovereign by changing configuration, but that is not default behavior. A non-technical user will use the tool in cloud mode without knowing it. |
 | ❌ Strict on-prem incompatible | Cannot be made sovereign. Incompatible with GDPR, HDS, or professional secrecy constraints. |
 
@@ -62,7 +63,9 @@ How to verify each criterion: the checklist below.
 
 ### GDPR (General Data Protection Regulation)
 
-GDPR requires that personal data of EU residents be processed with explicit consent and protected. Sending conversations containing personal data to a cloud service outside the EU (Article 46) without appropriate safeguards is a potential violation — even if the vendor acts in good faith.
+GDPR allows the processing of personal data only if it rests on one of the six legal bases of Article 6. Consent is one of them, alongside contract, legal obligation or legitimate interest. Health data also falls under the stricter Article 9. A provider that processes data for you must be bound by a contract (Article 28), and the data must be protected (Article 32)[^32].
+
+Sending conversations that contain personal data to a service located outside the European Union also requires an adequacy decision or appropriate safeguards (Articles 45 and 46)[^32]. Without them, the transfer may be a violation, even if the vendor acts in good faith.
 
 On-premise AI is one of the few architectures that allows processing personal data in an LLM **without exporting it outside the organization's control perimeter**.
 
@@ -106,7 +109,8 @@ Since 2 August 2026, Article 50 of Regulation (EU) 2024/1689 (EU AI Act) has imp
 | Healthcare | HDS (Health Data Hosting), in France | The host must be HDS-certified, even if the data is encrypted. Non-certified clouds are excluded. Details below this table. |
 | Legal | Professional secrecy | The lawyer remains responsible for the data, even when it is processed by a service provider[^28]. Having attorney–client exchanges transit through a third party requires guarantees to be checked with one's bar association. |
 | Defense / Government | Defense secrecy, IGI 1300 | Isolated networks mandatory for certain classification levels. |
-| Finance | PSD2; NIS2 (not transposed in France as of Q4 2026 — the Commission referred the matter to the CJEU on 8 July 2026[^8]; the "Résilience" bill was the subject of an agreement in the joint committee (commission mixte paritaire) on 10 December 2026; the National Assembly adopted the committee's text on 14 December, and the Senate vote, scheduled for 15 December, precedes promulgation[^19]) | Data localization and auditability requirements for critical systems; anticipate NIS2 without waiting for the law to be promulgated and its implementing decrees, now close. |
+| Finance | DORA, Regulation (EU) 2022/2554, applicable since 17 January 2025 to banks, insurers, investment firms and payment institutions[^33]; PSD2 for payments | A contract with an IT provider must state where the service is provided and where the data is processed and stored, and oblige the provider to give notice before changing it (Article 30)[^33]. This covers an online AI API. |
+| Energy, health, transport, water, public administrations… | NIS2. The "Résilience" bill, which transposes it in France, was definitively adopted by Parliament on 15 December 2026[^19], after the Commission referred the matter to the CJEU on 8 July 2026[^8]. Promulgation and the implementing decrees remain. | Cybersecurity rules for medium-sized and large companies and for public administrations in 18 sectors[^34]. The decrees will say who is covered and from what date: prepare without waiting for them. |
 
 #### Health data: HDS in France, different rules elsewhere
 
@@ -125,7 +129,7 @@ Five points come up as soon as an AI tool touches patient data.
 Before integrating a tool into your on-prem stack:
 
 - [ ] **README:** is "local" accompanied by a local model (Ollama, llama.cpp) or an API key?
-- [ ] **`.env.example`:** which variables are pre-filled? `OPENAI_API_KEY=""` present = cloud path facilitated.
+- [ ] **`.env.example`:** which variables are pre-filled? `OPENAI_API_KEY=""` alone proves nothing, since many local engines plug in through the same variable. Check whether the server address can also be set (`OPENAI_BASE_URL` or equivalent): without that setting, the tool only talks to the cloud.
 - [ ] **`package.json` / `requirements.txt`:** presence of `posthog`, `segment`, `mixpanel`, `sentry`, `amplitude`, `openai`, `anthropic`?
 - [ ] **Network traffic (5 min):** tcpdump or proxy during a normal conversation — outbound calls?
 - [ ] **Latest release:** is the project maintained? A version 18+ months old is a security risk.
@@ -223,7 +227,7 @@ Between these three tiers there are intermediate setups, and the guarantees of e
 [^15]: DeepSeek, *Privacy Policy* (updated 2026-02-10); European Commission, *Adequacy decisions*, read on 2026-10-10. <https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html> · <https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en>
 [^16]: Hugging Face, model cards *deepseek-ai/DeepSeek-V4.1-Flash*, *moonshotai/Kimi-K3* and *zai-org/GLM-5.3*, read on 2026-10-10. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash> · <https://huggingface.co/moonshotai/Kimi-K3> · <https://huggingface.co/zai-org/GLM-5.3>
 [^17]: EU AI Act Service Desk, *Article 99 — Penalties*, read on 2026-10-09. <https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99>
-[^19]: Assemblée nationale, legislative file *Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité*, read on 2026-12-14 · LCP, *Cybersécurité : vers l'adoption définitive du projet de loi « cyber résilience »*, 10 December 2026, updated on 14 December 2026. <https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N50731> · <https://lcp.fr/actualites/cybersecurite-vers-l-adoption-definitive-du-projet-de-loi-cyber-resilience-446624>
+[^19]: Silicon, *Cybersécurité : le Parlement adopte la transposition de NIS 2*, 15 December 2026 · Sénat, legislative file *Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité*, read on 2026-12-15. <https://www.silicon.fr/cybersecurite-1371/cybersecurite-le-parlement-adopte-la-transposition-de-nis-2-231163> · <https://www.senat.fr/dossier-legislatif/pjl24-033.html>
 [^20]: ANSSI, *Recommandations de sécurité pour un système d'IA générative*, 29 April 2024; no new version on the guide's page, re-read on 2026-11-22. <https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative> · <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
 [^21]: Mistral AI, *Mistral Ecosystem Open-Weight License* (§ 2: separate commercial license for a "Model as a Service" activity, defined as third-party access to the model for inference or post-training "via API or hosted endpoints" with meaningful control over inputs, parameters or data), read on 2026-11-25. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE>
 [^22]: Agence du numérique en santé, *Quel est le champ d'application de la législation relative à l'hébergement de données de santé à caractère personnel ?*, HDS FAQ updated on 22 September 2026, read on 2026-12-07. <https://esante.gouv.fr/faq/quel-est-le-champ-dapplication-de-la-legislation-relative-lhebergement-de-donnees-de-sante-caractere-personnel>
@@ -236,3 +240,6 @@ Between these three tiers there are intermediate setups, and the guarantees of e
 [^29]: Regulation (EU) 2026/1744 of 8 July 2026, Article 1, point 5, OJ L of 2026-07-24, accessed on EUR-Lex on 2026-12-07. <https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32026R1744>
 [^30]: European Commission, *AI Literacy - Questions & Answers*, updated 2026-11-26, accessed 2026-12-07. <https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers>
 [^31]: HAS and CNIL, *IA en contexte de soins : accompagner le bon usage*, adopted on 18 November 2026, published on 27 November 2026, pp. 23 and 30. <https://www.cnil.fr/sites/default/files/2026-11/guide_ia_en_contexte_de_soin.pdf>
+[^32]: CNIL, *Règlement européen sur la protection des données* (European data protection regulation), chapters II (Articles 6 and 9), IV (Articles 28 and 32) and V (Articles 45 and 46), read on 2026-12-15. <https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2> · <https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre4> · <https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre5>
+[^33]: Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA), Articles 2, 30 and 64, read on 2026-12-15. <https://eur-lex.europa.eu/eli/reg/2022/2554/oj> · EIOPA, *Digital Operational Resilience Act (DORA)*, read on 2026-12-15. <https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en>
+[^34]: ANSSI, *MonEspaceNIS2 — La directive* (the directive), read on 2026-12-15. <https://monespacenis2.cyber.gouv.fr/directive>

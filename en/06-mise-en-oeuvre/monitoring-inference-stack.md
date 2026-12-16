@@ -3,7 +3,7 @@ title: "📊 Monitoring the inference stack"
 description: What to monitor on a vLLM or Ollama stack with Prometheus and Grafana — GPU metrics, KV Cache, throughput, alerts and traces.
 sidebar:
   order: 6
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -60,7 +60,7 @@ vLLM exposes metrics on `GET /metrics`[^1]. Priority metrics to watch:
 | Metric | Description | Alert threshold |
 | :-- | :-- | :-- |
 | `vllm:num_requests_running` | Requests in progress | > 80% of `--max-num-seqs` |
-| `vllm:num_requests_waiting` | Queued requests | > 0 for > 30 s |
+| `vllm:num_requests_waiting` | Queued requests | > 0 for 1 min |
 | `rate(vllm:generation_tokens_total[1m])` | Generation throughput in tokens/s (derived from the counter; the V0 gauge `avg_generation_throughput_toks_per_s` is gone)[^1] | < threshold defined by use case |
 | `vllm:prompt_tokens_total` | Prompt tokens processed (cumulative) | — (trend) |
 | `vllm:generation_tokens_total` | Generated tokens (cumulative) | — (trend) |
@@ -205,7 +205,7 @@ Suggested frequencies: a Qdrant snapshot and a Milvus backup every night, kept 7
 
 ### Recovery procedure
 
-1. **Restart the container** vLLM or Ollama → reload weights from SSD (~15–120 s depending on model)
+1. **Restart the container** vLLM or Ollama → the weights reload from the SSD, in a few seconds to several minutes depending on model size and disk (durations in [[04-blueprints/scenario-d-datacenter|Scenario D]])
 2. **Restore Qdrant** from latest snapshot → `PUT /collections/{name}/snapshots/recover`
 3. **Restore SQLite** → copy backup `.db` over the corrupted file
 4. **Verify** health endpoint (`/health` or `/v1/models`)

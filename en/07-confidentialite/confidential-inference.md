@@ -3,7 +3,7 @@ title: "🛡️ Confidential Inference: the Model in an Enclave"
 description: "Some services run the model in a hardware enclave that the customer verifies before sending data: principle, European and non-European providers, look-alikes and known limits."
 sidebar:
   order: 5
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -129,7 +129,7 @@ Several of these attacks forge the attestation itself: DDRop and TEE.fail on Int
 What to take from this:
 
 - **The threat changes shape, it does not disappear.** The enclave rules out the administrator who reads from their workstation. It does not rule out a team that would intervene physically on the server, nor a host that would leave vulnerable firmware in place.
-- **The choice of the physical host still matters.** An enclave at an audited European host combines the technical guarantee and the legal guarantee.
+- **The choice of the physical host still matters.** An enclave at a qualified European host would combine the technical guarantee and the legal guarantee. As of 5 December 2026, no public offer combines both: see [[07-confidentialite/confidential-ai-offers|AI Offers with Enhanced Confidentiality]].
 - **"Patched by AMD" does not mean "installed at your host".** The update goes through the server manufacturer, then through the host. And the attestation does not always show it: for Fabricked and BreakFAST, AMD's bulletins give no value to check there; for Mior, they give one[^21][^22].
 - **Ask the provider** which patches are applied, how your software checks this, and what the provider does against physical attacks. Privatemode publishes this list, attack by attack: the four software attacks are marked as fixed there. Against physical attacks, its proxy accepts only machines checked when they were installed, which rules out a machine booby-trapped elsewhere, not an intervention on one of them[^16][^23]. Tinfoil acknowledges that these attacks are the most credible threat, and puts the firmware version in the attestation that its software checks[^24].
 

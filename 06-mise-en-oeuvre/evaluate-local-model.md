@@ -3,11 +3,14 @@ title: "🧪 Évaluer un modèle local"
 description: Protocole pratique pour comparer des LLM locaux sur la qualité, la factualité, les hallucinations, le RAG, le code-editing et les performances.
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
 ---
+
+> [!tip] En bref
+> Un classement public aide à écarter des modèles, pas à choisir le vôtre. Écrivez d'abord vos seuils d'acceptation, rassemblez des questions tirées de votre travail avec les réponses attendues, puis mesurez sur votre machine la qualité, les inventions et la vitesse. Le protocole tient en sept étapes, plus bas.
 
 Choisir un modèle local ne consiste pas à prendre le premier nom en haut d'un leaderboard. Un modèle peut être excellent en mathématiques, médiocre en français métier, rapide mais halluciné, ou très bon en RAG mais dangereux pour modifier un dépôt.
 
@@ -244,7 +247,7 @@ Tous ceux-ci s'installent en local et parlent à Ollama ou à vLLM. État relev�
 | **promptfoo** | MIT, 0.127.0 (2 décembre 2026) ; racheté par OpenAI (annoncé le 9 mars 2026), reste open source | tests de prompts en CI (YAML), red teaming | fournisseur `ollama:chat:<modèle>`, ou `openai:chat:<modèle>` avec `apiBaseUrl` vers vLLM | télémétrie d'usage par défaut (`PROMPTFOO_DISABLE_TELEMETRY=1`) ; la génération d'attaques du red teaming passe par un service distant par défaut (`PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION=true`) |
 | **DeepEval** (Confident AI) | Apache 2.0, 4.3.7 (1er décembre 2026) | tests à la manière de pytest, métriques RAG et agents jugées par un LLM | `deepeval set-ollama --model=<modèle>` ou `deepeval set-local-model --base-url=http://localhost:8000/v1/` | télémétrie PostHog par défaut (`DEEPEVAL_TELEMETRY_OPT_OUT=1`) ; la plateforme Confident AI est optionnelle |
 | **RAGAS** | Apache 2.0, 0.4.4 (14 novembre 2026) ; dépôt passé chez `vibrantlabsai` | métriques RAG (fidélité, pertinence, rappel du contexte), génération de jeux de test | client OpenAI pointé sur `http://localhost:11434/v1`, ou adaptateur LiteLLM | statistiques anonymes par défaut (`RAGAS_DO_NOT_TRACK=true`, la valeur `1` ne suffit pas) |
-| **garak** (NVIDIA) | Apache 2.0, 0.18.0 (4 décembre 2026) | scanner de vulnérabilités : plus de 190 sondes (injection de prompt, jailbreak, fuite de données…) | `--target_type ollama --target_name <modèle>`, ou toute API compatible OpenAI | non vérifié |
+| **garak** (NVIDIA) | Apache 2.0, 0.18.0 (4 décembre 2026) | scanner de vulnérabilités : plus de 190 sondes (injection de prompt, jailbreak, fuite de données…) | `--target_type ollama --target_name <modèle>`, ou toute API compatible OpenAI | rien de documenté (README lu le 15 décembre 2026) |
 
 Sources : dépôts GitHub et documentation de chaque projet[^9][^10][^11][^12][^13][^14].
 

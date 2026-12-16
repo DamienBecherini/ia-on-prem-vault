@@ -3,7 +3,7 @@ title: 🧠 APU & Mémoire Unifiée
 description: "Comparatif des puces Apple Silicon M5 Max / M5 Ultra, des APU AMD Ryzen AI Max PRO 400 et de NVIDIA Grace Blackwell (DGX Spark) pour l'inférence de grands LLM."
 sidebar:
   order: 1
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 prerequisites:
   - "00-lexique/vram"
   - "01-fondations/memory-bandwidth"
@@ -20,7 +20,7 @@ Pour un déploiement souverain d'IA en entreprise, la **[[00-lexique/unified-mem
 
 Sur un PC classique, le modèle est d'abord chargé dans la [[00-lexique/ram|RAM]] (la mémoire du processeur), puis copié dans la [[00-lexique/vram|VRAM]] (la mémoire de la carte graphique) par le bus [[00-lexique/pcie|PCIe]], le « tuyau » qui relie les deux. Les machines à mémoire unifiée suppriment cette copie. Leur puce est un [[00-lexique/soc|SoC]] (*system on a chip* : presque tout un ordinateur sur une seule puce), qu'AMD appelle [[00-lexique/apu|APU]]. Le processeur central (CPU), le processeur graphique (GPU) qui calcule l'IA et un accélérateur IA ([[00-lexique/npu|NPU]]) y partagent la même mémoire, de type **[[00-lexique/lpddr5x|LPDDR5X]]** (mémoire basse consommation soudée près de la puce).
 
-Cette mémoire monte jusqu'à **192 Go** sur les plateformes AMD Ryzen AI Max PRO 400, et jusqu'à **512 Go** sur le Mac Studio M5 Ultra [^1][^2][^4][^17]. Ce dernier atteint 1,2 To/s de [[00-lexique/memory-bandwidth|bande passante mémoire]], le débit entre la mémoire et la puce [^4][^17]. La mémoire unifiée est l'architecture de référence pour exécuter un modèle de 70 milliards de paramètres (« 70B ») ou plus sur une station de bureau silencieuse, sans serveur GPU de datacenter [^3][^4]. Il faut pour cela le [[00-lexique/quantification|quantifier]], c'est-à-dire le compresser en réduisant la précision de ses nombres : Llama 3.1 70B en [[00-lexique/quantification-q4|Q4_K_M]] pèse ainsi ~40 Go de poids [^3][^4].
+Cette mémoire monte jusqu'à **192 Go** sur les plateformes AMD Ryzen AI Max PRO 400, et jusqu'à **512 Go** sur le Mac Studio M5 Ultra [^1][^2][^4][^17]. Ce dernier atteint 1,2 To/s de [[00-lexique/memory-bandwidth|bande passante mémoire]], le débit entre la mémoire et la puce [^4][^17]. C'est une façon simple d'exécuter un modèle de 70 milliards de paramètres (« 70B ») ou plus sur une machine de bureau silencieuse, sans serveur GPU de datacenter. Il faut pour cela le [[00-lexique/quantification|quantifier]], c'est-à-dire le compresser en réduisant la précision de ses nombres : Llama 3.1 70B en [[00-lexique/quantification-q4|Q4_K_M]] pèse ainsi ~40 Go de poids [^3].
 
 > [!note] Lien connexe
 > Pour le dimensionnement mémoire (poids + KV cache), voir [[01-fondations/quantization-4bit-8bit|Quantification]] et [[01-fondations/kv-cache-and-context|KV Cache]].
@@ -35,14 +35,14 @@ Trois écosystèmes se partagent la mémoire unifiée hautes performances au T4 
 Apple intègre CPU, GPU et NPU sur un même package et loge la mémoire unifiée dans le boîtier de la puce, une conception présentée dès la puce M1 [^29]. Le Mac Studio M5 a été annoncé le 2026-08-25 [^17].
 
 *   **Deux puces :** M5 Max (jusqu'à **128 Go**, **614 Go/s**) et M5 Ultra (**96, 256 ou 512 Go**, **1,2 To/s**) ; l'option 512 Go, commandable depuis le 28 octobre 2026, coûte à partir de 25 079 € TTC en France [^4][^17][^33]. Détail et prix : tableau d'arbitrage ci-dessous.
-*   **Forces :** bande passante très élevée, écosystèmes **MLX** (le framework d'IA d'Apple pour ses puces) et **Metal** (son interface de calcul GPU) matures, silence et faible consommation [^3][^17].
+*   **Forces :** bande passante très élevée, écosystèmes **MLX** (le framework d'IA d'Apple pour ses puces) et **Metal** (son interface de calcul GPU) matures, silence et faible consommation [^17].
 *   **Limites :** macOS (système d'exploitation imposé), mémoire non évolutive (soudée), tarif élevé en configuration 128 Go+ [^4].
 
 ### 2. AMD Ryzen AI Max PRO 400 (« Gorgon Halo »)
 Refresh professionnel de la plateforme **Strix Halo** (Zen 5 + RDNA 3.5) ; au T4 2026 le flagship Max+ PRO 495 est référencé chez AMD et proposé dans le Framework Desktop 192 Go, en précommande : au 2026-12-14, la boutique française de Framework affiche le lot 3 à partir de 7 659 € TTC, expédition en décembre [^1][^2][^18][^36].
 
 *   **Architecture :** jusqu'à **16 cœurs Zen 5** et GPU intégré (iGPU) **Radeon 8065S** à 40 unités de calcul (CU) sur le modèle phare **Max+ PRO 495**, mémoire LPDDR5X-8533 sur bus **256-bit** : jusqu'à **192 Go** unifiés (128 Go sur la série 300), dont **160 Go** réservables comme VRAM, à **~273 Go/s** (~256 Go/s théoriques sur Strix Halo 128 Go) [^1][^2].
-*   **Forces :** architecture x86 des PC, ouverte (Linux / Windows / Docker natif), rapport capacité/prix encore attractif mais en dégradation rapide : la plateforme de développement **Ryzen AI Halo** 128 Go s'est vendue 3 999 $ US (juillet 2026) et le Framework Desktop 128 Go est affiché 3 889 € TTC et en rupture au 2026-10-09 — la flambée de la LPDDR5X se répercute sur toutes les capacités [^18][^20][^25].
+*   **Forces :** architecture x86 des PC, ouverte (Linux / Windows / Docker natif), rapport capacité/prix encore attractif mais en dégradation rapide : la plateforme de développement **Ryzen AI Halo** 128 Go s'est vendue 3 999 $ US (juillet 2026) et le Framework Desktop 128 Go est affiché 3 889 € TTC et en rupture au 2026-12-11 — la flambée de la LPDDR5X se répercute sur toutes les capacités [^18][^20][^25].
 *   **Limites :** bande passante ~**2,2× inférieure** au M5 Max (614 Go/s) et ~4,4× au M5 Ultra (1,2 To/s) — le décodage des modèles denses 70B reste memory-bound, c'est-à-dire limité par la mémoire (~5 [[00-lexique/tokens-per-second|tok/s]] mesurés sur Strix Halo 395, profil similaire attendu sur PRO 400) [^2][^4][^6].
 
 ### 3. NVIDIA Grace Blackwell (DGX Spark)
@@ -111,7 +111,7 @@ sudo sysctl iogpu.wired_limit_mb=122880
 | **FP4 natif** | ❌ | ❌ | ❌ | ✅ Blackwell [^15] |
 | **Scale-out** | ✅ [[00-lexique/thunderbolt\|Thunderbolt 5]] [[00-lexique/rdma\|RDMA]] (macOS 26.2+, jusqu'à 4 Mac Studio) [^17] | ✅ Thunderbolt 5 RDMA (macOS 26.2+, jusqu'à 4 Mac Studio) [^17] | ❌ | ✅ ConnectX-7 200 Gbps, jusqu'à 4 nœuds en anneau, 8 avec switch (depuis le 2026-10-22) [^14][^34] |
 | **OS** | macOS | macOS | **Linux / Windows** [^1][^2] | Linux (CUDA) [^14] |
-| **Tarif indicatif** | à partir de 2 499 $ US (base 36 Go) ; config 128 Go : 5 859 € TTC en France au 2026-12-14 [^17][^38] | à partir de 5 499 $ US (96 Go) ; 512 Go : à partir de 22 299 $ US (M5 Ultra 36c/80c obligatoire) ; 256 Go : 10 999 € TTC en France avec la puce de base (30c/64c), 12 429 € avec la 36c/80c, au 2026-12-14 [^17][^33][^38] | **~3 900 €** (128 Go, rupture au 2026-10) · **à partir de 7 659 € TTC** (192 Go, boutique française au 2026-12-14, lot 3 expédié en décembre ; 6 799 à 7 449 $ à l'ouverture des précommandes) [^18][^20][^23][^36] | **≈ 6 950 $** (128 Go, au 2026-10-02) · 4 999 $ (64 Go, OEM, dès le 2026-10-23) [^14][^16] |
+| **Tarif indicatif** | à partir de 2 499 $ US (base 36 Go) ; config 128 Go : 5 859 € TTC en France au 2026-12-14 [^17][^38] | à partir de 5 499 $ US (96 Go) ; 512 Go : à partir de 22 299 $ US (M5 Ultra 36c/80c obligatoire) ; 256 Go : 10 999 € TTC en France avec la puce de base (30c/64c), 12 429 € avec la 36c/80c, au 2026-12-14 [^17][^33][^38] | **~3 900 €** (128 Go, rupture au 2026-12) · **à partir de 7 659 € TTC** (192 Go, boutique française au 2026-12-14, lot 3 expédié en décembre ; 6 799 à 7 449 $ à l'ouverture des précommandes) [^18][^20][^23][^36] | **≈ 6 950 $** (128 Go, au 2026-10-02) · 4 999 $ (64 Go, OEM, dès le 2026-10-23) [^14][^16] |
 
 > [!note] Lecture des chiffres
 > En 70B, les débits des Mac sont des **bornes théoriques** (bande passante ÷ poids du modèle), pas des mesures. Au 2026-12-15, des mesures existent pour des modèles plus petits : la ligne 7B du tableau, et Qwen3.8-27B en 4 bits sur un M5 Ultra, à 55 tok/s avec MLX et 48 avec llama.cpp [^44]. Chaque mesure vient d'un seul poste. NVIDIA ne publie pas de débit officiel pour le DGX Spark, seulement un tableau de capacité (1 × 128 Go ≈ 200 B paramètres, 2 × ≈ 400 B, 4 × ≈ 700 B) [^14] : les débits donnés ici viennent de l'auteur de llama.cpp (7B) et de Jeff Geerling (70B). La méthode de calcul de la borne est détaillée dans [[01-fondations/unified-memory-vs-ram-vs-vram|Mémoire unifiée vs RAM vs VRAM]].
@@ -139,7 +139,7 @@ Pour un déploiement souverain on-premise :
 
 [^1]: AMD, *AMD Ryzen AI Max+ PRO 495* — fiche produit, consultée le 2026-10-09 · AMD, *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era*, 2026-07-23. <https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html> · <https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era>
 [^2]: ServeTheHome, *AMD Ups Ante With 192GB Ryzen AI Max PRO 400 Chips for AI Systems*, mai 2026. <https://www.servethehome.com/amd-reveals-ryzen-ai-max-pro-400-series-192gb-ram-for-ai-systems/>
-[^3]: Apple Newsroom, *Apple introduces M4 Pro and M4 Max*, octobre 2024 (546 Go/s, 128 Go max M4 Max). <https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/>
+[^3]: Ollama, *llama3.1:70b* (Q4_K_M, 43 Go, soit 40 Gio), lu le 2026-12-15. <https://ollama.com/library/llama3.1:70b>
 [^4]: Apple, *Mac Studio — Technical Specifications*, relu le 2026-10-09. <https://www.apple.com/mac-studio/specs/>
 [^6]: ignasivt, *Strix Halo Guide*, 2026. <https://github.com/ignasivt/strix-halo-guide>
 [^7]: TweakTown, *AMD launches Ryzen AI Max PRO 400 — up to 192GB unified memory*, mai 2026. <https://www.tweaktown.com/news/111752/amd-launches-the-ryzen-ai-max-pro-400-series-of-cpus-up-to-16-cores-with-192gb-of-unified-memory/index.html>
@@ -152,7 +152,7 @@ Pour un déploiement souverain on-premise :
 [^17]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra*, 25 août 2026. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/>
 [^18]: Framework, *The 192GB Framework Desktop is open for pre-order*, 30 septembre 2026. <https://frame.work/blog/192gb-framework-desktop-open-for-pre-order>
 [^19]: SGLang Project, *Release v0.5.20*, 18 septembre 2026. <https://github.com/sgl-project/sglang/releases/tag/v0.5.20>
-[^20]: Framework, *Framework Desktop (AMD Ryzen AI Max 300)* — page produit, consultée le 2026-10-09. <https://frame.work/products/desktop-diy-amd-aimax300>
+[^20]: Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (128 Go 3 889 € TTC, « En rupture de stock »), relevé le 2026-12-11. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
 [^23]: Phoronix, *Framework Desktop With AMD Ryzen AI Max+ PRO 495 "Gorgon Halo" Now Available For Pre-Order* (192 Go : 6 799 $ DIY / 7 449 $ monté), 30 septembre 2026. <https://www.phoronix.com/news/Framework-Desktop-Gorgon-Halo>
 [^25]: Tom's Hardware, *AMD challenges Nvidia's DGX Spark with $3,999 Ryzen AI Halo*, juillet 2026. <https://www.tomshardware.com/desktops/mini-pcs/amd-challenges-nvidias-dgx-spark-with-usd3-999-ryzen-ai-halo-with-windows-11-support-strix-halo-desktop-undercuts-nvidia-by-usd700-packs-128gb-of-unified-memory>
 [^26]: NVIDIA Blog, *NVIDIA, Microsoft Kick Off a New Beginning for Windows PCs With RTX Spark and AI Agents*, 7 octobre 2026. <https://blogs.nvidia.com/blog/local-ai-rtx-spark-microsoft-windows-event/>

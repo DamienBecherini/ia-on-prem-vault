@@ -1,7 +1,7 @@
 ---
 title: 🚀 Index Zero to Hero
 description: "Point d'entrée de la formation Zero to Hero sur l'IA on-premise : pourquoi l'héberger en local et sommaire du vault, des fondations à la mise en œuvre."
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -19,7 +19,7 @@ Bienvenue dans le "Zero to Hero" de l'IA Locale. Ce Vault est conçu comme un ja
 Vous utilisez peut-être déjà ChatGPT ou Claude au quotidien. Pourquoi alors se donner la peine d'héberger un modèle soi-même ?
 
 **1. Souveraineté des données**
-Chaque prompt envoyé à un service cloud est traité sur des serveurs tiers, souvent hors de l'Union Européenne. Dans un cabinet médical, un service juridique, une administration ou une entreprise industrielle, certaines données ne peuvent légalement pas sortir de vos locaux — RGPD, secret professionnel, classification. L'[[00-lexique/on-premise|IA on-premise]] est la seule réponse technique à cette contrainte. Pour une grille d'audit en 6 critères et le cadre RGPD/AI Act, voir [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]].
+Chaque prompt envoyé à un service cloud est traité sur des serveurs tiers, souvent hors de l'Union Européenne. Dans un cabinet médical, un service juridique, une administration ou une entreprise industrielle, certaines données ne peuvent sortir qu'à des conditions strictes (RGPD, secret professionnel, hébergement certifié pour la santé), et d'autres pas du tout (informations classifiées). L'[[00-lexique/on-premise|IA on-premise]] est la réponse la plus simple à vérifier : rien ne sort. Si elle est hors de portée, [[07-confidentialite/confidential-inference|l'inférence confidentielle]] réduit le risque sans le supprimer. Pour une grille d'audit en 6 critères et le cadre RGPD/AI Act, voir [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]].
 
 **2. Vos conversations ne servent qu'à vous**
 Un assistant en ligne garde ce que vous lui écrivez, parfois pendant des années, et peut s'en servir pour entraîner ses modèles. Certains services s'en servent aussi pour choisir les publicités que vous voyez, et la recherche montre qu'un assistant chargé de vendre peut orienter un achat sans que l'utilisateur le remarque. Un modèle qui tourne chez vous n'a ni annonceur, ni profil à compléter, ni journal hors de votre disque. Le détail, sources à l'appui : [[07-confidentialite/what-happens-to-your-conversations|👁️ Ce que deviennent vos conversations avec une IA en ligne]].

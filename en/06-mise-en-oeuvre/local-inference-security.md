@@ -1,9 +1,10 @@
 ---
 title: "🔒 Local inference security"
 description: Local API authentication, network isolation, encryption, OWASP LLM Top 10, and prompt injection protection for an on-premise inference stack.
+freshness: volatile
 sidebar:
   order: 4
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -23,7 +24,7 @@ After a standard install:
 
 | Service | Port | Exposed by default |
 | :-- | :-- | :-- |
-| Ollama | 11434 | **localhost only** ✅ |
+| Ollama | 11434 | **localhost only** ✅ ; **all interfaces** ⚠️ with the Docker image and the command in its documentation[^53] |
 | vLLM | 8000 | **all interfaces** ⚠️ |
 | Open WebUI | 3000 | **all interfaces** ⚠️ |
 | LiteLLM | 4000 | **all interfaces** ⚠️ |
@@ -92,7 +93,7 @@ One key per use (web interface, agent, evaluation), individually revocable, and 
 **The solution:** the reverse proxy carries the TLS. With Caddy: a Let's Encrypt certificate if you have a domain, or its internal PKI (`tls internal`); failing that, a self-signed certificate.
 
 > [!note] Encryption at rest
-> Model weights (GGUF, safetensors files) do not contain your data — they are public. In contrast, **inference logs and persistent KV Cache** may contain sensitive prompts. Apply disk encryption (BitLocker, LUKS) on the partition that hosts them.
+> The weights of a public model do not contain your data. Those of a model or a LoRA adapter trained on your documents can reproduce extracts of them: protect them like those documents. Likewise, **inference logs and persistent KV Cache** may contain sensitive prompts. Apply disk encryption (BitLocker, LUKS) on the partition that hosts them.
 
 ---
 
@@ -138,7 +139,7 @@ Two more recent publications, co-signed by ANSSI, complement this guide:
 An attacker inserts instructions in the prompt to override system instructions or exfiltrate data.
 
 **Countermeasures:**
-- Keep the system prompt server-side, never visible to the user
+- Write the system prompt as if the user could read it: no key, no data, no security rule that would rest on it alone (see LLM07)
 - Use a strict permissiveness model: if the model hesitates, it refuses
 - Log and alert on "ignore previous instructions" attempts
 
@@ -182,11 +183,12 @@ An LLM agent has too many permissions or acts without human validation. In case 
 
 ### LLM07:2025 — System Prompt Leakage (LLM08:2026 Hidden Context Exposure)
 
-Real-world exploits have shown that system prompt content can be exfiltrated via specific attacks — multi-turn inference, memory manipulation, backend errors that propagate the full context.
+Assume the system prompt will be read. OWASP states that it should be neither treated as a secret nor used as a security measure[^54]; ANSSI and the BSI ask that everything in the context window be considered public[^34].
 
-The simplest case: an engine 500 error (GPU memory saturated, timeout, malformed request) can contain the request that failed, System Prompt included. If the gateway passes it on as is, the client reads the agent's instructions, its security rules, even keys injected into the context.
-
-**Countermeasure:** the gateway or the reverse proxy replaces the backend's 5xx errors with a generic message.
+**Countermeasures:**
+- No key, no credentials, no connection string in the system prompt[^54]
+- Rights and limits (who sees what, which cap applies) are checked in the application, not in an instruction to the model
+- As a precaution, the gateway or the reverse proxy replaces the engine's 5xx errors with a generic message: an error trace returned as is may contain part of the request
 
 > [!note] Debug vs production
 > In development, full traces are useful. In production, enable this filtering systematically — and log detailed errors **server-side only**, in log files, never in the HTTP response.
@@ -218,7 +220,7 @@ An LLM without resource limits can be exhausted by abusive requests: huge prompt
 
 **Countermeasures:**
 
-- Limit concurrent requests and accepted context on the engine side (`--max-num-seqs` and `--max-model-len` in vLLM)
+- Limit the accepted context and the number of requests on the engine side. In vLLM, `--max-model-len` caps the context, but `--max-num-seqs` only caps what is computed at the same time: the waiting queue remains unlimited without `--max-num-queued-reqs`, which refuses the excess requests (see [[06-mise-en-oeuvre/configure-vllm-multi-gpu|Configure vLLM]])
 - Limit requests and tokens per minute, per API key, on the gateway side (LiteLLM)
 - Set a timeout on the proxy (Caddy/Nginx) for long connections
 - Monitor the inference queue (see [[06-mise-en-oeuvre/monitoring-inference-stack|Prometheus + Grafana monitoring]])
@@ -286,7 +288,7 @@ Comparing a SHA-256 with the one displayed by the same Hub proves that the file 
 - **NVIDIA** has signed with OMS all the models it publishes in its NGC catalog since March 2025, verifiable with the OpenSSF tool and its public certificate[^40].
 - **Hugging Face** neither displays nor verifies OMS signatures (nothing in its documentation as of 7 December 2026). It offers signed Git commits, which guarantee "the origin of the file" but not its harmlessness[^41]. For a Hub model, verification therefore remains: official publisher, signed commit if available, hash, then internal repository.
 
-Pickle files (`.pt`, `.bin`, `.pkl`) remain the real code-execution danger at load time: Hugging Face scans them on upload but warns that this is no guarantee[^41]. Load only safetensors or GGUF.
+Pickle files (`.pt`, `.bin`, `.pkl`) remain the real code-execution danger at load time: Hugging Face scans them on upload but warns that this is no guarantee[^41]. Load only safetensors or GGUF. These formats are not made to run code at load time, but a booby-trapped file can still target a flaw in the software that reads it, like CVE-2026-5757 when importing a GGUF into Ollama[^25]: keep the same requirement on the origin of the file.
 
 ### Backdoor in the weights: what a check does not tell you
 
@@ -445,6 +447,8 @@ Interaction traceability is a security and accountability requirement (GDPR, Art
 [^50]: Semgrep, *You Can't Reverse Engineer Your Way Out of the AI Supply Chain Problem*, 2026-07-10 ("there is no public evidence that widely used open-source models have been deliberately poisoned"), read on 2026-12-15. <https://semgrep.dev/blog/2026/ai-supply-chain-problem>
 [^51]: CrowdStrike, *CrowdStrike Research: Security Flaws in DeepSeek-Generated Code Linked to Political Triggers*, 2025-11-20 ("It seems unlikely that they trained their models to specifically produce insecure code"), read on 2026-12-15. <https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/>
 [^52]: Booz Allen Hamilton, *What's in America's Code?*, May 2026, chart "Change in Vulnerabilities for U.S. Government Persona" ("we do not have proof that code flaws are intentionally introduced"; the author sells cybersecurity to the US government), read on 2026-12-15. <https://www.boozallen.com/content/dam/home/docs/cyber/booz-allen-chinese-llm-report-may-2026.pdf>
+[^53]: Ollama, *Dockerfile* (`ENV OLLAMA_HOST=0.0.0.0:11434`) and *Docker* (`-p 11434:11434`), read on 2026-12-15. <https://github.com/ollama/ollama/blob/main/Dockerfile> · <https://docs.ollama.com/docker>
+[^54]: OWASP GenAI Security Project, *LLM07:2025 System Prompt Leakage*, read on 2026-12-15. <https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/>
 
 - [Firecracker MicroVM](https://firecracker-microvm.github.io/) — lightweight isolation for untrusted code execution
 - [Podman Rootless Containers](https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/rootless_tutorial.md)

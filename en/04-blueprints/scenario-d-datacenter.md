@@ -3,7 +3,7 @@ title: "🏭 Scenario D: Datacenter (RoCE & Multi-GPU)"
 description: The Enterprise AI blueprint. HGX 8-GPU nodes, RoCE/InfiniBand network, and Tensor Parallelism for very high-concurrency production.
 sidebar:
   order: 4
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -111,7 +111,7 @@ Blueprint D is the only scenario where a formal disaster recovery plan is econom
 | Incident | Target RTO | Target RPO | Action |
 | :-- | :-- | :-- | :-- |
 | vLLM process crash | < 2 min | 0 (no data loss) | Automatic restart (systemd / Docker restart policy) |
-| Single GPU failure (8 GPU) | < 5 min | 0 | Tensor Parallelism reduced to 7 GPUs until replacement |
+| Single GPU failure (8 GPU) | < 5 min | 0 | Switch to the second instance. Without it, vLLM can restart on the 7 remaining cards in *pipeline parallelism* if the model fits; not in *tensor parallelism*, which in practice requires 1, 2, 4 or 8 cards[^13] |
 | Full node failure | < 30 min | < 15 min | Failover to pre-configured standby node |
 | Vector DB corruption | < 1 h | < 1 h | Restore from latest Qdrant snapshot |
 | Site disaster (fire, flood) | < 4 h | < 24 h | Off-site replication (secondary datacenter or sovereign cloud) |
@@ -138,3 +138,4 @@ A Qdrant snapshot of all collections, a PostgreSQL export (histories, agent meta
 [^9]: DeepSeek AI, *DeepSeek-V4.1-Flash*, September 2026. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash> · vLLM, *DeepSeek-V4.1-Flash — serving recipe*, accessed 2026-11-25. <https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash.md> · Moonshot AI, *Kimi K3* (native MXFP4 weights, ≈ 1.4–1.56 TB), July 2026. <https://huggingface.co/moonshotai/Kimi-K3>
 [^11]: vLLM Project, *Release v0.31.0*, 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
 [^12]: vLLM Recipes, *mistralai/Mistral-Large-4-1T-A52B*, accessed 2026-11-25. <https://recipes.vllm.ai/mistralai/Mistral-Large-4-1T-A52B> · vLLM Project, *Release v0.34.0* (#64534), 2026-11-16. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0>
+[^13]: vLLM Project, *Parallelism and Scaling* ("Edge case: uneven GPU splits"), accessed 2026-12-15. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>

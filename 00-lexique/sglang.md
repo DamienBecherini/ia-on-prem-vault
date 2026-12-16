@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 62
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 ---
@@ -34,7 +34,7 @@ SGLang peut contraindre le modèle à produire du JSON conforme à un schéma do
 | Contexte | Choix recommandé |
 | :-- | :-- |
 | Workloads agentiques avec nombreux appels d'outils et préfixes partagés | **SGLang** |
-| Applications exigeant des sorties JSON fiables (APIs, intégrations backend) | **SGLang** |
+| Applications exigeant des sorties JSON fiables (APIs, intégrations backend) | **SGLang ou vLLM** : les deux contraignent la sortie au schéma[^4] |
 | Benchmarks de débit pur sous forte concurrence | **vLLM** |
 | Pilotes NVIDIA anciens (CUDA 12) | Aucun des deux en version à jour : vLLM est en CUDA 13 seul depuis la 0.33 (novembre 2026), SGLang depuis la 0.5.20 (septembre 2026)[^3] |
 

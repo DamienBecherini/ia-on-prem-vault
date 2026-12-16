@@ -8,7 +8,7 @@ tags:
   - lexique
   - fondations
   - inférence
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -49,7 +49,7 @@ Pour une stack souveraine avec un seul modèle 70B en service, le speculative de
 
 - **Ne charge pas deux fois le même modèle.** Avec un modèle brouillon, celui-ci doit être un modèle *différent*, plus petit et aligné avec le target (les têtes MTP ou EAGLE n'ont pas cette contrainte).
 - **N'améliore pas le débit total (throughput) en multi-utilisateurs.** Le gain est sur la **latence par requête** individuelle. Sous forte charge concurrente, le [[00-lexique/pagedattention|PagedAttention]] et le continuous batching restent prioritaires.
-- **Incompatible avec certains modes de quantification.** Les quantifications très agressives (Q2) peuvent dégrader le taux d'acceptation et annuler le bénéfice.
+- **À mesurer avec un modèle très quantifié.** Une quantification agressive (Q2) peut faire baisser le taux d'acceptation et annuler le bénéfice.
 - **Chiffres de gain : très variables.** Ne pas citer de multiplicateur de vitesse sans préciser le modèle, le draft model, le taux d'acceptation mesuré et le batch size.
 
 ## 📚 Pour comprendre en profondeur

@@ -3,7 +3,7 @@ title: "⚙️ Configurer vLLM en production multi-GPU"
 description: Tensor parallelism, déploiement multi-nœuds avec Ray et paramètres critiques de production pour vLLM sur GPU NVIDIA.
 sidebar:
   order: 5
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -41,9 +41,9 @@ vLLM réserve la fraction indiquée de VRAM pour l'ensemble du moteur (poids, ac
 > Si un client envoie un prompt + historique qui dépasse `--max-model-len`, vLLM **rejette la requête** avec `HTTP 400 Bad Request: prompt is too long (X tokens > Y max)`. Il ne tronque **pas** le texte automatiquement.
 >
 > **Solutions :**
-> - **LiteLLM gateway** : activer `trim_messages: true` dans `litellm_config.yaml` → LiteLLM supprime les tours d'historique les plus anciens avant d'envoyer au moteur.
+> - **Gateway LiteLLM** : avec `enable_pre_call_checks: true` et `context_window_fallbacks`, une requête trop longue part vers un modèle au contexte plus grand. Pour raccourcir l'historique, `trim_messages` est une fonction de la bibliothèque Python de LiteLLM, à appeler dans votre application : ce n'est pas un réglage du proxy[^17].
 > - **Côté client** : compter les tokens avant envoi (`tiktoken` ou `transformers.AutoTokenizer`) et afficher un message métier explicite ("Document trop long — limite : ~6 000 mots").
-> - **Prompt engineering** : imposer un `max_tokens` raisonnable dans le system prompt pour éviter que des réponses longues saturent progressivement l'historique.
+> - **Longueur des réponses** : fixer `max_tokens` dans chaque requête, pour que de longues réponses ne remplissent pas peu à peu l'historique. Écrit dans le system prompt, ce n'est qu'une consigne.
 
 ### Modèles quantifiés (AWQ / GPTQ / FP8)
 
@@ -155,3 +155,4 @@ Faites tourner vLLM sous un utilisateur dédié, à l'écoute sur la machine seu
 [^13]: vLLM Project, *Release v0.31.0*, 2026-10-05. <https://github.com/vllm-project/vllm/releases/tag/v0.31.0>
 [^15]: vLLM Project, *Release v0.32.0* (corrige CVE-2026-115917, vLLM ≤ 0.31.x), 18 octobre 2026. <https://github.com/vllm-project/vllm/releases/tag/v0.32.0> · <https://github.com/vllm-project/vllm/pull/61009>
 [^16]: vLLM Project, *Release v0.34.0*, 16 novembre 2026 · PR #56492 *[Core] Extensible KV cache*. <https://github.com/vllm-project/vllm/releases/tag/v0.34.0> · <https://github.com/vllm-project/vllm/pull/56492>
+[^17]: LiteLLM, *Trimming Input Messages*, *Proxy — All settings* et *Fallbacks*, lus le 2026-12-15. <https://docs.litellm.ai/docs/completion/message_trimming> · <https://docs.litellm.ai/docs/proxy/config_settings> · <https://docs.litellm.ai/docs/proxy/reliability>
