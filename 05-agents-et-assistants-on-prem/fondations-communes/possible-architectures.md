@@ -5,7 +5,7 @@ description: >
   Tableau comparatif, exigences matérielles et relation entre les deux pistes.
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -74,8 +74,8 @@ La plupart de ces outils exposent leurs actions via le **Model Context Protocol 
 | **Déclencheur** | Humain | Cron / webhook | Humain ou automatique |
 | **Autonomie d'action** | Basse (réponses) | Haute (tâches) | Variable |
 | **Mémoire requise** | Longue, personnelle | Courte, contexte de tâche | Les deux |
-| **Modèle LLM** | Gros (qualité réponse) | Petit OK (routage) + coder 14B+ (édition de fichiers) | Les deux |
-| **VRAM minimale** | 8–24 Go (modèle 7–14B) | 12–16 Go (modèle coder 14B minimum) | 24+ Go |
+| **Modèle LLM** | 8B à 30B, selon la qualité de réponse voulue | Petit pour le routage ; généraliste agentique 27–30B pour éditer des fichiers | Les deux |
+| **VRAM minimale** | 8–24 Go | 24 Go | 24–48 Go |
 | **Complexité d'installation** | Faible à moyenne | Moyenne à haute | Haute |
 | **Risque de side effects** | Faible | Moyen (si mauvais guardrails) | Élevé sans guardrails |
 | **Souveraineté** | Variable selon outil | Maîtrisable si stack open | Maîtrisable si bien architecturé |
@@ -122,9 +122,9 @@ Les deux pistes partagent le même moteur d'inférence, mais n'ont pas les même
 
 | Piste | Modèle LLM type | VRAM minimale | Commentaire |
 | :-- | :-- | :-- | :-- |
-| Assistant Personnel (qualité dialogue) | 14B–70B | 16–48 Go | La qualité des réponses compte — éviter les < 7B |
-| Agent Custodien (routage + édition) | 7B pour le seul routage, modèle coder 14B minimum pour éditer des fichiers, 24–32B recommandé (modèles : [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible\|architecture cible]]) | 12–24 Go | Le routage n'a pas besoin d'un gros modèle ; l'édition de fichiers, si |
-| Hybride | 14B–70B | 24–48 Go | Compromis entre les deux |
+| Assistant Personnel (qualité dialogue) | 8B–30B | 8–24 Go | La qualité des réponses compte — éviter les < 7B |
+| Agent Custodien (routage + édition) | 7B pour le seul routage, généraliste agentique 27–30B pour éditer des fichiers (modèles : [[05-agents-et-assistants-on-prem/agents-custodiens/recommandation-architecture-cible\|architecture cible]]) | 24 Go | Le routage n'a pas besoin d'un gros modèle ; l'édition de fichiers, si |
+| Hybride | 27B–30B, plus un petit modèle de routage | 24–48 Go | 24 Go pour un seul modèle chargé, 48 Go pour garder les deux en mémoire |
 
 Pour le sizing détaillé, voir les [[04-blueprints/scenario-a-dev-lab|Blueprints A–D]].
 

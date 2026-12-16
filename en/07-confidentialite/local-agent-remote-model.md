@@ -3,7 +3,7 @@ title: "🧭 Local Agent, Remote Model: the Intermediate Solutions"
 description: "When the budget does not allow a compute machine, the agent and the data stay with you and only the model is rented: API with no retention, API in an enclave, then the case of the rented server."
 sidebar:
   order: 6
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -16,7 +16,7 @@ verified_by: "Opus 5.5"
 > [!tip] In brief
 > Running a good model at home takes an expensive machine. There is an intermediate setup: the agent, the documents and the memory stay on a small machine of your own, and only the model is rented, called through an API. The protection then depends on the API chosen: a promise to keep nothing, or an enclave you can verify. If you do not want to manage any hardware, the agent goes to a host as well, and the trust question arises a second time.
 
-This page extends the three tiers of [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]. It details what exists between "everything at home" and "everything in the cloud".
+This page extends the levels of protection of [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]]. It details what exists between "everything at home" and "everything in the cloud".
 
 ---
 
@@ -197,7 +197,7 @@ The same organization often combines two setups: everyday work through an API, s
 
 ## 🔗 See also
 
-- [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the three deployment tiers and the audit grid
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Sovereignty & Privacy]] — the audit grid and choosing the level of protection
 - [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contract, qualification, technical safeguards]] — what each guarantee is worth
 - [[07-confidentialite/confidential-inference|🛡️ Confidential inference]] — providers, prices, limits
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Possible Architectures]] — taxonomy of agents and sizing

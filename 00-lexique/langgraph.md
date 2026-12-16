@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 65
-last_modified: "2026-06-10"
+last_modified: "2026-12-16"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
 ---
@@ -32,7 +32,7 @@ En on-premise, LangGraph s'utilise souvent avec un backend [[00-lexique/vllm|vLL
 ## ⚠️ Pièges fréquents
 
 - Empiler LangGraph + LangChain sans auditer la **télémétrie** : certains composants peuvent contacter des services cloud par défaut — configurer en mode offline/on-prem.
-- Graphes trop profonds sans limite de tours : risque [[00-lexique/excessive-agency|Excessive Agency]] (OWASP LLM06) et explosion de coût/latence.
+- Graphes trop profonds sans limite de tours : risque [[00-lexique/excessive-agency|Excessive Agency]] (OWASP LLM06:2025, LLM03:2026) et explosion de coût/latence.
 - Oublier la persistance d'état : redémarrage = perte de contexte agent si non externalisé (Redis, SQLite).
 
 ## 📚 Pour comprendre en profondeur

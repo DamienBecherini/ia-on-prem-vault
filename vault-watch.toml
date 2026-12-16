@@ -49,7 +49,7 @@ watchlist_quotes = { script = "scripts/audit-watchlist-quotes.mjs", folder = ".a
 # is to remove, and an addition run that leaves the guide over the limit names the heaviest pages of its chapters.
 # A warning, never a refusal.
 [budget]
-guide_tokens = 500_000                             # the limit, decided by the editor on 2026-12-11
+guide_tokens = 600_000                             # the limit, decided by the editor on 2026-12-15
 guide_tokens_aim = 400_000                         # the size aimed for
 
 # Chapters: the pages the agent works on together (exploration of the web, check of the translations,

@@ -110,7 +110,7 @@ Request logs are disabled by default (`--enable-log-requests` for debugging)[^8]
 
 ### KV Cache optimization — FP8 quantization
 
-On NVIDIA GPUs (CUDA 11.8+) and AMD ROCm, FP8 KV Cache quantization halves its footprint compared to BF16; without calibration, all scales are 1.0 — the docs recommend calibrating with `llm-compressor` and excluding sliding-window layers (`--kv-cache-dtype-skip-layers sliding_window`)[^6]. The option: `--kv-cache-dtype fp8`.
+On NVIDIA and AMD (ROCm) GPUs, FP8 KV Cache quantization halves its footprint compared to BF16; without calibration, all scales are 1.0 — the docs recommend calibrating with `llm-compressor` and excluding sliding-window layers (`--kv-cache-dtype-skip-layers sliding_window`)[^6]. The option: `--kv-cache-dtype fp8`.
 
 The KV Cache size actually allocated is written in the startup logs ("GPU KV cache size: … tokens"); there is no dedicated flag to display it[^8].
 

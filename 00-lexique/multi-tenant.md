@@ -10,7 +10,7 @@ tags:
   - sécurité
 sidebar:
   order: 39
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 ---
@@ -21,13 +21,13 @@ En architecture SaaS IA, le **multi-tenant** (*multi-locataire*) désigne le dé
 
 ## 📖 Définition détaillée
 
-Le risque central d'un système [[00-lexique/rag|RAG]] multi-tenant : des embeddings ou documents du Tenant A sont accidentellement retournés en réponse à une requête du Tenant B. OWASP classe ce type de faille sous **LLM08: Vector and Embedding Weaknesses** dans le LLM Top 10 (édition 2025)[^1].
+Le risque central d'un système [[00-lexique/rag|RAG]] multi-tenant : des embeddings ou documents du Tenant A sont accidentellement retournés en réponse à une requête du Tenant B. OWASP classe ce type de faille sous **LLM08:2025 Vector and Embedding Weaknesses**, devenu LLM09:2026, dans le LLM Top 10[^1].
 
 L'isolation ne peut pas reposer uniquement sur la couche applicative — un filtre `tenant_id` oublié dans une requête suffit à provoquer une fuite.
 
 ## 💡 Patterns de mitigation
 
-Deux patterns font appliquer le filtre par le moteur, même si l'application l'oublie : la **Row-Level Security** de PostgreSQL avec pgvector[^2], et le **partitionnement par payload** de Qdrant, dans une collection partagée[^3]. Mécanisme, avantages et limites : [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]], section multi-locataire.
+Deux patterns courants, qui ne protègent pas de la même façon. Avec la **Row-Level Security** de PostgreSQL et pgvector, c'est le moteur qui applique le filtre, même si l'application l'oublie[^2]. Avec le **partitionnement par payload** de Qdrant, dans une collection partagée, c'est l'application qui ajoute le filtre à chaque recherche : un seul oubli montre les données de tous les locataires[^3]. Mécanisme, avantages et limites : [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]], section multi-locataire.
 
 ## ⚠️ Pièges fréquents
 
@@ -38,7 +38,7 @@ Deux patterns font appliquer le filtre par le moteur, même si l'application l'o
 
 ## 📚 Pour comprendre en profondeur
 
-1. [[06-mise-en-oeuvre/local-inference-security|🔒 Sécurité de l'inférence locale]] — LLM08 OWASP
+1. [[06-mise-en-oeuvre/local-inference-security|🔒 Sécurité de l'inférence locale]] — LLM08:2025 (LLM09:2026) OWASP
 
 ## 🔗 Voir aussi
 

@@ -8,7 +8,7 @@ tags:
   - stack
 sidebar:
   order: 65
-last_modified: "2026-06-10"
+last_modified: "2026-12-16"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
 ---
@@ -32,7 +32,7 @@ On-premise, LangGraph is often used with a local [[00-lexique/vllm|vLLM]] or [[0
 ## ⚠️ Common pitfalls
 
 - Stacking LangGraph + LangChain without auditing **telemetry**: some components may contact cloud services by default — configure offline/on-prem mode.
-- Graphs too deep without turn limits: risk of [[00-lexique/excessive-agency|Excessive Agency]] (OWASP LLM06) and cost/latency explosion.
+- Graphs too deep without turn limits: risk of [[00-lexique/excessive-agency|Excessive Agency]] (OWASP LLM06:2025, LLM03:2026) and cost/latency explosion.
 - Forgetting state persistence: restart = lost agent context if not externalized (Redis, SQLite).
 
 ## 📚 To go deeper

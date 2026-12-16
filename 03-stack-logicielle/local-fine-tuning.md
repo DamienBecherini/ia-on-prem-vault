@@ -3,7 +3,7 @@ title: "🎯 Ajustement fin local : quand il vaut le coup, et quand le RAG suffi
 description: "Ajuster un modèle ouvert sur une seule carte avec LoRA ou QLoRA : à quoi ça sert (ton, format, vocabulaire, tâche répétitive) et à quoi ça ne sert pas (lui faire connaître vos documents), mémoire et données nécessaires, outils, mise en service, licences, règlement sur l'IA et RGPD."
 sidebar:
   order: 5
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 freshness: volatile
 prerequisites:
   - "03-stack-logicielle/rag-and-agents"
@@ -30,7 +30,7 @@ Deux études expliquent la première ligne. Ovadia et al. comparent les deux app
 
 ## ⚙️ LoRA et QLoRA en bref
 
-L'ajustement complet réécrit tous les poids du modèle : hors de portée d'une PME au-delà de quelques milliards de paramètres. **LoRA** gèle les poids d'origine et n'entraîne que de petites matrices ajoutées à chaque couche ; sur GPT-3 175B, ses auteurs divisent par 10 000 le nombre de paramètres entraînés et par 3 la mémoire GPU, sans latence supplémentaire à l'inférence une fois l'adaptateur fusionné[^3]. Le résultat est un **adaptateur** d'environ 100 Mo, à appliquer sur le modèle de base[^7].
+L'ajustement complet réécrit tous les poids du modèle : hors de portée d'une PME au-delà de quelques milliards de paramètres. **LoRA** gèle les poids d'origine et n'entraîne que de petites matrices ajoutées à chaque couche ; sur GPT-3 175B, ses auteurs divisent par 10 000 le nombre de paramètres entraînés et par 3 la mémoire GPU, sans latence supplémentaire à l'inférence une fois l'adaptateur fusionné[^3]. Le résultat est un **adaptateur** de l'ordre de 100 Mo, davantage sur un gros modèle ou avec un rang élevé, à appliquer sur le modèle de base[^7].
 
 **QLoRA** fait la même chose sur un modèle de base chargé en 4 bits : ses auteurs ajustent un modèle de 65B sur une seule carte de 48 Go, « while preserving full 16-bit finetuning task performance »[^4].
 
@@ -93,9 +93,9 @@ Rangez les adaptateurs avec leur jeu d'entraînement, la version du modèle de b
 
 **Licences.** Un modèle ajusté est un dérivé du modèle de base, et sa licence suit :
 
-- Apache 2.0 (Qwen, Inkling, Bienenelfe…) : dérivés autorisés sans condition de nom ; gardez la licence et les mentions d'origine[^16].
+- Apache 2.0 (Qwen, Gemma 4, Inkling, Bienenelfe…) : dérivés autorisés sans condition de nom ; gardez la licence et les mentions d'origine[^16].
 - Llama : un modèle ajusté « which is distributed or made available » doit porter un nom commençant par « Llama »[^17].
-- Gemma : un modèle ajusté est un « Model Derivative » ; s'il est distribué, y compris sous forme de service par API, les restrictions d'usage de Google doivent suivre[^18].
+- Gemma 3 et les versions antérieures : un modèle ajusté est un « Model Derivative » ; s'il est distribué, y compris sous forme de service par API, les restrictions d'usage de Google doivent suivre[^18].
 
 Pour un usage strictement interne, ces conditions de diffusion ne s'appliquent pas, mais la licence d'usage du modèle de base, elle, s'applique toujours.
 
@@ -130,7 +130,7 @@ Pour un usage strictement interne, ces conditions de diffusion ne s'appliquent p
 [^15]: Ollama, `server/create.go` à la version 0.40.21, <https://github.com/ollama/ollama/blob/v0.40.21/server/create.go> ; instruction `ADAPTER` retirée de *docs/modelfile.mdx* par le commit « create: add server-side MLX imports and drop GGUF conversion (#14969) » du 2026-09-15, lus le 2026-12-07.
 [^16]: Qwen, *Qwen3-8B*, fichier `LICENSE`, lu le 2026-12-07. <https://huggingface.co/Qwen/Qwen3-8B/blob/main/LICENSE>
 [^17]: Meta, *Llama 3.1 Community License* et *Llama 4 Community License* (« If you use the Llama Materials … to create, train, fine tune, or otherwise improve an AI model, which is distributed or made available, you shall also include "Llama" at the beginning of any such AI model name »), lus le 2026-12-07. <https://www.llama.com/llama3_1/license/>
-[^18]: Google, *Gemma Terms of Use* (« Model Derivatives » : « all (i) modifications to Gemma, (ii) works based on Gemma… »), lu le 2026-12-07. <https://ai.google.dev/gemma/terms>
+[^18]: Google, *Gemma Terms of Use* (« Model Derivatives » : « all (i) modifications to Gemma, (ii) works based on Gemma… »), lu le 2026-12-07 ; Gemma 4 a sa propre licence, Apache 2.0, lue le 2026-12-16. <https://ai.google.dev/gemma/terms> · <https://ai.google.dev/gemma/docs/gemma_4_license>
 [^19]: Commission européenne, *Guidelines on the scope of the obligations for providers of general-purpose AI models established by Regulation (EU) 2024/1689*, points 59 à 65 (« currently few modifications may meet the criterion »), lu le 2026-12-07. <https://digital-strategy.ec.europa.eu/en/library/guidelines-scope-obligations-providers-general-purpose-ai-models-under-ai-act>
 [^20]: CNIL, *IA : analyser le statut d'un modèle d'IA au regard du RGPD* (« L'utilisation de données personnelles lors de l'ajustement du modèle, ou fine-tuning […] peut conduire à la mémorisation des données d'apprentissage »), lu le 2026-12-07. <https://www.cnil.fr/fr/ia-analyser-le-statut-dun-modele-dia-au-regard-du-rgpd>
 [^21]: CNIL, *IA : Mobiliser la base légale de l'intérêt légitime pour développer un système d'IA*, lu le 2026-12-07. <https://www.cnil.fr/fr/base-legale-interet-legitime-developpement-systeme>

@@ -5,7 +5,7 @@ description: >
   garantie, et les solutions quand on n'a pas de machine de calcul à soi.
 sidebar:
   order: 1
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 ---
 
 Avant de choisir un outil ou une machine, une question se pose : où vont les données, et qui peut les lire ?
@@ -50,7 +50,7 @@ De l'assistant en ligne au modèle installé chez soi, les solutions se rangent 
 
 **Les niveaux 3 et 4 ne se classent pas l'un au-dessus de l'autre.** Le 3 vous met à l'abri des lois non européennes ; le 4 empêche l'hébergeur de lire, mais ne change pas le droit dont il relève. Selon ce que vous craignez, l'un ou l'autre convient mieux : voir [[07-confidentialite/confidential-ai-offers|Offres d'IA à confidentialité renforcée]].
 
-La page [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]] regroupe ces solutions en trois « tiers » : en gros, le Tier 1 correspond au niveau 2, le Tier 2 au niveau 3, le Tier 3 au niveau 5.
+Pour trouver le niveau que votre contrainte impose, voir « Quel niveau de protection vous faut-il ? » dans [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]].
 
 ---
 

@@ -3,14 +3,14 @@ title: "🌐 AI Networking: RoCE, InfiniBand, and Thunderbolt"
 description: "When the network becomes the bottleneck of an on-premise AI architecture, and why RoCE, InfiniBand and Thunderbolt address different problems."
 sidebar:
   order: 4
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
 ---
 
 > [!tip] In brief
-> Linking several AI machines over a network is possible, but the network (10–400 Gb/s) stays ten to a hundred times slower than a GPU’s internal memory. RoCE, InfiniBand, and Thunderbolt address different problems — picking the wrong one can turn your cluster into a bottleneck.
+> Linking several AI machines over a network is possible, but the network (10–400 Gb/s, i.e. 1.25 to 50 GB/s) stays 35 to over 1,000 times slower than the memory of a card like the RTX 5090 (1,792 GB/s). RoCE, InfiniBand, and Thunderbolt address different problems — picking the wrong one can turn your cluster into a bottleneck.
 
 After the [[02-materiel/stations-multi-gpu|multi-GPU workstation]], the natural next question is: can several machines be linked into an on-premise AI “supercomputer”?
 

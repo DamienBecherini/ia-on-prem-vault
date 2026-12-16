@@ -3,7 +3,7 @@ title: 🗜️ La Quantification (4-bit & 8-bit)
 description: Comprendre la physique mathématique de la compression de modèles (GGUF, AWQ, MXFP4) et l'arbitrage Perplexité vs VRAM.
 sidebar:
   order: 4
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -38,13 +38,15 @@ graph LR
         A[-3.14] --> B[0.0] --> C[1.59] --> D[5.82]
     end
     subgraph "Basse Précision (INT4)"
-        E[-8] --> F[0] --> G[4] --> H[15]
+        E[0] --> F[5] --> G[8] --> H[15]
     end
     A -.->|Formule de Quantification| E
     B -.->|S & Z| F
     C -.->|S & Z| G
     D -.->|S & Z| H
 ```
+
+Sur quatre bits, il n'existe que 16 valeurs, ici de 0 à 15. L'intervalle de −3,14 à 5,82 donne $S \approx 0{,}6$ et $Z = 5$ : le zéro réel tombe sur la valeur 5.
 
 ### ⚠️ Le problème des valeurs aberrantes (*Outliers*)
 Dans un LLM, certaines activations ou certains poids ont des amplitudes anormalement élevées [^2][^6]. Si l'on quantifie un tenseur entier avec une seule échelle, $S$ doit couvrir ces extrêmes : **la majorité des valeurs normales se retrouvent alors compressées dans quelques bins discrets**, ce qui dégrade fortement la qualité (perplexité, benchmarks downstream) [^2][^6].

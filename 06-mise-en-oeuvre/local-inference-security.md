@@ -323,7 +323,7 @@ Même avec un reverse proxy Caddy devant vLLM, ouvrir un port entrant sur un rou
 
 ### Solution recommandée : tunnels mesh Zero Trust
 
-Les **tunnels mesh Zero Trust** créent un accès chiffré point-à-point sans ouvrir de port entrant sur le routeur. Aucun port n'est exposé publiquement : la connexion est initiée *vers l'extérieur* depuis la machine hébergeant vLLM, et le trafic transite par le réseau privé de l'opérateur du tunnel.
+Les **tunnels mesh Zero Trust** créent un accès chiffré point-à-point sans ouvrir de port entrant sur le routeur. Aucun port n'est exposé publiquement : la connexion est initiée *vers l'extérieur* depuis la machine hébergeant vLLM, et, selon l'outil, le trafic passe directement d'un appareil à l'autre (Tailscale, quand le réseau le permet) ou par les serveurs de l'opérateur (Cloudflare Tunnel).
 
 Le poste distant accède à `http://100.x.y.z:8000` (IP Tailscale privée) — ou `http://nom-machine:8000` avec MagicDNS — comme s'il était sur le même réseau local, sans VPN d'entreprise ni ouverture firewall.
 
@@ -336,7 +336,7 @@ Le poste distant accède à `http://100.x.y.z:8000` (IP Tailscale privée) — o
 | **Twingate** | Enterprise | Accès zero trust granulaire en entreprise | Commercial, contrôle fin par ressource [^11] |
 
 > [!warning] Cloudflare Tunnel et souveraineté
-> Avec Cloudflare Tunnel, le trafic transite par les serveurs Cloudflare (États-Unis). Pour une stack souveraine traitant des données sensibles (secret professionnel, données personnelles RGPD), privilégiez **Tailscale** (réseau mesh P2P chiffré WireGuard, les données ne transitent pas par les serveurs Tailscale dans la configuration DERP optimale) ou une solution self-hosted (Headscale, serveur WireGuard dédié).
+> Avec Cloudflare Tunnel, le trafic transite par les serveurs Cloudflare (États-Unis). Pour une stack souveraine traitant des données sensibles (secret professionnel, données personnelles RGPD), privilégiez **Tailscale** (chiffrement WireGuard ; les appareils se parlent en direct et, quand c'est impossible, le trafic passe par un relais DERP de Tailscale, qui ne peut pas le déchiffrer)[^9] ou une solution self-hosted (Headscale, serveur WireGuard dédié).
 
 > [!note] Tailscale Self-Hosted (Headscale)
 > Pour un contrôle total, **Headscale** est un serveur de coordination Tailscale open-source hébergé sur votre infrastructure. Il élimine la dépendance au plan de contrôle Tailscale Inc. — acceptable pour les environnements souverains stricts. <https://github.com/juanfont/headscale>
@@ -403,7 +403,7 @@ La traçabilité des interactions est une exigence de sécurité et de responsab
 ## Références
 
 [^8]: Hugging Face, *Download files from the Hub*, lu le 2026-10-09. <https://huggingface.co/docs/huggingface_hub/guides/download>
-[^9]: Tailscale, *How Tailscale Works* — documentation officielle (WireGuard, MagicDNS, DERP relays, ACLs). <https://tailscale.com/blog/how-tailscale-works>
+[^9]: Tailscale, *How Tailscale Works* — documentation officielle (WireGuard, MagicDNS, DERP relays, ACLs). <https://tailscale.com/blog/how-tailscale-works> ; *DERP servers*, lu le 2026-12-16. <https://tailscale.com/kb/1232/derp-servers>
 [^10]: Cloudflare, *Cloudflare Tunnel* — documentation officielle. <https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/>
 [^11]: Twingate, *How Twingate Works* — documentation officielle. <https://www.twingate.com/docs/how-twingate-works>
 [^12]: OWASP GenAI Security Project, *OWASP GenAI LLM Top 10 — 2026 Edition* (publiée le 2026-08-03) et annonce du 2026-09-01. <https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/> · <https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/>
@@ -414,7 +414,7 @@ La traçabilité des interactions est une exigence de sécurité et de responsab
 [^17]: arXiv 2607.05120, *Agent Data Injection*, 2026-07-06. <https://arxiv.org/abs/2607.05120>
 [^18]: MITRE CVE, *CVE-2026-102697*, 2026-09-29. <https://cveawg.mitre.org/api/cve/CVE-2026-102697>
 [^19]: GitHub Advisory Database, *GHSA-4v28-j6q3-5m4r* (CVE-2026-87996), lu le 2026-10-10 ; Open WebUI, advisory *GHSA-vpq8-f445-hcq7* et trois autres avis, tous corrigés en 0.11.4, 2026-09-27/28. <https://github.com/advisories/GHSA-4v28-j6q3-5m4r> · <https://github.com/open-webui/open-webui/security/advisories/GHSA-vpq8-f445-hcq7> · <https://github.com/open-webui/open-webui/releases/tag/v0.11.4>
-[^20]: Règlement (UE) 2026/1744 du 24 juillet 2026 modifiant le règlement (UE) 2024/1689 (AI Act) : report de l'application des obligations des systèmes à haut risque au 2 décembre 2027 (annexe III) et au 2 août 2028 (annexe I) ; journalisation art. 12 et 26, JO 2026-07-24. <https://eur-lex.europa.eu/eli/reg/2026/1744/oj> ; Règlement (UE) 2016/679 (RGPD), art. 5 et 32. <https://eur-lex.europa.eu/eli/reg/2016/679/oj>
+[^20]: Règlement (UE) 2026/1744 du 8 juillet 2026 modifiant le règlement (UE) 2024/1689 (AI Act) : report de l'application des obligations des systèmes à haut risque au 2 décembre 2027 (annexe III) et au 2 août 2028 (annexe I) ; journalisation art. 12 et 26, JO 2026-07-24. <https://eur-lex.europa.eu/eli/reg/2026/1744/oj> ; Règlement (UE) 2016/679 (RGPD), art. 5 et 32. <https://eur-lex.europa.eu/eli/reg/2016/679/oj>
 [^21]: OWASP GenAI Security Project, *GenAI and Agentic AI Exploit Roundup Q3 2026*, 8 octobre 2026. <https://genai.owasp.org/2026/10/08/genai-and-agentic-ai-exploit-roundup-q3-2026/>
 
 [^24]: Open WebUI, *Release v0.14.0*, « Security Advisory » et « Database Migrations », 2026-12-07. <https://github.com/open-webui/open-webui/releases/tag/v0.14.0>

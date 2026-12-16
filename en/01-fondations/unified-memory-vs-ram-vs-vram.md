@@ -3,7 +3,7 @@ title: ⚔️ Unified Memory vs RAM vs VRAM
 description: In-depth comparative analysis of the three physical memory architectures for LLM inference.
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -56,13 +56,13 @@ graph TD
 ## 2. Unified memory (The Apple Silicon & AMD APU approach)
 Popularized by Apple and reinforced on x86 by AMD Ryzen AI Max PRO 400, **unified memory** removes the classic RAM/VRAM split.
 
-*   **Physical routing:** The central processor (CPU), graphics unit (GPU), and AI accelerator ([[00-lexique/npu|NPU]]) are integrated on the same silicon die (SoC). Memory modules (LPDDR5X-8000/8533) are soldered right next to it, on the same package.
+*   **Physical routing:** The central processor (CPU), graphics unit (GPU), and AI accelerator ([[00-lexique/npu|NPU]]) are integrated on the same silicon die (SoC). The memory chips (LPDDR5X-8000/8533) are soldered very close by: inside the chip's own package at Apple, on the motherboard at AMD (see [[02-materiel/apu-and-unified-memory|APU & Unified Memory]]).
 *   **Eliminating the copy:** On a classic PC, for the GPU to process data stored in RAM, the CPU must copy the data, send it over the PCIe bus (limited to 64 GB/s), then write it back into VRAM. **With unified memory, this copy step is eliminated.** The GPU reads directly from shared memory.
 *   **Bandwidth nuance (AMD vs Apple):** 
     *   **Apple Silicon:** since 2026-08-25, the Mac Studio M5 Max reaches **614 GB/s** (460 GB/s with the 32-core GPU) and the M5 Ultra **1.2 TB/s**[^3].
     *   **AMD Ryzen AI Max PRO 400:** roughly **273 GB/s** with LPDDR5X-8533 and a 256-bit bus, with x86 compatibility (Windows/Linux)[^4].
 *   **The AMD breakthrough (2026):** the PRO 400 platform scales to **192 GB** of shared memory, with up to **160 GB** allocatable to the GPU depending on OEM configuration[^4].
-*   **The physical limit:** Because memory is soldered onto the SoC to guarantee this throughput, it is strictly **impossible to add RAM** after purchase. You must size the machine for the next five years on day one.
+*   **The physical limit:** Because memory is soldered to guarantee this throughput, it is strictly **impossible to add RAM** after purchase. You must size the machine for the next five years on day one.
 
 ---
 

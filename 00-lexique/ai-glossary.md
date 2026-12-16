@@ -1,7 +1,7 @@
 ---
 title: 📖 Glossaire IA
 description: "Glossaire central de l'IA on-premise : notions clés, parcours de lecture pour débutants et par thème, et accès aux fiches détaillées du lexique."
-last_modified: "2026-12-07"
+last_modified: "2026-12-16"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -92,14 +92,14 @@ Utilisez-le comme point d'entrée rapide, puis ouvrez les fiches détaillées.
 
 | Terme | Définition rapide |
 | :-- | :-- |
-| [[00-lexique/ollama\|Ollama]] | Runtime local llama.cpp + API OpenAI pour tests et labo. |
+| [[00-lexique/ollama\|Ollama]] | Serveur local simple à installer, avec API compatible OpenAI ; moteur llama.cpp, ou MLX sur Apple Silicon. |
 | [[00-lexique/vllm\|vLLM]] | Moteur production haut débit, PagedAttention, multi-utilisateurs. |
 | [[00-lexique/sglang\|SGLang]] | Inférence agentique, RadixAttention, JSON structuré. |
 | [[00-lexique/radixattention\|RadixAttention]] | KV Cache par arbre de préfixes (SGLang). |
 | [[00-lexique/speculative-decoding\|Speculative Decoding]] | Petit modèle draft + grand modèle validateur pour accélérer le decoding. |
 | [[00-lexique/pagedattention\|PagedAttention]] | Gestion du KV Cache par blocs virtuels ; clé de la production vLLM. |
 | [[00-lexique/gguf\|GGUF]] | Format portable pour l'inférence locale avec llama.cpp/Ollama. |
-| [[00-lexique/tensorrt-llm\|TensorRT-LLM]] | SDK NVIDIA de compilation ultra-optimisée pour GPU datacenter. |
+| [[00-lexique/tensorrt-llm\|TensorRT-LLM]] | SDK NVIDIA d'inférence optimisée (PyTorch natif) pour GPU datacenter. |
 | [[00-lexique/exo\|Exo]] | Orchestrateur P2P pour cluster IA de bureau (Mac Mini + Thunderbolt). |
 | [[00-lexique/ray\|Ray]] | Framework distribué pour déploiement multi-nœuds en production. |
 | [[00-lexique/pipeline-parallelism\|Pipeline Parallelism]] | Découpage d'un modèle en tranches de couches entre nœuds. |
@@ -157,7 +157,7 @@ Utilisez-le comme point d'entrée rapide, puis ouvrez les fiches détaillées.
 | [[00-lexique/autonomous-agent\|Agent autonome]] | LLM équipé d'outils qui raisonne en boucle pour accomplir des tâches. |
 | [[00-lexique/agent-custodian\|Agent custodien]] | Agent de maintenance qui propose des corrections et attend validation humaine. |
 | [[00-lexique/human-in-the-loop\|Human-in-the-loop]] | Gouvernance où l'humain valide les actions critiques avant application. |
-| [[00-lexique/excessive-agency\|Excessive Agency]] | Vulnérabilité OWASP LLM06 : agent trop permissif en outils, droits ou autonomie. |
+| [[00-lexique/excessive-agency\|Excessive Agency]] | Vulnérabilité OWASP LLM06:2025, devenue LLM03:2026 : agent trop permissif en outils, droits ou autonomie. |
 | [[00-lexique/litellm\|LiteLLM]] | Gateway OpenAI-compatible pour router vers modèles locaux ou cloud. |
 | [[00-lexique/smolagents\|SmolAgents]] | Framework léger Hugging Face pour agents souverains sans télémétrie cloud. |
 | [[00-lexique/langgraph\|LangGraph]] | Graphe d'états pour agents et RAG agentique multi-étapes. |

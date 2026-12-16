@@ -76,8 +76,8 @@ Les OS (systèmes d'exploitation) limitent par défaut la part de RAM unifiée u
 ### 1. Côté AMD (Ryzen AI Max 300 / PRO 400)
 Sur Strix Halo et Gorgon Halo, l'allocation se règle dans le **BIOS** (réglage *UMA Frame Buffer Size*, libellé variable selon l'OEM) : sur un système **192 Go**, AMD documente jusqu'à **160 Go** pour le GPU et **32 Go** pour l'OS [^1][^2].
 
-> [!warning] Piège : le page cache lors du chargement
-> Si le modèle est stocké sur SSD (le disque) et qu'il fait **140 Go** (ex. Llama 3.1 70B en Q8), l'OS va remplir son **page cache** dans les 32 Go système lors de la lecture du fichier [[00-lexique/gguf|GGUF]] — avant même que l'inférence ne commence. Résultat : OOM (*out of memory*, plantage faute de mémoire) ou swap massif sur les 32 Go restants. Bonne pratique : laisser **au moins 10–15 % de la RAM totale** hors allocation GPU, soit ~20–28 Go libres sur un système 192 Go, pour couvrir OS + page cache + buffers de chargement.
+> [!warning] Piège : trop peu de mémoire laissée au système
+> Réserver 160 Go au GPU sur une machine de 192 Go ne laisse que 32 Go au système. Pendant qu'il lit un gros fichier [[00-lexique/gguf|GGUF]], Linux en garde une copie dans la mémoire libre, le **page cache** : la mémoire paraît pleine, mais le noyau reprend cette place dès qu'un programme en a besoin[^45]. Ce cache ne fait donc pas planter la machine. Ce qui provoque un OOM (*out of memory*, plantage faute de mémoire), ce sont les allocations qui ne se libèrent pas : poids copiés en RAM quand le moteur n'utilise pas `mmap`, cache des conversations, tampons de calcul, autres logiciels. Marge prudente : laisser **10 à 15 % de la RAM totale** hors allocation GPU, soit ~20–28 Go sur un système de 192 Go.
 
 Les guides Strix Halo 395 restent la référence pratique pour llama.cpp/Vulkan/ROCm (la pile logicielle GPU d'AMD, équivalent de CUDA), et [[00-lexique/sglang|SGLang]] publie depuis la v0.5.20 une image ROCm pour `gfx1151` (Strix Halo) [^6][^18][^19].
 
@@ -131,7 +131,7 @@ Pour un déploiement souverain on-premise :
 1.  **Souveraineté x86 + Docker (AMD Halo / PRO 400) :** si la stack repose sur **Linux, Docker et Python**, la plateforme AMD est la plus rationnelle : 160 Go VRAM allouables, écosystème ouvert, prix inférieur au Mac Studio équivalent en capacité [^1][^2][^7]. Acceptez un débit **~5 tok/s** sur un 70B dense — privilégiez les **MoE** (Qwen3.5-A3B, etc.) pour l'interactivité [^6].
 2.  **Vitesse et confort (Mac Studio) :** pour le meilleur ressenti sur un **70B dense** (borne théorique de ~30 tok/s sur M5 Ultra, pas de mesure trouvée), le **Mac Studio M5 Ultra 256–512 Go** (1,2 To/s) reste la référence de bande passante unifiée au T4 2026 ; le **M5 Max 128 Go** (614 Go/s) est un excellent compromis si 128 Go suffisent [^4][^17]. Budget macOS et conteneurs à anticiper.
 3.  **CUDA + FP4 + scale-out (NVIDIA DGX Spark) :** si votre équipe est déjà dans l'écosystème NVIDIA (CUDA, TensorRT, vLLM), le DGX Spark offre 128 Go LPDDR5x accessibles nativement via CUDA, le FP4 natif Blackwell, et la possibilité d'interconnecter jusqu'à quatre boîtiers en anneau via ConnectX-7 200 Gbps sans switch, et jusqu'à huit avec un switch depuis octobre 2026 [^14][^34]. Il n'est pas le meilleur choix pour l'inférence pure sur modèles ≤ 34B : une station à GPU discret (RTX 5090, RTX PRO 6000) reste plus rapide à ce cas d'usage — à un prix désormais comparable ou supérieur au T4 2026 (voir [[02-materiel/stations-multi-gpu|🧩 Stations Multi-GPU]]).
-4.  **Dimensionnez dès l'achat :** la mémoire LPDDR5X est **soudée** — impossible d'upgrader après coup. Prévoyez marge pour **poids + KV cache + OS + page cache de chargement** (voir chapitres fondations). Sur un système 192 Go AMD, allouer 160 Go au GPU laisse 32 Go système — suffisant au repos, mais serré lors du premier chargement d'un modèle ≥ 100 Go.
+4.  **Dimensionnez dès l'achat :** la mémoire LPDDR5X est **soudée** — impossible d'upgrader après coup. Prévoyez marge pour **poids + KV cache + système** (voir chapitres fondations). Sur un système 192 Go AMD, allouer 160 Go au GPU laisse 32 Go système — suffisant pour une machine dédiée à l'IA, serré si d'autres logiciels y tournent.
 
 ---
 
@@ -174,3 +174,4 @@ Pour un déploiement souverain on-premise :
 [^42]: ggml-org, *Performance of llama.cpp on AMD ROCm (HIP)* (tableau « no FA », colonne tg128), version du 2025-12-07. <https://github.com/ggml-org/llama.cpp/discussions/15021>
 [^43]: ggml-org, *Performance of llama.cpp on Nvidia CUDA* (tableau « no FA », colonne tg128), version du 2026-09-06. <https://github.com/ggml-org/llama.cpp/discussions/15013>
 [^44]: tristanbes, *m5-ultra-llm-bench* (Qwen3.8 27B, prompt de 512 tokens), mesures du 2026-10-23. <https://huggingface.co/datasets/tristanbes/m5-ultra-llm-bench>
+[^45]: *Concepts overview* (page cache, reclaim), documentation du noyau Linux, lue le 2026-12-16. <https://docs.kernel.org/admin-guide/mm/concepts.html>

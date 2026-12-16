@@ -3,7 +3,7 @@ title: ⚔️ Mémoire Unifiée vs RAM vs VRAM
 description: Analyse comparative approfondie des trois architectures physiques de mémoire pour l'inférence de LLM.
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -56,13 +56,13 @@ La **[[00-lexique/vram|VRAM]] (Video RAM)** est placée au plus près du GPU. En
 ## 2. La Mémoire Unifiée (L'approche Apple Silicon & AMD APU)
 Popularisée par Apple et renforcée côté x86 par AMD Ryzen AI Max PRO 400, la **mémoire unifiée** supprime la séparation classique RAM/VRAM.
 
-*   **Le routage physique :** Le processeur central (CPU), la puce graphique (GPU) et l'accélérateur d'IA ([[00-lexique/npu|NPU]]) sont réunis sur la même puce de silicium (SoC). Les barrettes de mémoire (LPDDR5X-8000/8533) sont soudées juste à côté, sur le même composant.
+*   **Le routage physique :** Le processeur central (CPU), la puce graphique (GPU) et l'accélérateur d'IA ([[00-lexique/npu|NPU]]) sont réunis sur la même puce de silicium (SoC). Les puces de mémoire (LPDDR5X-8000/8533) sont soudées tout près : dans le boîtier même de la puce chez Apple, sur la carte mère chez AMD (voir [[02-materiel/apu-and-unified-memory|APU & Mémoire Unifiée]]).
 *   **L'élimination de la copie :** Dans un PC classique, pour que la carte graphique traite une donnée stockée dans la RAM, le CPU doit copier la donnée, la faire passer par le bus PCIe (limité à 64 Go/s), puis la ré-écrire dans la VRAM. **En mémoire unifiée, cette étape de copie est éliminée.** Le GPU lit directement dans la mémoire partagée.
 *   **La nuance de bande passante (AMD vs Apple) :** 
     *   **Apple Silicon :** depuis le 2026-08-25, le Mac Studio M5 Max monte à **614 Go/s** (460 Go/s avec le GPU 32 cœurs) et le M5 Ultra à **1,2 To/s**[^3].
     *   **AMD Ryzen AI Max PRO 400 :** environ **273 Go/s** avec LPDDR5X-8533 et bus 256-bit, avec compatibilité x86 (Windows/Linux)[^4].
 *   **La rupture AMD (2026) :** la plateforme PRO 400 monte à **192 Go** de mémoire partagée, avec jusqu'à **160 Go** allouables au GPU selon la configuration OEM[^4].
-*   **La limite physique :** La mémoire étant soudée sur le SoC pour garantir ce débit, il est strictement **impossible d'ajouter de la RAM** après l'achat. Vous devez dimensionner la machine pour les 5 prochaines années dès le premier jour.
+*   **La limite physique :** La mémoire étant soudée pour garantir ce débit, il est strictement **impossible d'ajouter de la RAM** après l'achat. Vous devez dimensionner la machine pour les 5 prochaines années dès le premier jour.
 
 ---
 

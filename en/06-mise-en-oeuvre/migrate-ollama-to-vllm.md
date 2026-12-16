@@ -3,7 +3,7 @@ title: "🔄 Migrate from Ollama to vLLM"
 description: When and how to move from Ollama to vLLM without breaking existing clients — API compatibility, model conversion, cutover strategy, and rollback plan.
 sidebar:
   order: 7
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -27,7 +27,7 @@ Ollama remains the best choice for solo development and small teams. Migration t
 | Defined SLA | TTFT < 2 s guaranteed |
 
 > [!note] Simple rule
-> If users complain about wait times and `ollama ps` shows queued requests, that is the signal. vLLM handles concurrency via **Continuous Batching** (PagedAttention)[^1], which Ollama does not do natively.
+> If responses slow down markedly when several people work at the same time, that is the signal. Measure it by response times, on your reverse proxy, and by 503 errors: Ollama returns them when its queue is full (512 requests by default)[^7]. `ollama ps` only shows the loaded models, not the queue. vLLM handles concurrency via **Continuous Batching** (PagedAttention)[^1], which Ollama does not do natively.
 
 ---
 

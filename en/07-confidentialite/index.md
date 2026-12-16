@@ -5,7 +5,7 @@ description: >
   is worth, and the solutions when you have no compute machine of your own.
 sidebar:
   order: 1
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 ---
 
 Before choosing a tool or a machine, one question comes up: where does the data go, and who can read it?
@@ -50,7 +50,7 @@ From the online assistant to the model running on your own machine, solutions fa
 
 **Levels 3 and 4 do not rank one above the other.** Level 3 shields you from non-European laws; level 4 stops the host from reading, but does not change the law it is subject to. Depending on what you fear, one or the other suits better: see [[07-confidentialite/confidential-ai-offers|AI Offers with Enhanced Confidentiality: What Exists]].
 
-The page [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]] groups these solutions into three "tiers": roughly, Tier 1 matches level 2, Tier 2 level 3, Tier 3 level 5.
+To find the level your constraint requires, see "Which level of protection do you need?" in [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]].
 
 ---
 

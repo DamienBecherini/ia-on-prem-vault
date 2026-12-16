@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - stack
-last_modified: "2026-06-10"
+last_modified: "2026-12-16"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -29,7 +29,7 @@ Variantes couvertes dans le vault : **Agentic RAG** (boucles retrieve/grade/rewr
 
 - Exploite la connaissance **interne** sans réentraîner le modèle — adapté aux contraintes RGPD et souveraineté.
 - Réduit les hallucinations **si** le retrieval est bon ; ne les élimine pas (voir pièges).
-- Couplé au [[00-lexique/multi-tenant|multi-tenant]], exige une isolation stricte des index (OWASP LLM08).
+- Couplé au [[00-lexique/multi-tenant|multi-tenant]], exige une isolation stricte des index (OWASP LLM08:2025, LLM09:2026).
 
 ## ⚠️ Pièges fréquents
 

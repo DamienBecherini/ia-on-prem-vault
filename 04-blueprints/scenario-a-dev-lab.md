@@ -3,7 +3,7 @@ title: "🛠️ Scénario A : Le Labo Dev (PC GPU ou mémoire unifiée)"
 description: Le blueprint pour s'initier à l'IA locale à moindre coût. PC RTX avec CPU offloading, ou laptop/station à mémoire unifiée pour un meilleur confort solo.
 sidebar:
   order: 1
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -106,7 +106,7 @@ Pour un usage PME quotidien avec des modèles 70B sans subir cette lourde pénal
 [^7]: Meta, *Muse Glimmer 30B*, août 2026, relu le 2026-10-10. <https://huggingface.co/meta-models/Muse-Glimmer-30B>
 [^8]: Apple, *Mac Studio* — Apple Store France, configurateur du Mac Studio, relevé le 2026-12-11. <https://www.apple.com/fr/shop/buy-mac/mac-studio> · Apple Newsroom, *Apple unveils a more powerful Mac mini featuring the all-new M6 and M5 Pro*, août 2026. <https://www.apple.com/newsroom/2026/08/apple-unveils-a-more-powerful-mac-mini-featuring-the-all-new-m6-and-m5-pro/>
 [^9]: Framework, *Framework Desktop — AMD Ryzen AI Max+ 395* (64 Go 2 209 € TTC, 128 Go 3 889 € TTC, sans SSD, « En rupture de stock »), relevé le 2026-12-11. <https://frame.work/fr/fr/products/desktop-diy-amd-aimax300>
-[^11]: Ollama, *Release v0.40.0* (MLX utilisé par défaut sur Apple Silicon), 25 septembre 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.0> · ggml-org, *llama.cpp — Release b11521*, 9 octobre 2026. <https://github.com/ggml-org/llama.cpp/releases/tag/b11521> · incoai, *Splash*, 18 septembre 2026. <https://github.com/incoai/splash>
+[^11]: Ollama, *Release v0.40.0* (MLX utilisé par défaut sur Apple Silicon), octobre 2026. <https://github.com/ollama/ollama/releases/tag/v0.40.0> · ggml-org, *llama.cpp — Release b11521*, 9 octobre 2026. <https://github.com/ggml-org/llama.cpp/releases/tag/b11521> · incoai, *Splash*, 18 septembre 2026. <https://github.com/incoai/splash>
 [^12]: OpenAI, *gpt-oss-120b*, août 2025, relu le 2026-10-09. <https://huggingface.co/openai/gpt-oss-120b>
 [^13]: Apple Newsroom, *Apple introduces new Mac Studio with M5 Max and M5 Ultra* (M5 Max 614 Go/s, M5 Ultra 1,2 To/s), 25 août 2026. <https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/> · NVIDIA, *GeForce RTX 5090* (32 Go GDDR7, bus 512-bit). <https://www.nvidia.com/fr-fr/geforce/graphics-cards/50-series/rtx-5090/>
 [^14]: NVIDIA, *NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF*, publié le 2026-10-15, consulté le 2026-11-20 ; Ollama, *nemotron-3.5-bolt*, consulté le 2026-11-20. <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF> · <https://ollama.com/library/nemotron-3.5-bolt>

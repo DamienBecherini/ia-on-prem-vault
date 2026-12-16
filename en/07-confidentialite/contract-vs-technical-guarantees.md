@@ -13,7 +13,7 @@ prerequisites:
 > [!tip] In brief
 > When a host says your data is protected, it can mean four very different things: it promises not to read it, no foreign state can force it to hand it over, a body checks how it works, or it is materially unable to read it. Only the last one really prevents anything. The other three make abuse rarer, riskier and more costly for the host, without making it impossible. This page helps choose the level that matches what you have to lose.
 
-The page [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]] sorts deployments into three tiers. This one answers the question that comes right after: what is the guarantee of each tier worth, and against whom?
+The page [[07-confidentialite/sovereignty-and-privacy|Sovereignty & Privacy]] helps choose a level of protection. This one answers the question that comes right after: what is the guarantee of each level worth, and against whom?
 
 ---
 

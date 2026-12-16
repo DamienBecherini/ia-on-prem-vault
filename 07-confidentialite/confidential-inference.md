@@ -149,7 +149,7 @@ Pour l'assemblage complet, avec l'agent sur votre machine ou sur un serveur lou�
 
 - [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie
 - [[07-confidentialite/confidential-ai-offers|📇 Offres d'IA à confidentialité renforcée]] — qui vend quoi, avec la date de vérification
-- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — les trois niveaux de déploiement
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — le choix du niveau de protection
 - [[00-lexique/confidential-computing|Calcul confidentiel]]
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 

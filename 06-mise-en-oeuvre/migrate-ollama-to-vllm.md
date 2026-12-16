@@ -3,7 +3,7 @@ title: "🔄 Migrer d'Ollama vers vLLM"
 description: Quand et comment passer d'Ollama à vLLM sans casser les clients existants — compatibilité API, conversion de modèles, stratégie de bascule et plan de rollback.
 sidebar:
   order: 7
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -27,7 +27,7 @@ Ollama reste le meilleur choix pour le développement solo et les petites équip
 | SLA défini | TTFT < 2 s garanti |
 
 > [!note] Règle simple
-> Si vos utilisateurs se plaignent de temps d'attente et que `ollama ps` montre des requêtes en file, c'est le signal. vLLM gère la concurrence via **Continuous Batching** (PagedAttention)[^1], ce qu'Ollama ne fait pas nativement.
+> Si les réponses ralentissent nettement quand plusieurs personnes travaillent en même temps, c'est le signal. Mesurez-le à la durée des réponses, sur votre reverse proxy, et aux erreurs 503 : Ollama en renvoie quand sa file d'attente est pleine (512 requêtes par défaut)[^7]. `ollama ps` ne montre que les modèles chargés, pas la file. vLLM gère la concurrence via **Continuous Batching** (PagedAttention)[^1], ce qu'Ollama ne fait pas nativement.
 
 ---
 

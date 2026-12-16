@@ -7,7 +7,7 @@ aliases:
 tags:
   - lexique
   - fondations
-last_modified: "2026-11-08"
+last_modified: "2026-12-16"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -30,7 +30,7 @@ Réduit la latence de génération en production datacenter : chaque GPU ne lit 
 ## ⚠️ Pièges fréquents
 - Inefficace sur PCIe seul (bus trop lent pour la synchronisation inter-GPU).
 - Nécessite que le nombre de têtes d'attention soit divisible par TP.
-- Ne s'applique pas au-delà d'un nœud sans coupler avec du Pipeline Parallelism.
+- L'étendre à plusieurs nœuds sans réseau adapté. La pratique courante est le Tensor Parallelism dans chaque nœud et le [[00-lexique/pipeline-parallelism|Pipeline Parallelism]] entre les nœuds ; vLLM accepte aussi un découpage sur tous les GPU du cluster (`--tensor-parallel-size 16` pour deux nœuds de 8)[^1], mais les échanges à chaque couche demandent alors un réseau [[00-lexique/rdma|RDMA]] rapide (InfiniBand ou RoCE bien réglé).
 
 ## 📚 Pour comprendre en profondeur
 1. [[04-blueprints/scenario-d-datacenter|🏢 Scénario D : Datacenter]] *(Tensor Parallelism + NVLink + Ray en pratique)*
@@ -43,3 +43,5 @@ Réduit la latence de génération en production datacenter : chaque GPU ne lit 
 - [[00-lexique/ray|Ray]]
 - [[00-lexique/multi-gpu|Multi-GPU]]
 - [[00-lexique/ai-glossary|📖 Glossaire IA]]
+
+[^1]: vLLM, *Parallelism and Scaling* (« Multi-node deployment »), lu le 2026-12-16. <https://docs.vllm.ai/en/stable/serving/parallelism_scaling/>
