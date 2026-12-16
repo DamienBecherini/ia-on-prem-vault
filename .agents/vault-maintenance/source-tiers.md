@@ -32,6 +32,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - anthropic.com
 - anythingllm.com
 - apple.com
+- arize.com
 - arxiv.org
 - assemblee-nationale.fr
 - avocatparis.org
@@ -134,6 +135,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - mlcommons.org
 - modelcontextprotocol.io
 - msty.ai
+- n8n.io
 - nature.com
 - nber.org
 - ncsc.gov.uk
@@ -168,6 +170,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - prometheus.io
 - promptfoo.dev
 - proton.me
+- proxmox.com
 - pypi.org
 - qdrant.tech
 - qwen.ai
@@ -222,6 +225,8 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - latent.space
 - lemondeinformatique.fr
 - lmarena.ai
+- macg.co
+- macrumors.com
 - martinfowler.com
 - modal.com
 - nesta.org.uk
@@ -244,6 +249,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - tweaktown.com
 - vals.ai
 - vitallaw.com
+- vulncheck.com
 - web.archive.org
 - wiz.io
 - xda-developers.com

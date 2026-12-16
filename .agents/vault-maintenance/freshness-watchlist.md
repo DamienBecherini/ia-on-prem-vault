@@ -25,12 +25,12 @@ A page can declare its class with a `freshness: volatile | evolving | stable` fr
 | Type | Meaning | What to re-check |
 | :-- | :-- | :-- |
 | `price` | a currency amount or a TCO figure | vendor price page, date, currency, region |
-| `version` | a software version or "latest" feature claim | release notes / changelog |
+| `version` | a software version, a "latest" feature claim, or the version that fixes an advisory | release notes / changelog |
 | `availability` | a product is announced / shipping / discontinued | vendor page, press release |
-| `spec` | a hardware or protocol figure (GB, GB/s, TFLOPS, lanes, W) | datasheet |
+| `spec` | a hardware or protocol figure (GB, GB/s, TFLOPS, lanes, W), or a tool's documented behaviour or default setting | datasheet; the tool's current docs |
 | `benchmark` | a measured performance number (tok/s, TTFT, %) | the cited report; hardware, model, quant, runtime, date |
 | `market-stat` | adoption / downloads / market share | primary source only; else qualify or remove |
-| `regulation` | a legal date or obligation (AI Act, RGPD, NIS2…) | official text / regulator page |
+| `regulation` | a legal date or obligation (AI Act, RGPD, NIS2…), an authority's recommendation (ANSSI, CNIL), or a licence term | official text / regulator page |
 | `recommendation` | "use X rather than Y" that depends on the ecosystem state | current docs of X and Y |
 
 ---
@@ -47,7 +47,7 @@ A page can declare its class with a `freshness: volatile | evolving | stable` fr
 
 ## Watchlist
 
-Columns: **Page** (FR path) · **Claim** (short quote, ≤ 120 chars) · **Type** · **Value in page** (the number/version/name as written) · **Source** (footnote id or URL) · **Source date** · **Checked** (last check date) · **Status** · **Note** (what changed, proposed value, new source) · **Recheck by** (optional `YYYY-MM-DD`: the date this single claim must be re-checked because it has a known deadline — promo end, announced launch, release candidate, price on quote, unpatched advisory).
+Columns: **Page** (FR path) · **Claim** (short quote, ≤ 120 chars) · **Type** · **Value in page** (the number/version/name as written) · **Source** (footnote id or URL, then its tier: `(A)`, `(B)` or `(C)`, see `source-tiers.md`) · **Source date** · **Checked** (last check date) · **Status** · **Note** (what changed, proposed value, new source) · **Recheck by** (optional `YYYY-MM-DD`: the date this single claim must be re-checked because it has a known deadline — promo end, announced launch, release candidate, price on quote, unpatched advisory).
 
 Page classes (90 / 180 / 365 days) are the safety net; **Recheck by** handles the facts that move faster than their page. `npm run audit:freshness` lists claims past or within 14 days of their date, and the weekly `vault-watch` skill re-checks them claim by claim instead of re-auditing the whole page. Leave the cell empty when the claim has no known deadline.
 
