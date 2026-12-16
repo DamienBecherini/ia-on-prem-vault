@@ -50,7 +50,7 @@ watchlist_quotes = { script = "scripts/audit-watchlist-quotes.mjs", folder = ".a
 # A warning, never a refusal.
 [budget]
 guide_tokens = 600_000                             # the limit, decided by the editor on 2026-12-15
-guide_tokens_aim = 400_000                         # the size aimed for
+guide_tokens_aim = 500_000                         # the size aimed for, decided by the editor on 2026-12-16
 
 # Chapters: the pages the agent works on together (exploration of the web, check of the translations,
 # reading by chapter). A page goes to the first chapter that takes it; the pages none takes follow the
