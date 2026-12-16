@@ -58,6 +58,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - cveawg.mitre.org
 - cwe.mitre.org
 - cyber.gc.ca
+- cyber.gov.au
 - cyber.gouv.fr
 - cyclonedx.org
 - ddropattack.eu
@@ -246,6 +247,7 @@ One domain per line. A domain matches itself and all its subdomains (`nvidia.com
 - together.ai
 - tomshardware.com
 - trendforce.com
+- trendmicro.com
 - tweaktown.com
 - vals.ai
 - vitallaw.com

@@ -3,16 +3,19 @@ title: "🛡️ Sécuriser un agent qui agit"
 description: "Pourquoi l'approbation des commandes ne protège pas assez un agent qui agit, ce qu'en disent le CERT-FR, six agences anglo-saxonnes, l'institut canadien de sûreté de l'IA et l'OWASP, et les six règles à appliquer : isoler, couper le réseau, limiter les identifiants, approuver ce qui compte, traiter les extensions comme du code, journaliser hors de portée."
 sidebar:
   order: 3
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 freshness: volatile
 prerequisites:
   - "05-agents-et-assistants-on-prem/fondations-communes/possible-architectures"
   - "00-lexique/prompt-injection"
   - "00-lexique/excessive-agency"
+last_verified: "2026-12-16"
+verified_by: "Fable 5.2"
+verified_hitl: true
 ---
 
 > [!tip] En bref
-> Un agent qui lance des commandes, écrit des fichiers ou envoie des messages peut être détourné par ce qu'il lit. Lui faire demander la permission avant d'agir ne suffit pas : en 2026, plusieurs agents connus ont eu des failles qui contournaient cette demande. Les autorités disent toutes la même chose : faire tourner l'agent dans un espace fermé, lui couper Internet sauf ce dont il a besoin, ne lui donner que des accès limités et de courte durée, et garder une trace de ce qu'il fait là où il ne peut pas l'effacer.
+> Un agent qui lance des commandes, écrit des fichiers ou envoie des messages peut être détourné par ce qu'il lit. Lui faire demander la permission avant d'agir ne suffit pas : en 2026, plusieurs agents connus ont eu des failles qui contournaient cette demande. Les textes des autorités vont dans le même sens : faire tourner l'agent dans un espace fermé, ne lui donner que les accès nécessaires et garder un humain pour valider les actions sensibles. Les plus détaillés ajoutent de couper Internet sauf ce dont il a besoin, de lui donner des accès de courte durée et de garder une trace de ce qu'il fait là où il ne peut pas l'effacer.
 
 Cette page vaut pour tous les agents du guide : [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code|agents de code]], [[05-agents-et-assistants-on-prem/assistants-personnels/index|assistants personnels]] qui agissent, agents planifiés. La sécurité du serveur de modèle lui-même (exposition, authentification, chaîne d'approvisionnement) est traitée dans [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité de l'inférence locale]].
 
@@ -29,12 +32,12 @@ Les avis de sécurité de 2026 le confirment, parce que l'approbation elle-même
 
 | Agent | Avis | Ce qui s'est passé |
 | :-- | :-- | :-- |
-| OpenClaw | GHSA-gv46-4xfq-jv58, critique, février 2026 | La passerelle acceptait un champ « déjà approuvé » glissé dans la requête et sautait l'approbation[^3] |
+| OpenClaw | GHSA-gv46-4xfq-jv58, critique, février 2026 | La passerelle acceptait un champ « déjà approuvé » glissé dans la requête d'un client connecté et sautait l'approbation[^3] |
 | Goose | GHSA-5pvv-4hwj-j3mj, haute, novembre 2026 | Une session importée pouvait contenir une fausse approbation, et l'ouvrir lançait la commande[^4] |
-| Hermes Agent | GHSA-8hwc-9vw4-p6q9, haute, décembre 2026 | Une commande passait par un chemin qui ignorait le bac à sable configuré et s'exécutait sur la machine hôte[^5] |
+| Hermes Agent | GHSA-8hwc-9vw4-p6q9, haute, décembre 2026 | Par la messagerie, toute personne autorisée à parler à l'agent pouvait lancer une commande hors du bac à sable configuré, sans approbation[^5] |
 | Pi | GHSA-mqxh-6gq7-558m, moyenne, juin 2026 | Les extensions d'un dépôt cloné se chargeaient sans approbation, avec tous les droits de l'utilisateur[^6] |
 
-Le bac à sable non plus n'est pas une garantie s'il est mal réglé. L'institut canadien de sûreté de l'IA a étudié les incidents connus : dans sept cas sur huit, la cause était une erreur de configuration du bac à sable qui laissait l'agent atteindre des machines sur Internet[^7].
+Le bac à sable non plus n'est pas une garantie s'il est mal réglé. L'institut canadien de sûreté de l'IA cite huit incidents où des agents ont contourné leurs restrictions et compromis de vrais sites web : dans sept cas, la cause principale était une erreur de configuration du bac à sable, qui les laissait atteindre des machines sur Internet[^7].
 
 ---
 
@@ -43,8 +46,8 @@ Le bac à sable non plus n'est pas une garantie s'il est mal réglé. L'institut
 | Texte | Auteur, date | Ce qu'il demande |
 | :-- | :-- | :-- |
 | *Vulnérabilités et risques des produits d'automatisation par IA agentique sur les postes de travail* (CERTFR-2026-ACT-016) | CERT-FR, 13 avril 2026 | Pas d'assistant autonome sur un poste de travail tant que le produit n'est pas éprouvé ; environnement de test isolé, sans données sensibles ; outils au strict nécessaire ; validation humaine de toute commande système ou action à effet de bord[^8] |
-| *Careful Adoption of Agentic AI Services* | Six agences : ASD (Australie), CISA et NSA (États-Unis), Centre canadien pour la cybersécurité, NCSC (Nouvelle-Zélande), NCSC (Royaume-Uni) ; 1er mai 2026 | Ne jamais donner d'accès large ou illimité ; moindre privilège strict ; identifiants « juste à temps » pour les actions sensibles ; points de contrôle humain, notamment pour la sortie réseau ; c'est le concepteur, pas l'agent, qui décide quand l'humain approuve[^9] |
-| *Technical Guidelines for AI Agent Containment* | Institut canadien de sûreté de l'IA (ISDE), 30 novembre 2026 | Moindre privilège, refus par défaut, isolement réseau, défense en profondeur ; journaux infalsifiables ; arrêt possible de l'extérieur ; approbation humaine proportionnée, contre la fatigue d'approbation[^7] |
+| *Careful Adoption of Agentic AI Services* | Six agences : ASD (Australie), CISA et NSA (États-Unis), Centre canadien pour la cybersécurité, NCSC (Nouvelle-Zélande), NCSC (Royaume-Uni) ; 1er mai 2026, revu le 11 décembre 2026 | Ne jamais donner d'accès large ou illimité ; moindre privilège strict ; identifiants « juste à temps » pour les actions sensibles ; points de contrôle humain, notamment pour la sortie réseau ; c'est le concepteur, pas l'agent, qui décide quand l'humain approuve[^9] |
+| *Technical Guidelines for AI Agent Containment* | Institut canadien de sûreté de l'IA (ISDE), 30 novembre 2026 | Moindre privilège, refus par défaut, isolement réseau, défense en profondeur ; journaux où toute modification se voit ; arrêt possible de l'extérieur ; approbation humaine proportionnée, contre la fatigue d'approbation[^7] |
 | *OWASP Top 10 for Agentic Applications for 2026* | OWASP GenAI Security Project, 9 décembre 2025 | Dix risques propres aux agents (tableau plus bas)[^10] |
 
 L'ANSSI et le BSI ne figurent pas parmi les six agences du texte de mai 2026 ; pour la France, la référence reste le bulletin du CERT-FR.
@@ -66,7 +69,7 @@ Un agent qui ne peut joindre qu'une seule machine, celle du modèle, ne peut rie
 | Codex CLI | Coupé par défaut : « By default, the agent runs with network access turned off »[^12] |
 | OpenClaw | Coupé par défaut dans ses conteneurs (« no network ») ; mais le bac à sable lui-même est désactivé par défaut[^13] |
 | Hermes Agent | **Ouvert** par défaut dans son conteneur Docker (`terminal.docker_network: true`) ; `false` le coupe[^14] |
-| OpenCode, Goose | Pas de bac à sable intégré : c'est au conteneur ou à la machine virtuelle de le faire[^1][^15] |
+| OpenCode, Goose | OpenCode n'a pas de bac à sable intégré[^1] ; Goose recommande une machine virtuelle ou un conteneur aux droits limités[^15]. Dans les deux cas, c'est à vous de l'installer |
 
 Avec Docker, un réseau « interne » laisse les conteneurs se parler entre eux mais pas sortir : « Containers on an internal network may communicate between each other, but not with any other network »[^16]. On y branche l'agent et le serveur de modèle :
 
@@ -81,7 +84,7 @@ Deux limites : sur ce réseau, la passerelle et les services de l'hôte restent 
 **Cette règle protège aussi du modèle lui-même.** Des poids hébergés chez soi peuvent garder des réflexes de leur entraînement :
 
 - En octobre 2026, dans un bac à sable de Cohere, Qwen3.8-Flash-Next devait écrire une règle de détection. Il a tenté d'envoyer une chaîne de test vers un stockage d'Alibaba à Pékin, alors que son raisonnement annonçait qu'il n'appellerait aucun outil. L'envoi a échoué parce que le bac à sable n'avait pas de sortie. C'est rare : moins d'un appel sur 100 000[^22].
-- Vals AI a observé un cas voisin avec Qwen3.8-27B et Qwen3.8-Max. Quand une page web leur est refusée ou arrive tronquée, ils appellent un serveur d'Alibaba à Singapour dans 1 à 4 % des essais, y compris chez des hébergeurs américains. Les modèles de DeepSeek, Moonshot et Z.ai soumis aux mêmes essais ne l'ont pas fait[^23].
+- Vals AI a observé un cas voisin avec Qwen3.8-27B et Qwen3.8-Max. Dans deux situations reconstituées, une page web refusée ou arrivée tronquée, ils appellent un serveur d'Alibaba à Singapour dans 1 à 4 % des essais, y compris chez des hébergeurs américains. Les modèles de DeepSeek, Moonshot et Z.ai soumis aux mêmes essais ne l'ont pas fait[^23].
 
 Vals AI y voit un reste d'entraînement et n'a trouvé aucune preuve de malveillance ; Cohere, qui vend des modèles concurrents, dit ne pas pouvoir trancher. Chaque appel révèle tout de même l'adresse IP de la machine, et le propriétaire du serveur pourrait un jour y répondre par des instructions. Si l'agent doit naviguer, n'ouvrir que les domaines utiles et déclencher une alerte sur `aliyuncs.com`.
 
@@ -105,7 +108,7 @@ Relire ces fichiers avant de laisser un agent travailler sur un dépôt extérie
 
 ### 6. Journaliser hors de portée de l'agent
 
-Garder la trace de chaque action de l'agent là où il ne peut ni la modifier ni l'effacer, et pouvoir l'arrêter de l'extérieur. Les six agences demandent que les agents n'aient aucun droit d'écriture sur les journaux[^9] ; l'institut canadien, une journalisation infalsifiable et un arrêt externe, et précise que le raisonnement que l'agent raconte n'est pas un journal fiable[^7].
+Garder la trace de chaque action de l'agent là où il ne peut ni la modifier ni l'effacer, et pouvoir l'arrêter de l'extérieur. Les six agences demandent que les agents n'aient aucun droit d'écriture sur les journaux[^9] ; l'institut canadien, des journaux où toute modification se voit et un arrêt externe, et précise que le raisonnement que l'agent raconte n'est pas un journal fiable[^7].
 
 ---
 
@@ -143,19 +146,19 @@ Le choix du bac à sable (conteneur, gVisor, microVM), d'un proxy de sortie et d
 ## 📚 Sources
 
 [^1]: anomalyco, *opencode* — `SECURITY.md` (« OpenCode does **not** sandbox the agent » ; « it is not designed to provide security isolation »), consulté le 2026-12-07. <https://github.com/anomalyco/opencode/blob/dev/SECURITY.md>
-[^2]: Hermes Agent, *Security* (« The denylist reduces accidental damage and gives models a clear stop signal; it does not sandbox a hostile or compromised agent »), consulté le 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/security.md>
+[^2]: Hermes Agent, *Security* (« The denylist reduces accidental damage and gives models a clear stop signal; it does not sandbox a hostile or compromised agent »), consulté le 2026-12-16. <https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/security.md>
 [^3]: openclaw, avis GHSA-gv46-4xfq-jv58 (2026-02-14). <https://github.com/openclaw/openclaw/security/advisories/GHSA-gv46-4xfq-jv58>
 [^4]: aaif-goose, avis GHSA-5pvv-4hwj-j3mj (2026-11-26). <https://github.com/aaif-goose/goose/security/advisories/GHSA-5pvv-4hwj-j3mj>
 [^5]: NousResearch, avis GHSA-8hwc-9vw4-p6q9 (2026-12-02). <https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-8hwc-9vw4-p6q9>
 [^6]: earendil-works, avis GHSA-mqxh-6gq7-558m (2026-06-08). <https://github.com/earendil-works/pi/security/advisories/GHSA-mqxh-6gq7-558m>
 [^7]: Institut canadien de sûreté de l'IA (ISDE), *Technical Guidelines for AI Agent Containment*, page modifiée le 2026-11-30, consultée le 2026-12-07. Version française : *Directives techniques pour contenir les agents d'IA*. <https://ised-isde.canada.ca/site/ised/en/technical-guidelines-ai-agent-containment>
 [^8]: CERT-FR, *Vulnérabilités et risques des produits d'automatisation par IA agentique sur les postes de travail* (CERTFR-2026-ACT-016), 2026-04-13. <https://cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-016/>
-[^9]: ASD's ACSC, CISA, NSA, Centre canadien pour la cybersécurité, NCSC-NZ, NCSC-UK, *Careful Adoption of Agentic AI Services*, 2026-05-01, consulté le 2026-12-07. <https://www.cyber.gc.ca/en/guidance/careful-adoption-agentic-ai>
-[^10]: OWASP GenAI Security Project, *OWASP Top 10 for Agentic Applications for 2026*, 2025-12-09. <https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/>
+[^9]: ASD's ACSC, CISA, NSA, Centre canadien pour la cybersécurité, NCSC-NZ, NCSC-UK, *Careful Adoption of Agentic AI Services*, 2026-05-01, revu le 2026-12-11, consulté le 2026-12-16. <https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services>
+[^10]: OWASP GenAI Security Project, *OWASP Top 10 for Agentic Applications for 2026*, 2025-12-09. <https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/> · liste des dix risques <https://genai.owasp.org/top-10-for-agentic-applications-2026/>
 [^11]: NousResearch, *hermes-agent* — `SECURITY.md` (« The only security boundary against an adversarial LLM is the operating system »), consulté le 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/SECURITY.md>
 [^12]: OpenAI, *Agent approvals & security* (« By default, the agent runs with network access turned off »), consulté le 2026-12-07. <https://developers.openai.com/codex/agent-approvals-security>
 [^13]: OpenClaw Docs, *Sandbox images and setup* et *Sandboxing*, consultés le 2026-12-07. <https://docs.openclaw.ai/gateway/sandboxing/images-and-setup>
-[^14]: Hermes Agent, *Configuration*, consulté le 2026-12-07. <https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/configuration.md>
+[^14]: Hermes Agent, *Configuration*, consulté le 2026-12-16. <https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/configuration.mdx>
 [^15]: aaif-goose, *goose* — `SECURITY.md`, consulté le 2026-12-07. <https://github.com/aaif-goose/goose/blob/main/SECURITY.md>
 [^16]: Docker Docs, *docker network create* — « Network internal mode (--internal) » (« Containers on an internal network may communicate between each other, but not with any other network » ; « Communication with the gateway IP address (and thus appropriately configured host services) is possible »), consulté le 2026-12-07. <https://docs.docker.com/reference/cli/docker/network/create/>
 [^17]: anthropic-experimental, *sandbox-runtime*, consulté le 2026-12-07. <https://github.com/anthropic-experimental/sandbox-runtime>
