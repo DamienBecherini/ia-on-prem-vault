@@ -10,7 +10,7 @@ tags:
   - stack
 sidebar:
   order: 66
-last_modified: "2026-10-10"
+last_modified: "2026-12-16"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
 ---
@@ -31,7 +31,7 @@ Pattern typique : petit modèle rapide pour le routage d'outils, gros modèle po
 
 - Base des [[00-lexique/autonomous-agent|agents autonomes]] et du RAG agentique (retrieve, filter, rewrite).
 - Permet de connecter le LLM au SI interne **sans** fine-tuning : contrats d'outils = frontière de sécurité.
-- Lié à OWASP LLM06 ([[00-lexique/excessive-agency|Excessive Agency]]) : surface d'attaque si trop d'outils ou droits excessifs.
+- Lié à OWASP LLM06:2025, devenu LLM03:2026 ([[00-lexique/excessive-agency|Excessive Agency]]) : surface d'attaque si trop d'outils ou droits excessifs.
 
 ## ⚠️ Pièges fréquents
 
@@ -42,7 +42,7 @@ Pattern typique : petit modèle rapide pour le routage d'outils, gros modèle po
 ## 📚 Pour comprendre en profondeur
 
 1. [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]]
-2. [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité inférence]] — LLM06 Excessive Agency
+2. [[06-mise-en-oeuvre/local-inference-security|🔐 Sécurité inférence]] — Excessive Agency (LLM06:2025, LLM03:2026)
 3. [[00-lexique/langgraph|LangGraph]] — orchestration multi-étapes
 
 ## 🔗 Voir aussi

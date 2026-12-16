@@ -3,7 +3,7 @@ title: "🖥️ Scénario C : Le Cluster Bureau (Exo & Thunderbolt)"
 description: Le blueprint de l'évolutivité. Relier plusieurs Mac mini ou Mac Studio via Thunderbolt pour exécuter des modèles massifs inaccessibles sur une seule machine.
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -55,7 +55,7 @@ La latence du réseau, même en Thunderbolt, est infiniment plus lente que la vi
 ## 📋 Le Verdict de l'Architecte
 
 ### ✅ Quand utiliser ce Blueprint ?
-*   **Prototypage de modèles frontières :** Pour des équipes de chercheurs ou d'ingénieurs qui doivent absolument tester des LLM monumentaux (DeepSeek V4, GLM-5.3, Kimi K3, Qwen3.8-2.4T) sans que la donnée ne sorte de l'entreprise.
+*   **Prototypage de modèles frontières :** Pour des équipes de chercheurs ou d'ingénieurs qui doivent tester de très gros modèles sans que la donnée ne sorte de l'entreprise. Avec 256 à 384 Go, la limite se situe autour de 300 milliards de paramètres en 4 bits : DeepSeek V4-Flash (~150–170 Go) ou GLM-5.3-Flash. GLM-5.3, Kimi K3 et Qwen3.8-2.4T n'y tiennent pas et relèvent du [[04-blueprints/scenario-d-datacenter|scénario D]] (tailles dans [[03-stack-logicielle/choose-your-model|Choisir son modèle]]).
 *   **Traitement en arrière-plan :** Parfait pour de l'analyse documentaire asynchrone (où la latence n'a aucune importance).
 *   **Évolutivité budgétaire :** Vous pouvez commencer avec 2 machines et en ajouter une 3ème l'année suivante pour augmenter votre capacité VRAM.
 
@@ -84,11 +84,11 @@ Sur un cluster Exo, le monitoring est plus manuel qu'en production datacenter. S
 ### Storage Wall — temps de rechargement du modèle
 
 > [!warning] SLA et redémarrages
-> Un redémarrage du cluster Exo (crash, mise à jour) implique de recharger le modèle depuis le SSD vers la mémoire unifiée de chaque nœud. Pour un modèle 70B Q4 (~40 Go par nœud) sur un SSD PCIe 3.0 (~2,5 Go/s réels) :
+> Un redémarrage du cluster Exo (crash, mise à jour) implique de recharger le modèle depuis le SSD vers la mémoire unifiée de chaque nœud. Pour DeepSeek V4-Flash en 4 bits (~160 Go), découpé sur 4 nœuds, chacun lit environ 40 Go. Avec une hypothèse prudente de 2,5 Go/s lus sur le SSD :
 >
 > **Temps de rechargement estimé :** ~16 secondes par nœud, mais si les nœuds rechargent en séquence, le cluster peut rester indisponible **30 à 60 secondes** avant d'être opérationnel.
 >
-> **Recommandation :** Privilégier un SSD NVMe PCIe 4.0 ou 5.0 pour réduire ce temps de démarrage à froid. Sur un cluster de 3 Mac Studio, le rechargement parallèle sur Thunderbolt 5 permet de ramener ce délai à < 10 secondes.
+> **Recommandation :** gardez une copie du modèle sur le SSD interne de chaque Mac, pour que les nœuds chargent leur part en même temps, et mesurez ce délai avant de promettre une reprise de service.
 
 ---
 

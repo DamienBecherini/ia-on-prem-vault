@@ -76,8 +76,8 @@ Operating systems (OS) cap the share of unified RAM usable by the GPU by default
 ### 1. AMD Side (Ryzen AI Max 300 / PRO 400)
 On Strix Halo and Gorgon Halo, allocation is set in the **BIOS** (*UMA Frame Buffer Size* setting, label varies by OEM): on a **192 GB** system, AMD documents up to **160 GB** for the GPU and **32 GB** for the OS [^1][^2].
 
-> [!warning] Pitfall: page cache during load
-> If the model lives on SSD (the disk) and weighs **140 GB** (e.g. Llama 3.1 70B in Q8), the OS will fill its **page cache** in the 32 GB system partition while reading the [[00-lexique/gguf|GGUF]] file — before inference even starts. Result: OOM (*out of memory*, a crash for lack of memory) or heavy swap on the remaining 32 GB. Best practice: leave **at least 10–15% of total RAM** outside GPU allocation, i.e. ~20–28 GB free on a 192 GB system, to cover OS + page cache + load buffers.
+> [!warning] Pitfall: too little memory left to the system
+> Reserving 160 GB for the GPU on a 192 GB machine leaves only 32 GB to the system. While it reads a large [[00-lexique/gguf|GGUF]] file, Linux keeps a copy of it in free memory, the **page cache**: memory looks full, but the kernel reclaims that space as soon as a program needs it[^45]. This cache therefore does not crash the machine. What causes an OOM (*out of memory*, a crash for lack of memory) is allocations that are not released: weights copied into RAM when the engine does not use `mmap`, conversation cache, compute buffers, other software. Prudent margin: leave **10 to 15% of total RAM** outside GPU allocation, i.e. ~20–28 GB on a 192 GB system.
 
 Strix Halo 395 guides remain the practical reference for llama.cpp/Vulkan/ROCm (AMD's GPU software stack, the equivalent of CUDA), and [[00-lexique/sglang|SGLang]] has published a ROCm image for `gfx1151` (Strix Halo) since v0.5.20 [^6][^18][^19].
 
@@ -131,7 +131,7 @@ For sovereign on-premise deployment:
 1.  **x86 sovereignty + Docker (AMD Halo / PRO 400):** if your stack relies on **Linux, Docker, and Python**, the AMD platform is the most rational: 160 GB allocatable VRAM, open ecosystem, lower price than an equivalent-capacity Mac Studio [^1][^2][^7]. Accept **~5 tok/s** on a dense 70B — favor **MoE** models (Qwen3.5-A3B, etc.) for interactivity [^6].
 2.  **Speed and comfort (Mac Studio):** for the best feel on a **dense 70B** (theoretical ceiling of ~30 tok/s on M5 Ultra, no measurement found), the **Mac Studio M5 Ultra 256–512 GB** (1.2 TB/s) remains the unified-bandwidth reference as of Q4 2026; the **M5 Max 128 GB** (614 GB/s) is an excellent compromise if 128 GB is enough [^4][^17]. Budget for macOS and containers.
 3.  **CUDA + FP4 + scale-out (NVIDIA DGX Spark):** if your team is already in the NVIDIA ecosystem (CUDA, TensorRT, vLLM), DGX Spark offers 128 GB LPDDR5x natively accessible via CUDA, native Blackwell FP4, and the ability to interconnect up to four enclosures in a ring via ConnectX-7 200 Gbps without a switch, and up to eight with a switch since October 2026 [^14][^34]. It is not the best choice for pure inference on models ≤ 34B: a discrete-GPU workstation (RTX 5090, RTX PRO 6000) remains faster for that use case — at a price now comparable or higher as of Q4 2026 (see [[02-materiel/stations-multi-gpu|🧩 Multi-GPU Workstations]]).
-4.  **Size at purchase time:** LPDDR5X is **soldered** — no post-purchase upgrade. Plan margin for **weights + KV cache + OS + load page cache** (see foundation chapters). On a 192 GB AMD system, allocating 160 GB to the GPU leaves 32 GB for the system — sufficient at idle, but tight on first load of a model ≥ 100 GB.
+4.  **Size at purchase time:** LPDDR5X is **soldered** — no post-purchase upgrade. Plan margin for **weights + KV cache + system** (see foundation chapters). On a 192 GB AMD system, allocating 160 GB to the GPU leaves 32 GB for the system — sufficient for a machine dedicated to AI, tight if other software runs on it.
 
 ---
 
@@ -174,3 +174,4 @@ For sovereign on-premise deployment:
 [^42]: ggml-org, *Performance of llama.cpp on AMD ROCm (HIP)* ("no FA" table, tg128 column), version of 2025-12-07. <https://github.com/ggml-org/llama.cpp/discussions/15021>
 [^43]: ggml-org, *Performance of llama.cpp on Nvidia CUDA* ("no FA" table, tg128 column), version of 2026-09-06. <https://github.com/ggml-org/llama.cpp/discussions/15013>
 [^44]: tristanbes, *m5-ultra-llm-bench* (Qwen3.8 27B, 512-token prompt), measured on 2026-10-23. <https://huggingface.co/datasets/tristanbes/m5-ultra-llm-bench>
+[^45]: *Concepts overview* (page cache, reclaim), Linux kernel documentation, read on 2026-12-16. <https://docs.kernel.org/admin-guide/mm/concepts.html>

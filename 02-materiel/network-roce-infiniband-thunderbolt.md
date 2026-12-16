@@ -3,14 +3,14 @@ title: "🌐 Réseau IA : RoCE, InfiniBand et Thunderbolt"
 description: "Quand le réseau devient le goulot d'une architecture IA on-premise, et pourquoi RoCE, InfiniBand et Thunderbolt traitent des problèmes différents."
 sidebar:
   order: 4
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
 ---
 
 > [!tip] En bref
-> Relier plusieurs machines IA en réseau est possible, mais le réseau (10–400 Gb/s) reste dix à cent fois plus lent que la mémoire interne d'un GPU. RoCE, InfiniBand et Thunderbolt ne répondent pas au même problème : choisir le mauvais peut transformer votre cluster en goulot d'étranglement.
+> Relier plusieurs machines IA en réseau est possible, mais le réseau (10–400 Gb/s, soit 1,25 à 50 Go/s) reste 35 à plus de 1 000 fois plus lent que la mémoire d'une carte comme la RTX 5090 (1 792 Go/s). RoCE, InfiniBand et Thunderbolt ne répondent pas au même problème : choisir le mauvais peut transformer votre cluster en goulot d'étranglement.
 
 Après la [[02-materiel/stations-multi-gpu|station multi-GPU]], la question suivante est naturelle : peut-on relier plusieurs machines pour obtenir un “super ordinateur” IA on-premise ?
 

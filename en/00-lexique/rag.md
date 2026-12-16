@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - stack
-last_modified: "2026-06-10"
+last_modified: "2026-12-16"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -29,7 +29,7 @@ Variants covered in the vault: **Agentic RAG** (retrieve/grade/rewrite loops), [
 
 - Exploits **internal** knowledge without retraining the model — suited to GDPR and sovereignty constraints.
 - Reduces hallucinations **if** retrieval is good; does not eliminate them (see pitfalls).
-- Coupled with [[00-lexique/multi-tenant|multi-tenant]], requires strict index isolation (OWASP LLM08).
+- Coupled with [[00-lexique/multi-tenant|multi-tenant]], requires strict index isolation (OWASP LLM08:2025, LLM09:2026).
 
 ## ⚠️ Common pitfalls
 

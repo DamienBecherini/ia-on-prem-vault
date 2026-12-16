@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-12-05"
+last_modified: "2026-12-16"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -34,7 +34,7 @@ NVLink throughput is a prerequisite for efficient [[00-lexique/tensor-parallelis
 
 ## ⚠️ Common pitfalls
 
-- **NVLink is gone on workstations since Ada Lovelace.** RTX workstation (RTX 6000 Ada, RTX PRO 6000 Blackwell) and consumer (RTX 40xx, RTX 50xx) cards **no longer have a physical NVLink connector**. NVIDIA removed external NVLink bridges from those lines. You cannot link two RTX PRO 6000 via NVLink — the connector does not exist. NVLink today is strictly for SXM GPUs (A100, H100, H200, B200) in HGX/DGX systems.
+- **NVLink is gone on workstations since Ada Lovelace.** RTX workstation (RTX 6000 Ada, RTX PRO 6000 Blackwell) and consumer (RTX 40xx, RTX 50xx) cards **no longer have a physical NVLink connector**. NVIDIA removed external NVLink bridges from those lines. You cannot link two RTX PRO 6000 via NVLink — the connector does not exist. NVLink is reserved for datacenter GPUs: the SXM modules (A100, H100, H200, B200) of HGX/DGX systems, and a few PCIe server cards linked by a bridge, such as the H200 NVL (2 or 4 cards)[^1].
 - Two GPUs in point-to-point NVLink do not reach full NVSwitch fabric bandwidth.
 - Do not confuse “supports CUDA” with “supports NVLink” — a card can run CUDA/vLLM with zero NVLink capability.
 
@@ -44,3 +44,5 @@ NVLink throughput is a prerequisite for efficient [[00-lexique/tensor-parallelis
 - [[00-lexique/multi-gpu|Multi-GPU]]
 - [[00-lexique/pcie|PCIe]]
 - [[00-lexique/hbm|HBM]]
+
+[^1]: NVIDIA, *H200 GPU* (H200 NVL: "2- or 4-way NVIDIA NVLink bridge"), accessed 2026-12-16. <https://www.nvidia.com/en-us/data-center/h200/>

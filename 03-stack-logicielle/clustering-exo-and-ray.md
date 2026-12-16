@@ -3,7 +3,7 @@ title: "🌐 Clustering IA : Relier les GPU avec Exo et Ray"
 description: Comment fusionner la mémoire de plusieurs machines pour l'IA locale. Comparatif entre Exo (Apple Silicon / Homelab) et Ray Serve (Datacenter).
 sidebar:
   order: 2
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -69,7 +69,7 @@ Ray est très complexe à administrer. Il exige une infrastructure de classe ent
 | **Parallelisme** | Pipeline + Tensor (choix automatique selon la topologie ; TP annoncé jusqu'à 1,8× sur 2 nœuds, 3,2× sur 4)[^1] | TP + PP + désagrégation Prefill/Decode |
 | **Monitoring** | Tableau de bord web et API sur `localhost:52415` ; pas de métriques Prometheus[^1] | Prometheus, Grafana (dashboards vLLM / SGLang), traces Ray |
 | **Tolérance aux pannes** | Faible (perte d'un nœud = crash) | Forte (Ray redémarre les workers) |
-| **Seuil de budget** | < 15 000–25 000 € (2–4 Mac Studio M5 selon la mémoire) | > 100 000 € (serveur GPU + réseau) |
+| **Seuil de budget** | < 15 000–25 000 € (2–4 Mac Studio M5 selon la mémoire) | ≈ 280 000 € et plus pour un nœud à 8 GPU NVLink, hors réseau (voir [[04-blueprints/scenario-d-datacenter\|Scénario D]]) |
 | **Complexité opérationnelle** | ⭐ (très simple) | ⭐⭐⭐⭐⭐ (expertise HPC requise) |
 
 ## 4. Démarrage rapide — Exo sur deux Mac

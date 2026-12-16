@@ -3,7 +3,7 @@ title: "🖥️ Scenario C: Desktop Cluster (Exo & Thunderbolt)"
 description: The scalability blueprint. Connect several Mac minis or Mac Studios via Thunderbolt to run massive models inaccessible on a single machine.
 sidebar:
   order: 3
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 verified_hitl: true
@@ -55,7 +55,7 @@ Network latency, even over Thunderbolt, is infinitely slower than internal RAM s
 ## 📋 The architect's verdict
 
 ### ✅ When to use this blueprint?
-*   **Frontier model prototyping:** For research or engineering teams that must absolutely test monumental LLMs (DeepSeek V4, GLM-5.3, Kimi K3, Qwen3.8-2.4T) without data leaving the company.
+*   **Frontier model prototyping:** For research or engineering teams that must test very large models without data leaving the company. With 256 to 384 GB, the limit is around 300 billion parameters in 4-bit: DeepSeek V4-Flash (~150–170 GB) or GLM-5.3-Flash. GLM-5.3, Kimi K3 and Qwen3.8-2.4T do not fit and belong to [[04-blueprints/scenario-d-datacenter|Scenario D]] (sizes in [[03-stack-logicielle/choose-your-model|Choose your model]]).
 *   **Background processing:** Perfect for asynchronous document analysis (where latency does not matter).
 *   **Budget scalability:** You can start with 2 machines and add a 3rd the following year to increase your VRAM capacity.
 
@@ -84,11 +84,11 @@ On an Exo cluster, monitoring is more manual than in datacenter production. On e
 ### Storage Wall — model reload time
 
 > [!warning] SLA and restarts
-> Restarting the Exo cluster (crash, update) requires reloading the model from SSD into each node's unified memory. For a 70B Q4 model (~40 GB per node) on a PCIe 3.0 SSD (~2.5 GB/s real):
+> Restarting the Exo cluster (crash, update) requires reloading the model from SSD into each node's unified memory. For DeepSeek V4-Flash in 4-bit (~160 GB), split across 4 nodes, each reads about 40 GB. Assuming a conservative 2.5 GB/s read from the SSD:
 >
 > **Estimated reload time:** ~16 seconds per node, but if nodes reload sequentially, the cluster can remain unavailable for **30 to 60 seconds** before becoming operational.
 >
-> **Recommendation:** Prefer an NVMe PCIe 4.0 or 5.0 SSD to reduce this cold-start time. On a cluster of 3 Mac Studios, parallel reload over Thunderbolt 5 can bring this delay below 10 seconds.
+> **Recommendation:** keep a copy of the model on each Mac's internal SSD, so that the nodes load their share at the same time, and measure this delay before promising a recovery time.
 
 ---
 

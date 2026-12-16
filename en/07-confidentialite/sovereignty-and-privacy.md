@@ -100,7 +100,7 @@ Since 2 August 2026, Article 50 of Regulation (EU) 2024/1689 (EU AI Act) has imp
 
 **Practical implication for [[00-lexique/on-premise|on-premise]] deployments:** any conversational interface must announce that it is an AI from the first interaction; for LLM-generated suggestions (summaries, classifications, translations, pre-filled fields), the "suggested by AI" indicator is not always a legal obligation, but it is the good practice that prepares for the audit and avoids the inadvertent publication of unreviewed text. Automated write actions must remain subject to [[00-lexique/human-in-the-loop|human-in-the-loop]] validation until confidence reaches the defined threshold.
 
-**Penalty for non-compliance:** fines of up to €15 million or, for an undertaking, 3% of worldwide annual turnover, whichever is higher (Article 99(4))[^17].
+**Penalty for non-compliance:** fines of up to €15 million or, for an undertaking, 3% of worldwide annual turnover, whichever is higher (Article 99(4)). For an SME, a start-up or a small mid-cap, the lower of the two applies instead (paragraphs 6 and 6a)[^17].
 
 ### Sector-specific constraints
 
@@ -138,71 +138,60 @@ Before integrating a tool into your on-prem stack:
 
 ---
 
-## 🏗️ Three sovereign deployment tiers (Privacy Tiers)
+## 🏗️ Which level of protection do you need?
 
-This vault advocates on-premise AI, but not every organization faces the same level of constraint. Before investing in dedicated infrastructure, it is useful to position your use case on a three-tier scale.
+Not every organization faces the same constraint. The chapter sorts solutions into five levels, from the consumer assistant to the model on your own machine: their table is in [[07-confidentialite/index|Confidentiality: where your data goes]]. This section helps you find yours. Level 1, the consumer assistant, does not appear here: it does not suit an organization's data.
 
 ```mermaid
 flowchart TD
-    A[Can your data transit\nto a vendor under\na ZDR contract?] -- Yes --> B[Tier 1 — Cloud ZDR]
-    A -- No --> C[Can data leave your premises\nbut remain on dedicated\nFR infrastructure?]
-    C -- Yes --> D[Tier 2 — Sovereign vendor]
-    C -- No --> E[Tier 3 — On-Premise\n/ Air-Gapped]
+    A[Can your data\nleave your premises?] -- No --> N5[Level 5: model on your own machine]
+    A -- Yes --> B[Does a law or a customer require\na qualified or certified host?]
+    B -- Yes --> N3[Level 3: qualified host\nSecNumCloud, or HDS-certified]
+    B -- No --> C[Do you accept that the provider\nreads the request while it answers?]
+    C -- Yes --> N2[Level 2: API with no retention]
+    C -- No --> N4[Level 4: verified enclave]
 ```
 
-### Tier 1 — Cloud LLM with Zero Data Retention
+Two constraints can add up. An enclave does not exempt you from the HDS certificate, and a qualified host keeps the material ability to read. If you need both guarantees, look for an offer that combines them, or keep the model at home.
 
-**For whom:** organizations without strict legal data localization constraints; SMBs, startups, product teams.
+### Level 2: API with no retention
 
-A cloud provider API (Mistral, OpenAI, Anthropic) is used under a **[[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]** clause: requests and responses are neither retained after the response nor used for training. As of Q4 2026, the clause is negotiated model by model and endpoint by endpoint, and can no longer be taken for granted for frontier models: details by vendor in the [[00-lexique/zero-data-retention|ZDR]] sheet.
+**For whom:** organizations with no strict rule on where their data is hosted, and whose documents can be read by a provider bound by contract.
 
-**What ZDR guarantees:** no persistence of your data at the vendor, for the models and endpoints explicitly covered by your contract — check the list with every new model.  
-**What ZDR does not guarantee:** your data still transits through the vendor's servers, which read it in clear text while answering. For organizations subject to strict constraints (professional secrecy, IGI 1300), this transit may be enough to rule out Tier 1. For health data, neither the decree nor the ANS says that processing without retention escapes HDS: see "Health data" above.
+You use a provider's API (Mistral, OpenAI, Anthropic…) with a **[[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]** clause: requests and responses are neither retained after the response nor used for training. As of Q4 2026, the clause is negotiated model by model and endpoint by endpoint, and can no longer be taken for granted for frontier models: details by vendor are in the [[00-lexique/zero-data-retention|ZDR]] sheet.
 
-**To require:** an Enterprise contract with an explicit GDPR DPA.
+- **What the clause guarantees:** your data does not stay at the provider, for the models and endpoints your contract names. Check the list with every new model.
+- **What it does not guarantee:** your data still passes through the provider's servers, which read it in clear text while answering. With a strict constraint (professional secrecy, IGI 1300), this passage may be enough to rule out this level. For health data, neither the decree nor the ANS says that processing without retention escapes HDS: see "Health data" above.
+- **To require:** a business contract, with an explicit GDPR data processing agreement.
 
-**What about Chinese vendors' APIs?** They expose the same OpenAI-compatible interfaces, sometimes at very low prices (recorded in [[04-blueprints/tco-comparison|💰 What it costs]]). But "Chinese" does not mean "cheap" in general: Kimi K3 is at $3 / $15 per million tokens (input / output) and GLM-5.3 at $1.40 / $4.40, the level of Western proprietary models[^13][^14]. These services are operated from China (DeepSeek states that it stores personal data in the People's Republic of China), a country without an adequacy decision from the European Commission: data leaves the EU just as it does to the United States, and any transfer of personal data falls under Articles 44 to 49 of the GDPR (appropriate safeguards, transfer impact assessment), with in practice the same sector exclusions as the rest of Tier 1[^15]. The alternative exists: these models are released as open weights (DeepSeek V4.1 Flash under the MIT license; Kimi K3 and GLM-5.3 under their own licenses, to be checked before commercial use), so they can be run in-house in Tier 3 when the hardware allows — they are MoE models with several hundred billion parameters, see [[04-blueprints/scenario-c-desktop-cluster|Blueprints C]] and [[04-blueprints/scenario-d-datacenter|D]][^16].
+**What about Chinese vendors' APIs?** They expose the same OpenAI-compatible interfaces, sometimes at very low prices (recorded in [[04-blueprints/tco-comparison|💰 What it costs]]). But "Chinese" does not mean "cheap" in general: Kimi K3 is at $3 / $15 per million tokens (input / output) and GLM-5.3 at $1.40 / $4.40, the level of Western proprietary models[^13][^14]. These services are operated from China (DeepSeek states that it stores personal data in the People's Republic of China), a country without an adequacy decision from the European Commission: data leaves the EU just as it does to the United States, and any transfer of personal data falls under Articles 44 to 49 of the GDPR (appropriate safeguards, transfer impact assessment), with in practice the same sector exclusions as the rest of level 2[^15]. The alternative exists: these models are released as open weights (DeepSeek V4.1 Flash under the MIT license; Kimi K3 and GLM-5.3 under their own licenses, to be checked before commercial use), so they can be run in-house (level 5) when the hardware allows — they are MoE models with several hundred billion parameters, see [[04-blueprints/scenario-c-desktop-cluster|Blueprints C]] and [[04-blueprints/scenario-d-datacenter|D]][^16].
 
----
+### Level 3: qualified European host
 
-### Tier 2 — Sovereign SaaS (vendor hosting on certified infrastructure)
+**For whom:** administrations, healthcare institutions, and companies whose customers require it.
 
-**For whom:** B2B players serving the public sector, healthcare, local authorities, and large French enterprises.
+The model runs at a host whose service is qualified **SecNumCloud**, certified **HDS** for health data, or both. Data is stored and processed in the European Union for SecNumCloud, and stored in the European Economic Area for HDS. The qualification covers a service, not a provider: the qualified services that carry AI are in [[07-confidentialite/confidential-ai-offers|AI Offers with Enhanced Confidentiality]], what the qualification guarantees in [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
 
-The AI vendor is no longer an American cloud but the **vendor itself**, hosting GPUs on **SecNumCloud**-qualified and/or **HDS**-certified infrastructure in France. The qualification covers a service, not a provider: the qualified services that carry AI are in [[07-confidentialite/confidential-ai-offers|AI Offers with Enhanced Confidentiality]], what the qualification guarantees in [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]].
+Since the order of 12 August 2026 (JORF of 14 August), issued for Decree No. 2026-272 of 14 April 2026 pursuant to Article 31 of the SREN law, version 3.2 of the SecNumCloud standard is the official reference: State administrations, their operators, and GIPs must host their data "of particular sensitivity" on a cloud qualified by ANSSI (or certified at an equivalent European or national level). As soon as such data goes into a cloud, level 3 is therefore an obligation, not a choice[^9]. Outside this regulatory scope, ANSSI already recommends favoring SecNumCloud hosting for a generative AI system deployed in a public cloud as soon as its data is sensitive, its business impact is critical, or its users are not trusted (R14 of its guide ANSSI-PA-102 of 29 April 2024, still in force in Q4 2026)[^20].
 
-| Aspect | Tier 1 | Tier 2 |
-| :-- | :-- | :-- |
-| Data transits through a third party | Yes (LLM vendor) | Yes (vendor, GDPR sub-processor) |
-| Infrastructure in France | ❌ Variable | ✅ Yes (SecNumCloud / HDS) |
-| Open-weights models | ⚠️ Possible (Mistral, Llama, DeepSeek… via API) but served by a third party | ✅ Mistral, Llama, etc., on dedicated GPU |
-| Applicable to public procurement | ❌ Often no | ✅ Yes with adequate qualification |
-| Infrastructure cost | €0 (usage/token) | Shared (subscription) |
+If you buy online software that contains AI, ask its vendor: on which qualified service does the model run, and who else receives the requests?
 
-Since the order of 12 August 2026 (JORF of 14 August), issued for Decree No. 2026-272 of 14 April 2026 pursuant to Article 31 of the SREN law, version 3.2 of the SecNumCloud standard is the official reference: State administrations, their operators, and GIPs must host their data "of particular sensitivity" on a cloud qualified by ANSSI (or certified at an equivalent European or national level). For a vendor targeting the public sector, Tier 2 is no longer a commercial advantage but a condition of access[^9]. Outside this regulatory scope, ANSSI already recommends favoring SecNumCloud hosting for a generative AI system deployed in a public cloud as soon as its data is sensitive, its business impact is critical, or its users are not trusted (R14 of its guide ANSSI-PA-102 of 29 April 2024, still in force in Q4 2026)[^20].
+### Level 4: verified enclave
 
-Which models to serve: [[03-stack-logicielle/choose-your-model|🗺️ Choosing your local model]] presents the European open-weights models and their language limits; measure them on your corpus before committing (see [[06-mise-en-oeuvre/evaluate-local-model|Evaluate a local model]]). A vendor offering Mistral Large 4 in Tier 2 must first read its license. Giving third parties access to the model through an API or an endpoint, while letting them control the inputs or parameters, is a "Model as a Service" that requires a separate commercial license from Mistral. Internal use does not require one, nor does a product in which the model is integrated only into specific features[^21].
+**For whom:** those who do not want the host to be able to read their data, without buying a compute machine.
 
----
+The model runs in a protected zone of the processor and the graphics card, which your machine checks before sending the request. The principle and its limits are in [[07-confidentialite/confidential-inference|Confidential inference]].
 
-### Tier 3 — On-Premise / Air-Gapped (deployment at the customer site)
+### Level 5: model on your own machine
 
-**For whom:** Defense sector, sensitive R&D, networks cut off from the Internet, ultra-confidential data.
+**For whom:** those whose data must not leave (defense, sensitive research, networks cut off from the Internet), and those who want to keep control of their data and tools.
 
-The model and the entire inference stack run **at the end customer**, on their own hardware, with no outbound network calls. This is the core of this vault: the [[04-blueprints/scenario-a-dev-lab|Blueprints A through D]] describe the corresponding hardware architectures.
+The model and its engine run on your hardware. This is the core of this guide: the four blueprints, from the [[04-blueprints/scenario-a-dev-lab|developer workstation]] to the [[04-blueprints/scenario-d-datacenter|datacenter]], describe the machines. Being at home is not enough: a locally installed tool can still send data out (see "Local UI, cloud brain" above).
 
-**Main constraint:** the customer must provide or fund GPU hardware. The vendor delivers the stack as containers (Docker/Kubernetes) with ready-to-use configuration.
+**Main constraint:** you buy the hardware, maintain it and protect it. See [[04-blueprints/tco-comparison|What it costs]] and [[06-mise-en-oeuvre/local-inference-security|Local inference security]].
 
----
-
-> [!tip] Which tier to choose?
-> Start by identifying your strongest constraint: legal (HDS, IGI 1300), commercial (public tenders), or technical (isolated network). That constraint dictates the minimum tier. Cost and operational complexity do the rest.
-
-Between these three tiers there are intermediate setups, and the guarantees of each tier are not of the same nature:
-
-- [[07-confidentialite/contract-vs-technical-guarantees|Contract, qualification, technical safeguards]] details what a ZDR contract or a SecNumCloud qualification really prevent, and what they only deter;
-- [[07-confidentialite/confidential-inference|Confidential inference]] presents the APIs that run the model in a hardware enclave the customer can verify;
-- [[07-confidentialite/local-agent-remote-model|Local agent, remote model]] describes the setup where the agent and the data stay with you when the budget does not allow a compute machine.
+> [!tip] Where to start
+> Start from your strongest constraint: the law (HDS, IGI 1300), a customer (public tender) or technology (isolated network). It sets the minimum level; cost and upkeep do the rest. Between level 2 and level 5, one setup keeps the agent and the documents at home and only rents the model: [[07-confidentialite/local-agent-remote-model|Local agent, remote model]].
 
 ---
 
@@ -226,10 +215,9 @@ Between these three tiers there are intermediate setups, and the guarantees of e
 [^14]: Z.ai, *Pricing*, recorded on 2026-12-13. <https://docs.z.ai/guides/overview/pricing>
 [^15]: DeepSeek, *Privacy Policy* (updated 2026-02-10); European Commission, *Adequacy decisions*, read on 2026-10-10. <https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html> · <https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en>
 [^16]: Hugging Face, model cards *deepseek-ai/DeepSeek-V4.1-Flash*, *moonshotai/Kimi-K3* and *zai-org/GLM-5.3*, read on 2026-10-10. <https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash> · <https://huggingface.co/moonshotai/Kimi-K3> · <https://huggingface.co/zai-org/GLM-5.3>
-[^17]: EU AI Act Service Desk, *Article 99 — Penalties*, read on 2026-10-09. <https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99>
+[^17]: EU AI Act Service Desk, *Article 99 — Penalties*, re-read on 2026-12-16. <https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99>
 [^19]: Silicon, *Cybersécurité : le Parlement adopte la transposition de NIS 2*, 15 December 2026 · Sénat, legislative file *Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité*, read on 2026-12-15. <https://www.silicon.fr/cybersecurite-1371/cybersecurite-le-parlement-adopte-la-transposition-de-nis-2-231163> · <https://www.senat.fr/dossier-legislatif/pjl24-033.html>
 [^20]: ANSSI, *Recommandations de sécurité pour un système d'IA générative*, 29 April 2024; no new version on the guide's page, re-read on 2026-11-22. <https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative> · <https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf>
-[^21]: Mistral AI, *Mistral Ecosystem Open-Weight License* (§ 2: separate commercial license for a "Model as a Service" activity, defined as third-party access to the model for inference or post-training "via API or hosted endpoints" with meaningful control over inputs, parameters or data), read on 2026-11-25. <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE>
 [^22]: Agence du numérique en santé, *Quel est le champ d'application de la législation relative à l'hébergement de données de santé à caractère personnel ?*, HDS FAQ updated on 22 September 2026, read on 2026-12-07. <https://esante.gouv.fr/faq/quel-est-le-champ-dapplication-de-la-legislation-relative-lhebergement-de-donnees-de-sante-caractere-personnel>
 [^23]: Agence du numérique en santé, *Si j'héberge des données de santé chiffrées, suis-je soumis à l'obligation de certification HDS ?*, HDS FAQ updated on 25 November 2026, read on 2026-12-07. <https://esante.gouv.fr/faq/si-jheberge-des-donnees-de-sante-chiffrees-suis-je-soumis-lobligation-de-certification-hds>
 [^24]: Code de la santé publique, article R. 1111-8-8, I, last paragraph (in force since 1 April 2018), read on 2026-12-07. <https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036656709> · Agence du numérique en santé, HDS FAQ, *Quelles activités entrent dans l'exclusion prévue à l'article R.1111-8-8-I alinéa 4 ?*, updated on 22 September 2026, read on 2026-12-07. <https://esante.gouv.fr/faq/resultats?f%5B0%5D=filtrez_par_offre%3A4739>

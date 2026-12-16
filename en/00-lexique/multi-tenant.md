@@ -10,7 +10,7 @@ tags:
   - security
 sidebar:
   order: 39
-last_modified: "2026-12-14"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Opus 5.5"
 ---
@@ -21,13 +21,13 @@ In AI SaaS architecture, **multi-tenant** (*multi-locataire*) refers to deployin
 
 ## 📖 Detailed definition
 
-The central risk of a multi-tenant [[00-lexique/rag|RAG]] system: embeddings or documents from Tenant A are accidentally returned in response to a query from Tenant B. OWASP classifies this type of flaw under **LLM08: Vector and Embedding Weaknesses** in the LLM Top 10 (2025 edition)[^1].
+The central risk of a multi-tenant [[00-lexique/rag|RAG]] system: embeddings or documents from Tenant A are accidentally returned in response to a query from Tenant B. OWASP classifies this type of flaw under **LLM08:2025 Vector and Embedding Weaknesses**, now LLM09:2026, in the LLM Top 10[^1].
 
 Isolation cannot rely solely on the application layer — a forgotten `tenant_id` filter in a query is enough to cause a leak.
 
 ## 💡 Mitigation patterns
 
-Two patterns make the engine enforce the filter, even if the application forgets it: PostgreSQL **Row-Level Security** with pgvector[^2], and Qdrant **payload partitioning**, in a shared collection[^3]. Mechanism, advantages and limits: [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]], multi-tenant section.
+Two common patterns, which do not protect in the same way. With PostgreSQL **Row-Level Security** and pgvector, the engine enforces the filter, even if the application forgets it[^2]. With Qdrant **payload partitioning**, in a shared collection, the application adds the filter to every search: a single omission exposes the data of all tenants[^3]. Mechanism, advantages and limits: [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]], multi-tenant section.
 
 ## ⚠️ Common pitfalls
 
@@ -38,7 +38,7 @@ Two patterns make the engine enforce the filter, even if the application forgets
 
 ## 📚 To go deeper
 
-1. [[06-mise-en-oeuvre/local-inference-security|🔒 Local inference security]] — LLM08 OWASP
+1. [[06-mise-en-oeuvre/local-inference-security|🔒 Local inference security]] — LLM08:2025 (LLM09:2026) OWASP
 
 ## 🔗 See also
 

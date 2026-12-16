@@ -110,7 +110,7 @@ Les journaux de requêtes sont désactivés par défaut (`--enable-log-requests`
 
 ### Optimisation KV Cache — quantification FP8
 
-Sur GPU NVIDIA (CUDA 11.8+) et AMD ROCm, la quantification du KV Cache en FP8 divise par deux son empreinte par rapport au BF16 ; sans calibration, toutes les échelles valent 1.0 — la doc recommande de calibrer avec `llm-compressor` et d'exclure les couches à fenêtre glissante (`--kv-cache-dtype-skip-layers sliding_window`)[^6]. L'option : `--kv-cache-dtype fp8`.
+Sur GPU NVIDIA et AMD (ROCm), la quantification du KV Cache en FP8 divise par deux son empreinte par rapport au BF16 ; sans calibration, toutes les échelles valent 1.0 — la doc recommande de calibrer avec `llm-compressor` et d'exclure les couches à fenêtre glissante (`--kv-cache-dtype-skip-layers sliding_window`)[^6]. L'option : `--kv-cache-dtype fp8`.
 
 La taille du KV Cache effectivement allouée est écrite dans les logs de démarrage (« GPU KV cache size: … tokens ») ; il n'existe pas de flag dédié pour l'afficher[^8].
 

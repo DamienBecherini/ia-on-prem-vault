@@ -10,7 +10,7 @@ tags:
   - stack
 sidebar:
   order: 66
-last_modified: "2026-10-10"
+last_modified: "2026-12-16"
 last_verified: "2026-06-10"
 verified_by: "Sonnet 4.6"
 ---
@@ -31,7 +31,7 @@ Typical pattern: a fast small model for tool routing, a large model for the fina
 
 - Foundation of [[00-lexique/autonomous-agent|autonomous agents]] and agentic RAG (retrieve, filter, rewrite).
 - Connects the LLM to internal systems **without** fine-tuning: tool contracts = security boundary.
-- Related to OWASP LLM06 ([[00-lexique/excessive-agency|Excessive Agency]]): attack surface if too many tools or excessive permissions.
+- Related to OWASP LLM06:2025, now LLM03:2026 ([[00-lexique/excessive-agency|Excessive Agency]]): attack surface if too many tools or excessive permissions.
 
 ## ⚠️ Common pitfalls
 
@@ -42,7 +42,7 @@ Typical pattern: a fast small model for tool routing, a large model for the fina
 ## 📚 To go deeper
 
 1. [[03-stack-logicielle/rag-and-agents|🧩 RAG & Agents]]
-2. [[06-mise-en-oeuvre/local-inference-security|🔐 Inference security]] — LLM06 Excessive Agency
+2. [[06-mise-en-oeuvre/local-inference-security|🔐 Inference security]] — Excessive Agency (LLM06:2025, LLM03:2026)
 3. [[00-lexique/langgraph|LangGraph]] — multi-step orchestration
 
 ## 🔗 See also

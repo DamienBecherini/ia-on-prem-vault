@@ -1,6 +1,6 @@
 ---
 title: LoRA
-description: "Méthode d'ajustement fin qui gèle les poids d'un modèle et n'entraîne que de petites matrices ajoutées : l'adaptateur obtenu pèse quelques centaines de Mo et l'ajustement tient sur une seule carte graphique."
+description: "Méthode d'ajustement fin qui gèle les poids d'un modèle et n'entraîne que de petites matrices ajoutées : l'adaptateur obtenu pèse de l'ordre de 100 Mo et l'ajustement tient sur une seule carte graphique."
 aliases:
   - Low-Rank Adaptation
   - QLoRA
@@ -9,7 +9,7 @@ tags:
   - lexique
   - stack-logicielle
   - ajustement-fin
-last_modified: "2026-12-07"
+last_modified: "2026-12-16"
 ---
 
 ## 📝 Définition courte

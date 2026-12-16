@@ -3,7 +3,7 @@ title: "🧭 Agent chez soi, modèle par API : les solutions intermédiaires"
 description: "Quand le budget ne permet pas une machine de calcul, l'agent et les données restent chez vous et seul le modèle est loué : API sans conservation, API en enclave, puis le cas du serveur loué."
 sidebar:
   order: 6
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 prices_valid_as_of: "2026-12"
 freshness: volatile
 prerequisites:
@@ -16,7 +16,7 @@ verified_by: "Opus 5.5"
 > [!tip] En bref
 > Faire tourner un bon modèle chez soi demande une machine coûteuse. Il existe un montage intermédiaire : l'agent, les documents et la mémoire restent sur une petite machine à vous, et seul le modèle est loué, appelé par une API. La protection dépend alors de l'API choisie : une promesse de ne rien garder, ou une enclave que vous pouvez vérifier. Si vous ne voulez gérer aucun matériel, l'agent part lui aussi chez un hébergeur, et la question de confiance se pose une seconde fois.
 
-Cette page prolonge les trois niveaux de [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]]. Elle détaille ce qui existe entre « tout chez soi » et « tout dans le cloud ».
+Cette page prolonge les niveaux de protection de [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]]. Elle détaille ce qui existe entre « tout chez soi » et « tout dans le cloud ».
 
 ---
 
@@ -197,7 +197,7 @@ Une même organisation combine souvent deux montages : le courant par une API, l
 
 ## 🔗 Voir aussi
 
-- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — les trois niveaux de déploiement et la grille d'audit
+- [[07-confidentialite/sovereignty-and-privacy|🔒 Souveraineté & Confidentialité]] — la grille d'audit et le choix du niveau de protection
 - [[07-confidentialite/contract-vs-technical-guarantees|⚖️ Contrat, qualification, technique]] — ce que vaut chaque garantie
 - [[07-confidentialite/confidential-inference|🛡️ Inférence confidentielle]] — fournisseurs, prix, limites
 - [[05-agents-et-assistants-on-prem/fondations-communes/possible-architectures|🏗️ Architectures Possibles]] — taxonomie des agents et dimensionnement

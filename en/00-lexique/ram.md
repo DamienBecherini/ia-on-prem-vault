@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -37,7 +37,7 @@ Scenario A (Dev Lab) explicitly relies on RAM offloading to run a 70B model on a
 ## ⚠️ Common pitfalls
 
 - Believing 128 GB of RAM replaces 128 GB of VRAM: throughput is 10–30× lower.
-- Ignoring **page cache**: reading a 140 GB GGUF from SSD fills available RAM before inference even starts, risking OOM on tight machines.
+- Mistaking the **page cache** for a leak: reading a large GGUF fills free RAM with a copy of the file, but Linux reclaims that space as soon as a program needs it[^3]. The memory shortage comes from what is not released: weights copied into RAM without `mmap`, the [[00-lexique/kv-cache|KV cache]], other software.
 - Forgetting that offloading is catastrophic under **concurrency**: each extra user multiplies the reads of the layers left in RAM, which are already bounded by DDR5 bandwidth.
 
 ## 📚 Go deeper
@@ -53,3 +53,4 @@ Scenario A (Dev Lab) explicitly relies on RAM offloading to run a 70B model on a
 
 [^1]: ggml-org, *Performance of llama.cpp on Nvidia CUDA* ("no FA" table, tg128 column), version of 2026-09-06. <https://github.com/ggml-org/llama.cpp/discussions/15013>
 [^2]: I. Kawrakow, *Latest CPU performance comparison with llama.cpp* ("8B Q4_0", tg128, llama.cpp column), 2024-12-24. <https://github.com/ikawrakow/ik_llama.cpp/discussions/164>
+[^3]: *Concepts overview* (page cache, reclaim), Linux kernel documentation, accessed 2026-12-16. <https://docs.kernel.org/admin-guide/mm/concepts.html>

@@ -178,11 +178,11 @@ flowchart TD
 
 A fixed-size notebook retains details less well than a full transcript. Recent models therefore keep **a few classic attention layers** (with a real KV cache) among the linear layers. This is called a **hybrid architecture**:
 
-*   **Qwen3-Next** (Qwen, 80 billion parameters, 3 billion active): the combination of *Gated DeltaNet* (linear) + *Gated Attention* (classic) replaces standard attention, with 3 linear layers for 1 classic layer [^23]. For the base version, Qwen announces **10 times higher** inference throughput than Qwen3-32B beyond 32K tokens of context [^23]. The same pattern (3 for 1) is found in **Qwen3.8-27B**, mentioned above [^23].
+*   **Qwen3-Next** (Qwen, 80 billion parameters, 3 billion active): the combination of *Gated DeltaNet* (linear) + *Gated Attention* (classic) replaces standard attention, with 3 linear layers for 1 classic layer [^23]. For the base version, Qwen announces **10 times higher** inference throughput than Qwen3-32B beyond 32K tokens of context [^23]. The same pattern (3 for 1) is found in **Qwen3.8-27B** [^23].
 *   **Kimi Linear** (Moonshot AI, 48 billion parameters, 3 billion active): its *Kimi Delta Attention* (KDA) keeps a fixed-size state; a classic MLA layer comes back every three KDA layers [^24]. Announced result: up to **75% less KV cache** and up to **6 times more throughput** in generation at 1 million tokens, compared with a full-MLA model, with better results on all evaluated tasks [^24]. Kimi K3 (July 2026) reuses the recipe: 69 KDA layers and 24 "Gated MLA" layers [^24].
 *   **MiniMax-M1** (MiniMax, 456 billion parameters, 45.9 billion active, native context of 1 million tokens): its *Lightning Attention* is a variant of linear attention, with one classic attention layer every seven layers [^25]. MiniMax announces **about 25% of the compute operations** (FLOPs) of DeepSeek R1 to generate 100K tokens [^25]. This figure is about compute: the paper does not quantify memory.
 
-Z.ai's GLM-5.3-Flash, mentioned above, also combines sparse and linear attention, without its model card detailing the proportion of layers [^16].
+Z.ai's GLM-5.3-Flash (320 billion parameters, 18 active) also combines sparse and linear attention, without its model card detailing the proportion of layers [^16].
 
 ### 4. Low-precision cache built into the model
 

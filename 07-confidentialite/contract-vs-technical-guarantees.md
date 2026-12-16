@@ -13,7 +13,7 @@ prerequisites:
 > [!tip] En bref
 > Quand un hébergeur dit que vos données sont protégées, il peut vouloir dire quatre choses très différentes : il promet de ne pas les lire, aucun État étranger ne peut le forcer à les donner, un organisme vérifie sa façon de travailler, ou il lui est matériellement impossible de les lire. Seule la dernière empêche vraiment. Les trois autres rendent l'abus plus rare, plus risqué et plus coûteux pour lui, sans le rendre impossible. Cette page aide à choisir le niveau qui correspond à ce que vous avez à perdre.
 
-La page [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]] range les déploiements en trois niveaux. Celle-ci répond à la question qui vient juste après : que vaut la garantie de chaque niveau, et contre qui ?
+La page [[07-confidentialite/sovereignty-and-privacy|Souveraineté & Confidentialité]] aide à choisir un niveau de protection. Celle-ci répond à la question qui vient juste après : que vaut la garantie de chaque niveau, et contre qui ?
 
 ---
 

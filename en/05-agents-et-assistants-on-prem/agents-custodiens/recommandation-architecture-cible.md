@@ -3,7 +3,7 @@ title: "🏗️ Target architecture recommendation"
 description: Realistic path from a first trial to a sovereign custodian stack based on an open coding agent (OpenCode, Goose, Codex CLI) or OpenHands, Ollama/vLLM, LiteLLM, and SearXNG.
 sidebar:
   order: 6
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -40,7 +40,7 @@ Recommended stack:
 | Layer | Recommended choice | Role |
 | :-- | :-- | :-- |
 | Code agent | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/opencode\|OpenCode]], [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/goose\|Goose]] or [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/codex-cli\|Codex CLI]] (see the [[05-agents-et-assistants-on-prem/agents-custodiens/agents-de-code\|comparison]]) | Modifies files and works with Git |
-| Local model | Ollama or vLLM + 27–30B agentic model (Qwen3.8-27B, Muse Glimmer 30B) or specialized coder | On-prem inference with sufficient reasoning |
+| Local model | Ollama or vLLM + 27–30B agentic model (Qwen3.8-27B, Muse Glimmer 30B) | On-prem inference with sufficient reasoning |
 | Gateway | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/litellm\|LiteLLM]] ([[00-lexique/litellm\|lexicon]]) — **monthly update mandatory** (vulnerabilities exploited in 2026, one month of support per minor line)[^4][^5] | OpenAI-compatible API, routing, logs |
 | Search | SearXNG ([[05-agents-et-assistants-on-prem/agents-custodiens/briques-autour-de-l-agent\|settings]]) | Self-hosted web search |
 | Runner and sandbox | [[05-agents-et-assistants-on-prem/agents-custodiens/solutions/openhands\|OpenHands]] / Agent Canvas[^2][^3] | Docker agent, scheduled automations, orchestration of third-party agents via ACP |
@@ -55,9 +55,9 @@ For a realistic sovereign target:
 | Use | Recommended local model | Hardware reading |
 | :-- | :-- | :-- |
 | Simple suggestions, small files | Specialized coder 7B/8B | useful to learn, not reliable as an autonomous agent |
-| Controlled fixes on Markdown vault | Dense 14B coder (Qwen2.5-Coder-14B, from 2024; the Qwen3-Coder range has no 14B)[^8] | practical floor, with strict human validation |
-| Regular maintenance, multi-file audit | Coder 24–32B or higher: Devstral Small 2 (24B, December 2025), the Qwen3-Coder-30B-A3B MoE, or Qwen2.5-Coder-32B (2024)[^8] | recommended target if the agent must produce usable diffs |
-| Agentic work with long context, 24 GB VRAM | Agentic generalist 27–30B such as Qwen3.8-27B (~18 GB in Q4, 262k context) or Muse Glimmer 30B in Q4 2026; the Qwen3.6-35B-A3B MoE (3B active) remains the one recommended by the OpenHands docs (May 2026) | context ≥ 32k tokens[^6]; see [[03-stack-logicielle/choose-your-model\|Choose your model]] |
+| Controlled fixes on Markdown vault | Agentic generalist Qwen3.8-27B (~18 GB in Q4, 262k context), on a 24 GB card | practical floor, with strict human validation |
+| Regular maintenance, multi-file audit | Muse Glimmer 30B, Granite 4.2 30B or Qwen3.8-27B; the Qwen3.6-35B-A3B MoE (3B active) remains the one recommended by the OpenHands docs (May 2026) | context ≥ 32k tokens[^6]; see [[03-stack-logicielle/choose-your-model\|Choose your model]] |
+| Less than 24 GB of VRAM | Dense 14B coder (Qwen2.5-Coder-14B, from 2024)[^8] | stopgap: small edits, reviewed one by one |
 | Large refactor or long reasoning | 32B+ with large context, or frontier non-sovereign model in MVP | sovereignty vs quality trade-off |
 
 Key point: the agent that **acts** on files needs more reasoning than the assistant that **retrieves** information. VRAM budget must be sized for the editing model, not only the chat model.
@@ -83,4 +83,4 @@ Key point: the agent that **acts** on files needs more reasoning than the assist
 [^4]: BerriAI, *GHSA-7hp6-4w63-5g45*, 2026-09-30; CISA, *Known Exploited Vulnerabilities Catalog* (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822), catalog dated 2026-10-08. <https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45> · <https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json>
 [^5]: LiteLLM, *Version Support Policy*, 2026-06-20. <https://docs.litellm.ai/blog/version-support>
 [^6]: OpenHands Docs, *Local LLMs*, updated 2026-05-21. <https://docs.openhands.dev/openhands/usage/llms/local-llms>
-[^8]: Qwen, *Qwen2.5-Coder-32B-Instruct* (arXiv:2409.12186; September 2024); QwenLM, *Qwen3-Coder*, accessed 2026-11-19; Mistral AI, *Introducing Devstral 2 and Mistral Vibe CLI*, 2025-12-09. <https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct> · <https://github.com/QwenLM/Qwen3-Coder> · <https://mistral.ai/news/devstral-2-vibe-cli>
+[^8]: Qwen, *Qwen2.5-Coder-14B-Instruct* (arXiv:2409.12186; 2024). <https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct>

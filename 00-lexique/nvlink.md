@@ -6,7 +6,7 @@ aliases:
 tags:
   - lexique
   - materiel
-last_modified: "2026-12-05"
+last_modified: "2026-12-16"
 last_verified: "2026-06-05"
 verified_by: "Sonnet 4.6"
 verified_hitl: true
@@ -31,7 +31,7 @@ NVLink est le protocole et la technologie de câblage qui relie les GPU NVIDIA �
 Le débit NVLink est la condition sine qua non d'un [[00-lexique/tensor-parallelism|Tensor Parallelism]] efficace. Sans NVLink, les échanges inter-GPU passent par PCIe (~128 Go/s bidirectionnels en PCIe 5.0 x16, contre 900 Go/s pour NVLink 4) et deviennent le goulot d'étranglement.
 
 ## ⚠️ Pièges fréquents
-- **NVLink est mort sur workstation depuis Ada Lovelace.** Les cartes RTX workstation (RTX 6000 Ada, RTX PRO 6000 Blackwell) et grand public (RTX 40xx, RTX 50xx) **n'ont plus de connecteur NVLink physique**. NVIDIA a supprimé les ponts NVLink externes de toutes ces gammes. Il est impossible de relier deux RTX PRO 6000 via NVLink : le connecteur n'existe pas. NVLink est aujourd'hui strictement réservé aux GPU SXM (A100, H100, H200, B200) dans des systèmes HGX/DGX.
+- **NVLink est mort sur workstation depuis Ada Lovelace.** Les cartes RTX workstation (RTX 6000 Ada, RTX PRO 6000 Blackwell) et grand public (RTX 40xx, RTX 50xx) **n'ont plus de connecteur NVLink physique**. NVIDIA a supprimé les ponts NVLink externes de toutes ces gammes. Il est impossible de relier deux RTX PRO 6000 via NVLink : le connecteur n'existe pas. NVLink est réservé aux GPU de datacenter : les modules SXM (A100, H100, H200, B200) des systèmes HGX/DGX, et quelques cartes PCIe pour serveur reliées par un pont, comme la H200 NVL (2 ou 4 cartes)[^1].
 - Deux GPU reliés en NVLink point-à-point n'atteignent pas les débits d'un fabric NVSwitch complet.
 - Confondre "supporte CUDA" et "supporte NVLink" — une carte peut être compatible CUDA/vLLM sans avoir la moindre capacité NVLink.
 
@@ -40,3 +40,5 @@ Le débit NVLink est la condition sine qua non d'un [[00-lexique/tensor-parallel
 - [[00-lexique/multi-gpu|Multi-GPU]]
 - [[00-lexique/pcie|PCIe]]
 - [[00-lexique/hbm|HBM]]
+
+[^1]: NVIDIA, *H200 GPU* (H200 NVL : « 2- or 4-way NVIDIA NVLink bridge »), lu le 2026-12-16. <https://www.nvidia.com/en-us/data-center/h200/>

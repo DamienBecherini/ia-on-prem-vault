@@ -1,6 +1,6 @@
 ---
 title: LoRA
-description: "Fine-tuning method that freezes a model's weights and trains only small added matrices: the resulting adapter weighs a few hundred MB and the tuning fits on a single graphics card."
+description: "Fine-tuning method that freezes a model's weights and trains only small added matrices: the resulting adapter weighs around 100 MB and the tuning fits on a single graphics card."
 aliases:
   - Low-Rank Adaptation
   - QLoRA
@@ -9,7 +9,7 @@ tags:
   - lexique
   - stack-logicielle
   - ajustement-fin
-last_modified: "2026-12-07"
+last_modified: "2026-12-16"
 ---
 
 ## 📝 Short definition

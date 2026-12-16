@@ -178,11 +178,11 @@ flowchart TD
 
 Un carnet de taille fixe retient moins bien les détails qu'une transcription complète. Les modèles récents gardent donc **quelques couches d'attention classique** (avec un vrai KV cache) au milieu des couches linéaires. On parle d'**architecture hybride** :
 
-*   **Qwen3-Next** (Qwen, 80 milliards de paramètres dont 3 milliards actifs) : la combinaison *Gated DeltaNet* (linéaire) + *Gated Attention* (classique) remplace l'attention standard, avec 3 couches linéaires pour 1 couche classique [^23]. Pour la version de base, Qwen annonce un débit d'inférence **10 fois supérieur** à Qwen3-32B au-delà de 32K tokens de contexte [^23]. Le même schéma (3 pour 1) se retrouve dans **Qwen3.8-27B**, cité plus haut [^23].
+*   **Qwen3-Next** (Qwen, 80 milliards de paramètres dont 3 milliards actifs) : la combinaison *Gated DeltaNet* (linéaire) + *Gated Attention* (classique) remplace l'attention standard, avec 3 couches linéaires pour 1 couche classique [^23]. Pour la version de base, Qwen annonce un débit d'inférence **10 fois supérieur** à Qwen3-32B au-delà de 32K tokens de contexte [^23]. Le même schéma (3 pour 1) se retrouve dans **Qwen3.8-27B** [^23].
 *   **Kimi Linear** (Moonshot AI, 48 milliards de paramètres dont 3 milliards actifs) : sa *Kimi Delta Attention* (KDA) garde un état de taille fixe ; une couche MLA classique revient toutes les trois couches KDA [^24]. Résultat annoncé : jusqu'à **75 % de KV cache en moins** et jusqu'à **6 fois plus de débit** en génération à 1 million de tokens, par rapport à un modèle tout en MLA, avec de meilleurs résultats sur toutes les tâches évaluées [^24]. Kimi K3 (juillet 2026) reprend la recette : 69 couches KDA et 24 couches « Gated MLA » [^24].
 *   **MiniMax-M1** (MiniMax, 456 milliards de paramètres dont 45,9 milliards actifs, contexte natif de 1 million de tokens) : sa *Lightning Attention* est une variante d'attention linéaire, avec une couche d'attention classique toutes les sept couches [^25]. MiniMax annonce **environ 25 % des opérations de calcul** (FLOPs) de DeepSeek R1 pour générer 100K tokens [^25]. Ce chiffre porte sur le calcul : le papier ne chiffre pas la mémoire.
 
-Le GLM-5.3-Flash de Z.ai, mentionné plus haut, combine lui aussi attention sparse et attention linéaire, sans que sa fiche ne détaille la proportion des couches [^16].
+Le GLM-5.3-Flash de Z.ai (320 milliards de paramètres dont 18 actifs) combine lui aussi attention sparse et attention linéaire, sans que sa fiche ne détaille la proportion des couches [^16].
 
 ### 4. Le cache basse précision intégré au modèle
 

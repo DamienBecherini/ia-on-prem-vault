@@ -11,7 +11,7 @@ last_modified: "2026-12-16"
 ---
 
 > [!tip] In brief
-> Cloud AI costs little at startup but a lot at scale. On-premise requires a high initial investment but marginal cost tends toward zero. At December 2026 prices, the break-even point of an SME appliance (Blueprint B) is about 9 months against Claude Fable 5.2 or GPT-6.3 Astra, 13 months against GPT-5.5, 19 months against Claude Opus 5.5, and is never reached against the budget tiers billed under $1 per million tokens — including Chinese APIs such as DeepSeek: in 2026, sovereignty, not cost, is the decisive argument for on-premise in an SME.
+> Cloud AI costs little at startup but a lot at scale. On-premise requires a high initial investment but marginal cost tends toward zero. At December 2026 prices, the break-even point of an SME appliance (Blueprint B) used by about fifteen people is about 9 months against Claude Fable 5.2 or GPT-6.3 Astra, 13 months against GPT-5.5, 19 months against Claude Opus 5.5, and is never reached against the budget tiers billed under $1 per million tokens — including Chinese APIs such as DeepSeek: in 2026, sovereignty, not cost, is the decisive argument for on-premise in an SME.
 
 ---
 
@@ -52,7 +52,7 @@ Before comparing, align the units. LLM usage is measured in **millions of tokens
 
 To make the comparison concrete, use a typical SME case:
 
-- **Usage:** 10 active users, ~50 requests/day/user
+- **Usage:** 15 active users, ~50 requests/day/user, 30 days per month
 - **Average exchange size:** ~1,000 input tokens + ~500 output tokens
 - **Monthly volume:** ~22,500 exchanges × 1,500 tokens = **~33.75 M tokens/month**
 - **Target model:** Quantized 70B (Q4_K_M) — quality sufficient for most business cases
@@ -106,6 +106,8 @@ To make the comparison concrete, use a typical SME case:
 
 *Break-even = €4,500 of capital / (monthly cloud cost − €57/month of on-premise running cost excluding amortization), formula from the "Calculate your own TCO" section: 4,500 / (580 − 57) ≈ 8.6 months against Fable 5.2; 4,500 / (414 − 57) ≈ 12.6 months against GPT-5.5.*
 
+**Volume changes everything.** With 10 users instead of 15 (22.5 M tokens per month), the same calculation gives about 14 months against Fable 5.2, 21 months against GPT-5.5 and 33 months against Opus 5.5. Redo it with your own usage before buying.
+
 > [!tip] Sovereignty changes the calculation
 > For an SME subject to GDPR processing client data, "open-weights cloud is cheaper" is not enough — a third-party host remains a recipient under GDPR. Against budget and open-weights APIs (Haiku 5.5, Mistral Large 4, DeepSeek, Muse Glimmer 30B at Together AI), the on-premise premium is in the range of €120 to €150/month; against high-end and frontier models (GPT-5.5, Opus 5.5, Fable 5.2, GPT-6.3 Astra), on-premise is already cheaper. In the first case, that premium can avoid much higher legal fees.
 
@@ -126,17 +128,18 @@ To make the comparison concrete, use a typical SME case:
 
 **Cloud equivalent for models > 100B:**
 
-Open-weights models in this class (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3) are available via OpenAI-compatible APIs from specialized hosts such as Together AI (Groq does not serve them as of 14 December 2026) at rates often lower than proprietary models — but hosted outside your premises[^4][^5]:
+A 256 GB cluster stops at models of about 300 billion parameters in 4-bit, such as GLM-5.3-Flash or DeepSeek V4-Flash (see [[03-stack-logicielle/choose-your-model|Choose your model]]). Online, these models and larger ones that the cluster cannot load (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3) are available via OpenAI-compatible APIs from specialized hosts such as Together AI (Groq does not serve them as of 14 December 2026) at rates often lower than proprietary models — but hosted outside your premises[^4][^5]:
 
 | Service (Together AI captured 2026-12-14; Lambda GPU cloud of 2026-11-19; USD excluding tax) | 100B+ rate | Cost for 33.75 M tok/month (2/3 input) |
 | :-- | :-- | :-- |
+| Together AI (GLM-5.3-Flash, which also fits on the cluster)[^5] | $0.15 / $0.50/M tok | ~$9 ≈ €8/month |
 | Together AI (GLM-5.3)[^5] | $1.26 / $3.96/M tok | ~$73 ≈ €67/month |
 | Together AI (Kimi K3)[^5] | $3.00 / $15.00/M tok | ~$236 ≈ €217/month |
 | Together AI (DeepSeek V4.1 Flash)[^5] | $0.30 / $1.20/M tok | ~$20 ≈ €18/month |
 | On-demand GPU cloud (4× A100 80 GB at $3.19/h, per-GPU price of the 8-GPU instance, or 4× H100 instance at $4.69/h, 24/7)[^6] | ~$9,310 – 13,690/month | ~€8,600 – €12,600/month (≈ €2,900 – €4,200 at 8 h/day) |
 
 > [!note] Break-even point C
-> Against 24/7 GPU cloud rental (€8,600 to €12,600/month), the desktop cluster is amortized in one to two months. Against serverless APIs serving the same open-weights models (DeepSeek V4.1 Flash, GLM-5.3 and Kimi K3 at Together AI: €18 to €217/month for 33.75 M tokens), it is not amortized over its 4 years on cost alone: its advantage is confidentiality, permanent access, and the absence of quotas.
+> Against 24/7 GPU cloud rental (€8,600 to €12,600/month), the desktop cluster is amortized in one to two months. Against serverless APIs for open-weights models (from GLM-5.3-Flash to Kimi K3 at Together AI: €8 to €217/month for 33.75 M tokens), it is not amortized over its 4 years on cost alone: its advantage is confidentiality, permanent access, and the absence of quotas.
 
 *Calculation: €9,300 to €16,700 of capital / (€8,600/month of GPU cloud − €92/month of cluster running cost excluding amortization) ≈ 1.1 to 2.0 months.*
 
@@ -248,9 +251,9 @@ Direct comparison only makes sense for the **same model and same quantization**.
 
 > [!warning] Limits of the tokens/s/k€ ratio
 > This ratio depends strongly on **model**, **quantization**, and **batch size**:
-> - **Batch size = 1 (single user):** favors GPUs with high GDDR bandwidth (RTX 5090, L40S) — autoregressive decoding is memory-bound, and GDDR is faster than LPDDR5x.
-> - **High batch size (10–50 simultaneous requests):** favors high-memory-capacity systems and engines optimizing batching (vLLM with PagedAttention) — bandwidth is less limiting, capacity takes priority.
-> - **Models > 70B:** only systems with 128 GB+ memory can compete — RTX 5090 vs DGX Spark comparison on a 70B is not possible on the RTX 5090 (32 GB); the DGX Spark 64 GB, available from OEMs since 23 October 2026 starting at $4,999, does not change this rule: 64 GB remains tight for a 70B Q4 with context[^9].
+> - **A single user (batch of 1):** memory bandwidth decides generation speed, whatever the type of memory. For a model that fits on all three machines, an RTX 5090 (1,792 GB/s) comes out ahead of a Mac Studio M5 Ultra (1.2 TB/s), itself far ahead of a DGX Spark (273 GB/s): see [[01-fondations/memory-bandwidth|Memory Bandwidth]].
+> - **Several users (10 to 50 simultaneous requests):** compute power and room for the [[00-lexique/kv-cache|KV caches]] count more. The advantage goes to dedicated GPUs served by an engine that groups requests (vLLM).
+> - **The model must fit in memory on both machines.** A 70B in Q4 (about 40 GB of weights) does not fit on an RTX 5090 (32 GB); it fits on an RTX PRO 6000 (96 GB) or a 128 GB DGX Spark. The DGX Spark 64 GB, available from OEMs since 23 October 2026 starting at $4,999, remains tight for a 70B Q4 with context[^9].
 
 ---
 

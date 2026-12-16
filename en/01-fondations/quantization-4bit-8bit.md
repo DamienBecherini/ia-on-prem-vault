@@ -3,7 +3,7 @@ title: 🗜️ Quantization (4-bit & 8-bit)
 description: Understand the mathematical physics of model compression (GGUF, AWQ, MXFP4) and the Perplexity vs VRAM trade-off.
 sidebar:
   order: 4
-last_modified: "2026-12-15"
+last_modified: "2026-12-16"
 last_verified: "2026-10-10"
 verified_by: "Fable 5.1"
 verified_hitl: true
@@ -38,13 +38,15 @@ graph LR
         A[-3.14] --> B[0.0] --> C[1.59] --> D[5.82]
     end
     subgraph "Low Precision (INT4)"
-        E[-8] --> F[0] --> G[4] --> H[15]
+        E[0] --> F[5] --> G[8] --> H[15]
     end
     A -.->|Quantization Formula| E
     B -.->|S & Z| F
     C -.->|S & Z| G
     D -.->|S & Z| H
 ```
+
+On four bits, there are only 16 values, here from 0 to 15. The interval from −3.14 to 5.82 gives $S \approx 0.6$ and $Z = 5$: the real zero lands on the value 5.
 
 ### ⚠️ The outlier problem
 In an LLM, some activations or weights have abnormally high magnitudes [^2][^6]. If you quantize an entire tensor with a single scale, $S$ must cover those extremes: **most normal values then end up compressed into a few discrete bins**, which strongly degrades quality (perplexity, downstream benchmarks) [^2][^6].
