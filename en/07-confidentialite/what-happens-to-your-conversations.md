@@ -3,16 +3,19 @@ title: "👁️ What Happens to Your Conversations with an Online AI"
 description: "Retention, training, human review, advertising, court rulings: what consumer AI assistants do with your conversations in December 2026, what research has measured on profiling and influence on purchases, and what a local model changes."
 sidebar:
   order: 2
-last_modified: "2026-12-13"
+last_modified: "2026-12-16"
 prerequisites:
   - "07-confidentialite/sovereignty-and-privacy"
   - "00-lexique/on-premise"
+last_verified: "2026-12-16"
+verified_by: "Fable 5.2"
+verified_hitl: true
 ---
 
 > [!tip] In brief
 > What you write to an online assistant does not disappear when you close the window. Depending on the service and your settings, your exchanges are kept for months or years, sometimes read by people, used to improve the product and, more and more, used to choose the ads you see. A judge can also order them to be kept or handed over. This page separates what providers write themselves, what research has measured and what is only a fear, to help you decide which conversations should stay with you.
 
-The neighboring pages deal with the professional case: the contract, the qualification of the host, access through an API. This one looks at the most common use, the consumer assistant, free or on subscription. The conditions described are those read on 5 December 2026; they can change at any time.
+The neighboring pages deal with the professional case: the contract, the qualification of the host, access through an API. This one looks at the most common use, the consumer assistant, free or on subscription. The conditions described are those re-read on 16 December 2026; they can change at any time.
 
 ---
 
@@ -26,13 +29,14 @@ The neighboring pages deal with the professional case: the contract, the qualifi
 
 Google says it plainly in its own notice: do not enter confidential information that you would not want a reviewer to read[^3].
 
-In 2025, Stanford researchers compared the privacy policies of six American developers (Amazon, Anthropic, Google, Meta, Microsoft and OpenAI). According to these texts, all six appear to use conversations by default to train their models, and some keep them without a time limit. At those that also sell other products, exchanges with the assistant are commonly merged with the rest: searches, purchases, activity on social networks[^4]. This is a reading of published texts, not a check of what these companies actually do.
+In 2025, Stanford researchers compared the privacy policies of six American developers (Amazon, Anthropic, Google, Meta, Microsoft and OpenAI). According to these texts, in their May 2025 version, all six appear to use conversations by default to train their models, and some keep them without a time limit. At those that also sell other products, exchanges with the assistant are commonly merged with the rest: searches, purchases, activity on social networks[^4]. This is a reading of published texts, not a check of what these companies actually do.
 
 Three practical consequences:
 
 - **Deleting is neither immediate nor always complete.** The usual delay is 30 days, and what has been reviewed or flagged follows another rule.
 - **The default setting decides for you** as long as you have not opened the privacy menu.
 - **These rules are those of consumer plans.** API access or a business plan falls under other conditions: see [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]] and [[07-confidentialite/local-agent-remote-model|Local agent, remote model]].
+- **A thumbs-up or thumbs-down can override your refusal.** At ChatGPT, the whole rated conversation can then be used for training, even if you turned that off[^1]. Claude provides the same exception for what you flag to it, and keeps that data for 5 years[^2].
 
 ---
 
@@ -40,7 +44,7 @@ Three practical consequences:
 
 What the service keeps, a court can dispose of, and it can also forbid the service to erase it.
 
-- **Keep what you have deleted.** On 13 May 2025, in the lawsuit between the New York Times and OpenAI, a federal judge ordered OpenAI to keep all conversation logs that should have been erased, including those the user had asked to delete[^5]. According to OpenAI, the measure covered the Free, Plus, Pro and Team plans and the API without a zero-retention agreement, not the Enterprise and Edu plans; it ended on 26 September 2025[^6].
+- **Keep what you have deleted.** On 13 May 2025, in the lawsuit between the New York Times and OpenAI, a federal judge ordered OpenAI to keep all conversation logs that should have been erased, including those the user had asked to delete[^5]. According to OpenAI, the measure covered the Free, Plus, Pro and Team plans and the API without a zero-retention agreement, not the Enterprise and Edu plans. This obligation ended on 26 September 2025, but OpenAI says it still keeps, for this lawsuit, part of the data from April to September 2025; it states that it no longer has to keep conversations coming from the European Economic Area, Switzerland and the United Kingdom[^6].
 - **Hand over conversations to the opposing party.** In the same case, an order of 7 November 2025, confirmed on 5 January 2026, requires OpenAI to give the plaintiffs a sample of 20 million ordinary user conversations, stripped of identifying elements[^7].
 - **No professional privilege.** In February 2026, a federal judge in New York ruled that a defendant's written exchanges with Claude were protected neither by attorney-client privilege nor by the protection of documents prepared for trial. The roughly thirty documents at issue had been seized at his home[^8]. The decision belongs to American law and to a personal use of a consumer plan; it says nothing about a tool deployed by a firm under contract. The head of OpenAI said it himself in July 2025: a conversation with ChatGPT does not have the legal protection of an exchange with a doctor or a lawyer, and the company would be required to produce it in court[^28].
 
@@ -64,15 +68,15 @@ No public source says that an AI assistant has received a request of this kind: 
 
 ## 🧠 What Your Messages Say About You
 
-You do not write to an assistant the way you type into a search engine: you write whole sentences, you give the context, you come back to the same subject for weeks. A 2025 study, based on OpenAI data, shows that the share of messages unrelated to work rose from 53% in June 2024 to 73% in June 2025. Messages about relationships and personal reflection account for only 1.9%[^9]: intimate confiding remains a minority, but on a service of this size, a small share is a lot of people.
+You do not write to an assistant the way you type into a search engine: you write whole sentences, you give the context, you come back to the same subject for weeks. A 2025 study, based on OpenAI data, shows that the share of messages unrelated to work rose from 53% in June 2024 to 73% in June 2025. Messages about relationships and personal reflection account for only 1.9% of the total[^9]: intimate confiding remains a minority, but on a service of this size, a small share is a lot of people.
 
 What matters is not only what you say, it is what a program can infer from it.
 
 - **From public texts.** Researchers at ETH Zurich gave [[00-lexique/llm|language models]] the public comments of 520 Reddit profiles, asking them to guess the place of residence, income, sex, age or occupation of their authors. The best model finds the right answer on the first try in about 85% of cases, at a cost a hundred times lower and in a time 240 times shorter than human investigators[^10]. The study covers public comments, not conversations with an assistant.
-- **From conversation histories.** A 2026 study, not yet peer reviewed, worked on the complete ChatGPT history of 1,057 volunteers, after removing the passages where they describe themselves. An open model recovers the country, sex and age bracket with scores of 0.86, 0.76 and 0.51 on a scale from 0 to 1. Another study from the same year adds nuance: from a single conversation, models guess poorly[^11]. It is the accumulated history that speaks, not an isolated message.
+- **From conversation histories.** A 2026 study, not yet peer reviewed, worked on the complete ChatGPT history of 1,057 volunteers (Brazil, India, Nigeria, Pakistan), after removing the passages where they describe themselves. An open model recovers the country, sex and age bracket with scores of 0.86, 0.76 and 0.51 on a scale from 0 to 1. Another study from the same year adds nuance: from a single conversation, models guess poorly[^11]. It is the accumulated history that speaks, not an isolated message.
 - **What this makes possible.** A Stanford researcher gives this scenario, which she presents as realistic and not as an observed fact: you ask for low-sugar recipes, the system places you among people whose health is fragile, this classification circulates in the company's other products, you see ads for medication, and it is easy to imagine the information reaching an insurer[^4].
 
-The academic Shoshana Zuboff gave a name to this business model. According to her, the value of a free service does not lie in what it knows about you, but in what it can predict about your behavior: these "prediction products" are sold on what she calls markets in future behavior[^12].
+The academic Shoshana Zuboff gave a name to this business model. According to her, the traces of your behavior are used to make "prediction products", which anticipate what you will do and are sold on what she calls behavioral futures markets[^12].
 
 One consequence follows from the retention period: a text kept for five years will be analyzed with the tools available in five years, not with those of the day you wrote it.
 
@@ -86,7 +90,7 @@ Where consumer assistants stand in December 2026:
 | :-- | :-- |
 | **Meta** | Since 16 December 2025, exchanges with its AI features are used to personalize content and ads on its platforms, "in most regions". Meta says it does not use sensitive topics (religion, health, political opinions, sexual orientation) for advertising[^13]. |
 | **OpenAI** | Ads in ChatGPT since 9 February 2026, first in the United States, on the Free and Go plans. The ad is chosen from the context of the current conversation; if personalization is on, from past conversations and the assistant's memory. Personalized ads are not offered at first in the European Economic Area or in Switzerland[^14]. |
-| **Google** | By default, Gemini conversations are not used to show ads; Google commits to warning you if this changes[^3]. |
+| **Google** | By default, Gemini conversations are not used to show ads; Google commits to warning you if this changes. An option announced for soon will let you link these conversations to Google Search: they could then be used for advertising[^3]. |
 | **Anthropic** | Commitment published in February 2026: Claude stays ad-free, and the company will explain itself if it reverses this choice[^15]. |
 
 OpenAI states that ads do not influence the answers, that conversations are not shared with advertisers and that data is never sold to them[^14]. Nothing read for this page proves the contrary. Research answers another question: what happens when an assistant is instructed to sell?
@@ -155,17 +159,17 @@ What a local model does not change:
 - [[00-lexique/zero-data-retention|Zero Data Retention (ZDR)]]
 - [[00-lexique/on-premise|On-Premise (AI)]]
 
-[^1]: OpenAI, help center, read on 2026-12-05: *Data Controls FAQ* <https://help.openai.com/en/articles/7730893-data-controls-faq> ; *Chat and file retention in ChatGPT* <https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt> ; *How to delete and archive chats in ChatGPT* <https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt>
-[^2]: Anthropic, read on 2026-12-05: *How long do you store my data?* <https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data> ; *Privacy Policy*, in force on 10 September 2026 <https://www.anthropic.com/legal/privacy> ; *How does Anthropic protect the personal data of Claude users?* <https://privacy.claude.com/en/articles/10458704-how-does-anthropic-protect-the-personal-data-of-claude-users>
-[^3]: Google, *Gemini Apps Privacy Hub*, updated on 2 December 2026, read on 2026-12-05. <https://support.google.com/gemini/answer/13594961?hl=en>
+[^1]: OpenAI, help center, read on 2026-12-16: *Data Controls FAQ* <https://help.openai.com/en/articles/7730893-data-controls-faq> ; *Chat and file retention in ChatGPT* <https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt> ; *How to delete and archive chats in ChatGPT* <https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt>
+[^2]: Anthropic, read on 2026-12-16: *How long do you store my data?* <https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data> ; *Privacy Policy*, in force on 10 December 2026 <https://www.anthropic.com/legal/privacy> ; *How does Anthropic protect the personal data of Claude users?* <https://privacy.claude.com/en/articles/10458704-how-does-anthropic-protect-the-personal-data-of-claude-users>
+[^3]: Google, *Gemini Apps Privacy Hub*, updated on 14 December 2026, read on 2026-12-16. <https://support.google.com/gemini/answer/13594961?hl=en>
 [^4]: J. King, K. Klyman, E. Capstick, T. Saade and V. Hsieh, *User Privacy and Large Language Models: An Analysis of Frontier Developers' Privacy Policies*, AAAI/ACM Conference on AI, Ethics, and Society, 2025 <https://arxiv.org/abs/2509.05382> ; Stanford HAI, *Be Careful What You Tell Your AI Chatbot*, 15 October 2025 <https://hai.stanford.edu/news/be-careful-what-you-tell-your-ai-chatbot>
 [^5]: U.S. District Court, Southern District of New York, *In re OpenAI, Inc., Copyright Infringement Litigation*, order of 13 May 2025 (document 551). <https://storage.courtlistener.com/recap/gov.uscourts.nysd.612697/gov.uscourts.nysd.612697.551.0.pdf>
-[^6]: OpenAI, *How we're responding to The New York Times' data demands in order to protect user privacy*, published on 5 June 2025 and updated since, read on 2026-12-05. <https://openai.com/index/response-to-nyt-data-demands/>
+[^6]: OpenAI, *How we're responding to The New York Times' data demands in order to protect user privacy*, published on 5 June 2025 and updated since, read on 2026-12-16. <https://openai.com/index/response-to-nyt-data-demands/>
 [^7]: U.S. District Court, Southern District of New York, *In re OpenAI, Inc., Copyright Infringement Litigation*, order of 5 January 2026 (document 1021) confirming the orders of 7 November and 5 December 2025. <https://storage.courtlistener.com/recap/gov.uscourts.nysd.640396/gov.uscourts.nysd.640396.1021.0.pdf>
 [^8]: U.S. District Court, Southern District of New York, *United States v. Heppner*, 25 Cr. 503 (JSR), memorandum of 17 February 2026 (copy published by a law firm). <https://www.akingump.com/a/web/ssTGsd5NHbtZ1onzXQMTye/1_25-cr-503-27-memorandum.pdf>
 [^9]: A. Chatterji et al., *How People Use ChatGPT*, NBER Working Paper 34255, September 2025. <https://www.nber.org/papers/w34255>
 [^10]: R. Staab, M. Vero, M. Balunović and M. Vechev, *Beyond Memorization: Violating Privacy via Inference with Large Language Models*, ICLR 2024. <https://arxiv.org/abs/2310.07298>
-[^11]: S. M. M. Zaman and K. Garimella, *Inferential Privacy Leakage in Anonymized Conversational AI Logs*, preprint of 22 May 2026 <https://arxiv.org/abs/2605.23820> ; V. Neplenbroek et al., *Topics as Proxies for Sociodemographics: How Conversational Context Affects LLM Answers*, preprint of 1 June 2026 <https://arxiv.org/abs/2606.02776>
+[^11]: S. M. M. Zaman and K. Garimella, *Inferential Privacy Leakage in Anonymized Conversational AI Logs*, preprint of 22 May 2026 <https://arxiv.org/abs/2605.23820> ; V. Neplenbroek et al., *Topics as Proxies for Sociodemographics: How Conversational Context Affects LLM Answers*, preprint of 1 June 2026, accepted at the EACL 2027 conference <https://arxiv.org/abs/2606.02776>
 [^12]: S. Zuboff, *The Age of Surveillance Capitalism*, PublicAffairs, 2019; her terms are taken from a written interview published by Nesta. <https://findingctrl.nesta.org.uk/shoshana-zuboff/>
 [^13]: Meta, *Improving Your Recommendations on Our Apps With AI at Meta*, 1 October 2025. <https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/>
 [^14]: OpenAI, help center, *Ads in ChatGPT*, read on 2026-12-05. <https://help.openai.com/en/articles/20001047-ads-in-chatgpt>
