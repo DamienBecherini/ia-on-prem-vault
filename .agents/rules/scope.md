@@ -97,11 +97,11 @@ Decided by the editor, for a guide the public reads easily and that costs less t
 
 - **Hard limit: the French pages stay under 600,000 tokens** (2026-12-15; it was 500,000 on 2026-12-11). Above it, an
   addition says what it replaces.
-- **Aim: as close to 400,000 tokens as the decisions above allow** (2026-12-11, not revised with the limit).
+- **Aim: as close to 500,000 tokens as the decisions above allow** (2026-12-16; it was 400,000 on 2026-12-11).
 
 Counted as the agent's whole-guide reading counts it (Claude Code, Opus 5.5): 575,000 tokens on 2026-12-10 for
-142 French pages and 1,206 KB, about 2.1 bytes per token. So 600,000 tokens is about 1,260 KB and 400,000 about
-840 KB, the size of the guide on 2026-11-21.
+142 French pages and 1,206 KB, about 2.1 bytes per token. So 600,000 tokens is about 1,260 KB and 500,000 about
+1,050 KB.
 
 ## Where the guide stands
 
